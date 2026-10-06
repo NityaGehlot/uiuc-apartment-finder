@@ -31,9 +31,9 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 <!-- Fill this in during the first session, and keep it current. -->
 
-- **Vision:** (not yet discussed)
-- **Platform:** (not yet chosen)
-- **Current milestone:** (not yet set)
+- **Vision:** A UIUC apartment comparison app. Students add apartments they are considering and import their class schedule; the app shows walking time/distance from each apartment to their classes to help decide which apartment to lease.
+- **Platform:** Web app proposed (classmates can try it from a link); not yet confirmed by the student
+- **Current milestone:** Proposed, not yet confirmed: add 2–3 apartments by address, enter Fall 2026 sections, and see a table of distance to each class building plus total walking minutes per week
 
 ## Keeping PLAN.md
 
