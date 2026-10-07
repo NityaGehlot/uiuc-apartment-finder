@@ -1,10 +1,13 @@
 import type { Apartment } from "./apartment.ts";
 import { formatBedrooms, formatRentPerPerson } from "./format.ts";
 
-/** The popup shown when an apartment pin is clicked, on either map. */
+/**
+ * The popup shown when an apartment pin is clicked, on either map. When the apartment has a
+ * listing, the whole popup is a link to it, so a click anywhere on the card opens the listing.
+ */
 export function buildApartmentPopup(apartment: Apartment): HTMLElement {
-  const popup = document.createElement("div");
-  popup.className = "apartment-popup";
+  const popup = apartment.listingUrl ? buildListingLink(apartment.listingUrl) : document.createElement("div");
+  popup.classList.add("apartment-popup");
 
   if (apartment.photoUrl) {
     const photo = document.createElement("img");
@@ -25,12 +28,19 @@ export function buildApartmentPopup(apartment: Apartment): HTMLElement {
   popup.append(title, rent, details);
 
   if (apartment.listingUrl) {
-    const link = document.createElement("a");
-    link.href = apartment.listingUrl;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "View listing →";
-    popup.append(link);
+    const hint = document.createElement("span");
+    hint.className = "apartment-popup__hint";
+    hint.textContent = "Click to open the listing ↗";
+    popup.append(hint);
   }
   return popup;
+}
+
+function buildListingLink(listingUrl: string): HTMLAnchorElement {
+  const link = document.createElement("a");
+  link.href = listingUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.classList.add("apartment-popup--link");
+  return link;
 }

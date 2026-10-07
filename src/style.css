@@ -328,6 +328,26 @@ button[type="submit"]:disabled {
   margin-bottom: 4px;
 }
 
+.apartment-popup--link {
+  color: inherit;
+  text-decoration: none;
+  margin: -6px;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.apartment-popup--link:hover,
+.apartment-popup--link:focus-visible {
+  background: #eef2ff;
+}
+
+.apartment-popup__hint {
+  font-size: 0.8rem;
+  color: var(--listing-blue);
+  font-weight: 600;
+}
+
 .apartment-popup__rent {
   font-weight: 700;
   color: var(--listing-blue);
