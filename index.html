@@ -13,14 +13,21 @@
     </header>
 
     <main>
-      <section aria-labelledby="map-heading">
-        <h2 id="map-heading">Map</h2>
+      <section id="map-section" aria-labelledby="map-heading">
+        <div class="map-header">
+          <h2 id="map-heading">Map</h2>
+          <div class="map-toggle" role="group" aria-label="Map style">
+            <button type="button" id="flat-map-button" aria-pressed="true">Map</button>
+            <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
+          </div>
+        </div>
         <p class="hint">
           <span class="legend-dot listing"></span> Landlord listings
           <span class="legend-dot manual"></span> Added by you
           · Click a pin for details.
         </p>
-        <div id="map" role="region" aria-label="Map of apartments"></div>
+        <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
+        <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
       </section>
 
       <section aria-labelledby="compare-heading">

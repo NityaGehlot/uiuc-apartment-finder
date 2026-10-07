@@ -1,0 +1,6088 @@
+{
+  "fetchedAt": "2026-10-07T21:56:47.409Z",
+  "buildings": [
+    {
+      "name": "1008 S 4th",
+      "kind": "apartments",
+      "latitude": 40.106107,
+      "longitude": -88.233016,
+      "labelPriority": 2
+    },
+    {
+      "name": "102 E. Gregory",
+      "kind": "apartments",
+      "latitude": 40.104249,
+      "longitude": -88.238125,
+      "labelPriority": 2
+    },
+    {
+      "name": "103 S Gregory St",
+      "kind": "university",
+      "latitude": 40.111834,
+      "longitude": -88.220965,
+      "labelPriority": 0
+    },
+    {
+      "name": "1103 Euclid Apartments",
+      "kind": "apartments",
+      "latitude": 40.104842,
+      "longitude": -88.234884,
+      "labelPriority": 2
+    },
+    {
+      "name": "1319-1317",
+      "kind": "house",
+      "latitude": 40.124034,
+      "longitude": -88.222359,
+      "labelPriority": 3
+    },
+    {
+      "name": "2085",
+      "kind": "apartments",
+      "latitude": 40.091067,
+      "longitude": -88.211939,
+      "labelPriority": 2
+    },
+    {
+      "name": "2116",
+      "kind": "apartments",
+      "latitude": 40.090046,
+      "longitude": -88.211839,
+      "labelPriority": 2
+    },
+    {
+      "name": "307 E. Armory Apartments",
+      "kind": "apartments",
+      "latitude": 40.105146,
+      "longitude": -88.234708,
+      "labelPriority": 2
+    },
+    {
+      "name": "309 Green",
+      "kind": "apartments",
+      "latitude": 40.109983,
+      "longitude": -88.234344,
+      "labelPriority": 2
+    },
+    {
+      "name": "401 Hardwick Apartments",
+      "kind": "apartments",
+      "latitude": 40.11604,
+      "longitude": -88.233161,
+      "labelPriority": 2
+    },
+    {
+      "name": "407 Hardwick Apartments",
+      "kind": "apartments",
+      "latitude": 40.116066,
+      "longitude": -88.232486,
+      "labelPriority": 2
+    },
+    {
+      "name": "7 Brew Coffee",
+      "kind": "retail",
+      "latitude": 40.116104,
+      "longitude": -88.207112,
+      "labelPriority": 3
+    },
+    {
+      "name": "710 Mart",
+      "kind": "yes",
+      "latitude": 40.106555,
+      "longitude": -88.223622,
+      "labelPriority": 3
+    },
+    {
+      "name": "75 Armory",
+      "kind": "apartments",
+      "latitude": 40.105023,
+      "longitude": -88.239042,
+      "labelPriority": 2
+    },
+    {
+      "name": "901 Western",
+      "kind": "apartments",
+      "latitude": 40.111941,
+      "longitude": -88.219982,
+      "labelPriority": 2
+    },
+    {
+      "name": "A/C Center",
+      "kind": "yes",
+      "latitude": 40.109597,
+      "longitude": -88.222924,
+      "labelPriority": 3
+    },
+    {
+      "name": "Acacia",
+      "kind": "yes",
+      "latitude": 40.105686,
+      "longitude": -88.23489,
+      "labelPriority": 3
+    },
+    {
+      "name": "Activities and Recreation Center",
+      "kind": "yes",
+      "latitude": 40.100781,
+      "longitude": -88.236049,
+      "labelPriority": 3
+    },
+    {
+      "name": "Administrative Information Center",
+      "kind": "yes",
+      "latitude": 40.087398,
+      "longitude": -88.241387,
+      "labelPriority": 3
+    },
+    {
+      "name": "Admissions and Records Building",
+      "kind": "university",
+      "latitude": 40.108382,
+      "longitude": -88.220676,
+      "labelPriority": 0
+    },
+    {
+      "name": "Advance Auto Parts",
+      "kind": "retail",
+      "latitude": 40.113197,
+      "longitude": -88.20431,
+      "labelPriority": 3
+    },
+    {
+      "name": "Advanced Computation Building",
+      "kind": "university",
+      "latitude": 40.112483,
+      "longitude": -88.221995,
+      "labelPriority": 0
+    },
+    {
+      "name": "Advanced Medical Transport",
+      "kind": "yes",
+      "latitude": 40.111866,
+      "longitude": -88.24315,
+      "labelPriority": 3
+    },
+    {
+      "name": "Agricultural Bioprocess Laboratory",
+      "kind": "university",
+      "latitude": 40.101159,
+      "longitude": -88.225559,
+      "labelPriority": 0
+    },
+    {
+      "name": "Agricultural Engineering Sciences",
+      "kind": "university",
+      "latitude": 40.101638,
+      "longitude": -88.226344,
+      "labelPriority": 0
+    },
+    {
+      "name": "Agronomy Seed House",
+      "kind": "yes",
+      "latitude": 40.091081,
+      "longitude": -88.227453,
+      "labelPriority": 3
+    },
+    {
+      "name": "AJ's Station",
+      "kind": "commercial",
+      "latitude": 40.119929,
+      "longitude": -88.202527,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alice Campbell Alumni Center",
+      "kind": "university",
+      "latitude": 40.107989,
+      "longitude": -88.219911,
+      "labelPriority": 0
+    },
+    {
+      "name": "All Souls Presbyterian Church",
+      "kind": "yes",
+      "latitude": 40.109398,
+      "longitude": -88.209287,
+      "labelPriority": 3
+    },
+    {
+      "name": "Allen Hall",
+      "kind": "dormitory",
+      "latitude": 40.104127,
+      "longitude": -88.220772,
+      "labelPriority": 2
+    },
+    {
+      "name": "Alpha Chi Omega",
+      "kind": "yes",
+      "latitude": 40.10517,
+      "longitude": -88.218683,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Chi Sigma Fraternity House",
+      "kind": "yes",
+      "latitude": 40.103996,
+      "longitude": -88.21518,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Delta Phi",
+      "kind": "yes",
+      "latitude": 40.107557,
+      "longitude": -88.23308,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Delta Pi",
+      "kind": "dormitory",
+      "latitude": 40.10626,
+      "longitude": -88.22411,
+      "labelPriority": 2
+    },
+    {
+      "name": "Alpha Epsilon Phi",
+      "kind": "yes",
+      "latitude": 40.107647,
+      "longitude": -88.235087,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Epsilon Pi",
+      "kind": "house",
+      "latitude": 40.106769,
+      "longitude": -88.237635,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Epsilon Pi Senior Apartment",
+      "kind": "apartments",
+      "latitude": 40.113846,
+      "longitude": -88.231828,
+      "labelPriority": 2
+    },
+    {
+      "name": "Alpha Gamma Delta Fraternity House",
+      "kind": "yes",
+      "latitude": 40.103185,
+      "longitude": -88.218818,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Gamma Rho",
+      "kind": "yes",
+      "latitude": 40.10435,
+      "longitude": -88.239177,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Omicron Pi",
+      "kind": "dormitory",
+      "latitude": 40.106393,
+      "longitude": -88.225121,
+      "labelPriority": 2
+    },
+    {
+      "name": "Alpha Phi",
+      "kind": "yes",
+      "latitude": 40.105735,
+      "longitude": -88.23105,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Rho Chi",
+      "kind": "yes",
+      "latitude": 40.104602,
+      "longitude": -88.238308,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Sigma Phi",
+      "kind": "house",
+      "latitude": 40.105117,
+      "longitude": -88.23588,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Tau Omega",
+      "kind": "yes",
+      "latitude": 40.100091,
+      "longitude": -88.222472,
+      "labelPriority": 3
+    },
+    {
+      "name": "Alpha Xi Delta Sorority House",
+      "kind": "yes",
+      "latitude": 40.101505,
+      "longitude": -88.217183,
+      "labelPriority": 3
+    },
+    {
+      "name": "Altgeld Hall",
+      "kind": "university",
+      "latitude": 40.109316,
+      "longitude": -88.22839,
+      "labelPriority": 0
+    },
+    {
+      "name": "Ameren Building",
+      "kind": "yes",
+      "latitude": 40.089509,
+      "longitude": -88.240319,
+      "labelPriority": 3
+    },
+    {
+      "name": "American Football House",
+      "kind": "detached",
+      "latitude": 40.109971,
+      "longitude": -88.216573,
+      "labelPriority": 3
+    },
+    {
+      "name": "American Indian Studies",
+      "kind": "yes",
+      "latitude": 40.106204,
+      "longitude": -88.224312,
+      "labelPriority": 3
+    },
+    {
+      "name": "Amy’s Place",
+      "kind": "retail",
+      "latitude": 40.11704,
+      "longitude": -88.238451,
+      "labelPriority": 3
+    },
+    {
+      "name": "Analog Wine Library",
+      "kind": "retail",
+      "latitude": 40.113445,
+      "longitude": -88.209182,
+      "labelPriority": 3
+    },
+    {
+      "name": "Animal Sciences Laboratory",
+      "kind": "university",
+      "latitude": 40.103825,
+      "longitude": -88.225142,
+      "labelPriority": 0
+    },
+    {
+      "name": "Anytime Fitness",
+      "kind": "yes",
+      "latitude": 40.108409,
+      "longitude": -88.244316,
+      "labelPriority": 3
+    },
+    {
+      "name": "Arbor Apartments",
+      "kind": "apartments",
+      "latitude": 40.104289,
+      "longitude": -88.237341,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Cedar",
+      "kind": "apartments",
+      "latitude": 40.104291,
+      "longitude": -88.236297,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Linden",
+      "kind": "apartments",
+      "latitude": 40.104295,
+      "longitude": -88.236066,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Maple",
+      "kind": "apartments",
+      "latitude": 40.104293,
+      "longitude": -88.235834,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Pine",
+      "kind": "apartments",
+      "latitude": 40.104457,
+      "longitude": -88.236217,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Sycamore",
+      "kind": "apartments",
+      "latitude": 40.104459,
+      "longitude": -88.235984,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arbor Apartments: Walnut",
+      "kind": "apartments",
+      "latitude": 40.104586,
+      "longitude": -88.235831,
+      "labelPriority": 2
+    },
+    {
+      "name": "Arby's",
+      "kind": "retail",
+      "latitude": 40.117811,
+      "longitude": -88.204812,
+      "labelPriority": 3
+    },
+    {
+      "name": "Architecture Building",
+      "kind": "university",
+      "latitude": 40.103359,
+      "longitude": -88.229085,
+      "labelPriority": 0
+    },
+    {
+      "name": "Archives and Special Collections Facility",
+      "kind": "yes",
+      "latitude": 40.104711,
+      "longitude": -88.227169,
+      "labelPriority": 3
+    },
+    {
+      "name": "Area Wide Reporting Service",
+      "kind": "detached",
+      "latitude": 40.114188,
+      "longitude": -88.247031,
+      "labelPriority": 3
+    },
+    {
+      "name": "Armory",
+      "kind": "university",
+      "latitude": 40.104762,
+      "longitude": -88.231952,
+      "labelPriority": 0
+    },
+    {
+      "name": "Armory House Main",
+      "kind": "apartments",
+      "latitude": 40.105635,
+      "longitude": -88.236734,
+      "labelPriority": 2
+    },
+    {
+      "name": "Armory House Suites",
+      "kind": "yes",
+      "latitude": 40.105892,
+      "longitude": -88.236717,
+      "labelPriority": 3
+    },
+    {
+      "name": "Art and Design Building",
+      "kind": "university",
+      "latitude": 40.102017,
+      "longitude": -88.231923,
+      "labelPriority": 0
+    },
+    {
+      "name": "Art Annex Studio 1",
+      "kind": "yes",
+      "latitude": 40.101851,
+      "longitude": -88.225276,
+      "labelPriority": 3
+    },
+    {
+      "name": "Art Annex Studio 2",
+      "kind": "yes",
+      "latitude": 40.102067,
+      "longitude": -88.224824,
+      "labelPriority": 3
+    },
+    {
+      "name": "Asian American Cultural Center",
+      "kind": "yes",
+      "latitude": 40.106321,
+      "longitude": -88.224777,
+      "labelPriority": 3
+    },
+    {
+      "name": "Asian American Studies",
+      "kind": "yes",
+      "latitude": 40.106153,
+      "longitude": -88.224769,
+      "labelPriority": 3
+    },
+    {
+      "name": "Aspen Tap House",
+      "kind": "yes",
+      "latitude": 40.092328,
+      "longitude": -88.246216,
+      "labelPriority": 3
+    },
+    {
+      "name": "Astor Place",
+      "kind": "house",
+      "latitude": 40.110383,
+      "longitude": -88.215196,
+      "labelPriority": 3
+    },
+    {
+      "name": "Astronomy Building",
+      "kind": "yes",
+      "latitude": 40.110924,
+      "longitude": -88.220878,
+      "labelPriority": 3
+    },
+    {
+      "name": "AT&T",
+      "kind": "commercial",
+      "latitude": 40.115055,
+      "longitude": -88.24405,
+      "labelPriority": 3
+    },
+    {
+      "name": "Athletico Physical Therapy",
+      "kind": "retail",
+      "latitude": 40.112906,
+      "longitude": -88.203094,
+      "labelPriority": 3
+    },
+    {
+      "name": "Atkins Building",
+      "kind": "commercial",
+      "latitude": 40.093918,
+      "longitude": -88.239582,
+      "labelPriority": 3
+    },
+    {
+      "name": "Atkins Tennis Center",
+      "kind": "yes",
+      "latitude": 40.09635,
+      "longitude": -88.227354,
+      "labelPriority": 3
+    },
+    {
+      "name": "Auto Bath Systems",
+      "kind": "commercial",
+      "latitude": 40.116765,
+      "longitude": -88.202828,
+      "labelPriority": 3
+    },
+    {
+      "name": "AutoZone",
+      "kind": "yes",
+      "latitude": 40.116052,
+      "longitude": -88.234072,
+      "labelPriority": 3
+    },
+    {
+      "name": "Avionics",
+      "kind": "yes",
+      "latitude": 40.115198,
+      "longitude": -88.238534,
+      "labelPriority": 3
+    },
+    {
+      "name": "B Spirits",
+      "kind": "yes",
+      "latitude": 40.113126,
+      "longitude": -88.210871,
+      "labelPriority": 3
+    },
+    {
+      "name": "Babcock Hall",
+      "kind": "dormitory",
+      "latitude": 40.099717,
+      "longitude": -88.220958,
+      "labelPriority": 2
+    },
+    {
+      "name": "Bacon & Van Buskirk Glass Co.",
+      "kind": "yes",
+      "latitude": 40.106538,
+      "longitude": -88.24395,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bangkok Thai Restaurant & Pho 911",
+      "kind": "yes",
+      "latitude": 40.123636,
+      "longitude": -88.200584,
+      "labelPriority": 3
+    },
+    {
+      "name": "BankChampaign",
+      "kind": "yes",
+      "latitude": 40.089326,
+      "longitude": -88.246719,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bankier Apartments",
+      "kind": "apartments",
+      "latitude": 40.110563,
+      "longitude": -88.232372,
+      "labelPriority": 2
+    },
+    {
+      "name": "Barbara's Alterations",
+      "kind": "retail",
+      "latitude": 40.115518,
+      "longitude": -88.239316,
+      "labelPriority": 3
+    },
+    {
+      "name": "Barrelhouse 34",
+      "kind": "yes",
+      "latitude": 40.117481,
+      "longitude": -88.242006,
+      "labelPriority": 3
+    },
+    {
+      "name": "Barton Hall",
+      "kind": "dormitory",
+      "latitude": 40.103242,
+      "longitude": -88.234043,
+      "labelPriority": 2
+    },
+    {
+      "name": "Beckman Institute",
+      "kind": "university",
+      "latitude": 40.1157,
+      "longitude": -88.22753,
+      "labelPriority": 0
+    },
+    {
+      "name": "Bennett Administrative Center",
+      "kind": "office",
+      "latitude": 40.113036,
+      "longitude": -88.207113,
+      "labelPriority": 3
+    },
+    {
+      "name": "Berns Clancy & Associates",
+      "kind": "commercial",
+      "latitude": 40.112397,
+      "longitude": -88.202964,
+      "labelPriority": 3
+    },
+    {
+      "name": "Beta Sigma Psi Fraternity House",
+      "kind": "yes",
+      "latitude": 40.103968,
+      "longitude": -88.216346,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bethel African Methodist Episcopal Church",
+      "kind": "church",
+      "latitude": 40.117086,
+      "longitude": -88.233356,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bevier Hall",
+      "kind": "university",
+      "latitude": 40.104791,
+      "longitude": -88.224418,
+      "labelPriority": 0
+    },
+    {
+      "name": "Biaggi's Ristorante Italiano",
+      "kind": "yes",
+      "latitude": 40.086554,
+      "longitude": -88.24698,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bielfeldt Athletic Administration Building",
+      "kind": "university",
+      "latitude": 40.09616,
+      "longitude": -88.232155,
+      "labelPriority": 0
+    },
+    {
+      "name": "Big Pavilion at Crystal Lake Park",
+      "kind": "yes",
+      "latitude": 40.118345,
+      "longitude": -88.211078,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bilbrey Bandstand",
+      "kind": "yes",
+      "latitude": 40.116905,
+      "longitude": -88.248993,
+      "labelPriority": 3
+    },
+    {
+      "name": "Black Dog Smoke & Ale House",
+      "kind": "train_station",
+      "latitude": 40.117942,
+      "longitude": -88.240261,
+      "labelPriority": 3
+    },
+    {
+      "name": "Blair Park Pavilion",
+      "kind": "yes",
+      "latitude": 40.099575,
+      "longitude": -88.20679,
+      "labelPriority": 3
+    },
+    {
+      "name": "Blaisdell Hall",
+      "kind": "dormitory",
+      "latitude": 40.100292,
+      "longitude": -88.219797,
+      "labelPriority": 2
+    },
+    {
+      "name": "Blue Ethiopian Cuisine & Cafe",
+      "kind": "retail",
+      "latitude": 40.117042,
+      "longitude": -88.242613,
+      "labelPriority": 3
+    },
+    {
+      "name": "Boardwalk 501",
+      "kind": "apartments",
+      "latitude": 40.111155,
+      "longitude": -88.231851,
+      "labelPriority": 2
+    },
+    {
+      "name": "Boardwalk 505",
+      "kind": "apartments",
+      "latitude": 40.111161,
+      "longitude": -88.231356,
+      "labelPriority": 2
+    },
+    {
+      "name": "Bohemia",
+      "kind": "yes",
+      "latitude": 40.112166,
+      "longitude": -88.208777,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bombay Market",
+      "kind": "retail",
+      "latitude": 40.11659,
+      "longitude": -88.237384,
+      "labelPriority": 3
+    },
+    {
+      "name": "Boneyard Boulders",
+      "kind": "yes",
+      "latitude": 40.116053,
+      "longitude": -88.237797,
+      "labelPriority": 3
+    },
+    {
+      "name": "Boochie's Place",
+      "kind": "yes",
+      "latitude": 40.122923,
+      "longitude": -88.245017,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bousfield Hall",
+      "kind": "dormitory",
+      "latitude": 40.102,
+      "longitude": -88.237774,
+      "labelPriority": 2
+    },
+    {
+      "name": "Brainstorm Escapes",
+      "kind": "commercial",
+      "latitude": 40.116082,
+      "longitude": -88.239722,
+      "labelPriority": 3
+    },
+    {
+      "name": "Brick Place",
+      "kind": "commercial",
+      "latitude": 40.110881,
+      "longitude": -88.212091,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bromley Hall",
+      "kind": "dormitory",
+      "latitude": 40.107057,
+      "longitude": -88.234972,
+      "labelPriority": 2
+    },
+    {
+      "name": "Brooks House Co-op",
+      "kind": "house",
+      "latitude": 40.110402,
+      "longitude": -88.213772,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bruce D. Nesbitt African American Cultural Center",
+      "kind": "yes",
+      "latitude": 40.106133,
+      "longitude": -88.225156,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bruno Law Offices",
+      "kind": "commercial",
+      "latitude": 40.110501,
+      "longitude": -88.210534,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 1",
+      "kind": "yes",
+      "latitude": 40.085759,
+      "longitude": -88.241867,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 11",
+      "kind": "yes",
+      "latitude": 40.085415,
+      "longitude": -88.242303,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 2",
+      "kind": "yes",
+      "latitude": 40.085449,
+      "longitude": -88.241515,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 3",
+      "kind": "yes",
+      "latitude": 40.085768,
+      "longitude": -88.241192,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 7",
+      "kind": "yes",
+      "latitude": 40.085398,
+      "longitude": -88.241087,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 8",
+      "kind": "yes",
+      "latitude": 40.085306,
+      "longitude": -88.240767,
+      "labelPriority": 3
+    },
+    {
+      "name": "Building 9",
+      "kind": "yes",
+      "latitude": 40.085804,
+      "longitude": -88.240924,
+      "labelPriority": 3
+    },
+    {
+      "name": "Bunny's Tavern",
+      "kind": "yes",
+      "latitude": 40.113208,
+      "longitude": -88.208297,
+      "labelPriority": 3
+    },
+    {
+      "name": "Burger King",
+      "kind": "retail",
+      "latitude": 40.116653,
+      "longitude": -88.223192,
+      "labelPriority": 3
+    },
+    {
+      "name": "Burnham 310",
+      "kind": "apartments",
+      "latitude": 40.113024,
+      "longitude": -88.234747,
+      "labelPriority": 2
+    },
+    {
+      "name": "Burrill Hall",
+      "kind": "yes",
+      "latitude": 40.109294,
+      "longitude": -88.22488,
+      "labelPriority": 3
+    },
+    {
+      "name": "Busey Bank",
+      "kind": "yes",
+      "latitude": 40.11215,
+      "longitude": -88.209572,
+      "labelPriority": 3
+    },
+    {
+      "name": "Busey Hall",
+      "kind": "dormitory",
+      "latitude": 40.105619,
+      "longitude": -88.222657,
+      "labelPriority": 2
+    },
+    {
+      "name": "Busey's Hall / Princess Theater",
+      "kind": "yes",
+      "latitude": 40.112745,
+      "longitude": -88.208364,
+      "labelPriority": 3
+    },
+    {
+      "name": "Business Instructional Facility",
+      "kind": "university",
+      "latitude": 40.103583,
+      "longitude": -88.230955,
+      "labelPriority": 0
+    },
+    {
+      "name": "Byers Vacuum",
+      "kind": "retail",
+      "latitude": 40.116146,
+      "longitude": -88.238989,
+      "labelPriority": 3
+    },
+    {
+      "name": "Campbell Hall",
+      "kind": "yes",
+      "latitude": 40.11502,
+      "longitude": -88.22354,
+      "labelPriority": 3
+    },
+    {
+      "name": "Campus Bike Center",
+      "kind": "yes",
+      "latitude": 40.103834,
+      "longitude": -88.24046,
+      "labelPriority": 3
+    },
+    {
+      "name": "Campus Centre",
+      "kind": "apartments",
+      "latitude": 40.110821,
+      "longitude": -88.229166,
+      "labelPriority": 2
+    },
+    {
+      "name": "Campus Honors Program",
+      "kind": "yes",
+      "latitude": 40.106704,
+      "longitude": -88.224608,
+      "labelPriority": 3
+    },
+    {
+      "name": "Campus Instructional Facility",
+      "kind": "university",
+      "latitude": 40.112463,
+      "longitude": -88.228277,
+      "labelPriority": 0
+    },
+    {
+      "name": "Campus Middle School For Girls",
+      "kind": "school",
+      "latitude": 40.112008,
+      "longitude": -88.198715,
+      "labelPriority": 2
+    },
+    {
+      "name": "Campus Oaks",
+      "kind": "apartments",
+      "latitude": 40.111056,
+      "longitude": -88.213618,
+      "labelPriority": 2
+    },
+    {
+      "name": "Campus Recreation Center East",
+      "kind": "yes",
+      "latitude": 40.104776,
+      "longitude": -88.221967,
+      "labelPriority": 3
+    },
+    {
+      "name": "Canaan Baptist Church",
+      "kind": "yes",
+      "latitude": 40.113315,
+      "longitude": -88.21174,
+      "labelPriority": 3
+    },
+    {
+      "name": "Car-X",
+      "kind": "commercial",
+      "latitude": 40.116026,
+      "longitude": -88.230168,
+      "labelPriority": 3
+    },
+    {
+      "name": "Carle Addiction Recovery Center",
+      "kind": "yes",
+      "latitude": 40.117899,
+      "longitude": -88.213866,
+      "labelPriority": 3
+    },
+    {
+      "name": "Carle Foundation Hospital Auxiliary Guest House",
+      "kind": "house",
+      "latitude": 40.118509,
+      "longitude": -88.214775,
+      "labelPriority": 3
+    },
+    {
+      "name": "Carle Foundation Hospital North Building",
+      "kind": "hospital",
+      "latitude": 40.117392,
+      "longitude": -88.215477,
+      "labelPriority": 1
+    },
+    {
+      "name": "Carle Foundation Hospital South Clinic",
+      "kind": "hospital",
+      "latitude": 40.115969,
+      "longitude": -88.21467,
+      "labelPriority": 1
+    },
+    {
+      "name": "Carle Neuroscience Institute",
+      "kind": "yes",
+      "latitude": 40.117979,
+      "longitude": -88.218905,
+      "labelPriority": 3
+    },
+    {
+      "name": "Carmon's",
+      "kind": "yes",
+      "latitude": 40.123761,
+      "longitude": -88.243047,
+      "labelPriority": 3
+    },
+    {
+      "name": "Carr Hall",
+      "kind": "dormitory",
+      "latitude": 40.100285,
+      "longitude": -88.220967,
+      "labelPriority": 2
+    },
+    {
+      "name": "Carriage Lane",
+      "kind": "apartments",
+      "latitude": 40.11033,
+      "longitude": -88.217007,
+      "labelPriority": 2
+    },
+    {
+      "name": "Carriage Way",
+      "kind": "apartments",
+      "latitude": 40.110104,
+      "longitude": -88.217318,
+      "labelPriority": 2
+    },
+    {
+      "name": "Carter's Furniture",
+      "kind": "retail",
+      "latitude": 40.115289,
+      "longitude": -88.204244,
+      "labelPriority": 3
+    },
+    {
+      "name": "Castle Home Comfort",
+      "kind": "commercial",
+      "latitude": 40.089901,
+      "longitude": -88.245591,
+      "labelPriority": 3
+    },
+    {
+      "name": "Caterpillar Building",
+      "kind": "commercial",
+      "latitude": 40.092337,
+      "longitude": -88.238845,
+      "labelPriority": 3
+    },
+    {
+      "name": "Central Illinois Bakehouse",
+      "kind": "yes",
+      "latitude": 40.118038,
+      "longitude": -88.238552,
+      "labelPriority": 3
+    },
+    {
+      "name": "Central Illinois Mosque and Islamic Center",
+      "kind": "mosque",
+      "latitude": 40.111658,
+      "longitude": -88.218939,
+      "labelPriority": 3
+    },
+    {
+      "name": "Central Receiving Building",
+      "kind": "university",
+      "latitude": 40.096775,
+      "longitude": -88.243422,
+      "labelPriority": 0
+    },
+    {
+      "name": "Ceramics Building",
+      "kind": "university",
+      "latitude": 40.111701,
+      "longitude": -88.224259,
+      "labelPriority": 0
+    },
+    {
+      "name": "Ceramics Kiln House",
+      "kind": "university",
+      "latitude": 40.111626,
+      "longitude": -88.224697,
+      "labelPriority": 0
+    },
+    {
+      "name": "Chabad Center for Jewish Life and Living",
+      "kind": "house",
+      "latitude": 40.104884,
+      "longitude": -88.236288,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Armory",
+      "kind": "barracks",
+      "latitude": 40.117034,
+      "longitude": -88.237557,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Auto Sales",
+      "kind": "yes",
+      "latitude": 40.111877,
+      "longitude": -88.243915,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign County Chamber of Commerce",
+      "kind": "yes",
+      "latitude": 40.097813,
+      "longitude": -88.247158,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign County Courthouse",
+      "kind": "public",
+      "latitude": 40.112026,
+      "longitude": -88.206495,
+      "labelPriority": 1
+    },
+    {
+      "name": "Champaign County Sheriff's Office",
+      "kind": "public",
+      "latitude": 40.11304,
+      "longitude": -88.205784,
+      "labelPriority": 1
+    },
+    {
+      "name": "Champaign Early Childhood Center",
+      "kind": "kindergarten",
+      "latitude": 40.123787,
+      "longitude": -88.244682,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Fire Station",
+      "kind": "fire_station",
+      "latitude": 40.086329,
+      "longitude": -88.244361,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Fire Station #1",
+      "kind": "fire_station",
+      "latitude": 40.114003,
+      "longitude": -88.245865,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Garden Inn",
+      "kind": "yes",
+      "latitude": 40.118928,
+      "longitude": -88.249835,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Police Department",
+      "kind": "yes",
+      "latitude": 40.116748,
+      "longitude": -88.239281,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Post Office",
+      "kind": "commercial",
+      "latitude": 40.121586,
+      "longitude": -88.243017,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Psychic",
+      "kind": "yes",
+      "latitude": 40.112832,
+      "longitude": -88.245634,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Public Library",
+      "kind": "civic",
+      "latitude": 40.11129,
+      "longitude": -88.245908,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign Public Library - Douglass Branch",
+      "kind": "library",
+      "latitude": 40.123354,
+      "longitude": -88.231463,
+      "labelPriority": 3
+    },
+    {
+      "name": "Champaign-Urbana Adventures in Time and Space",
+      "kind": "commercial",
+      "latitude": 40.115427,
+      "longitude": -88.206285,
+      "labelPriority": 3
+    },
+    {
+      "name": "Channing-Murray Foundation",
+      "kind": "house",
+      "latitude": 40.106772,
+      "longitude": -88.225201,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chase",
+      "kind": "yes",
+      "latitude": 40.116052,
+      "longitude": -88.245678,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chemical & Life Sciences Building A",
+      "kind": "yes",
+      "latitude": 40.107531,
+      "longitude": -88.224257,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chemical & Life Sciences Building B & C",
+      "kind": "yes",
+      "latitude": 40.108178,
+      "longitude": -88.224516,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chemistry Annex",
+      "kind": "yes",
+      "latitude": 40.107811,
+      "longitude": -88.226076,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chez Veterans Center",
+      "kind": "college",
+      "latitude": 40.106318,
+      "longitude": -88.220387,
+      "labelPriority": 0
+    },
+    {
+      "name": "Chi Omega",
+      "kind": "yes",
+      "latitude": 40.107298,
+      "longitude": -88.229266,
+      "labelPriority": 3
+    },
+    {
+      "name": "Child Development Building",
+      "kind": "university",
+      "latitude": 40.105621,
+      "longitude": -88.22193,
+      "labelPriority": 0
+    },
+    {
+      "name": "Children's Research Center",
+      "kind": "yes",
+      "latitude": 40.086605,
+      "longitude": -88.240875,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chiller Plant",
+      "kind": "yes",
+      "latitude": 40.115131,
+      "longitude": -88.226218,
+      "labelPriority": 3
+    },
+    {
+      "name": "China Garden",
+      "kind": "retail",
+      "latitude": 40.113459,
+      "longitude": -88.203091,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chipotle",
+      "kind": "retail",
+      "latitude": 40.090535,
+      "longitude": -88.246384,
+      "labelPriority": 3
+    },
+    {
+      "name": "Chongqing House",
+      "kind": "retail",
+      "latitude": 40.11667,
+      "longitude": -88.222616,
+      "labelPriority": 3
+    },
+    {
+      "name": "Christie Clinic",
+      "kind": "healthcare",
+      "latitude": 40.115599,
+      "longitude": -88.243955,
+      "labelPriority": 3
+    },
+    {
+      "name": "Christie Clinic Leadership Center",
+      "kind": "yes",
+      "latitude": 40.114626,
+      "longitude": -88.246045,
+      "labelPriority": 3
+    },
+    {
+      "name": "Christie Clinic Radiation Oncology",
+      "kind": "healthcare",
+      "latitude": 40.116098,
+      "longitude": -88.244852,
+      "labelPriority": 3
+    },
+    {
+      "name": "Church Street Square",
+      "kind": "commercial",
+      "latitude": 40.117989,
+      "longitude": -88.244847,
+      "labelPriority": 3
+    },
+    {
+      "name": "Circle K",
+      "kind": "retail",
+      "latitude": 40.116068,
+      "longitude": -88.229766,
+      "labelPriority": 3
+    },
+    {
+      "name": "Circles Boutique",
+      "kind": "retail",
+      "latitude": 40.116935,
+      "longitude": -88.243263,
+      "labelPriority": 3
+    },
+    {
+      "name": "City Building",
+      "kind": "civic",
+      "latitude": 40.116495,
+      "longitude": -88.243064,
+      "labelPriority": 3
+    },
+    {
+      "name": "Clark Hall",
+      "kind": "dormitory",
+      "latitude": 40.103583,
+      "longitude": -88.23402,
+      "labelPriority": 2
+    },
+    {
+      "name": "Clark Quad West Apartments",
+      "kind": "apartments",
+      "latitude": 40.115616,
+      "longitude": -88.232816,
+      "labelPriority": 2
+    },
+    {
+      "name": "Clutch Cuts",
+      "kind": "retail",
+      "latitude": 40.115218,
+      "longitude": -88.243321,
+      "labelPriority": 3
+    },
+    {
+      "name": "Coach House Garages",
+      "kind": "yes",
+      "latitude": 40.093334,
+      "longitude": -88.245014,
+      "labelPriority": 3
+    },
+    {
+      "name": "Coble Hall",
+      "kind": "university",
+      "latitude": 40.108754,
+      "longitude": -88.229283,
+      "labelPriority": 0
+    },
+    {
+      "name": "Cohen Center for Jewish Life",
+      "kind": "yes",
+      "latitude": 40.108755,
+      "longitude": -88.231611,
+      "labelPriority": 3
+    },
+    {
+      "name": "Coler Crossing",
+      "kind": "apartments",
+      "latitude": 40.110406,
+      "longitude": -88.216328,
+      "labelPriority": 2
+    },
+    {
+      "name": "Columbia Street Roastery",
+      "kind": "yes",
+      "latitude": 40.121272,
+      "longitude": -88.24198,
+      "labelPriority": 3
+    },
+    {
+      "name": "Comcast",
+      "kind": "commercial",
+      "latitude": 40.103285,
+      "longitude": -88.204124,
+      "labelPriority": 3
+    },
+    {
+      "name": "Community Building",
+      "kind": "commercial",
+      "latitude": 40.085359,
+      "longitude": -88.238776,
+      "labelPriority": 3
+    },
+    {
+      "name": "Community Center for the Arts",
+      "kind": "yes",
+      "latitude": 40.112711,
+      "longitude": -88.209084,
+      "labelPriority": 3
+    },
+    {
+      "name": "Community United Church of Christ",
+      "kind": "church",
+      "latitude": 40.108257,
+      "longitude": -88.230659,
+      "labelPriority": 3
+    },
+    {
+      "name": "Computing Applications Building",
+      "kind": "yes",
+      "latitude": 40.112429,
+      "longitude": -88.229877,
+      "labelPriority": 3
+    },
+    {
+      "name": "Conrad's Grill",
+      "kind": "retail",
+      "latitude": 40.109967,
+      "longitude": -88.23517,
+      "labelPriority": 3
+    },
+    {
+      "name": "Cooperative Nursery School",
+      "kind": "commercial",
+      "latitude": 40.111215,
+      "longitude": -88.214919,
+      "labelPriority": 3
+    },
+    {
+      "name": "Coordinated Science Laboratory",
+      "kind": "university",
+      "latitude": 40.114932,
+      "longitude": -88.226756,
+      "labelPriority": 0
+    },
+    {
+      "name": "Corson Music",
+      "kind": "retail",
+      "latitude": 40.116017,
+      "longitude": -88.239172,
+      "labelPriority": 3
+    },
+    {
+      "name": "Courier Cafe",
+      "kind": "yes",
+      "latitude": 40.112944,
+      "longitude": -88.209375,
+      "labelPriority": 3
+    },
+    {
+      "name": "Courtesy Cleaners Laundromat",
+      "kind": "retail",
+      "latitude": 40.115816,
+      "longitude": -88.207157,
+      "labelPriority": 3
+    },
+    {
+      "name": "Courtesy Motel",
+      "kind": "hotel",
+      "latitude": 40.115481,
+      "longitude": -88.205683,
+      "labelPriority": 3
+    },
+    {
+      "name": "Cowboy Monkey",
+      "kind": "commercial",
+      "latitude": 40.117503,
+      "longitude": -88.243148,
+      "labelPriority": 3
+    },
+    {
+      "name": "CPM Apartments",
+      "kind": "apartments",
+      "latitude": 40.109302,
+      "longitude": -88.239967,
+      "labelPriority": 2
+    },
+    {
+      "name": "CPM Illinois Court",
+      "kind": "apartments",
+      "latitude": 40.109466,
+      "longitude": -88.218357,
+      "labelPriority": 2
+    },
+    {
+      "name": "CSL Plasma",
+      "kind": "yes",
+      "latitude": 40.098701,
+      "longitude": -88.247813,
+      "labelPriority": 3
+    },
+    {
+      "name": "Culver's",
+      "kind": "yes",
+      "latitude": 40.085458,
+      "longitude": -88.246143,
+      "labelPriority": 3
+    },
+    {
+      "name": "Cunningham Township Assessors Office",
+      "kind": "yes",
+      "latitude": 40.110491,
+      "longitude": -88.209582,
+      "labelPriority": 3
+    },
+    {
+      "name": "Cunningham Township Supervisor's Office",
+      "kind": "commercial",
+      "latitude": 40.110492,
+      "longitude": -88.209514,
+      "labelPriority": 3
+    },
+    {
+      "name": "CVS Pharmacy",
+      "kind": "yes",
+      "latitude": 40.109562,
+      "longitude": -88.244321,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dairy Experimental Round Barns",
+      "kind": "yes",
+      "latitude": 40.093632,
+      "longitude": -88.224372,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dance Administration Building",
+      "kind": "yes",
+      "latitude": 40.105655,
+      "longitude": -88.220582,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dance Studio",
+      "kind": "yes",
+      "latitude": 40.105677,
+      "longitude": -88.219943,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dandy Hound",
+      "kind": "retail",
+      "latitude": 40.117224,
+      "longitude": -88.243071,
+      "labelPriority": 3
+    },
+    {
+      "name": "Daniels Hall",
+      "kind": "dormitory",
+      "latitude": 40.111013,
+      "longitude": -88.221893,
+      "labelPriority": 2
+    },
+    {
+      "name": "Dankle-Brunson-Lee Family Dentistry",
+      "kind": "yes",
+      "latitude": 40.11277,
+      "longitude": -88.243868,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dark Tower Comics and Collectibles",
+      "kind": "retail",
+      "latitude": 40.117187,
+      "longitude": -88.241713,
+      "labelPriority": 3
+    },
+    {
+      "name": "Davenport Hall",
+      "kind": "university",
+      "latitude": 40.107215,
+      "longitude": -88.226201,
+      "labelPriority": 0
+    },
+    {
+      "name": "David Kinley Hall",
+      "kind": "university",
+      "latitude": 40.103612,
+      "longitude": -88.228405,
+      "labelPriority": 0
+    },
+    {
+      "name": "DD Fish",
+      "kind": "retail",
+      "latitude": 40.112821,
+      "longitude": -88.239191,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Chi",
+      "kind": "yes",
+      "latitude": 40.104612,
+      "longitude": -88.23921,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Delta Delta",
+      "kind": "yes",
+      "latitude": 40.107193,
+      "longitude": -88.231163,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Gamma",
+      "kind": "dormitory",
+      "latitude": 40.105588,
+      "longitude": -88.225122,
+      "labelPriority": 2
+    },
+    {
+      "name": "Delta Kappa Epsilon Fraternity",
+      "kind": "yes",
+      "latitude": 40.105118,
+      "longitude": -88.234174,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Kappa Epsilon Fraternity House",
+      "kind": "yes",
+      "latitude": 40.103479,
+      "longitude": -88.217282,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Tau Delta",
+      "kind": "yes",
+      "latitude": 40.108658,
+      "longitude": -88.233177,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Upsilon",
+      "kind": "dormitory",
+      "latitude": 40.105716,
+      "longitude": -88.233886,
+      "labelPriority": 2
+    },
+    {
+      "name": "Delta Zeta",
+      "kind": "yes",
+      "latitude": 40.10875,
+      "longitude": -88.237284,
+      "labelPriority": 3
+    },
+    {
+      "name": "Delta Zeta Sorority House",
+      "kind": "yes",
+      "latitude": 40.103992,
+      "longitude": -88.216748,
+      "labelPriority": 3
+    },
+    {
+      "name": "Demirjian Indoor Golf Facility",
+      "kind": "yes",
+      "latitude": 40.093823,
+      "longitude": -88.228133,
+      "labelPriority": 3
+    },
+    {
+      "name": "Department of African American Studies",
+      "kind": "yes",
+      "latitude": 40.105719,
+      "longitude": -88.224087,
+      "labelPriority": 3
+    },
+    {
+      "name": "Department of Latina/Latino Studies",
+      "kind": "yes",
+      "latitude": 40.10668,
+      "longitude": -88.22483,
+      "labelPriority": 3
+    },
+    {
+      "name": "Diamond Day Spa",
+      "kind": "retail",
+      "latitude": 40.113248,
+      "longitude": -88.203093,
+      "labelPriority": 3
+    },
+    {
+      "name": "Digital Computer Laboratory",
+      "kind": "university",
+      "latitude": 40.113154,
+      "longitude": -88.226455,
+      "labelPriority": 0
+    },
+    {
+      "name": "DIGS",
+      "kind": "yes",
+      "latitude": 40.112907,
+      "longitude": -88.241316,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dim Sum House",
+      "kind": "yes",
+      "latitude": 40.110474,
+      "longitude": -88.233309,
+      "labelPriority": 3
+    },
+    {
+      "name": "Disability Resources and Educational Services",
+      "kind": "university",
+      "latitude": 40.103233,
+      "longitude": -88.242007,
+      "labelPriority": 0
+    },
+    {
+      "name": "Dixon Graphics Commercial Printing",
+      "kind": "retail",
+      "latitude": 40.108504,
+      "longitude": -88.244177,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dixon Graphics Screen Printing",
+      "kind": "retail",
+      "latitude": 40.112941,
+      "longitude": -88.243204,
+      "labelPriority": 3
+    },
+    {
+      "name": "Do it Best",
+      "kind": "yes",
+      "latitude": 40.11231,
+      "longitude": -88.244452,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dollar General",
+      "kind": "retail",
+      "latitude": 40.119474,
+      "longitude": -88.219784,
+      "labelPriority": 3
+    },
+    {
+      "name": "Domino's",
+      "kind": "retail",
+      "latitude": 40.115923,
+      "longitude": -88.202947,
+      "labelPriority": 3
+    },
+    {
+      "name": "Don Moyer Boys & Girls Club",
+      "kind": "commercial",
+      "latitude": 40.117023,
+      "longitude": -88.236731,
+      "labelPriority": 3
+    },
+    {
+      "name": "Doris Kelly Christopher Hall",
+      "kind": "yes",
+      "latitude": 40.106291,
+      "longitude": -88.219647,
+      "labelPriority": 3
+    },
+    {
+      "name": "Douglass Community Center",
+      "kind": "yes",
+      "latitude": 40.1235,
+      "longitude": -88.230924,
+      "labelPriority": 3
+    },
+    {
+      "name": "DP's Beauty Supply",
+      "kind": "yes",
+      "latitude": 40.105866,
+      "longitude": -88.195453,
+      "labelPriority": 3
+    },
+    {
+      "name": "DQ Grill & Chill",
+      "kind": "yes",
+      "latitude": 40.11613,
+      "longitude": -88.220277,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dr. Anita B. Pride, Chiropractic Physician",
+      "kind": "yes",
+      "latitude": 40.116749,
+      "longitude": -88.238551,
+      "labelPriority": 3
+    },
+    {
+      "name": "Driver Training Facility",
+      "kind": "yes",
+      "latitude": 40.086988,
+      "longitude": -88.245124,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dublin Street Church of Christ",
+      "kind": "yes",
+      "latitude": 40.121441,
+      "longitude": -88.227438,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dunkin'",
+      "kind": "yes",
+      "latitude": 40.110496,
+      "longitude": -88.243938,
+      "labelPriority": 3
+    },
+    {
+      "name": "Dyno-Tune",
+      "kind": "retail",
+      "latitude": 40.111927,
+      "longitude": -88.204676,
+      "labelPriority": 3
+    },
+    {
+      "name": "Early Child Development Laboratory",
+      "kind": "yes",
+      "latitude": 40.105586,
+      "longitude": -88.220742,
+      "labelPriority": 3
+    },
+    {
+      "name": "Eastern Engineering",
+      "kind": "retail",
+      "latitude": 40.116603,
+      "longitude": -88.233212,
+      "labelPriority": 3
+    },
+    {
+      "name": "Eastview Apartments",
+      "kind": "apartments",
+      "latitude": 40.110979,
+      "longitude": -88.218559,
+      "labelPriority": 2
+    },
+    {
+      "name": "EcoWater Systems of Urbana",
+      "kind": "commercial",
+      "latitude": 40.123969,
+      "longitude": -88.21927,
+      "labelPriority": 3
+    },
+    {
+      "name": "Eden Supportive Living",
+      "kind": "yes",
+      "latitude": 40.117779,
+      "longitude": -88.246589,
+      "labelPriority": 3
+    },
+    {
+      "name": "Edge of Mall",
+      "kind": "apartments",
+      "latitude": 40.108961,
+      "longitude": -88.208435,
+      "labelPriority": 2
+    },
+    {
+      "name": "Education Building",
+      "kind": "university",
+      "latitude": 40.102077,
+      "longitude": -88.229639,
+      "labelPriority": 0
+    },
+    {
+      "name": "Edward R. Madigan Laboratory",
+      "kind": "university",
+      "latitude": 40.103806,
+      "longitude": -88.223822,
+      "labelPriority": 0
+    },
+    {
+      "name": "El Patron Ballroom",
+      "kind": "retail",
+      "latitude": 40.122475,
+      "longitude": -88.201237,
+      "labelPriority": 3
+    },
+    {
+      "name": "Electrical and Computer Engineering Building",
+      "kind": "university",
+      "latitude": 40.114933,
+      "longitude": -88.228242,
+      "labelPriority": 0
+    },
+    {
+      "name": "Elegant Nails Lounge",
+      "kind": "commercial",
+      "latitude": 40.087464,
+      "longitude": -88.245913,
+      "labelPriority": 3
+    },
+    {
+      "name": "Elliott Counselling Group",
+      "kind": "commercial",
+      "latitude": 40.115055,
+      "longitude": -88.247997,
+      "labelPriority": 3
+    },
+    {
+      "name": "Emerald City Lounge",
+      "kind": "yes",
+      "latitude": 40.116925,
+      "longitude": -88.238449,
+      "labelPriority": 3
+    },
+    {
+      "name": "Emma's",
+      "kind": "retail",
+      "latitude": 40.113513,
+      "longitude": -88.203134,
+      "labelPriority": 3
+    },
+    {
+      "name": "Emmanuel Memorial Episcopal Church",
+      "kind": "church",
+      "latitude": 40.1166,
+      "longitude": -88.246355,
+      "labelPriority": 3
+    },
+    {
+      "name": "Empty Tomb",
+      "kind": "commercial",
+      "latitude": 40.118573,
+      "longitude": -88.234156,
+      "labelPriority": 3
+    },
+    {
+      "name": "Encanto Restaurant and Bar",
+      "kind": "yes",
+      "latitude": 40.112174,
+      "longitude": -88.208107,
+      "labelPriority": 3
+    },
+    {
+      "name": "Engineering Hall",
+      "kind": "university",
+      "latitude": 40.110907,
+      "longitude": -88.22698,
+      "labelPriority": 0
+    },
+    {
+      "name": "Engineering Sciences Building",
+      "kind": "university",
+      "latitude": 40.112444,
+      "longitude": -88.223086,
+      "labelPriority": 0
+    },
+    {
+      "name": "English Building",
+      "kind": "university",
+      "latitude": 40.107559,
+      "longitude": -88.228156,
+      "labelPriority": 0
+    },
+    {
+      "name": "EnterpriseWorks",
+      "kind": "commercial",
+      "latitude": 40.091108,
+      "longitude": -88.240178,
+      "labelPriority": 3
+    },
+    {
+      "name": "Environmental Health and Safety Building",
+      "kind": "university",
+      "latitude": 40.112068,
+      "longitude": -88.22095,
+      "labelPriority": 0
+    },
+    {
+      "name": "Espresso Royale",
+      "kind": "yes",
+      "latitude": 40.106823,
+      "longitude": -88.223677,
+      "labelPriority": 3
+    },
+    {
+      "name": "Esquire Lounge",
+      "kind": "yes",
+      "latitude": 40.116685,
+      "longitude": -88.242233,
+      "labelPriority": 3
+    },
+    {
+      "name": "Europa House",
+      "kind": "apartments",
+      "latitude": 40.107689,
+      "longitude": -88.218065,
+      "labelPriority": 2
+    },
+    {
+      "name": "Evans Hall",
+      "kind": "dormitory",
+      "latitude": 40.10562,
+      "longitude": -88.223348,
+      "labelPriority": 2
+    },
+    {
+      "name": "Evans Scholars House",
+      "kind": "yes",
+      "latitude": 40.106143,
+      "longitude": -88.235661,
+      "labelPriority": 3
+    },
+    {
+      "name": "Everitt Laboratory",
+      "kind": "university",
+      "latitude": 40.11091,
+      "longitude": -88.228257,
+      "labelPriority": 0
+    },
+    {
+      "name": "Evers Laboratory",
+      "kind": "yes",
+      "latitude": 40.09168,
+      "longitude": -88.241184,
+      "labelPriority": 3
+    },
+    {
+      "name": "Executive Center",
+      "kind": "commercial",
+      "latitude": 40.116996,
+      "longitude": -88.243897,
+      "labelPriority": 3
+    },
+    {
+      "name": "Expanding Children’s Hearing Opportunities",
+      "kind": "yes",
+      "latitude": 40.117106,
+      "longitude": -88.217958,
+      "labelPriority": 3
+    },
+    {
+      "name": "Family & Graduate Housing",
+      "kind": "yes",
+      "latitude": 40.096407,
+      "longitude": -88.213925,
+      "labelPriority": 3
+    },
+    {
+      "name": "Family Service",
+      "kind": "yes",
+      "latitude": 40.112134,
+      "longitude": -88.247159,
+      "labelPriority": 3
+    },
+    {
+      "name": "Fannie May",
+      "kind": "retail",
+      "latitude": 40.112314,
+      "longitude": -88.243123,
+      "labelPriority": 3
+    },
+    {
+      "name": "Far East Grocery",
+      "kind": "retail",
+      "latitude": 40.115734,
+      "longitude": -88.232342,
+      "labelPriority": 3
+    },
+    {
+      "name": "Farm House",
+      "kind": "dormitory",
+      "latitude": 40.100357,
+      "longitude": -88.218695,
+      "labelPriority": 2
+    },
+    {
+      "name": "Fernie’s High Horse",
+      "kind": "yes",
+      "latitude": 40.111825,
+      "longitude": -88.208729,
+      "labelPriority": 3
+    },
+    {
+      "name": "Fiesta Cafe",
+      "kind": "yes",
+      "latitude": 40.114773,
+      "longitude": -88.238477,
+      "labelPriority": 3
+    },
+    {
+      "name": "Filler Marching Illini Instructional Tower",
+      "kind": "yes",
+      "latitude": 40.103688,
+      "longitude": -88.239442,
+      "labelPriority": 3
+    },
+    {
+      "name": "Firemanship Training Facility",
+      "kind": "yes",
+      "latitude": 40.085441,
+      "longitude": -88.245194,
+      "labelPriority": 3
+    },
+    {
+      "name": "First & Armory Residences",
+      "kind": "apartments",
+      "latitude": 40.105648,
+      "longitude": -88.238425,
+      "labelPriority": 2
+    },
+    {
+      "name": "First Federal",
+      "kind": "commercial",
+      "latitude": 40.1122,
+      "longitude": -88.210661,
+      "labelPriority": 3
+    },
+    {
+      "name": "First Financial Bank",
+      "kind": "yes",
+      "latitude": 40.102904,
+      "longitude": -88.244216,
+      "labelPriority": 3
+    },
+    {
+      "name": "First Mennonite Church",
+      "kind": "yes",
+      "latitude": 40.113026,
+      "longitude": -88.219662,
+      "labelPriority": 3
+    },
+    {
+      "name": "First Mid Bank & Trust",
+      "kind": "yes",
+      "latitude": 40.118498,
+      "longitude": -88.244263,
+      "labelPriority": 3
+    },
+    {
+      "name": "First Presbyterian Church",
+      "kind": "yes",
+      "latitude": 40.118536,
+      "longitude": -88.247211,
+      "labelPriority": 3
+    },
+    {
+      "name": "First Presbyterian Church of Urbana",
+      "kind": "church",
+      "latitude": 40.110929,
+      "longitude": -88.214983,
+      "labelPriority": 3
+    },
+    {
+      "name": "First United Methodist Church",
+      "kind": "yes",
+      "latitude": 40.118543,
+      "longitude": -88.246361,
+      "labelPriority": 3
+    },
+    {
+      "name": "Flagg Hall",
+      "kind": "dormitory",
+      "latitude": 40.102779,
+      "longitude": -88.233953,
+      "labelPriority": 2
+    },
+    {
+      "name": "Flats on White",
+      "kind": "apartments",
+      "latitude": 40.114646,
+      "longitude": -88.2366,
+      "labelPriority": 2
+    },
+    {
+      "name": "Fleurish",
+      "kind": "retail",
+      "latitude": 40.117012,
+      "longitude": -88.242093,
+      "labelPriority": 3
+    },
+    {
+      "name": "Flora Gems",
+      "kind": "yes",
+      "latitude": 40.098317,
+      "longitude": -88.246876,
+      "labelPriority": 3
+    },
+    {
+      "name": "Foellinger Auditorium",
+      "kind": "yes",
+      "latitude": 40.105951,
+      "longitude": -88.227217,
+      "labelPriority": 3
+    },
+    {
+      "name": "Food Center",
+      "kind": "yes",
+      "latitude": 40.108717,
+      "longitude": -88.204401,
+      "labelPriority": 3
+    },
+    {
+      "name": "Food Service Building",
+      "kind": "university",
+      "latitude": 40.109942,
+      "longitude": -88.221744,
+      "labelPriority": 0
+    },
+    {
+      "name": "Forage Kitchen",
+      "kind": "retail",
+      "latitude": 40.110081,
+      "longitude": -88.231738,
+      "labelPriority": 3
+    },
+    {
+      "name": "Four Breakfast & More",
+      "kind": "yes",
+      "latitude": 40.110059,
+      "longitude": -88.233264,
+      "labelPriority": 3
+    },
+    {
+      "name": "Funk Library",
+      "kind": "yes",
+      "latitude": 40.102836,
+      "longitude": -88.225133,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gallery Art Bar",
+      "kind": "yes",
+      "latitude": 40.112192,
+      "longitude": -88.20831,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gameday Spirit Fanstore",
+      "kind": "retail",
+      "latitude": 40.097699,
+      "longitude": -88.244406,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gamma Phi Beta",
+      "kind": "yes",
+      "latitude": 40.106262,
+      "longitude": -88.222775,
+      "labelPriority": 3
+    },
+    {
+      "name": "Garage/Car Pool",
+      "kind": "university",
+      "latitude": 40.096456,
+      "longitude": -88.242172,
+      "labelPriority": 0
+    },
+    {
+      "name": "Gender & Women's Studies",
+      "kind": "yes",
+      "latitude": 40.105694,
+      "longitude": -88.22469,
+      "labelPriority": 3
+    },
+    {
+      "name": "Geological Survey Laboratory",
+      "kind": "university",
+      "latitude": 40.104346,
+      "longitude": -88.241152,
+      "labelPriority": 0
+    },
+    {
+      "name": "GHR Engineers & Associates, Inc.",
+      "kind": "office",
+      "latitude": 40.096404,
+      "longitude": -88.245205,
+      "labelPriority": 3
+    },
+    {
+      "name": "GHTC Fellowship Hall",
+      "kind": "yes",
+      "latitude": 40.120957,
+      "longitude": -88.227897,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gibson Health of Urbana",
+      "kind": "commercial",
+      "latitude": 40.117505,
+      "longitude": -88.203868,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gillespie Apts",
+      "kind": "apartments",
+      "latitude": 40.10762,
+      "longitude": -88.237382,
+      "labelPriority": 2
+    },
+    {
+      "name": "Glass FX",
+      "kind": "retail",
+      "latitude": 40.115201,
+      "longitude": -88.238337,
+      "labelPriority": 3
+    },
+    {
+      "name": "Glenn Poor's TV Service",
+      "kind": "yes",
+      "latitude": 40.112474,
+      "longitude": -88.21553,
+      "labelPriority": 3
+    },
+    {
+      "name": "Global Smoke & Vape",
+      "kind": "yes",
+      "latitude": 40.094024,
+      "longitude": -88.244893,
+      "labelPriority": 3
+    },
+    {
+      "name": "Golden Wok",
+      "kind": "yes",
+      "latitude": 40.11602,
+      "longitude": -88.232847,
+      "labelPriority": 3
+    },
+    {
+      "name": "Good Friends Animal Hospital",
+      "kind": "commercial",
+      "latitude": 40.113212,
+      "longitude": -88.197234,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gopher Games",
+      "kind": "commercial",
+      "latitude": 40.124644,
+      "longitude": -88.200049,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gothic Revival Cottage",
+      "kind": "yes",
+      "latitude": 40.113678,
+      "longitude": -88.199009,
+      "labelPriority": 3
+    },
+    {
+      "name": "Graduate School of Library and Information Science",
+      "kind": "university",
+      "latitude": 40.107655,
+      "longitude": -88.231506,
+      "labelPriority": 0
+    },
+    {
+      "name": "Grainger Engineering Library",
+      "kind": "university",
+      "latitude": 40.112443,
+      "longitude": -88.226861,
+      "labelPriority": 0
+    },
+    {
+      "name": "Greater Holy Temple Church",
+      "kind": "yes",
+      "latitude": 40.12094,
+      "longitude": -88.228534,
+      "labelPriority": 3
+    },
+    {
+      "name": "Green Balconies",
+      "kind": "apartments;yes",
+      "latitude": 40.111747,
+      "longitude": -88.230945,
+      "labelPriority": 3
+    },
+    {
+      "name": "Green St Realty",
+      "kind": "apartments",
+      "latitude": 40.11042,
+      "longitude": -88.244444,
+      "labelPriority": 2
+    },
+    {
+      "name": "Green Street Realty",
+      "kind": "yes",
+      "latitude": 40.110828,
+      "longitude": -88.243116,
+      "labelPriority": 3
+    },
+    {
+      "name": "Green Street Towers",
+      "kind": "apartments",
+      "latitude": 40.110632,
+      "longitude": -88.229607,
+      "labelPriority": 2
+    },
+    {
+      "name": "Greencrest Apartments",
+      "kind": "apartments",
+      "latitude": 40.110842,
+      "longitude": -88.217139,
+      "labelPriority": 2
+    },
+    {
+      "name": "Greener Goods Shop + Refillery",
+      "kind": "retail",
+      "latitude": 40.115823,
+      "longitude": -88.243295,
+      "labelPriority": 3
+    },
+    {
+      "name": "Greenhouse co-op",
+      "kind": "house",
+      "latitude": 40.110432,
+      "longitude": -88.2129,
+      "labelPriority": 3
+    },
+    {
+      "name": "Gregory Hall",
+      "kind": "university",
+      "latitude": 40.105686,
+      "longitude": -88.228105,
+      "labelPriority": 0
+    },
+    {
+      "name": "Gregory Place East",
+      "kind": "apartments",
+      "latitude": 40.106493,
+      "longitude": -88.221159,
+      "labelPriority": 2
+    },
+    {
+      "name": "Gregory Place West",
+      "kind": "apartments",
+      "latitude": 40.106492,
+      "longitude": -88.221873,
+      "labelPriority": 2
+    },
+    {
+      "name": "Gregory Schoolhouse Lofts",
+      "kind": "apartments",
+      "latitude": 40.121523,
+      "longitude": -88.245523,
+      "labelPriority": 2
+    },
+    {
+      "name": "Gregory Towers",
+      "kind": "apartments",
+      "latitude": 40.104429,
+      "longitude": -88.233773,
+      "labelPriority": 2
+    },
+    {
+      "name": "Grounds storage barn",
+      "kind": "yes",
+      "latitude": 40.086574,
+      "longitude": -88.216769,
+      "labelPriority": 3
+    },
+    {
+      "name": "Guido's",
+      "kind": "commercial",
+      "latitude": 40.11785,
+      "longitude": -88.24331,
+      "labelPriority": 3
+    },
+    {
+      "name": "H Mart",
+      "kind": "retail",
+      "latitude": 40.114422,
+      "longitude": -88.205842,
+      "labelPriority": 3
+    },
+    {
+      "name": "H&R Block",
+      "kind": "retail",
+      "latitude": 40.113064,
+      "longitude": -88.203093,
+      "labelPriority": 3
+    },
+    {
+      "name": "Halfway House",
+      "kind": "yes",
+      "latitude": 40.108934,
+      "longitude": -88.225766,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hall Insurance Services",
+      "kind": "yes",
+      "latitude": 40.108017,
+      "longitude": -88.243682,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hamilton Walker's",
+      "kind": "yes",
+      "latitude": 40.117492,
+      "longitude": -88.243896,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hampton Inn Champaign/Urbana",
+      "kind": "hotel",
+      "latitude": 40.117078,
+      "longitude": -88.224718,
+      "labelPriority": 3
+    },
+    {
+      "name": "Harding Band Building",
+      "kind": "university",
+      "latitude": 40.104769,
+      "longitude": -88.23075,
+      "labelPriority": 0
+    },
+    {
+      "name": "Harker Hall",
+      "kind": "university",
+      "latitude": 40.1092,
+      "longitude": -88.22667,
+      "labelPriority": 0
+    },
+    {
+      "name": "Harvest House",
+      "kind": "house",
+      "latitude": 40.105695,
+      "longitude": -88.216219,
+      "labelPriority": 3
+    },
+    {
+      "name": "Harvest Market",
+      "kind": "yes",
+      "latitude": 40.090883,
+      "longitude": -88.248039,
+      "labelPriority": 3
+    },
+    {
+      "name": "Haymakers",
+      "kind": "yes",
+      "latitude": 40.090236,
+      "longitude": -88.247479,
+      "labelPriority": 3
+    },
+    {
+      "name": "Haypenny Market",
+      "kind": "commercial",
+      "latitude": 40.116896,
+      "longitude": -88.241851,
+      "labelPriority": 3
+    },
+    {
+      "name": "Healey Place",
+      "kind": "apartments",
+      "latitude": 40.111137,
+      "longitude": -88.239043,
+      "labelPriority": 2
+    },
+    {
+      "name": "Heartland Bank",
+      "kind": "yes",
+      "latitude": 40.108259,
+      "longitude": -88.204592,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hendrick House",
+      "kind": "dormitory",
+      "latitude": 40.110862,
+      "longitude": -88.219915,
+      "labelPriority": 2
+    },
+    {
+      "name": "Henry Administration Building",
+      "kind": "university",
+      "latitude": 40.10838,
+      "longitude": -88.228237,
+      "labelPriority": 0
+    },
+    {
+      "name": "Henry Ahrens House",
+      "kind": "detached",
+      "latitude": 40.116561,
+      "longitude": -88.235668,
+      "labelPriority": 3
+    },
+    {
+      "name": "Henry Dale & Betty Smith Football Center",
+      "kind": "yes",
+      "latitude": 40.099878,
+      "longitude": -88.234117,
+      "labelPriority": 3
+    },
+    {
+      "name": "HERE Champaign",
+      "kind": "apartments",
+      "latitude": 40.110553,
+      "longitude": -88.234031,
+      "labelPriority": 2
+    },
+    {
+      "name": "Herff Jones",
+      "kind": "yes",
+      "latitude": 40.125628,
+      "longitude": -88.237847,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hessel on the Park Leasing Office",
+      "kind": "office",
+      "latitude": 40.094805,
+      "longitude": -88.248686,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hessel Park Family Dentistry",
+      "kind": "yes",
+      "latitude": 40.098285,
+      "longitude": -88.248425,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hickory Point Bank",
+      "kind": "yes",
+      "latitude": 40.117542,
+      "longitude": -88.245474,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hilton Garden Inn",
+      "kind": "yes",
+      "latitude": 40.099132,
+      "longitude": -88.2462,
+      "labelPriority": 3
+    },
+    {
+      "name": "Historic Cattle Bank",
+      "kind": "bank",
+      "latitude": 40.116486,
+      "longitude": -88.238594,
+      "labelPriority": 3
+    },
+    {
+      "name": "Historic Pavillion",
+      "kind": "yes",
+      "latitude": 40.103925,
+      "longitude": -88.211238,
+      "labelPriority": 3
+    },
+    {
+      "name": "Holiday Inn",
+      "kind": "yes",
+      "latitude": 40.096389,
+      "longitude": -88.246013,
+      "labelPriority": 3
+    },
+    {
+      "name": "Holonyak Micro and Nanotechnology Laboratory",
+      "kind": "university",
+      "latitude": 40.113955,
+      "longitude": -88.228051,
+      "labelPriority": 0
+    },
+    {
+      "name": "Holy Cross Church",
+      "kind": "yes",
+      "latitude": 40.115038,
+      "longitude": -88.248842,
+      "labelPriority": 3
+    },
+    {
+      "name": "Holy Cross Parish Center",
+      "kind": "yes",
+      "latitude": 40.11503,
+      "longitude": -88.249286,
+      "labelPriority": 3
+    },
+    {
+      "name": "Holy Cross School",
+      "kind": "school",
+      "latitude": 40.114655,
+      "longitude": -88.249608,
+      "labelPriority": 2
+    },
+    {
+      "name": "Home2 Suites by Hilton Champaign/Urbana",
+      "kind": "hotel",
+      "latitude": 40.092341,
+      "longitude": -88.247365,
+      "labelPriority": 3
+    },
+    {
+      "name": "Homerun Meat and Grocery",
+      "kind": "yes",
+      "latitude": 40.12453,
+      "longitude": -88.233441,
+      "labelPriority": 3
+    },
+    {
+      "name": "Homewood Suites",
+      "kind": "yes",
+      "latitude": 40.099595,
+      "longitude": -88.245813,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hopkins Hall",
+      "kind": "dormitory",
+      "latitude": 40.102542,
+      "longitude": -88.237757,
+      "labelPriority": 2
+    },
+    {
+      "name": "Horticulture Field Laboratory",
+      "kind": "university",
+      "latitude": 40.096406,
+      "longitude": -88.214823,
+      "labelPriority": 0
+    },
+    {
+      "name": "Hospital Building",
+      "kind": "hospital",
+      "latitude": 40.118079,
+      "longitude": -88.227617,
+      "labelPriority": 1
+    },
+    {
+      "name": "Hotel Royer",
+      "kind": "hotel",
+      "latitude": 40.111106,
+      "longitude": -88.207883,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hound’s Court",
+      "kind": "retail",
+      "latitude": 40.117182,
+      "longitude": -88.243228,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hound’s Rest",
+      "kind": "yes",
+      "latitude": 40.116935,
+      "longitude": -88.242125,
+      "labelPriority": 3
+    },
+    {
+      "name": "Housing Authority of Champaign County",
+      "kind": "office",
+      "latitude": 40.116999,
+      "longitude": -88.245907,
+      "labelPriority": 3
+    },
+    {
+      "name": "Housing Food Stores",
+      "kind": "yes",
+      "latitude": 40.100732,
+      "longitude": -88.242254,
+      "labelPriority": 3
+    },
+    {
+      "name": "Housing Maintenance Shop",
+      "kind": "yes",
+      "latitude": 40.09038,
+      "longitude": -88.213916,
+      "labelPriority": 3
+    },
+    {
+      "name": "Housing Warehouse",
+      "kind": "yes",
+      "latitude": 40.089809,
+      "longitude": -88.213939,
+      "labelPriority": 3
+    },
+    {
+      "name": "Huaraches Moroleon",
+      "kind": "yes",
+      "latitude": 40.105831,
+      "longitude": -88.195187,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hub Champaign Daniel",
+      "kind": "apartments",
+      "latitude": 40.108315,
+      "longitude": -88.229753,
+      "labelPriority": 2
+    },
+    {
+      "name": "Huff Hall",
+      "kind": "stadium",
+      "latitude": 40.103568,
+      "longitude": -88.232762,
+      "labelPriority": 1
+    },
+    {
+      "name": "Hunny's Smoke Shop & More",
+      "kind": "yes",
+      "latitude": 40.109447,
+      "longitude": -88.23022,
+      "labelPriority": 3
+    },
+    {
+      "name": "Huntington Tower",
+      "kind": "commercial",
+      "latitude": 40.112339,
+      "longitude": -88.245551,
+      "labelPriority": 3
+    },
+    {
+      "name": "Hyatt Place",
+      "kind": "yes",
+      "latitude": 40.117997,
+      "longitude": -88.243988,
+      "labelPriority": 3
+    },
+    {
+      "name": "I Building",
+      "kind": "yes",
+      "latitude": 40.092984,
+      "longitude": -88.239949,
+      "labelPriority": 3
+    },
+    {
+      "name": "Ice Arena",
+      "kind": "yes",
+      "latitude": 40.105867,
+      "longitude": -88.232537,
+      "labelPriority": 3
+    },
+    {
+      "name": "Icon",
+      "kind": "apartments",
+      "latitude": 40.112073,
+      "longitude": -88.234485,
+      "labelPriority": 2
+    },
+    {
+      "name": "IGB Gatehouse",
+      "kind": "yes",
+      "latitude": 40.105079,
+      "longitude": -88.225301,
+      "labelPriority": 3
+    },
+    {
+      "name": "iHotel & Conference Center",
+      "kind": "yes",
+      "latitude": 40.093654,
+      "longitude": -88.236763,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Manor",
+      "kind": "apartments",
+      "latitude": 40.106631,
+      "longitude": -88.233045,
+      "labelPriority": 2
+    },
+    {
+      "name": "Illini Oil Change",
+      "kind": "commercial",
+      "latitude": 40.112214,
+      "longitude": -88.204701,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Pantry",
+      "kind": "yes",
+      "latitude": 40.111048,
+      "longitude": -88.230195,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Plastics Supply",
+      "kind": "yes",
+      "latitude": 40.115095,
+      "longitude": -88.23895,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Smiles",
+      "kind": "yes",
+      "latitude": 40.112406,
+      "longitude": -88.247132,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Tower",
+      "kind": "apartments",
+      "latitude": 40.10645,
+      "longitude": -88.232361,
+      "labelPriority": 2
+    },
+    {
+      "name": "Illini Union",
+      "kind": "public",
+      "latitude": 40.109401,
+      "longitude": -88.227255,
+      "labelPriority": 1
+    },
+    {
+      "name": "Illini Union Bookstore",
+      "kind": "yes",
+      "latitude": 40.10832,
+      "longitude": -88.229252,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illini Union Warehouse #2",
+      "kind": "yes",
+      "latitude": 40.090358,
+      "longitude": -88.213215,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illinois Fire Service Insitute",
+      "kind": "yes",
+      "latitude": 40.086448,
+      "longitude": -88.243718,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illinois National Guard",
+      "kind": "yes",
+      "latitude": 40.1176,
+      "longitude": -88.201696,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illinois Simulator Laboratory",
+      "kind": "yes",
+      "latitude": 40.090464,
+      "longitude": -88.222926,
+      "labelPriority": 3
+    },
+    {
+      "name": "Illinois Terminal",
+      "kind": "train_station",
+      "latitude": 40.115804,
+      "longitude": -88.241144,
+      "labelPriority": 3
+    },
+    {
+      "name": "Impact Physical Therapy",
+      "kind": "retail",
+      "latitude": 40.110016,
+      "longitude": -88.242453,
+      "labelPriority": 3
+    },
+    {
+      "name": "ImpactLife",
+      "kind": "yes",
+      "latitude": 40.116655,
+      "longitude": -88.227998,
+      "labelPriority": 3
+    },
+    {
+      "name": "Imported Swine Research Laboratory",
+      "kind": "farm_auxiliary",
+      "latitude": 40.089832,
+      "longitude": -88.237236,
+      "labelPriority": 3
+    },
+    {
+      "name": "Impressions Window Tinting",
+      "kind": "commercial",
+      "latitude": 40.112652,
+      "longitude": -88.201622,
+      "labelPriority": 3
+    },
+    {
+      "name": "Info Tech Center (Z3)",
+      "kind": "yes",
+      "latitude": 40.088888,
+      "longitude": -88.239283,
+      "labelPriority": 3
+    },
+    {
+      "name": "Institute for Genomic Biology (IGB)",
+      "kind": "university",
+      "latitude": 40.104787,
+      "longitude": -88.224876,
+      "labelPriority": 0
+    },
+    {
+      "name": "Institute of Government and Public Affairs",
+      "kind": "yes",
+      "latitude": 40.105647,
+      "longitude": -88.221299,
+      "labelPriority": 3
+    },
+    {
+      "name": "International Studies Building",
+      "kind": "university",
+      "latitude": 40.107212,
+      "longitude": -88.231647,
+      "labelPriority": 0
+    },
+    {
+      "name": "Ippatsu Salon",
+      "kind": "retail",
+      "latitude": 40.115496,
+      "longitude": -88.23923,
+      "labelPriority": 3
+    },
+    {
+      "name": "Irwin Academic Center",
+      "kind": "university",
+      "latitude": 40.105753,
+      "longitude": -88.233128,
+      "labelPriority": 0
+    },
+    {
+      "name": "Irwin Doctoral Study Hall",
+      "kind": "university",
+      "latitude": 40.103987,
+      "longitude": -88.229491,
+      "labelPriority": 0
+    },
+    {
+      "name": "Irwin Indoor Football Facility",
+      "kind": "yes",
+      "latitude": 40.100664,
+      "longitude": -88.234173,
+      "labelPriority": 3
+    },
+    {
+      "name": "Ittonken",
+      "kind": "yes",
+      "latitude": 40.107683,
+      "longitude": -88.243922,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jane Addams Book Shop",
+      "kind": "retail",
+      "latitude": 40.117647,
+      "longitude": -88.243292,
+      "labelPriority": 3
+    },
+    {
+      "name": "Japan House",
+      "kind": "yes",
+      "latitude": 40.092796,
+      "longitude": -88.217943,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jarling's Custard Cup",
+      "kind": "yes",
+      "latitude": 40.097731,
+      "longitude": -88.247722,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jazzie Looks",
+      "kind": "yes",
+      "latitude": 40.117093,
+      "longitude": -88.238512,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jiffy Lube",
+      "kind": "yes",
+      "latitude": 40.09361,
+      "longitude": -88.245802,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jim's Place",
+      "kind": "yes",
+      "latitude": 40.097749,
+      "longitude": -88.248764,
+      "labelPriority": 3
+    },
+    {
+      "name": "Jimmy John's Franchise LLC",
+      "kind": "commercial",
+      "latitude": 40.087755,
+      "longitude": -88.248891,
+      "labelPriority": 3
+    },
+    {
+      "name": "JJ's Luggage & Shoe Repair",
+      "kind": "retail",
+      "latitude": 40.115778,
+      "longitude": -88.243124,
+      "labelPriority": 3
+    },
+    {
+      "name": "Joe's Brewery",
+      "kind": "yes",
+      "latitude": 40.109796,
+      "longitude": -88.231783,
+      "labelPriority": 3
+    },
+    {
+      "name": "Johnstowne",
+      "kind": "apartments",
+      "latitude": 40.109247,
+      "longitude": -88.231648,
+      "labelPriority": 2
+    },
+    {
+      "name": "Jon's Pipe Shop",
+      "kind": "retail",
+      "latitude": 40.116548,
+      "longitude": -88.241462,
+      "labelPriority": 3
+    },
+    {
+      "name": "JSJ Property Management",
+      "kind": "yes",
+      "latitude": 40.112835,
+      "longitude": -88.247323,
+      "labelPriority": 3
+    },
+    {
+      "name": "JSM Office",
+      "kind": "commercial",
+      "latitude": 40.11205,
+      "longitude": -88.232411,
+      "labelPriority": 3
+    },
+    {
+      "name": "KAMS",
+      "kind": "yes",
+      "latitude": 40.110434,
+      "longitude": -88.238276,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kappa Alpha Theta",
+      "kind": "yes",
+      "latitude": 40.107723,
+      "longitude": -88.229243,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kappa Delta Ro Fraternity",
+      "kind": "residential",
+      "latitude": 40.104577,
+      "longitude": -88.237266,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kappa Delta Sorority",
+      "kind": "residential",
+      "latitude": 40.105628,
+      "longitude": -88.237638,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kappa Kappa Gamma Sorority House",
+      "kind": "yes",
+      "latitude": 40.103472,
+      "longitude": -88.218789,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kappa Sigma",
+      "kind": "house",
+      "latitude": 40.108262,
+      "longitude": -88.235689,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kedplasma United States",
+      "kind": "yes",
+      "latitude": 40.121068,
+      "longitude": -88.219937,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kenney Gymnasium",
+      "kind": "yes",
+      "latitude": 40.113054,
+      "longitude": -88.228295,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kenney Gymnasium Annex",
+      "kind": "university",
+      "latitude": 40.113129,
+      "longitude": -88.227665,
+      "labelPriority": 0
+    },
+    {
+      "name": "Kesler Hall",
+      "kind": "yes",
+      "latitude": 40.122075,
+      "longitude": -88.213276,
+      "labelPriority": 3
+    },
+    {
+      "name": "KinderCare",
+      "kind": "yes",
+      "latitude": 40.09021,
+      "longitude": -88.249995,
+      "labelPriority": 3
+    },
+    {
+      "name": "King Park Pavilion",
+      "kind": "yes",
+      "latitude": 40.121722,
+      "longitude": -88.222019,
+      "labelPriority": 3
+    },
+    {
+      "name": "King's Barber Shop",
+      "kind": "yes",
+      "latitude": 40.111966,
+      "longitude": -88.213025,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kirby Tire & Auto Service",
+      "kind": "yes",
+      "latitude": 40.112604,
+      "longitude": -88.21068,
+      "labelPriority": 3
+    },
+    {
+      "name": "Klose Knit",
+      "kind": "house",
+      "latitude": 40.112203,
+      "longitude": -88.211638,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kohinoor",
+      "kind": "yes",
+      "latitude": 40.121273,
+      "longitude": -88.242217,
+      "labelPriority": 3
+    },
+    {
+      "name": "Koinonia House",
+      "kind": "university",
+      "latitude": 40.108129,
+      "longitude": -88.234557,
+      "labelPriority": 0
+    },
+    {
+      "name": "Korean Church of Champaign-Urbana",
+      "kind": "yes",
+      "latitude": 40.110927,
+      "longitude": -88.215394,
+      "labelPriority": 3
+    },
+    {
+      "name": "Krannert Center for the Performing Arts",
+      "kind": "yes",
+      "latitude": 40.108021,
+      "longitude": -88.222746,
+      "labelPriority": 3
+    },
+    {
+      "name": "Krannert View 2",
+      "kind": "apartments",
+      "latitude": 40.106748,
+      "longitude": -88.222484,
+      "labelPriority": 2
+    },
+    {
+      "name": "Krannert View 3",
+      "kind": "apartments",
+      "latitude": 40.106241,
+      "longitude": -88.222463,
+      "labelPriority": 2
+    },
+    {
+      "name": "Kung Fu BBQ",
+      "kind": "yes",
+      "latitude": 40.10936,
+      "longitude": -88.230859,
+      "labelPriority": 3
+    },
+    {
+      "name": "Kurland Steel Company",
+      "kind": "office",
+      "latitude": 40.11312,
+      "longitude": -88.201514,
+      "labelPriority": 3
+    },
+    {
+      "name": "La Casa Cultural Latina",
+      "kind": "yes",
+      "latitude": 40.105702,
+      "longitude": -88.224352,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lake House",
+      "kind": "pavilion",
+      "latitude": 40.118281,
+      "longitude": -88.21013,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lancaster Apartments",
+      "kind": "residential",
+      "latitude": 40.10683,
+      "longitude": -88.23728,
+      "labelPriority": 3
+    },
+    {
+      "name": "Land of Lincoln Legal Assistance",
+      "kind": "yes",
+      "latitude": 40.118565,
+      "longitude": -88.238537,
+      "labelPriority": 3
+    },
+    {
+      "name": "Larry D. Buhrmester & Associates",
+      "kind": "detached",
+      "latitude": 40.112896,
+      "longitude": -88.245388,
+      "labelPriority": 3
+    },
+    {
+      "name": "Latitude Apartments",
+      "kind": "apartments",
+      "latitude": 40.116647,
+      "longitude": -88.229756,
+      "labelPriority": 2
+    },
+    {
+      "name": "Latitude West",
+      "kind": "apartments",
+      "latitude": 40.11664,
+      "longitude": -88.23129,
+      "labelPriority": 2
+    },
+    {
+      "name": "Laura Apartments",
+      "kind": "apartments",
+      "latitude": 40.113598,
+      "longitude": -88.248853,
+      "labelPriority": 2
+    },
+    {
+      "name": "Law Offices of Bruce Ratcliffe",
+      "kind": "commercial",
+      "latitude": 40.11551,
+      "longitude": -88.248942,
+      "labelPriority": 3
+    },
+    {
+      "name": "Legacy on Park",
+      "kind": "apartments",
+      "latitude": 40.117063,
+      "longitude": -88.207815,
+      "labelPriority": 2
+    },
+    {
+      "name": "Legacy202",
+      "kind": "apartments",
+      "latitude": 40.108302,
+      "longitude": -88.236588,
+      "labelPriority": 2
+    },
+    {
+      "name": "Legends",
+      "kind": "yes",
+      "latitude": 40.110566,
+      "longitude": -88.231239,
+      "labelPriority": 3
+    },
+    {
+      "name": "Leonard Hall",
+      "kind": "dormitory",
+      "latitude": 40.10452,
+      "longitude": -88.219933,
+      "labelPriority": 2
+    },
+    {
+      "name": "Levis Faculty Center",
+      "kind": "university",
+      "latitude": 40.108684,
+      "longitude": -88.221123,
+      "labelPriority": 0
+    },
+    {
+      "name": "Lincoln Avenue Residence Halls",
+      "kind": "dormitory",
+      "latitude": 40.104139,
+      "longitude": -88.219953,
+      "labelPriority": 2
+    },
+    {
+      "name": "Lincoln Building",
+      "kind": "commercial",
+      "latitude": 40.117402,
+      "longitude": -88.241663,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lincoln Hall",
+      "kind": "university",
+      "latitude": 40.106613,
+      "longitude": -88.228181,
+      "labelPriority": 0
+    },
+    {
+      "name": "Lincoln Square",
+      "kind": "retail",
+      "latitude": 40.110634,
+      "longitude": -88.207162,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lincoln/Allen Dining Hall",
+      "kind": "yes",
+      "latitude": 40.104091,
+      "longitude": -88.220425,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lindy Lu's",
+      "kind": "commercial",
+      "latitude": 40.116762,
+      "longitude": -88.209275,
+      "labelPriority": 3
+    },
+    {
+      "name": "Literatures, Cultures & Linguistics Building",
+      "kind": "university",
+      "latitude": 40.10628,
+      "longitude": -88.226174,
+      "labelPriority": 0
+    },
+    {
+      "name": "Live Action Games",
+      "kind": "commercial",
+      "latitude": 40.116796,
+      "longitude": -88.241904,
+      "labelPriority": 3
+    },
+    {
+      "name": "Living Yoga Center",
+      "kind": "yes",
+      "latitude": 40.114937,
+      "longitude": -88.238523,
+      "labelPriority": 3
+    },
+    {
+      "name": "Locks of Glory",
+      "kind": "yes",
+      "latitude": 40.117136,
+      "longitude": -88.238521,
+      "labelPriority": 3
+    },
+    {
+      "name": "Locust III Apartments",
+      "kind": "apartments",
+      "latitude": 40.107215,
+      "longitude": -88.239968,
+      "labelPriority": 2
+    },
+    {
+      "name": "Lofts 54",
+      "kind": "apartments",
+      "latitude": 40.106882,
+      "longitude": -88.239925,
+      "labelPriority": 2
+    },
+    {
+      "name": "Long's Garage",
+      "kind": "commercial",
+      "latitude": 40.112411,
+      "longitude": -88.202242,
+      "labelPriority": 3
+    },
+    {
+      "name": "Loomis Laboratory of Physics",
+      "kind": "university",
+      "latitude": 40.111106,
+      "longitude": -88.223232,
+      "labelPriority": 0
+    },
+    {
+      "name": "Louise Freer Hall",
+      "kind": "university",
+      "latitude": 40.104833,
+      "longitude": -88.22273,
+      "labelPriority": 0
+    },
+    {
+      "name": "Lovers Playground",
+      "kind": "yes",
+      "latitude": 40.112341,
+      "longitude": -88.240567,
+      "labelPriority": 3
+    },
+    {
+      "name": "Lundgren Hall",
+      "kind": "dormitory",
+      "latitude": 40.103937,
+      "longitude": -88.234047,
+      "labelPriority": 2
+    },
+    {
+      "name": "M&M Auto Sales",
+      "kind": "yes",
+      "latitude": 40.11912,
+      "longitude": -88.203923,
+      "labelPriority": 3
+    },
+    {
+      "name": "M2 on Neil",
+      "kind": "yes",
+      "latitude": 40.118743,
+      "longitude": -88.243916,
+      "labelPriority": 3
+    },
+    {
+      "name": "Main Library",
+      "kind": "yes",
+      "latitude": 40.104719,
+      "longitude": -88.22899,
+      "labelPriority": 3
+    },
+    {
+      "name": "Maize",
+      "kind": "retail",
+      "latitude": 40.101432,
+      "longitude": -88.244369,
+      "labelPriority": 3
+    },
+    {
+      "name": "Manolo's Pizza & Empanadas",
+      "kind": "yes",
+      "latitude": 40.106824,
+      "longitude": -88.223566,
+      "labelPriority": 3
+    },
+    {
+      "name": "Manor Motel",
+      "kind": "yes",
+      "latitude": 40.123369,
+      "longitude": -88.200623,
+      "labelPriority": 3
+    },
+    {
+      "name": "Manzella's",
+      "kind": "yes",
+      "latitude": 40.115842,
+      "longitude": -88.238989,
+      "labelPriority": 3
+    },
+    {
+      "name": "Materials Research Laboratory",
+      "kind": "yes",
+      "latitude": 40.111665,
+      "longitude": -88.223074,
+      "labelPriority": 3
+    },
+    {
+      "name": "Materials Science & Engineering Building",
+      "kind": "university",
+      "latitude": 40.110928,
+      "longitude": -88.226103,
+      "labelPriority": 0
+    },
+    {
+      "name": "Maywood",
+      "kind": "apartments",
+      "latitude": 40.10864,
+      "longitude": -88.239854,
+      "labelPriority": 2
+    },
+    {
+      "name": "McCabe Bros. Tool Rental",
+      "kind": "commercial",
+      "latitude": 40.119648,
+      "longitude": -88.229059,
+      "labelPriority": 3
+    },
+    {
+      "name": "McDonald's",
+      "kind": "retail",
+      "latitude": 40.118247,
+      "longitude": -88.204439,
+      "labelPriority": 3
+    },
+    {
+      "name": "McFarland Carillon Bell Tower",
+      "kind": "yes",
+      "latitude": 40.102831,
+      "longitude": -88.227191,
+      "labelPriority": 3
+    },
+    {
+      "name": "McKinley Health Center",
+      "kind": "yes",
+      "latitude": 40.10273,
+      "longitude": -88.219883,
+      "labelPriority": 3
+    },
+    {
+      "name": "McKinley Memorial Presbyterian Church",
+      "kind": "church",
+      "latitude": 40.108771,
+      "longitude": -88.232381,
+      "labelPriority": 3
+    },
+    {
+      "name": "Meat Science Lab",
+      "kind": "yes",
+      "latitude": 40.09944,
+      "longitude": -88.223103,
+      "labelPriority": 3
+    },
+    {
+      "name": "Mechanical Engineering Lab",
+      "kind": "university",
+      "latitude": 40.111797,
+      "longitude": -88.226156,
+      "labelPriority": 0
+    },
+    {
+      "name": "Medical Office Building",
+      "kind": "office",
+      "latitude": 40.11712,
+      "longitude": -88.227747,
+      "labelPriority": 3
+    },
+    {
+      "name": "Medical Sciences Building",
+      "kind": "yes",
+      "latitude": 40.108563,
+      "longitude": -88.225172,
+      "labelPriority": 3
+    },
+    {
+      "name": "Men's SAFE House",
+      "kind": "detached",
+      "latitude": 40.113432,
+      "longitude": -88.211969,
+      "labelPriority": 3
+    },
+    {
+      "name": "Merry Ann's Diner",
+      "kind": "retail",
+      "latitude": 40.098392,
+      "longitude": -88.244247,
+      "labelPriority": 3
+    },
+    {
+      "name": "Meyer Capel",
+      "kind": "yes",
+      "latitude": 40.11854,
+      "longitude": -88.247663,
+      "labelPriority": 3
+    },
+    {
+      "name": "MHM Properties",
+      "kind": "apartments",
+      "latitude": 40.114145,
+      "longitude": -88.232472,
+      "labelPriority": 2
+    },
+    {
+      "name": "Midas",
+      "kind": "commercial",
+      "latitude": 40.116842,
+      "longitude": -88.210273,
+      "labelPriority": 3
+    },
+    {
+      "name": "Midtown Plaza North",
+      "kind": "apartments",
+      "latitude": 40.113843,
+      "longitude": -88.238377,
+      "labelPriority": 2
+    },
+    {
+      "name": "Midtown Plaza South",
+      "kind": "apartments",
+      "latitude": 40.113044,
+      "longitude": -88.23829,
+      "labelPriority": 2
+    },
+    {
+      "name": "Mike Williams",
+      "kind": "yes",
+      "latitude": 40.099744,
+      "longitude": -88.244111,
+      "labelPriority": 3
+    },
+    {
+      "name": "Millhouse Plaza",
+      "kind": "yes",
+      "latitude": 40.115835,
+      "longitude": -88.208847,
+      "labelPriority": 3
+    },
+    {
+      "name": "Mittendorf-Calvert Funeral Home",
+      "kind": "yes",
+      "latitude": 40.100208,
+      "longitude": -88.226503,
+      "labelPriority": 3
+    },
+    {
+      "name": "Morning Star Free Will Baptist Church",
+      "kind": "yes",
+      "latitude": 40.123385,
+      "longitude": -88.227473,
+      "labelPriority": 3
+    },
+    {
+      "name": "Morrill Hall",
+      "kind": "yes",
+      "latitude": 40.108758,
+      "longitude": -88.224559,
+      "labelPriority": 3
+    },
+    {
+      "name": "Motorcycle Safety Office",
+      "kind": "yes",
+      "latitude": 40.086698,
+      "longitude": -88.2451,
+      "labelPriority": 3
+    },
+    {
+      "name": "Mumford Hall",
+      "kind": "university",
+      "latitude": 40.103629,
+      "longitude": -88.225957,
+      "labelPriority": 0
+    },
+    {
+      "name": "Mumford House",
+      "kind": "yes",
+      "latitude": 40.102719,
+      "longitude": -88.227658,
+      "labelPriority": 3
+    },
+    {
+      "name": "Music and Performing Arts Library",
+      "kind": "university",
+      "latitude": 40.106644,
+      "longitude": -88.22288,
+      "labelPriority": 0
+    },
+    {
+      "name": "Music Building",
+      "kind": "university",
+      "latitude": 40.106385,
+      "longitude": -88.223272,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nando Milano",
+      "kind": "commercial",
+      "latitude": 40.117537,
+      "longitude": -88.243305,
+      "labelPriority": 3
+    },
+    {
+      "name": "National Center for Supercomputing Applications",
+      "kind": "university",
+      "latitude": 40.114827,
+      "longitude": -88.225004,
+      "labelPriority": 0
+    },
+    {
+      "name": "National Soybean Research Center",
+      "kind": "university",
+      "latitude": 40.101083,
+      "longitude": -88.222577,
+      "labelPriority": 0
+    },
+    {
+      "name": "Native American Studies",
+      "kind": "yes",
+      "latitude": 40.106145,
+      "longitude": -88.224499,
+      "labelPriority": 3
+    },
+    {
+      "name": "Natural History Building",
+      "kind": "university",
+      "latitude": 40.109492,
+      "longitude": -88.22603,
+      "labelPriority": 0
+    },
+    {
+      "name": "Natural Resources Building",
+      "kind": "university",
+      "latitude": 40.101137,
+      "longitude": -88.229077,
+      "labelPriority": 0
+    },
+    {
+      "name": "Natural Resources Garage",
+      "kind": "university",
+      "latitude": 40.10084,
+      "longitude": -88.228585,
+      "labelPriority": 0
+    },
+    {
+      "name": "NCSA Petascale Computing Facility",
+      "kind": "data_center",
+      "latitude": 40.095259,
+      "longitude": -88.242031,
+      "labelPriority": 3
+    },
+    {
+      "name": "Near North Luxury Apartments",
+      "kind": "yes",
+      "latitude": 40.116168,
+      "longitude": -88.233784,
+      "labelPriority": 3
+    },
+    {
+      "name": "Nevada Building Computer Lab",
+      "kind": "yes",
+      "latitude": 40.105541,
+      "longitude": -88.224451,
+      "labelPriority": 3
+    },
+    {
+      "name": "New Covenant Fellowship",
+      "kind": "yes",
+      "latitude": 40.114644,
+      "longitude": -88.244918,
+      "labelPriority": 3
+    },
+    {
+      "name": "Newmark Civil Engineering Laboratory",
+      "kind": "university",
+      "latitude": 40.113998,
+      "longitude": -88.226544,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nick's Paints",
+      "kind": "retail",
+      "latitude": 40.109107,
+      "longitude": -88.244704,
+      "labelPriority": 3
+    },
+    {
+      "name": "Niemanns",
+      "kind": "retail",
+      "latitude": 40.113078,
+      "longitude": -88.233966,
+      "labelPriority": 3
+    },
+    {
+      "name": "NIKA House",
+      "kind": "detached",
+      "latitude": 40.107709,
+      "longitude": -88.219006,
+      "labelPriority": 3
+    },
+    {
+      "name": "Niro’s Gyros",
+      "kind": "yes",
+      "latitude": 40.097798,
+      "longitude": -88.248446,
+      "labelPriority": 3
+    },
+    {
+      "name": "Noble Hall",
+      "kind": "dormitory",
+      "latitude": 40.102322,
+      "longitude": -88.234194,
+      "labelPriority": 2
+    },
+    {
+      "name": "North Woods Pavilion",
+      "kind": "yes",
+      "latitude": 40.122345,
+      "longitude": -88.209267,
+      "labelPriority": 3
+    },
+    {
+      "name": "Noyes Laboratory",
+      "kind": "university",
+      "latitude": 40.108435,
+      "longitude": -88.226091,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nuclear Engineering Laboratory",
+      "kind": "university",
+      "latitude": 40.111782,
+      "longitude": -88.224625,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nuclear Physics Lab",
+      "kind": "university",
+      "latitude": 40.102183,
+      "longitude": -88.242591,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nuclear Physics Laboratory",
+      "kind": "university",
+      "latitude": 40.102208,
+      "longitude": -88.242161,
+      "labelPriority": 0
+    },
+    {
+      "name": "Nuclear Radiation Laboratory",
+      "kind": "university",
+      "latitude": 40.111217,
+      "longitude": -88.224451,
+      "labelPriority": 0
+    },
+    {
+      "name": "nuEra",
+      "kind": "commercial",
+      "latitude": 40.115974,
+      "longitude": -88.206032,
+      "labelPriority": 3
+    },
+    {
+      "name": "NuEra",
+      "kind": "yes",
+      "latitude": 40.110433,
+      "longitude": -88.238482,
+      "labelPriority": 3
+    },
+    {
+      "name": "Nugent Hall",
+      "kind": "dormitory",
+      "latitude": 40.103621,
+      "longitude": -88.2366,
+      "labelPriority": 2
+    },
+    {
+      "name": "NY Alts",
+      "kind": "yes",
+      "latitude": 40.116054,
+      "longitude": -88.237637,
+      "labelPriority": 3
+    },
+    {
+      "name": "O'Reilly Auto Parts",
+      "kind": "retail",
+      "latitude": 40.12494,
+      "longitude": -88.199893,
+      "labelPriority": 3
+    },
+    {
+      "name": "Oak Street Library Facility",
+      "kind": "university",
+      "latitude": 40.108356,
+      "longitude": -88.241983,
+      "labelPriority": 0
+    },
+    {
+      "name": "Octave",
+      "kind": "residential",
+      "latitude": 40.114712,
+      "longitude": -88.233056,
+      "labelPriority": 3
+    },
+    {
+      "name": "Office for the Protection of Research Subjects",
+      "kind": "yes",
+      "latitude": 40.100385,
+      "longitude": -88.21812,
+      "labelPriority": 3
+    },
+    {
+      "name": "Oglesby Hall",
+      "kind": "dormitory",
+      "latitude": 40.098936,
+      "longitude": -88.221518,
+      "labelPriority": 2
+    },
+    {
+      "name": "One Main",
+      "kind": "yes",
+      "latitude": 40.118406,
+      "longitude": -88.242982,
+      "labelPriority": 3
+    },
+    {
+      "name": "ONYX Leasing Center",
+      "kind": "yes",
+      "latitude": 40.124736,
+      "longitude": -88.221379,
+      "labelPriority": 3
+    },
+    {
+      "name": "Opera House",
+      "kind": "apartments",
+      "latitude": 40.112629,
+      "longitude": -88.211707,
+      "labelPriority": 2
+    },
+    {
+      "name": "Optical Physics Engineering Building",
+      "kind": "university",
+      "latitude": 40.111319,
+      "longitude": -88.22949,
+      "labelPriority": 0
+    },
+    {
+      "name": "Orchard Downs Community Center",
+      "kind": "public",
+      "latitude": 40.091128,
+      "longitude": -88.213423,
+      "labelPriority": 1
+    },
+    {
+      "name": "Orchard Downs North Laundry",
+      "kind": "yes",
+      "latitude": 40.095285,
+      "longitude": -88.213355,
+      "labelPriority": 3
+    },
+    {
+      "name": "Orchard Downs South Laundry",
+      "kind": "yes",
+      "latitude": 40.092167,
+      "longitude": -88.211111,
+      "labelPriority": 3
+    },
+    {
+      "name": "Orpheum Champaign",
+      "kind": "theatre",
+      "latitude": 40.119493,
+      "longitude": -88.242549,
+      "labelPriority": 3
+    },
+    {
+      "name": "Otto Baum Company, Inc.",
+      "kind": "yes",
+      "latitude": 40.121902,
+      "longitude": -88.223909,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pacifica on Green",
+      "kind": "apartments",
+      "latitude": 40.110808,
+      "longitude": -88.241619,
+      "labelPriority": 2
+    },
+    {
+      "name": "Panda Express",
+      "kind": "retail",
+      "latitude": 40.116807,
+      "longitude": -88.206699,
+      "labelPriority": 3
+    },
+    {
+      "name": "Papa Del's",
+      "kind": "yes",
+      "latitude": 40.103243,
+      "longitude": -88.244183,
+      "labelPriority": 3
+    },
+    {
+      "name": "Papa John's",
+      "kind": "yes",
+      "latitude": 40.110386,
+      "longitude": -88.238046,
+      "labelPriority": 3
+    },
+    {
+      "name": "Parcadia",
+      "kind": "commercial",
+      "latitude": 40.115171,
+      "longitude": -88.206411,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pards",
+      "kind": "yes",
+      "latitude": 40.114992,
+      "longitude": -88.201755,
+      "labelPriority": 3
+    },
+    {
+      "name": "Park Avenue Seventh-Day Adventist Church",
+      "kind": "church",
+      "latitude": 40.117616,
+      "longitude": -88.235667,
+      "labelPriority": 3
+    },
+    {
+      "name": "Park Place Tower",
+      "kind": "apartments",
+      "latitude": 40.110518,
+      "longitude": -88.236705,
+      "labelPriority": 2
+    },
+    {
+      "name": "Parking Carport",
+      "kind": "carport",
+      "latitude": 40.121298,
+      "longitude": -88.19614,
+      "labelPriority": 3
+    },
+    {
+      "name": "Patel Law, PC",
+      "kind": "yes",
+      "latitude": 40.116729,
+      "longitude": -88.208505,
+      "labelPriority": 3
+    },
+    {
+      "name": "Patricia's",
+      "kind": "commercial",
+      "latitude": 40.087004,
+      "longitude": -88.245933,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pavilion at Crystal Lake Park",
+      "kind": "pavilion",
+      "latitude": 40.118795,
+      "longitude": -88.212955,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pawn King",
+      "kind": "retail",
+      "latitude": 40.116792,
+      "longitude": -88.221326,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pennsylvania Avenue Baptist Church",
+      "kind": "yes",
+      "latitude": 40.101172,
+      "longitude": -88.20075,
+      "labelPriority": 3
+    },
+    {
+      "name": "Peoples Performance Automotive",
+      "kind": "yes",
+      "latitude": 40.114683,
+      "longitude": -88.239074,
+      "labelPriority": 3
+    },
+    {
+      "name": "Perkins",
+      "kind": "retail",
+      "latitude": 40.116646,
+      "longitude": -88.22545,
+      "labelPriority": 3
+    },
+    {
+      "name": "Personal Services Building",
+      "kind": "university",
+      "latitude": 40.104583,
+      "longitude": -88.240447,
+      "labelPriority": 0
+    },
+    {
+      "name": "Phi Delta Theta",
+      "kind": "yes",
+      "latitude": 40.106241,
+      "longitude": -88.234308,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Gamma Delta",
+      "kind": "yes",
+      "latitude": 40.108741,
+      "longitude": -88.236596,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Kappa Psi",
+      "kind": "yes",
+      "latitude": 40.106852,
+      "longitude": -88.233949,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Kappa Sigma",
+      "kind": "yes",
+      "latitude": 40.10622,
+      "longitude": -88.233883,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Kappa Tau",
+      "kind": "yes",
+      "latitude": 40.104385,
+      "longitude": -88.234171,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Kappa Theta",
+      "kind": "yes",
+      "latitude": 40.104838,
+      "longitude": -88.235219,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Sigma Kappa Fraternity",
+      "kind": "yes",
+      "latitude": 40.106126,
+      "longitude": -88.236719,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phi Sigma Sigma",
+      "kind": "yes",
+      "latitude": 40.107558,
+      "longitude": -88.236701,
+      "labelPriority": 3
+    },
+    {
+      "name": "Phillips Recreation Center",
+      "kind": "yes",
+      "latitude": 40.112573,
+      "longitude": -88.213671,
+      "labelPriority": 3
+    },
+    {
+      "name": "Physical Plant Service Building",
+      "kind": "university",
+      "latitude": 40.099197,
+      "longitude": -88.242586,
+      "labelPriority": 0
+    },
+    {
+      "name": "Physiology Research Laboratory",
+      "kind": "yes",
+      "latitude": 40.09059,
+      "longitude": -88.236263,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pi Beta Phi",
+      "kind": "yes",
+      "latitude": 40.106248,
+      "longitude": -88.229324,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pi Kappa Alpha",
+      "kind": "yes",
+      "latitude": 40.106805,
+      "longitude": -88.238301,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pi Kappa Phi",
+      "kind": "yes",
+      "latitude": 40.104314,
+      "longitude": -88.234831,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pizzeria Antica",
+      "kind": "yes",
+      "latitude": 40.116863,
+      "longitude": -88.242994,
+      "labelPriority": 3
+    },
+    {
+      "name": "Plant Mode",
+      "kind": "yes",
+      "latitude": 40.1168,
+      "longitude": -88.242747,
+      "labelPriority": 3
+    },
+    {
+      "name": "Plant Services Building – Northeast",
+      "kind": "yes",
+      "latitude": 40.111813,
+      "longitude": -88.221319,
+      "labelPriority": 3
+    },
+    {
+      "name": "PNC Bank",
+      "kind": "retail",
+      "latitude": 40.108648,
+      "longitude": -88.20768,
+      "labelPriority": 3
+    },
+    {
+      "name": "Police Training Institute",
+      "kind": "university",
+      "latitude": 40.106425,
+      "longitude": -88.233031,
+      "labelPriority": 0
+    },
+    {
+      "name": "Polyvinyl",
+      "kind": "yes",
+      "latitude": 40.107533,
+      "longitude": -88.244042,
+      "labelPriority": 3
+    },
+    {
+      "name": "Potbelly",
+      "kind": "yes",
+      "latitude": 40.110068,
+      "longitude": -88.231866,
+      "labelPriority": 3
+    },
+    {
+      "name": "Pour Bros. Taproom",
+      "kind": "yes",
+      "latitude": 40.116588,
+      "longitude": -88.241585,
+      "labelPriority": 3
+    },
+    {
+      "name": "Presby Hall",
+      "kind": "dormitory",
+      "latitude": 40.108522,
+      "longitude": -88.23256,
+      "labelPriority": 2
+    },
+    {
+      "name": "Press Box",
+      "kind": "stadium",
+      "latitude": 40.096525,
+      "longitude": -88.23022,
+      "labelPriority": 1
+    },
+    {
+      "name": "Pretty Nails Spa",
+      "kind": "retail",
+      "latitude": 40.113406,
+      "longitude": -88.203092,
+      "labelPriority": 3
+    },
+    {
+      "name": "Printing and Photographic Services",
+      "kind": "university",
+      "latitude": 40.104737,
+      "longitude": -88.239858,
+      "labelPriority": 0
+    },
+    {
+      "name": "Promise Healthcare",
+      "kind": "yes",
+      "latitude": 40.106096,
+      "longitude": -88.243675,
+      "labelPriority": 3
+    },
+    {
+      "name": "Property Accounting Surplus Equipment",
+      "kind": "warehouse",
+      "latitude": 40.096113,
+      "longitude": -88.214712,
+      "labelPriority": 3
+    },
+    {
+      "name": "Prosperity Gardens",
+      "kind": "yes",
+      "latitude": 40.118818,
+      "longitude": -88.238991,
+      "labelPriority": 3
+    },
+    {
+      "name": "Psi Upsilon Fraternity",
+      "kind": "yes",
+      "latitude": 40.105132,
+      "longitude": -88.233827,
+      "labelPriority": 3
+    },
+    {
+      "name": "Psychology Building",
+      "kind": "university",
+      "latitude": 40.107477,
+      "longitude": -88.229956,
+      "labelPriority": 0
+    },
+    {
+      "name": "Public Safety Building",
+      "kind": "university",
+      "latitude": 40.112994,
+      "longitude": -88.223485,
+      "labelPriority": 0
+    },
+    {
+      "name": "Quality",
+      "kind": "yes",
+      "latitude": 40.116854,
+      "longitude": -88.243284,
+      "labelPriority": 3
+    },
+    {
+      "name": "Radio Doctors",
+      "kind": "retail",
+      "latitude": 40.114635,
+      "longitude": -88.238166,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rainstorm",
+      "kind": "yes",
+      "latitude": 40.08997,
+      "longitude": -88.248294,
+      "labelPriority": 3
+    },
+    {
+      "name": "Raising Cane's",
+      "kind": "yes",
+      "latitude": 40.110057,
+      "longitude": -88.232278,
+      "labelPriority": 3
+    },
+    {
+      "name": "Red Hair",
+      "kind": "public",
+      "latitude": 40.109383,
+      "longitude": -88.23062,
+      "labelPriority": 1
+    },
+    {
+      "name": "Rex and Alice A. Martin Softball Training Center",
+      "kind": "yes",
+      "latitude": 40.097461,
+      "longitude": -88.226081,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rkooa Hair Design",
+      "kind": "yes",
+      "latitude": 40.11045,
+      "longitude": -88.231729,
+      "labelPriority": 3
+    },
+    {
+      "name": "Robert's",
+      "kind": "yes",
+      "latitude": 40.116574,
+      "longitude": -88.242165,
+      "labelPriority": 3
+    },
+    {
+      "name": "Robeson's, Inc.",
+      "kind": "commercial",
+      "latitude": 40.115033,
+      "longitude": -88.247259,
+      "labelPriority": 3
+    },
+    {
+      "name": "Roger Adams Laboratory",
+      "kind": "yes",
+      "latitude": 40.107472,
+      "longitude": -88.224805,
+      "labelPriority": 3
+    },
+    {
+      "name": "Ron's Campus Locksmith",
+      "kind": "commercial",
+      "latitude": 40.110449,
+      "longitude": -88.231852,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rose & Taylor",
+      "kind": "yes",
+      "latitude": 40.11718,
+      "longitude": -88.238521,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rose Bowl Tavern",
+      "kind": "yes",
+      "latitude": 40.112889,
+      "longitude": -88.208761,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rosecrance",
+      "kind": "yes",
+      "latitude": 40.124051,
+      "longitude": -88.241464,
+      "labelPriority": 3
+    },
+    {
+      "name": "Round Balconies",
+      "kind": "apartments",
+      "latitude": 40.104594,
+      "longitude": -88.237927,
+      "labelPriority": 2
+    },
+    {
+      "name": "Round Table House 1",
+      "kind": "house",
+      "latitude": 40.111708,
+      "longitude": -88.215298,
+      "labelPriority": 3
+    },
+    {
+      "name": "Rumours Hat Shoppe",
+      "kind": "retail",
+      "latitude": 40.115538,
+      "longitude": -88.239103,
+      "labelPriority": 3
+    },
+    {
+      "name": "Safelite AutoGlass",
+      "kind": "yes",
+      "latitude": 40.107383,
+      "longitude": -88.243823,
+      "labelPriority": 3
+    },
+    {
+      "name": "Salem Baptist Church",
+      "kind": "church",
+      "latitude": 40.117635,
+      "longitude": -88.231654,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sam's Cafe",
+      "kind": "yes",
+      "latitude": 40.116986,
+      "longitude": -88.242669,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sammy's Fraternity",
+      "kind": "house",
+      "latitude": 40.105132,
+      "longitude": -88.235231,
+      "labelPriority": 3
+    },
+    {
+      "name": "SangEat Indian Restaurant & Bar",
+      "kind": "yes",
+      "latitude": 40.092952,
+      "longitude": -88.246049,
+      "labelPriority": 3
+    },
+    {
+      "name": "Saunders Hall",
+      "kind": "dormitory",
+      "latitude": 40.099726,
+      "longitude": -88.219796,
+      "labelPriority": 2
+    },
+    {
+      "name": "Schnucks",
+      "kind": "retail",
+      "latitude": 40.113999,
+      "longitude": -88.203022,
+      "labelPriority": 3
+    },
+    {
+      "name": "School of Labor & Employment Relations",
+      "kind": "university",
+      "latitude": 40.105646,
+      "longitude": -88.231533,
+      "labelPriority": 0
+    },
+    {
+      "name": "Scoreboard",
+      "kind": "yes",
+      "latitude": 40.09828,
+      "longitude": -88.23593,
+      "labelPriority": 3
+    },
+    {
+      "name": "Scott Hall",
+      "kind": "dormitory",
+      "latitude": 40.102059,
+      "longitude": -88.236671,
+      "labelPriority": 2
+    },
+    {
+      "name": "Sears Osborn House",
+      "kind": "yes",
+      "latitude": 40.118568,
+      "longitude": -88.21598,
+      "labelPriority": 3
+    },
+    {
+      "name": "Seven Saints",
+      "kind": "yes",
+      "latitude": 40.116558,
+      "longitude": -88.241994,
+      "labelPriority": 3
+    },
+    {
+      "name": "Seven07",
+      "kind": "apartments",
+      "latitude": 40.109604,
+      "longitude": -88.234111,
+      "labelPriority": 2
+    },
+    {
+      "name": "Shelden Hall",
+      "kind": "dormitory",
+      "latitude": 40.103752,
+      "longitude": -88.219922,
+      "labelPriority": 2
+    },
+    {
+      "name": "Shelford Vivarium",
+      "kind": "yes",
+      "latitude": 40.111853,
+      "longitude": -88.229687,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sherman Hall",
+      "kind": "apartments",
+      "latitude": 40.107209,
+      "longitude": -88.232701,
+      "labelPriority": 2
+    },
+    {
+      "name": "Sherwin-Williams",
+      "kind": "yes",
+      "latitude": 40.113807,
+      "longitude": -88.205335,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sidney Lu Mechanical Engineering Building",
+      "kind": "university",
+      "latitude": 40.111006,
+      "longitude": -88.22473,
+      "labelPriority": 0
+    },
+    {
+      "name": "Siebel Center for Computer Science",
+      "kind": "university",
+      "latitude": 40.114031,
+      "longitude": -88.224818,
+      "labelPriority": 0
+    },
+    {
+      "name": "Siebel Center for Design",
+      "kind": "university",
+      "latitude": 40.102736,
+      "longitude": -88.23248,
+      "labelPriority": 0
+    },
+    {
+      "name": "Sigma Alpha Epsilon",
+      "kind": "residential",
+      "latitude": 40.107654,
+      "longitude": -88.23568,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sigma Chi",
+      "kind": "yes",
+      "latitude": 40.109417,
+      "longitude": -88.232458,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sigma Delta Tau",
+      "kind": "dormitory",
+      "latitude": 40.106283,
+      "longitude": -88.222122,
+      "labelPriority": 2
+    },
+    {
+      "name": "Sigma Kappa",
+      "kind": "house",
+      "latitude": 40.108783,
+      "longitude": -88.234717,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sigma Nu Fraternity",
+      "kind": "dormitory",
+      "latitude": 40.100213,
+      "longitude": -88.221704,
+      "labelPriority": 2
+    },
+    {
+      "name": "Sigma Phi Delta Fraternity",
+      "kind": "yes",
+      "latitude": 40.10432,
+      "longitude": -88.235208,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sigma Phi Epsilon Fraternity",
+      "kind": "yes",
+      "latitude": 40.104842,
+      "longitude": -88.233784,
+      "labelPriority": 3
+    },
+    {
+      "name": "Silvercreek",
+      "kind": "yes",
+      "latitude": 40.115496,
+      "longitude": -88.208737,
+      "labelPriority": 3
+    },
+    {
+      "name": "Skelton Place",
+      "kind": "apartments",
+      "latitude": 40.114104,
+      "longitude": -88.236712,
+      "labelPriority": 2
+    },
+    {
+      "name": "Skyline Tower",
+      "kind": "apartments",
+      "latitude": 40.110047,
+      "longitude": -88.230762,
+      "labelPriority": 2
+    },
+    {
+      "name": "Smile Student Living",
+      "kind": "apartments",
+      "latitude": 40.111051,
+      "longitude": -88.229358,
+      "labelPriority": 2
+    },
+    {
+      "name": "Smith Memorial Hall",
+      "kind": "university",
+      "latitude": 40.105714,
+      "longitude": -88.226112,
+      "labelPriority": 0
+    },
+    {
+      "name": "Smitty's Car Wash",
+      "kind": "yes",
+      "latitude": 40.095739,
+      "longitude": -88.24557,
+      "labelPriority": 3
+    },
+    {
+      "name": "Smoothie King",
+      "kind": "yes",
+      "latitude": 40.092928,
+      "longitude": -88.245139,
+      "labelPriority": 3
+    },
+    {
+      "name": "Snyder Hall",
+      "kind": "dormitory",
+      "latitude": 40.102221,
+      "longitude": -88.235134,
+      "labelPriority": 2
+    },
+    {
+      "name": "Solon House",
+      "kind": "house",
+      "latitude": 40.111314,
+      "longitude": -88.247348,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sooie Bros.",
+      "kind": "commercial",
+      "latitude": 40.097743,
+      "longitude": -88.245732,
+      "labelPriority": 3
+    },
+    {
+      "name": "South 3rd Lofts",
+      "kind": "apartments",
+      "latitude": 40.112066,
+      "longitude": -88.234992,
+      "labelPriority": 2
+    },
+    {
+      "name": "Soybean Cyst/Nematode Research Building",
+      "kind": "university",
+      "latitude": 40.102845,
+      "longitude": -88.222859,
+      "labelPriority": 0
+    },
+    {
+      "name": "Specialty Small Engine Services",
+      "kind": "yes",
+      "latitude": 40.112006,
+      "longitude": -88.244632,
+      "labelPriority": 3
+    },
+    {
+      "name": "Speech and Hearing Science Building",
+      "kind": "university",
+      "latitude": 40.107647,
+      "longitude": -88.230735,
+      "labelPriority": 0
+    },
+    {
+      "name": "Speed Lube",
+      "kind": "yes",
+      "latitude": 40.11598,
+      "longitude": -88.234737,
+      "labelPriority": 3
+    },
+    {
+      "name": "Springer Cultural Center",
+      "kind": "yes",
+      "latitude": 40.118545,
+      "longitude": -88.245571,
+      "labelPriority": 3
+    },
+    {
+      "name": "Spritz Jewelers",
+      "kind": "yes",
+      "latitude": 40.117644,
+      "longitude": -88.243896,
+      "labelPriority": 3
+    },
+    {
+      "name": "Spurlock Museum",
+      "kind": "yes",
+      "latitude": 40.107626,
+      "longitude": -88.220786,
+      "labelPriority": 3
+    },
+    {
+      "name": "St John's Catholic Newman Center",
+      "kind": "dormitory",
+      "latitude": 40.106129,
+      "longitude": -88.229883,
+      "labelPriority": 2
+    },
+    {
+      "name": "St. John Bosco Convent",
+      "kind": "yes",
+      "latitude": 40.106066,
+      "longitude": -88.230761,
+      "labelPriority": 3
+    },
+    {
+      "name": "St. John's Chapel",
+      "kind": "chapel",
+      "latitude": 40.10577,
+      "longitude": -88.230041,
+      "labelPriority": 3
+    },
+    {
+      "name": "St. John's Rectory",
+      "kind": "detached",
+      "latitude": 40.105846,
+      "longitude": -88.230708,
+      "labelPriority": 3
+    },
+    {
+      "name": "St. Mary Catholic Church",
+      "kind": "church",
+      "latitude": 40.117705,
+      "longitude": -88.229557,
+      "labelPriority": 3
+    },
+    {
+      "name": "St. Patrick Catholic Church",
+      "kind": "yes",
+      "latitude": 40.11469,
+      "longitude": -88.216954,
+      "labelPriority": 3
+    },
+    {
+      "name": "Starbucks",
+      "kind": "yes",
+      "latitude": 40.112968,
+      "longitude": -88.204622,
+      "labelPriority": 3
+    },
+    {
+      "name": "State Farm",
+      "kind": "commercial",
+      "latitude": 40.112875,
+      "longitude": -88.244535,
+      "labelPriority": 3
+    },
+    {
+      "name": "State Farm Center",
+      "kind": "stadium",
+      "latitude": 40.09629,
+      "longitude": -88.235904,
+      "labelPriority": 1
+    },
+    {
+      "name": "State Regional Office Building",
+      "kind": "yes",
+      "latitude": 40.087765,
+      "longitude": -88.239737,
+      "labelPriority": 3
+    },
+    {
+      "name": "Station A Post Office",
+      "kind": "yes",
+      "latitude": 40.1105,
+      "longitude": -88.235157,
+      "labelPriority": 3
+    },
+    {
+      "name": "Steak 'n Shake",
+      "kind": "retail",
+      "latitude": 40.094962,
+      "longitude": -88.245846,
+      "labelPriority": 3
+    },
+    {
+      "name": "Steve Beckett Law Office LLC",
+      "kind": "office",
+      "latitude": 40.10862,
+      "longitude": -88.206926,
+      "labelPriority": 3
+    },
+    {
+      "name": "Steven S. Wymer Hall",
+      "kind": "university",
+      "latitude": 40.103535,
+      "longitude": -88.231833,
+      "labelPriority": 0
+    },
+    {
+      "name": "Stipes Publishing",
+      "kind": "yes",
+      "latitude": 40.116619,
+      "longitude": -88.245759,
+      "labelPriority": 3
+    },
+    {
+      "name": "Stock Pavilion",
+      "kind": "university",
+      "latitude": 40.101023,
+      "longitude": -88.227191,
+      "labelPriority": 0
+    },
+    {
+      "name": "Stone Creek Church",
+      "kind": "yes",
+      "latitude": 40.113029,
+      "longitude": -88.220433,
+      "labelPriority": 3
+    },
+    {
+      "name": "Stonecreek Church",
+      "kind": "yes",
+      "latitude": 40.085091,
+      "longitude": -88.208546,
+      "labelPriority": 3
+    },
+    {
+      "name": "Stoughton Place",
+      "kind": "apartments",
+      "latitude": 40.113443,
+      "longitude": -88.216593,
+      "labelPriority": 2
+    },
+    {
+      "name": "Stratford House",
+      "kind": "yes",
+      "latitude": 40.108229,
+      "longitude": -88.234246,
+      "labelPriority": 3
+    },
+    {
+      "name": "Stratford Residences",
+      "kind": "apartments",
+      "latitude": 40.113824,
+      "longitude": -88.208721,
+      "labelPriority": 2
+    },
+    {
+      "name": "Strides",
+      "kind": "yes",
+      "latitude": 40.120317,
+      "longitude": -88.239664,
+      "labelPriority": 3
+    },
+    {
+      "name": "Student Dining and Residential Programs (SDRP)",
+      "kind": "university",
+      "latitude": 40.103623,
+      "longitude": -88.235214,
+      "labelPriority": 0
+    },
+    {
+      "name": "Student Services Arcade Building",
+      "kind": "university",
+      "latitude": 40.109732,
+      "longitude": -88.229445,
+      "labelPriority": 0
+    },
+    {
+      "name": "Subway",
+      "kind": "yes",
+      "latitude": 40.116711,
+      "longitude": -88.217672,
+      "labelPriority": 3
+    },
+    {
+      "name": "Superconductivity Center",
+      "kind": "university",
+      "latitude": 40.112113,
+      "longitude": -88.223335,
+      "labelPriority": 0
+    },
+    {
+      "name": "Susan and Clint Atkins Baseball Training Center",
+      "kind": "yes",
+      "latitude": 40.097199,
+      "longitude": -88.230917,
+      "labelPriority": 3
+    },
+    {
+      "name": "Sutton House",
+      "kind": "yes",
+      "latitude": 40.108186,
+      "longitude": -88.234021,
+      "labelPriority": 3
+    },
+    {
+      "name": "Suzu's Bakery",
+      "kind": "yes",
+      "latitude": 40.116834,
+      "longitude": -88.242176,
+      "labelPriority": 3
+    },
+    {
+      "name": "Swanlund Administration Building",
+      "kind": "university",
+      "latitude": 40.108829,
+      "longitude": -88.230037,
+      "labelPriority": 0
+    },
+    {
+      "name": "Sylvia's Irish Inn - Bed & Breakfast Accommodation | B&B Room | Motel in Urbana, IL",
+      "kind": "yes",
+      "latitude": 40.111053,
+      "longitude": -88.211626,
+      "labelPriority": 3
+    },
+    {
+      "name": "Taco Bell",
+      "kind": "yes",
+      "latitude": 40.116224,
+      "longitude": -88.221131,
+      "labelPriority": 3
+    },
+    {
+      "name": "Taft Hall",
+      "kind": "dormitory",
+      "latitude": 40.102122,
+      "longitude": -88.233704,
+      "labelPriority": 2
+    },
+    {
+      "name": "Taft House",
+      "kind": "yes",
+      "latitude": 40.100272,
+      "longitude": -88.223216,
+      "labelPriority": 3
+    },
+    {
+      "name": "Tagore House",
+      "kind": "house",
+      "latitude": 40.109998,
+      "longitude": -88.213837,
+      "labelPriority": 3
+    },
+    {
+      "name": "Talbot Laboratory",
+      "kind": "university",
+      "latitude": 40.111843,
+      "longitude": -88.228277,
+      "labelPriority": 0
+    },
+    {
+      "name": "Tau Kappa Epsilon Senior House",
+      "kind": "yes",
+      "latitude": 40.105529,
+      "longitude": -88.241279,
+      "labelPriority": 3
+    },
+    {
+      "name": "Temple Hoyne Buell Hall",
+      "kind": "university",
+      "latitude": 40.102082,
+      "longitude": -88.22811,
+      "labelPriority": 0
+    },
+    {
+      "name": "Tepper Electric",
+      "kind": "yes",
+      "latitude": 40.10961,
+      "longitude": -88.243039,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Atrium",
+      "kind": "apartments",
+      "latitude": 40.124522,
+      "longitude": -88.218584,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Axe Bar",
+      "kind": "retail",
+      "latitude": 40.115717,
+      "longitude": -88.243222,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Bills House",
+      "kind": "yes",
+      "latitude": 40.111818,
+      "longitude": -88.214259,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Brake Shop",
+      "kind": "yes",
+      "latitude": 40.113202,
+      "longitude": -88.242689,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Bread Company",
+      "kind": "yes",
+      "latitude": 40.106684,
+      "longitude": -88.223624,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Caffeine Rx",
+      "kind": "retail",
+      "latitude": 40.116908,
+      "longitude": -88.242701,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Chapel of Saint John the Divine",
+      "kind": "chapel",
+      "latitude": 40.105623,
+      "longitude": -88.229217,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
+      "kind": "church",
+      "latitude": 40.109672,
+      "longitude": -88.218963,
+      "labelPriority": 3
+    },
+    {
+      "name": "The City Center",
+      "kind": "yes",
+      "latitude": 40.111088,
+      "longitude": -88.242749,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Cottages at Illinois Leasing Office",
+      "kind": "yes",
+      "latitude": 40.117917,
+      "longitude": -88.220323,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Dean",
+      "kind": "apartments",
+      "latitude": 40.109855,
+      "longitude": -88.230095,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Den Hair Emporium",
+      "kind": "yes",
+      "latitude": 40.115884,
+      "longitude": -88.242202,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Den on University",
+      "kind": "apartments",
+      "latitude": 40.116127,
+      "longitude": -88.221918,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Ezekiel Boyden House",
+      "kind": "yes",
+      "latitude": 40.109316,
+      "longitude": -88.212127,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Garvey House",
+      "kind": "yes",
+      "latitude": 40.092944,
+      "longitude": -88.206344,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Georgian",
+      "kind": "apartments",
+      "latitude": 40.106242,
+      "longitude": -88.230753,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Glenn Building",
+      "kind": "apartments",
+      "latitude": 40.118935,
+      "longitude": -88.248697,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Griggs House",
+      "kind": "yes",
+      "latitude": 40.113506,
+      "longitude": -88.213835,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Halberstadt House",
+      "kind": "yes",
+      "latitude": 40.1134,
+      "longitude": -88.211137,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Hartford",
+      "kind": "apartments",
+      "latitude": 40.119431,
+      "longitude": -88.248027,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Inman",
+      "kind": "hotel",
+      "latitude": 40.116052,
+      "longitude": -88.242489,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Joseph Royer House",
+      "kind": "yes",
+      "latitude": 40.107196,
+      "longitude": -88.217985,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Literary",
+      "kind": "yes",
+      "latitude": 40.117276,
+      "longitude": -88.243251,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Marriott House",
+      "kind": "yes",
+      "latitude": 40.114191,
+      "longitude": -88.213831,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Nevadan",
+      "kind": "apartments",
+      "latitude": 40.105759,
+      "longitude": -88.219661,
+      "labelPriority": 2
+    },
+    {
+      "name": "The New Yorker",
+      "kind": "apartments",
+      "latitude": 40.110472,
+      "longitude": -88.210136,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Oaks",
+      "kind": "apartments",
+      "latitude": 40.115997,
+      "longitude": -88.249296,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Organ Loft Apartments",
+      "kind": "apartments",
+      "latitude": 40.119511,
+      "longitude": -88.244135,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Parkview",
+      "kind": "apartments",
+      "latitude": 40.116032,
+      "longitude": -88.247523,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Quarters",
+      "kind": "apartments",
+      "latitude": 40.12091,
+      "longitude": -88.242807,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Red Lion",
+      "kind": "yes",
+      "latitude": 40.109969,
+      "longitude": -88.235639,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Reed-Sutton House",
+      "kind": "yes",
+      "latitude": 40.102143,
+      "longitude": -88.217861,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Ribeye",
+      "kind": "retail",
+      "latitude": 40.096159,
+      "longitude": -88.245412,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Richards-Latowsky House",
+      "kind": "yes",
+      "latitude": 40.109687,
+      "longitude": -88.210937,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Rive Champaign",
+      "kind": "apartments",
+      "latitude": 40.110527,
+      "longitude": -88.235995,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Smith-Russell House",
+      "kind": "yes",
+      "latitude": 40.102537,
+      "longitude": -88.217852,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Station",
+      "kind": "train_station",
+      "latitude": 40.116874,
+      "longitude": -88.240629,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Station Theatre",
+      "kind": "train_station",
+      "latitude": 40.114816,
+      "longitude": -88.208147,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Suites at Third",
+      "kind": "apartments",
+      "latitude": 40.109365,
+      "longitude": -88.235999,
+      "labelPriority": 2
+    },
+    {
+      "name": "The Tower at Third",
+      "kind": "apartments",
+      "latitude": 40.109317,
+      "longitude": -88.234864,
+      "labelPriority": 2
+    },
+    {
+      "name": "The University Group",
+      "kind": "commercial",
+      "latitude": 40.113268,
+      "longitude": -88.238993,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Weiner Companies",
+      "kind": "commercial",
+      "latitude": 40.110594,
+      "longitude": -88.205228,
+      "labelPriority": 3
+    },
+    {
+      "name": "The Yard on Broadway",
+      "kind": "retail",
+      "latitude": 40.1152,
+      "longitude": -88.208027,
+      "labelPriority": 3
+    },
+    {
+      "name": "Theta Chi",
+      "kind": "yes",
+      "latitude": 40.108708,
+      "longitude": -88.235053,
+      "labelPriority": 3
+    },
+    {
+      "name": "Theta Xi Fraternity",
+      "kind": "residential",
+      "latitude": 40.105052,
+      "longitude": -88.236933,
+      "labelPriority": 3
+    },
+    {
+      "name": "Three Hierarchs Greek Orthodox Church",
+      "kind": "church",
+      "latitude": 40.090212,
+      "longitude": -88.249197,
+      "labelPriority": 3
+    },
+    {
+      "name": "TownePlace Suites",
+      "kind": "yes",
+      "latitude": 40.110602,
+      "longitude": -88.230937,
+      "labelPriority": 3
+    },
+    {
+      "name": "Townsend Hall",
+      "kind": "dormitory",
+      "latitude": 40.109844,
+      "longitude": -88.220923,
+      "labelPriority": 2
+    },
+    {
+      "name": "Transportation Building",
+      "kind": "university",
+      "latitude": 40.111704,
+      "longitude": -88.225197,
+      "labelPriority": 0
+    },
+    {
+      "name": "Trelease Hall",
+      "kind": "dormitory",
+      "latitude": 40.098956,
+      "longitude": -88.220351,
+      "labelPriority": 2
+    },
+    {
+      "name": "Tres Nopales",
+      "kind": "yes",
+      "latitude": 40.111945,
+      "longitude": -88.208668,
+      "labelPriority": 3
+    },
+    {
+      "name": "Tri-Color Locksmith",
+      "kind": "retail",
+      "latitude": 40.116691,
+      "longitude": -88.220912,
+      "labelPriority": 3
+    },
+    {
+      "name": "Triangle Fraternity",
+      "kind": "house",
+      "latitude": 40.108207,
+      "longitude": -88.2375,
+      "labelPriority": 3
+    },
+    {
+      "name": "Trinity Lutheran Church",
+      "kind": "church",
+      "latitude": 40.09784,
+      "longitude": -88.199467,
+      "labelPriority": 3
+    },
+    {
+      "name": "Tumble Inn Tavern",
+      "kind": "yes",
+      "latitude": 40.113761,
+      "longitude": -88.243116,
+      "labelPriority": 3
+    },
+    {
+      "name": "Turner Hall",
+      "kind": "university",
+      "latitude": 40.102962,
+      "longitude": -88.224233,
+      "labelPriority": 0
+    },
+    {
+      "name": "Turner Student Services Building",
+      "kind": "university",
+      "latitude": 40.10936,
+      "longitude": -88.229896,
+      "labelPriority": 0
+    },
+    {
+      "name": "Twice is Nice",
+      "kind": "house",
+      "latitude": 40.111267,
+      "longitude": -88.215408,
+      "labelPriority": 3
+    },
+    {
+      "name": "Twin City Bible Church",
+      "kind": "yes",
+      "latitude": 40.102212,
+      "longitude": -88.218596,
+      "labelPriority": 3
+    },
+    {
+      "name": "Twin City Equipment",
+      "kind": "yes",
+      "latitude": 40.115759,
+      "longitude": -88.240191,
+      "labelPriority": 3
+    },
+    {
+      "name": "U-Haul",
+      "kind": "commercial",
+      "latitude": 40.116633,
+      "longitude": -88.23463,
+      "labelPriority": 3
+    },
+    {
+      "name": "Ubben Basketball Complex",
+      "kind": "yes",
+      "latitude": 40.095584,
+      "longitude": -88.231354,
+      "labelPriority": 3
+    },
+    {
+      "name": "UI President's Residence",
+      "kind": "house",
+      "latitude": 40.097613,
+      "longitude": -88.21684,
+      "labelPriority": 3
+    },
+    {
+      "name": "Uni High Gym",
+      "kind": "school",
+      "latitude": 40.11328,
+      "longitude": -88.224713,
+      "labelPriority": 2
+    },
+    {
+      "name": "Unit 4 Special Education – Young Adult Program",
+      "kind": "yes",
+      "latitude": 40.119444,
+      "longitude": -88.24497,
+      "labelPriority": 3
+    },
+    {
+      "name": "Unitarian Universalist Church of Urbana-Champaign",
+      "kind": "church",
+      "latitude": 40.110438,
+      "longitude": -88.211375,
+      "labelPriority": 3
+    },
+    {
+      "name": "University Baptist Church",
+      "kind": "yes",
+      "latitude": 40.108231,
+      "longitude": -88.233781,
+      "labelPriority": 3
+    },
+    {
+      "name": "University Centre",
+      "kind": "retail",
+      "latitude": 40.109905,
+      "longitude": -88.240779,
+      "labelPriority": 3
+    },
+    {
+      "name": "University Food and Liquor",
+      "kind": "retail",
+      "latitude": 40.115931,
+      "longitude": -88.246526,
+      "labelPriority": 3
+    },
+    {
+      "name": "University Laboratory High School",
+      "kind": "school",
+      "latitude": 40.113137,
+      "longitude": -88.225262,
+      "labelPriority": 2
+    },
+    {
+      "name": "University Lutheran Church",
+      "kind": "yes",
+      "latitude": 40.107107,
+      "longitude": -88.229978,
+      "labelPriority": 3
+    },
+    {
+      "name": "University of Illinois College of Law",
+      "kind": "university",
+      "latitude": 40.101008,
+      "longitude": -88.231603,
+      "labelPriority": 0
+    },
+    {
+      "name": "University of Illinois Community Credit Union",
+      "kind": "commercial",
+      "latitude": 40.086885,
+      "longitude": -88.238808,
+      "labelPriority": 3
+    },
+    {
+      "name": "University of Illinois Foundation Philanthropy Center",
+      "kind": "yes",
+      "latitude": 40.093952,
+      "longitude": -88.234774,
+      "labelPriority": 3
+    },
+    {
+      "name": "University of Illinois Observatory",
+      "kind": "yes",
+      "latitude": 40.105184,
+      "longitude": -88.226055,
+      "labelPriority": 3
+    },
+    {
+      "name": "University of Illinois Pollinatarium",
+      "kind": "university",
+      "latitude": 40.087233,
+      "longitude": -88.214596,
+      "labelPriority": 0
+    },
+    {
+      "name": "University Press Building",
+      "kind": "university",
+      "latitude": 40.100674,
+      "longitude": -88.243049,
+      "labelPriority": 0
+    },
+    {
+      "name": "University YMCA",
+      "kind": "yes",
+      "latitude": 40.106576,
+      "longitude": -88.229249,
+      "labelPriority": 3
+    },
+    {
+      "name": "UpClose Printing",
+      "kind": "yes",
+      "latitude": 40.114644,
+      "longitude": -88.244618,
+      "labelPriority": 3
+    },
+    {
+      "name": "Uptown on Columbia",
+      "kind": "apartments",
+      "latitude": 40.120644,
+      "longitude": -88.242812,
+      "labelPriority": 2
+    },
+    {
+      "name": "Urbana Bahá'í Center",
+      "kind": "yes",
+      "latitude": 40.110638,
+      "longitude": -88.198416,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana City Hall",
+      "kind": "public",
+      "latitude": 40.110005,
+      "longitude": -88.20456,
+      "labelPriority": 1
+    },
+    {
+      "name": "Urbana Commons",
+      "kind": "apartments",
+      "latitude": 40.11259,
+      "longitude": -88.218662,
+      "labelPriority": 2
+    },
+    {
+      "name": "Urbana First United Methodist Church",
+      "kind": "yes",
+      "latitude": 40.110325,
+      "longitude": -88.208462,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana Free Library",
+      "kind": "library",
+      "latitude": 40.11131,
+      "longitude": -88.209483,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana High School",
+      "kind": "yes",
+      "latitude": 40.103679,
+      "longitude": -88.207903,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana Middle School",
+      "kind": "yes",
+      "latitude": 40.102943,
+      "longitude": -88.205887,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana Park District Admin Office",
+      "kind": "house",
+      "latitude": 40.115963,
+      "longitude": -88.210069,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana Park District Planning and Operations",
+      "kind": "commercial",
+      "latitude": 40.121463,
+      "longitude": -88.196548,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana Park District Vehicle Storage",
+      "kind": "yes",
+      "latitude": 40.120909,
+      "longitude": -88.196386,
+      "labelPriority": 3
+    },
+    {
+      "name": "Urbana-Champaign Independent Media Center",
+      "kind": "yes",
+      "latitude": 40.111405,
+      "longitude": -88.20692,
+      "labelPriority": 3
+    },
+    {
+      "name": "US District Court Clerk",
+      "kind": "public",
+      "latitude": 40.1113,
+      "longitude": -88.205529,
+      "labelPriority": 1
+    },
+    {
+      "name": "Van Doren Hall",
+      "kind": "dormitory",
+      "latitude": 40.10176,
+      "longitude": -88.233928,
+      "labelPriority": 2
+    },
+    {
+      "name": "Ven Te Chow Hydrosystems Laboratory",
+      "kind": "university",
+      "latitude": 40.114745,
+      "longitude": -88.22614,
+      "labelPriority": 0
+    },
+    {
+      "name": "Veterinary Medicine Basic Sciences Building",
+      "kind": "yes",
+      "latitude": 40.092964,
+      "longitude": -88.22095,
+      "labelPriority": 3
+    },
+    {
+      "name": "Victory Park Pavilion",
+      "kind": "pavilion",
+      "latitude": 40.111274,
+      "longitude": -88.197465,
+      "labelPriority": 3
+    },
+    {
+      "name": "Vine Street Motor Co.",
+      "kind": "yes",
+      "latitude": 40.108685,
+      "longitude": -88.2053,
+      "labelPriority": 3
+    },
+    {
+      "name": "Vinny's By The Slice & More",
+      "kind": "yes",
+      "latitude": 40.110514,
+      "longitude": -88.240021,
+      "labelPriority": 3
+    },
+    {
+      "name": "Virginia Theater",
+      "kind": "yes",
+      "latitude": 40.116998,
+      "longitude": -88.245543,
+      "labelPriority": 3
+    },
+    {
+      "name": "Walgreens",
+      "kind": "retail",
+      "latitude": 40.098617,
+      "longitude": -88.245166,
+      "labelPriority": 3
+    },
+    {
+      "name": "Walker Funeral Service",
+      "kind": "yes",
+      "latitude": 40.122528,
+      "longitude": -88.23355,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wampler Apartments",
+      "kind": "commercial",
+      "latitude": 40.115516,
+      "longitude": -88.249654,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wardall Hall",
+      "kind": "dormitory",
+      "latitude": 40.109488,
+      "longitude": -88.221757,
+      "labelPriority": 2
+    },
+    {
+      "name": "Washington Square",
+      "kind": "apartments",
+      "latitude": 40.12065,
+      "longitude": -88.244586,
+      "labelPriority": 2
+    },
+    {
+      "name": "Wassaja Hall",
+      "kind": "dormitory",
+      "latitude": 40.103488,
+      "longitude": -88.237958,
+      "labelPriority": 2
+    },
+    {
+      "name": "Watson's Shack and Rail",
+      "kind": "yes",
+      "latitude": 40.117738,
+      "longitude": -88.243897,
+      "labelPriority": 3
+    },
+    {
+      "name": "WCIA",
+      "kind": "office",
+      "latitude": 40.110824,
+      "longitude": -88.244052,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wease Fine Jewelry",
+      "kind": "retail",
+      "latitude": 40.11217,
+      "longitude": -88.208442,
+      "labelPriority": 3
+    },
+    {
+      "name": "Webber Street Christian Church",
+      "kind": "church",
+      "latitude": 40.112079,
+      "longitude": -88.199583,
+      "labelPriority": 3
+    },
+    {
+      "name": "WEFT 90.1 Community Radio",
+      "kind": "commercial",
+      "latitude": 40.116844,
+      "longitude": -88.241872,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wells Fargo Advisors",
+      "kind": "yes",
+      "latitude": 40.085813,
+      "longitude": -88.247136,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wendy's",
+      "kind": "retail",
+      "latitude": 40.117237,
+      "longitude": -88.205115,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wesley Campus Ministries",
+      "kind": "church",
+      "latitude": 40.110166,
+      "longitude": -88.224434,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wesley United Methodist Church",
+      "kind": "church",
+      "latitude": 40.109851,
+      "longitude": -88.224928,
+      "labelPriority": 3
+    },
+    {
+      "name": "West Main Dental",
+      "kind": "commercial",
+      "latitude": 40.116711,
+      "longitude": -88.20957,
+      "labelPriority": 3
+    },
+    {
+      "name": "Weston Hall",
+      "kind": "dormitory",
+      "latitude": 40.102995,
+      "longitude": -88.235307,
+      "labelPriority": 2
+    },
+    {
+      "name": "Whitehall Apartments",
+      "kind": "apartments",
+      "latitude": 40.113908,
+      "longitude": -88.249427,
+      "labelPriority": 2
+    },
+    {
+      "name": "Windstream Communications",
+      "kind": "commercial",
+      "latitude": 40.111047,
+      "longitude": -88.231608,
+      "labelPriority": 3
+    },
+    {
+      "name": "Windy City Express",
+      "kind": "retail",
+      "latitude": 40.116197,
+      "longitude": -88.208688,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wingstop",
+      "kind": "retail",
+      "latitude": 40.112858,
+      "longitude": -88.204045,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wohlers Hall",
+      "kind": "university",
+      "latitude": 40.103603,
+      "longitude": -88.22974,
+      "labelPriority": 0
+    },
+    {
+      "name": "Wolfe School",
+      "kind": "school",
+      "latitude": 40.111218,
+      "longitude": -88.233169,
+      "labelPriority": 2
+    },
+    {
+      "name": "Wolfram Research",
+      "kind": "office",
+      "latitude": 40.097266,
+      "longitude": -88.245834,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wolfram Research Shipping & Receiving",
+      "kind": "warehouse",
+      "latitude": 40.110428,
+      "longitude": -88.24483,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wood Engineering Laboratory",
+      "kind": "yes",
+      "latitude": 40.102058,
+      "longitude": -88.225846,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wood N’ Hog BBQ",
+      "kind": "retail",
+      "latitude": 40.116213,
+      "longitude": -88.207889,
+      "labelPriority": 3
+    },
+    {
+      "name": "World Harvest",
+      "kind": "retail",
+      "latitude": 40.112625,
+      "longitude": -88.211447,
+      "labelPriority": 3
+    },
+    {
+      "name": "Wright View",
+      "kind": "apartments",
+      "latitude": 40.115038,
+      "longitude": -88.229253,
+      "labelPriority": 2
+    },
+    {
+      "name": "Xinh Xinh Café",
+      "kind": "retail",
+      "latitude": 40.113196,
+      "longitude": -88.203093,
+      "labelPriority": 3
+    },
+    {
+      "name": "Yeh Student Center",
+      "kind": "university",
+      "latitude": 40.114169,
+      "longitude": -88.226108,
+      "labelPriority": 0
+    },
+    {
+      "name": "Yugo Urbana Illinois",
+      "kind": "apartments",
+      "latitude": 40.115915,
+      "longitude": -88.218424,
+      "labelPriority": 2
+    },
+    {
+      "name": "Z-2 Building",
+      "kind": "yes",
+      "latitude": 40.090134,
+      "longitude": -88.239218,
+      "labelPriority": 3
+    },
+    {
+      "name": "Zarbuck Chiropractic Clinic",
+      "kind": "commercial",
+      "latitude": 40.11261,
+      "longitude": -88.217411,
+      "labelPriority": 3
+    },
+    {
+      "name": "Zeta Beta Tau",
+      "kind": "yes",
+      "latitude": 40.107267,
+      "longitude": -88.233885,
+      "labelPriority": 3
+    },
+    {
+      "name": "Zeta Tau Alpha Sorority House",
+      "kind": "dormitory",
+      "latitude": 40.100083,
+      "longitude": -88.218427,
+      "labelPriority": 2
+    }
+  ]
+}

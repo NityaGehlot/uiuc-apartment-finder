@@ -1,8 +1,8 @@
 import "./style.css";
 import type { Apartment } from "./apartment.ts";
 import { setUpAddApartmentForm } from "./addApartmentForm.ts";
-import { ApartmentMap } from "./apartmentMap.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
+import { MapSwitcher } from "./mapSwitcher.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
 
 interface ListingsFile {
@@ -11,11 +11,16 @@ interface ListingsFile {
 }
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
-const apartmentMap = new ApartmentMap(document.querySelector<HTMLElement>("#map")!);
+const apartmentMap = new MapSwitcher({
+  flatContainer: document.querySelector<HTMLElement>("#flat-map")!,
+  threeDContainer: document.querySelector<HTMLElement>("#three-d-map")!,
+  flatButton: document.querySelector<HTMLButtonElement>("#flat-map-button")!,
+  threeDButton: document.querySelector<HTMLButtonElement>("#three-d-map-button")!,
+});
 const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElement>("#comparison-table")!, {
   onSelect: (apartmentId) => {
     apartmentMap.focusApartment(apartmentId);
-    document.querySelector("#map")!.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
   },
   onRemove: (apartmentId) => {
     manualApartments = manualApartments.filter((apartment) => apartment.id !== apartmentId);
@@ -29,7 +34,7 @@ let manualApartments = loadSavedApartments();
 
 function showAll(): void {
   const apartments = [...manualApartments, ...scrapedApartments];
-  void apartmentMap.showApartments(apartments);
+  apartmentMap.showApartments(apartments);
   comparisonTable.showApartments(apartments);
 }
 

@@ -1,0 +1,185 @@
+import * as maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+// "?url" makes Vite copy MapLibre's background worker into the build and give us its address.
+import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import type { Apartment } from "./apartment.ts";
+import { buildApartmentPopup } from "./apartmentPopup.ts";
+import { MAIN_QUAD } from "./distance.ts";
+import { type ApartmentMapView, buildApartmentPin, buildMainQuadLabel, CHAMPAIGN_URBANA_BOUNDS } from "./mapView.ts";
+
+maplibregl.setWorkerUrl(mapWorkerUrl);
+
+/** OpenFreeMap's "Liberty" style: free, no API key, drawn as vector graphics so zooming stays sharp. */
+const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
+
+/**
+ * Style layers we hide to keep the map clear: railways, boundary lines, airport markings,
+ * footpaths, one-way arrows, highway number badges, and the dense business and transit icons.
+ */
+const CLUTTER_LAYER_PATTERN = /rail|boundary|aeroway|airport|path|one_way|shield|poi_r7|poi_r20|poi_transit/;
+
+/** Building names downloaded from OpenStreetMap by scripts/fetchCampusBuildings.ts. */
+const BUILDINGS_URL = `${import.meta.env.BASE_URL}data/campus-buildings.json`;
+const BUILDING_LABEL_LAYER = "campus-building-names";
+
+interface CampusBuildingsFile {
+  buildings: { name: string; latitude: number; longitude: number; labelPriority: number }[];
+}
+
+export interface OpenFreeMapOptions {
+  /** True tilts the map so buildings stand up; false is a flat, Google-style map. */
+  threeD: boolean;
+}
+
+/** A free map (MapLibre + OpenFreeMap) of Champaign-Urbana, flat or 3D, with apartment pins and building names. */
+export class OpenFreeMapApartmentMap implements ApartmentMapView {
+  private readonly map: maplibregl.Map;
+  private apartmentsById = new Map<string, Apartment>();
+  private pins: maplibregl.Marker[] = [];
+  private openPopup: maplibregl.Popup | null = null;
+
+  constructor(container: HTMLElement, options: OpenFreeMapOptions) {
+    const { south, west, north, east } = CHAMPAIGN_URBANA_BOUNDS;
+    this.map = new maplibregl.Map({
+      container,
+      center: [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
+      zoom: options.threeD ? 14.6 : 14.3,
+      pitch: options.threeD ? 45 : 0,
+      maxPitch: options.threeD ? 60 : 0,
+      minZoom: 11.5,
+      maxBounds: [
+        [west, south],
+        [east, north],
+      ],
+      dragRotate: false,
+    });
+    this.map.setStyle(MAP_STYLE_URL, { transformStyle: (_previous, style) => cleanUpStyle(style, options.threeD) });
+    this.map.touchZoomRotate.disableRotation();
+    this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    new maplibregl.Marker({ element: buildMainQuadLabel(), anchor: "center" })
+      .setLngLat([MAIN_QUAD.longitude, MAIN_QUAD.latitude])
+      .addTo(this.map);
+
+    this.map.on("load", () => void this.addBuildingNames());
+    this.map.on("error", () => {
+      // A single missing tile also triggers "error"; only a style that never loaded breaks the whole map.
+      if (!this.map.isStyleLoaded()) {
+        showMapError(container);
+      }
+    });
+  }
+
+  showApartments(apartments: Apartment[]): void {
+    this.apartmentsById = new Map(apartments.map((apartment) => [apartment.id, apartment]));
+    for (const pin of this.pins) {
+      pin.remove();
+    }
+    // Pins are page elements rather than map graphics so 3D buildings and labels can never hide them.
+    this.pins = apartments.map((apartment) => {
+      const element = buildApartmentPin(apartment);
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        this.showPopup(apartment);
+      });
+      return new maplibregl.Marker({ element }).setLngLat([apartment.longitude, apartment.latitude]).addTo(this.map);
+    });
+  }
+
+  focusApartment(apartmentId: string): void {
+    const apartment = this.apartmentsById.get(apartmentId);
+    if (!apartment) {
+      return;
+    }
+    this.openPopup?.remove();
+    // Offset the pin below center so its popup, which opens above it, fits on screen.
+    this.map.flyTo({
+      center: [apartment.longitude, apartment.latitude],
+      zoom: Math.max(this.map.getZoom(), 16),
+      offset: [0, 120],
+      duration: 800,
+    });
+    this.map.once("moveend", () => this.showPopup(apartment));
+  }
+
+  onShown(): void {
+    this.map.resize();
+  }
+
+  /**
+   * Adds grey building names, like Google Maps, from our downloaded list. The map's own data
+   * only names some buildings (dorms, libraries), so most campus halls would otherwise be unlabeled.
+   */
+  private async addBuildingNames(): Promise<void> {
+    try {
+      const response = await fetch(BUILDINGS_URL);
+      if (!response.ok) {
+        return; // Labels are a nice extra; the map works without them.
+      }
+      const { buildings } = (await response.json()) as CampusBuildingsFile;
+      this.map.addSource(BUILDING_LABEL_LAYER, {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: buildings.map((building) => ({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [building.longitude, building.latitude] },
+            properties: { name: building.name, priority: building.labelPriority },
+          })),
+        },
+      });
+      this.map.addLayer({
+        id: BUILDING_LABEL_LAYER,
+        type: "symbol",
+        source: BUILDING_LABEL_LAYER,
+        minzoom: 15,
+        layout: {
+          "text-field": ["get", "name"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 15, 10.5, 18, 13],
+          "text-max-width": 8,
+          // When labels would overlap, campus buildings win over houses and shops.
+          "symbol-sort-key": ["get", "priority"],
+          "text-padding": 4,
+        },
+        paint: {
+          "text-color": "#5f6368",
+          "text-halo-color": "rgba(255, 255, 255, 0.9)",
+          "text-halo-width": 1.5,
+        },
+      });
+    } catch {
+      // Same as above: no labels is better than a broken map.
+    }
+  }
+
+  private showPopup(apartment: Apartment): void {
+    this.openPopup?.remove();
+    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "260px" })
+      .setLngLat([apartment.longitude, apartment.latitude])
+      .setDOMContent(buildApartmentPopup(apartment))
+      .addTo(this.map);
+  }
+}
+
+/**
+ * Removes clutter layers before the map loads the style, so they're never drawn (or checked).
+ * For the flat map, also swaps the raised 3D buildings for flat ones at every zoom.
+ */
+function cleanUpStyle(style: maplibregl.StyleSpecification, threeD: boolean): maplibregl.StyleSpecification {
+  const layers = style.layers
+    .filter((layer) => !CLUTTER_LAYER_PATTERN.test(layer.id))
+    .filter((layer) => threeD || layer.id !== "building-3d")
+    .map((layer) => (!threeD && layer.id === "building" ? { ...layer, maxzoom: 24 } : layer));
+  return { ...style, layers };
+}
+
+/** Shown if the map style can't load (for example, no internet); the table below still works. */
+function showMapError(container: HTMLElement): void {
+  if (container.querySelector(".map-error")) {
+    return;
+  }
+  const message = document.createElement("p");
+  message.className = "map-error";
+  message.textContent = "The map couldn't load. Check your internet connection and reload; the table below still works.";
+  container.append(message);
+}

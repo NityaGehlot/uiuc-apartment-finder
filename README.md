@@ -18,19 +18,20 @@ npm run dev        # start the app at http://localhost:5173
 ```bash
 npm test               # run the tests
 npm run build          # type-check and build the site into dist/
-npm run fetch-listings # download fresh landlord listings into public/data/listings.json
+npm run fetch-listings  # download fresh landlord listings into public/data/listings.json
+npm run fetch-buildings # download campus building names (map labels) into public/data/campus-buildings.json
 ```
 
 `fetch-listings` reads the public listings pages of landlords whose sites run on AppFolio (currently Ramshaw), following their robots.txt crawl delay. Run it, check the app, and commit the updated `public/data/listings.json` to publish new listings.
 
 ## How it's organized
 
-- `src/` — the web app (TypeScript, built with Vite; map by MapLibre with free OpenFreeMap tiles)
+- `src/` — the web app (TypeScript, built with Vite; flat and 3D maps by MapLibre with free OpenFreeMap tiles)
 - `scripts/` — the listing downloader, run on your own computer
-- `public/data/listings.json` — the downloaded listings the app loads
+- `public/data/` — downloaded listings and campus building names the app loads
 - `tests/` — Vitest tests
 
 ## Data sources
 
 - Listings: landlords' public AppFolio listing pages. Always confirm details with the landlord.
-- Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Address lookup: OpenStreetMap Nominatim.
+- Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names and address lookup: OpenStreetMap (Overpass, Nominatim).
