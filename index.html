@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Compare apartments near the University of Illinois by price, space, and distance to campus." />
+    <title>UIUC Apartment Finder</title>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>UIUC Apartment Finder</h1>
+      <p>Compare apartments near campus by rent per person, space, and walking distance to the Main Quad.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="map-heading">
+        <h2 id="map-heading">Map</h2>
+        <p class="hint">
+          <span class="legend-dot listing"></span> Landlord listings
+          <span class="legend-dot manual"></span> Added by you
+          · Click a pin for details.
+        </p>
+        <div id="map" role="region" aria-label="Map of apartments"></div>
+      </section>
+
+      <section aria-labelledby="compare-heading">
+        <h2 id="compare-heading">Compare</h2>
+        <p id="listings-status" class="hint" role="status">Loading listings…</p>
+        <p class="hint">
+          Click a column name to sort, or a row to find it on the map. Walking times are estimates from straight-line
+          distance; check the listing for exact details.
+        </p>
+        <div class="table-scroll">
+          <table id="comparison-table"></table>
+        </div>
+      </section>
+
+      <section aria-labelledby="add-heading">
+        <h2 id="add-heading">Add an apartment</h2>
+        <p class="hint">Considering a place that isn't listed? Add it here. It's saved in this browser only.</p>
+        <form id="add-apartment-form" novalidate>
+          <label>Name <input name="name" placeholder="e.g. 2BR at 309 Green" required /></label>
+          <label>Street address <input name="address" placeholder="e.g. 309 E Green St, Champaign" required /></label>
+          <label>Monthly rent ($) <input name="monthlyRent" inputmode="decimal" placeholder="e.g. 1200" /></label>
+          <fieldset>
+            <legend>That rent is for</legend>
+            <label class="inline"><input type="radio" name="rentType" value="wholeUnit" checked /> the whole unit</label>
+            <label class="inline"><input type="radio" name="rentType" value="perPerson" /> one person</label>
+          </fieldset>
+          <label>Bedrooms <input name="bedrooms" inputmode="numeric" placeholder="0 for a studio" /></label>
+          <label>Bathrooms <input name="bathrooms" inputmode="decimal" placeholder="e.g. 1.5" /></label>
+          <label>Square feet <input name="squareFeet" inputmode="numeric" placeholder="optional" /></label>
+          <label>Listing link <input name="listingUrl" type="url" placeholder="https://… (optional)" /></label>
+          <button type="submit">Add apartment</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      Listings are collected from landlords' public listing pages; always confirm details with the landlord.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

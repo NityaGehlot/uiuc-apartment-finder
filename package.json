@@ -1,0 +1,24 @@
+{
+  "name": "uiuc-apartment-finder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "fetch-listings": "tsx scripts/fetchListings.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "node-html-parser": "^9.0.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.3",
+    "vitest": "^5.0.3"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.13.0"
+  }
+}
