@@ -10,9 +10,6 @@ export interface ApartmentMapView {
   onShown(): void;
 }
 
-/** Keeps panning around Champaign-Urbana so the map can't drift off to nowhere. */
-export const CHAMPAIGN_URBANA_BOUNDS = { south: 40.03, west: -88.4, north: 40.2, east: -88.08 };
-
 /** The "Main Quad" label shown on both maps. */
 export function buildMainQuadLabel(): HTMLElement {
   const label = document.createElement("div");

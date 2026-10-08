@@ -52,6 +52,16 @@ export function parseAppfolioListings(html: string, siteUrl: string, source: str
   return apartments;
 }
 
+/**
+ * Returns the link to the next page of listings (e.g. "/listings/listings?page=2"), or null on the
+ * last page. Landlords with many listings, like Smile, split them across pages.
+ */
+export function findNextPagePath(html: string, currentPage: number): string | null {
+  const nextPage = currentPage + 1;
+  const match = html.match(new RegExp(`href="(/listings/listings\\?page=${nextPage})"`));
+  return match ? match[1] : null;
+}
+
 /** Reads the label/value pairs in a card's "quick facts" box, e.g. "RENT" -> "$1,300". */
 function readQuickFacts(card: ReturnType<typeof parse>): Map<string, string> {
   const facts = new Map<string, string>();

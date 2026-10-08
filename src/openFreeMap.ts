@@ -4,8 +4,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
 import { buildApartmentPopup } from "./apartmentPopup.ts";
-import { MAIN_QUAD } from "./distance.ts";
-import { type ApartmentMapView, buildApartmentPin, buildMainQuadLabel, CHAMPAIGN_URBANA_BOUNDS } from "./mapView.ts";
+import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
+import { type ApartmentMapView, buildApartmentPin, buildMainQuadLabel } from "./mapView.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
 

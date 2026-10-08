@@ -3,6 +3,14 @@ export interface LatLng {
   longitude: number;
 }
 
+/** Champaign, Urbana, and Savoy: the map's panning limits and the area listings must be in. */
+export const CHAMPAIGN_URBANA_BOUNDS = { south: 40.03, west: -88.4, north: 40.2, east: -88.08 };
+
+export function isInChampaignUrbana(place: LatLng): boolean {
+  const { south, west, north, east } = CHAMPAIGN_URBANA_BOUNDS;
+  return place.latitude >= south && place.latitude <= north && place.longitude >= west && place.longitude <= east;
+}
+
 /** Center of the Main Quad, used as "campus" until students import their own class schedule. */
 export const MAIN_QUAD: LatLng = { latitude: 40.1075, longitude: -88.2272 };
 

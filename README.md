@@ -22,7 +22,7 @@ npm run fetch-listings  # download fresh landlord listings into public/data/list
 npm run fetch-buildings # download campus building names (map labels) into public/data/campus-buildings.json
 ```
 
-`fetch-listings` reads the public listings pages of landlords whose sites run on AppFolio (currently Ramshaw), following their robots.txt crawl delay. Run it, check the app, and commit the updated `public/data/listings.json` to publish new listings.
+`fetch-listings` reads the public listings pages of landlords whose sites run on AppFolio (Ramshaw, Smile Student Living, Royse & Brinkmeyer, and Weiner Companies), following each page's robots.txt rules and 10-second crawl delay. It takes about a minute. No API key is needed. Run it, check the app, and commit the updated `public/data/listings.json` to publish new listings.
 
 ## How it's organized
 
