@@ -1,7 +1,7 @@
 /** One apartment the app can show, whether pulled from a landlord's site or added by hand. */
 export interface Apartment {
   id: string;
-  /** Who the listing came from, e.g. "Ramshaw", or "Added by you". */
+  /** Who the listing came from, e.g. a landlord's name, or "Added by you". */
   source: string;
   title: string;
   address: string;
@@ -33,27 +33,4 @@ export function rentPerPerson(apartment: Apartment): number | null {
     return apartment.monthlyRent; // Studios and individual leases are already one person's rent.
   }
   return Math.round(apartment.monthlyRent / apartment.bedrooms);
-}
-
-/** Below this much per bedroom, a "whole unit" rent is almost certainly really per person. */
-const LOWEST_REALISTIC_RENT_PER_BEDROOM = 250;
-
-/**
- * Listings rarely say outright whether rent is per person, so we guess from the title
- * ("Individual Bedroom Leases") and from rents too low to be for a whole unit.
- */
-export function guessRentIsPerPerson(title: string, monthlyRent: number | null, bedrooms: number | null): boolean {
-  if (/individual|bedroom leas|furnished bedrooms|per (person|bed)/i.test(title)) {
-    return true;
-  }
-  if (monthlyRent !== null && bedrooms) {
-    return monthlyRent / bedrooms < LOWEST_REALISTIC_RENT_PER_BEDROOM;
-  }
-  return false;
-}
-
-/** Pulls the first number out of text like "$1,300", "1,000" or "$1,200 - $1,400". */
-export function parseFirstNumber(text: string | undefined): number | null {
-  const match = text?.replace(/,/g, "").match(/\d+(\.\d+)?/);
-  return match ? Number(match[0]) : null;
 }

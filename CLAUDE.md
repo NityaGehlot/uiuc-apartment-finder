@@ -33,7 +33,7 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 - **Vision:** A UIUC apartment comparison app. Students add apartments they are considering and import their class schedule; the app shows walking time/distance from each apartment to their classes to help decide which apartment to lease.
 - **Platform:** Web app (confirmed 2026-10-07). Nitya wants to publish it from GitHub so people can test and use it.
-- **Current milestone:** Real Ramshaw listings on a map (flat or 3D, with building names) and in a comparison table, plus adding apartments by hand (built 2026-10-07; waiting for Nitya to try it). Next: schedule import with walking times to classes.
+- **Current milestone:** Compare apartments added by hand on a map (flat or 3D, with building names) and in a table. Scraped AppFolio listings were removed 2026-10-08 because AppFolio's terms forbid scraping. Next: a hand-made list of popular campus buildings, then schedule import with walking times to classes.
 
 ## Keeping PLAN.md
 

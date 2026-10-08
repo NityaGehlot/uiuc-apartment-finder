@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Apartment, guessRentIsPerPerson, rentPerPerson } from "../src/apartment.ts";
+import { type Apartment, rentPerPerson } from "../src/apartment.ts";
 
 function apartmentWith(overrides: Partial<Apartment>): Apartment {
   return {
@@ -34,20 +34,5 @@ describe("rentPerPerson", () => {
 
   it("returns null when no rent is listed", () => {
     expect(rentPerPerson(apartmentWith({ monthlyRent: null }))).toBeNull();
-  });
-});
-
-describe("guessRentIsPerPerson", () => {
-  it("recognizes individual leases from the title", () => {
-    expect(guessRentIsPerPerson("2-Bed Apartment – Individual Bedroom Leases", 545, 2)).toBe(true);
-    expect(guessRentIsPerPerson("Furnished Bedrooms Near Downtown Urbana", 450, 3)).toBe(true);
-  });
-
-  it("treats rent too low for a whole unit as per person", () => {
-    expect(guessRentIsPerPerson("Fall 2026 Leasing – 4-Bedroom, 2-Bath", 590, 4)).toBe(true);
-  });
-
-  it("treats ordinary listings as whole-unit rent", () => {
-    expect(guessRentIsPerPerson("3 Bedroom Duplex in West Champaign", 1300, 3)).toBe(false);
   });
 });

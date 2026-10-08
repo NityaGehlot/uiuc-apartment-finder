@@ -71,10 +71,6 @@ h2 {
   vertical-align: middle;
 }
 
-.legend-dot.listing {
-  background: var(--listing-blue);
-}
-
 .legend-dot.manual {
   background: var(--manual-orange);
 }
