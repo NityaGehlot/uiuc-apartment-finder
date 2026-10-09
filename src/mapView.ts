@@ -1,6 +1,7 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
+import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
 /** Called when someone clicks "Add to my comparison" in a building's popup. */
 export type AddToComparison = (building: BuildingWithDetails) => void;
@@ -11,6 +12,8 @@ export interface ApartmentMapView {
   showApartments(apartments: Apartment[]): void;
   /** Apartment buildings from OpenStreetMap (blue pins). */
   showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void;
+  /** Shades neighborhoods by Census median rent, or removes the shading when given null. */
+  showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void;
   /** Moves to one apartment and opens its popup, e.g. when its table row is clicked. */
   focusApartment(apartmentId: string): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */

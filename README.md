@@ -20,7 +20,18 @@ npm test               # run the tests
 npm run build          # type-check and build the site into dist/
 npm run fetch-buildings  # download campus building names (map labels) into public/data/campus-buildings.json
 npm run fetch-apartments # download apartment buildings (name, address, website, landlord, floors) into public/data/apartment-buildings.json
+npm run fetch-rents      # download Census median rent by neighborhood (needs a free key, below)
 ```
+
+## Neighborhood rent data (free key, no credit card)
+
+`npm run fetch-rents` needs a free Census key in a `.env` file in the project folder (git ignores it):
+
+```
+CENSUS_API_KEY=...   # request at https://api.census.gov/data/key_signup.html (emailed to you)
+```
+
+Without it the app still works; the neighborhood rent shading just stays hidden. The survey updates yearly.
 
 ## Adding prices and details for a building
 
@@ -50,4 +61,5 @@ Every field is optional. A `website` or `landlord` here replaces the one from Op
 ## Data sources
 
 - Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names, apartment buildings, and address lookup: OpenStreetMap (Overpass, Nominatim).
+- Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json` and `public/data/apartment-buildings.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).

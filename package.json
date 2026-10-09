@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "fetch-buildings": "tsx scripts/fetchCampusBuildings.ts",
-    "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts"
+    "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts",
+    "fetch-rents": "tsx scripts/fetchRentBenchmarks.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

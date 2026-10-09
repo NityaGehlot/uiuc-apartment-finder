@@ -6,6 +6,7 @@ import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import { buildApartmentPopup } from "./apartmentPopup.ts";
 import { buildBuildingPopup } from "./buildingPopup.ts";
+import { formatDollars } from "./format.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
   type AddToComparison,
@@ -14,6 +15,7 @@ import {
   buildBuildingPin,
   buildMainQuadLabel,
 } from "./mapView.ts";
+import { NO_DATA_SHADE, type NeighborhoodRentFeature, RENT_SHADES } from "./rentBenchmarks.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
 
@@ -29,6 +31,12 @@ const CLUTTER_LAYER_PATTERN = /rail|boundary|aeroway|airport|path|one_way|shield
 /** Building names downloaded from OpenStreetMap by scripts/fetchCampusBuildings.ts. */
 const BUILDINGS_URL = `${import.meta.env.BASE_URL}data/campus-buildings.json`;
 const BUILDING_LABEL_LAYER = "campus-building-names";
+const RENT_SOURCE = "neighborhood-rents";
+const RENT_FILL_LAYER = "neighborhood-rent-fill";
+const RENT_OUTLINE_LAYER = "neighborhood-rent-outline";
+
+/** The GeoJSON shape MapLibre's sources accept. */
+type GeoJsonData = Parameters<maplibregl.GeoJSONSource["setData"]>[0];
 
 interface CampusBuildingsFile {
   buildings: { name: string; latitude: number; longitude: number; labelPriority: number }[];
@@ -46,6 +54,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private pins: maplibregl.Marker[] = [];
   private buildingPins: maplibregl.Marker[] = [];
   private openPopup: maplibregl.Popup | null = null;
+  private readonly styleLoaded: Promise<void>;
+  private readonly rentHoverLabel = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
 
   constructor(container: HTMLElement, options: OpenFreeMapOptions) {
     const { south, west, north, east } = CHAMPAIGN_URBANA_BOUNDS;
@@ -69,6 +79,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       .setLngLat([MAIN_QUAD.longitude, MAIN_QUAD.latitude])
       .addTo(this.map);
 
+    this.styleLoaded = new Promise((resolve) => this.map.once("load", () => resolve()));
     this.map.on("load", () => void this.addBuildingNames());
     this.map.on("error", () => {
       // A single missing tile also triggers "error"; only a style that never loaded breaks the whole map.
@@ -106,6 +117,61 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       });
       return new maplibregl.Marker({ element }).setLngLat([building.longitude, building.latitude]).addTo(this.map);
     });
+  }
+
+  showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void {
+    void this.styleLoaded.then(() => {
+      if (!features) {
+        this.removeNeighborhoodRents();
+        return;
+      }
+      const data = { type: "FeatureCollection", features } as GeoJsonData;
+      const source = this.map.getSource<maplibregl.GeoJSONSource>(RENT_SOURCE);
+      if (source) {
+        source.setData(data);
+      } else {
+        this.addNeighborhoodRentLayers(data);
+      }
+    });
+  }
+
+  private addNeighborhoodRentLayers(data: GeoJsonData): void {
+    this.map.addSource(RENT_SOURCE, { type: "geojson", data });
+    // Below the first label layer, so street and building names stay readable on top of the shading.
+    const firstLabelLayer = this.map.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
+    const shade: maplibregl.ExpressionSpecification = [
+      "case",
+      ["==", ["get", "medianRent"], null],
+      NO_DATA_SHADE.color,
+      ["step", ["get", "medianRent"], RENT_SHADES[0].color, ...RENT_SHADES.slice(0, -1).flatMap((step, index) => [step.upTo, RENT_SHADES[index + 1].color])],
+    ];
+    this.map.addLayer(
+      { id: RENT_FILL_LAYER, type: "fill", source: RENT_SOURCE, paint: { "fill-color": shade, "fill-opacity": 0.55 } },
+      firstLabelLayer,
+    );
+    this.map.addLayer(
+      { id: RENT_OUTLINE_LAYER, type: "line", source: RENT_SOURCE, paint: { "line-color": "#ffffff", "line-width": 1.5 } },
+      firstLabelLayer,
+    );
+    this.map.on("mousemove", RENT_FILL_LAYER, (event) => {
+      const properties = event.features?.[0]?.properties as { tract: string; medianRent: number | null; marginOfError: number | null } | undefined;
+      if (properties) {
+        this.rentHoverLabel.setLngLat(event.lngLat).setText(describeNeighborhoodRent(properties)).addTo(this.map);
+      }
+    });
+    this.map.on("mouseleave", RENT_FILL_LAYER, () => this.rentHoverLabel.remove());
+  }
+
+  private removeNeighborhoodRents(): void {
+    this.rentHoverLabel.remove();
+    for (const layer of [RENT_OUTLINE_LAYER, RENT_FILL_LAYER]) {
+      if (this.map.getLayer(layer)) {
+        this.map.removeLayer(layer);
+      }
+    }
+    if (this.map.getSource(RENT_SOURCE)) {
+      this.map.removeSource(RENT_SOURCE);
+    }
   }
 
   focusApartment(apartmentId: string): void {
@@ -186,6 +252,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       .setDOMContent(content)
       .addTo(this.map);
   }
+}
+
+/** "Census Tract 57.02: median rent $1,050 (±$120)". MapLibre turns null properties into the text "null". */
+function describeNeighborhoodRent(properties: { tract: string; medianRent: number | null; marginOfError: number | null }): string {
+  const rent = Number(properties.medianRent);
+  if (properties.medianRent === null || String(properties.medianRent) === "null" || !Number.isFinite(rent)) {
+    return `${properties.tract}: no Census rent estimate`;
+  }
+  const margin = Number(properties.marginOfError);
+  const marginText = Number.isFinite(margin) && margin > 0 ? ` (±${formatDollars(margin)})` : "";
+  return `${properties.tract}: median rent ${formatDollars(rent)}${marginText}`;
 }
 
 /**

@@ -26,6 +26,13 @@
           <span class="legend-dot manual"></span> Apartments you've added
         </p>
         <p id="buildings-status" class="hint" role="status">Loading apartment buildings…</p>
+        <div id="rent-overlay-control" class="rent-overlay" hidden>
+          <label class="inline">
+            <input type="checkbox" id="rent-overlay-toggle" /> Shade neighborhoods by median rent
+          </label>
+          <ul id="rent-legend" class="rent-legend" hidden></ul>
+          <p id="rent-overlay-source" class="hint" hidden></p>
+        </div>
         <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
         <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
       </section>

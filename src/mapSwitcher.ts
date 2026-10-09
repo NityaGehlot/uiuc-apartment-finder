@@ -1,6 +1,7 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { AddToComparison, ApartmentMapView } from "./mapView.ts";
+import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 import { OpenFreeMapApartmentMap } from "./openFreeMap.ts";
 
 export type MapChoice = "flat" | "threeD";
@@ -29,6 +30,7 @@ export class MapSwitcher {
   private apartments: Apartment[] = [];
   private buildings: BuildingWithDetails[] = [];
   private onAddToComparison: AddToComparison = () => {};
+  private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
 
   constructor(private readonly elements: MapElements) {
     elements.flatButton.addEventListener("click", () => this.switchTo("flat"));
@@ -48,6 +50,11 @@ export class MapSwitcher {
     this.maps[this.current]?.showBuildings(buildings, onAddToComparison);
   }
 
+  showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void {
+    this.neighborhoodRents = features;
+    this.maps[this.current]?.showNeighborhoodRents(features);
+  }
+
   focusApartment(apartmentId: string): void {
     this.maps[this.current]?.focusApartment(apartmentId);
   }
@@ -63,6 +70,7 @@ export class MapSwitcher {
 
     const map = this.maps[choice] ?? this.createMap(choice);
     map.onShown();
+    map.showNeighborhoodRents(this.neighborhoodRents);
     map.showBuildings(this.buildings, this.onAddToComparison);
     map.showApartments(this.apartments);
   }

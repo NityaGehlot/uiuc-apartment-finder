@@ -3,10 +3,13 @@ import { prefillApartmentForm, setUpAddApartmentForm } from "./addApartmentForm.
 import { type ApartmentBuilding, type BuildingDetails, mergeBuildingDetails } from "./apartmentBuilding.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
+import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
+const addApartmentForm = document.querySelector<HTMLFormElement>("#add-apartment-form")!;
+
 const apartmentMap = new MapSwitcher({
   flatContainer: document.querySelector<HTMLElement>("#flat-map")!,
   threeDContainer: document.querySelector<HTMLElement>("#three-d-map")!,
@@ -21,39 +24,7 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
   onRemove: (apartmentId) => {
     manualApartments = manualApartments.filter((apartment) => apartment.id !== apartmentId);
     saveApartments(manualApartments);
-    /** Loads a JSON file from public/data; BASE_URL keeps the path right when hosted in a subfolder. */
-async function loadDataFile<T>(fileName: string): Promise<T> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/${fileName}`);
-  if (!response.ok) {
-    throw new Error(`${fileName}: HTTP ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
-
-async function loadApartmentBuildings(): Promise<void> {
-  try {
-    const [{ buildings }, { buildings: detailsByName }] = await Promise.all([
-      loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
-      loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
-    ]);
-    const buildingsWithDetails = mergeBuildingDetails(buildings, detailsByName);
-    apartmentMap.showBuildings(buildingsWithDetails, (building) =>
-      prefillApartmentForm(addApartmentForm, {
-        name: building.name,
-        address: building.address,
-        rentPerPerson: building.details.rentPerPersonFrom ?? null,
-        listingUrl: building.website,
-      }),
-    );
-    buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin to see details or visit its website.`;
-  } catch {
-    buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";
-    buildingsStatus.dataset.kind = "error";
-  }
-}
-
-showAll();
-void loadApartmentBuildings();
+    showAll();
   },
 });
 
@@ -64,46 +35,12 @@ function showAll(): void {
   comparisonTable.showApartments(manualApartments);
 }
 
-const addApartmentForm = document.querySelector<HTMLFormElement>("#add-apartment-form")!;
-
 setUpAddApartmentForm(addApartmentForm, (apartment) => {
   manualApartments = [...manualApartments, apartment];
   if (!saveApartments(manualApartments)) {
     listingsStatus.textContent = "Your browser blocked saving, so added apartments will disappear when you reload.";
   }
-  /** Loads a JSON file from public/data; BASE_URL keeps the path right when hosted in a subfolder. */
-async function loadDataFile<T>(fileName: string): Promise<T> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/${fileName}`);
-  if (!response.ok) {
-    throw new Error(`${fileName}: HTTP ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
-
-async function loadApartmentBuildings(): Promise<void> {
-  try {
-    const [{ buildings }, { buildings: detailsByName }] = await Promise.all([
-      loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
-      loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
-    ]);
-    const buildingsWithDetails = mergeBuildingDetails(buildings, detailsByName);
-    apartmentMap.showBuildings(buildingsWithDetails, (building) =>
-      prefillApartmentForm(addApartmentForm, {
-        name: building.name,
-        address: building.address,
-        rentPerPerson: building.details.rentPerPersonFrom ?? null,
-        listingUrl: building.website,
-      }),
-    );
-    buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin to see details or visit its website.`;
-  } catch {
-    buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";
-    buildingsStatus.dataset.kind = "error";
-  }
-}
-
-showAll();
-void loadApartmentBuildings();
+  showAll();
 });
 
 /** Loads a JSON file from public/data; BASE_URL keeps the path right when hosted in a subfolder. */
@@ -115,6 +52,15 @@ async function loadDataFile<T>(fileName: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** Loads a data file that may not exist yet (it needs an API key to download); null when it's missing. */
+async function loadOptionalDataFile<T>(fileName: string): Promise<T | null> {
+  try {
+    return await loadDataFile<T>(fileName);
+  } catch {
+    return null;
+  }
+}
+
 async function loadApartmentBuildings(): Promise<void> {
   try {
     const [{ buildings }, { buildings: detailsByName }] = await Promise.all([
@@ -137,5 +83,33 @@ async function loadApartmentBuildings(): Promise<void> {
   }
 }
 
+async function loadNeighborhoodRents(): Promise<void> {
+  const data = await loadOptionalDataFile<{ source: string; features: NeighborhoodRentFeature[] }>("census-median-rent.geojson");
+  if (!data) {
+    return;
+  }
+  const toggle = document.querySelector<HTMLInputElement>("#rent-overlay-toggle")!;
+  const legend = document.querySelector<HTMLElement>("#rent-legend")!;
+  const source = document.querySelector<HTMLElement>("#rent-overlay-source")!;
+  legend.replaceChildren(...[...RENT_SHADES, NO_DATA_SHADE].map(buildLegendItem));
+  source.textContent = `Median monthly rent paid in each neighborhood (census tract), including utilities. Source: ${data.source}. Hover over an area for its number.`;
+  toggle.addEventListener("change", () => {
+    apartmentMap.showNeighborhoodRents(toggle.checked ? data.features : null);
+    legend.hidden = !toggle.checked;
+    source.hidden = !toggle.checked;
+  });
+  document.querySelector<HTMLElement>("#rent-overlay-control")!.hidden = false;
+}
+
+function buildLegendItem(shade: { color: string; label: string }): HTMLElement {
+  const item = document.createElement("li");
+  const swatch = document.createElement("span");
+  swatch.className = "rent-legend__swatch";
+  swatch.style.background = shade.color;
+  item.append(swatch, shade.label);
+  return item;
+}
+
 showAll();
 void loadApartmentBuildings();
+void loadNeighborhoodRents();
