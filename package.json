@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "fetch-buildings": "tsx scripts/fetchCampusBuildings.ts"
+    "fetch-buildings": "tsx scripts/fetchCampusBuildings.ts",
+    "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

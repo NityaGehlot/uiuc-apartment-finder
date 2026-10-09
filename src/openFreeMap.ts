@@ -3,9 +3,17 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // "?url" makes Vite copy MapLibre's background worker into the build and give us its address.
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
+import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import { buildApartmentPopup } from "./apartmentPopup.ts";
+import { buildBuildingPopup } from "./buildingPopup.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
-import { type ApartmentMapView, buildApartmentPin, buildMainQuadLabel } from "./mapView.ts";
+import {
+  type AddToComparison,
+  type ApartmentMapView,
+  buildApartmentPin,
+  buildBuildingPin,
+  buildMainQuadLabel,
+} from "./mapView.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
 
@@ -36,6 +44,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private readonly map: maplibregl.Map;
   private apartmentsById = new Map<string, Apartment>();
   private pins: maplibregl.Marker[] = [];
+  private buildingPins: maplibregl.Marker[] = [];
   private openPopup: maplibregl.Popup | null = null;
 
   constructor(container: HTMLElement, options: OpenFreeMapOptions) {
@@ -82,6 +91,20 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
         this.showPopup(apartment);
       });
       return new maplibregl.Marker({ element }).setLngLat([apartment.longitude, apartment.latitude]).addTo(this.map);
+    });
+  }
+
+  showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void {
+    for (const pin of this.buildingPins) {
+      pin.remove();
+    }
+    this.buildingPins = buildings.map((building) => {
+      const element = buildBuildingPin(building);
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        this.openPopupAt(building, buildBuildingPopup(building, onAddToComparison));
+      });
+      return new maplibregl.Marker({ element }).setLngLat([building.longitude, building.latitude]).addTo(this.map);
     });
   }
 
@@ -153,10 +176,14 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   }
 
   private showPopup(apartment: Apartment): void {
+    this.openPopupAt(apartment, buildApartmentPopup(apartment));
+  }
+
+  private openPopupAt(place: { latitude: number; longitude: number }, content: HTMLElement): void {
     this.openPopup?.remove();
-    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "260px" })
-      .setLngLat([apartment.longitude, apartment.latitude])
-      .setDOMContent(buildApartmentPopup(apartment))
+    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "270px" })
+      .setLngLat([place.longitude, place.latitude])
+      .setDOMContent(content)
       .addTo(this.map);
   }
 }

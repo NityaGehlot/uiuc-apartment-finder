@@ -21,7 +21,11 @@
             <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
           </div>
         </div>
-        <p class="hint"><span class="legend-dot manual"></span> Apartments you've added · Click a pin for details.</p>
+        <p class="hint">
+          <span class="legend-dot building"></span> Apartment buildings
+          <span class="legend-dot manual"></span> Apartments you've added
+        </p>
+        <p id="buildings-status" class="hint" role="status">Loading apartment buildings…</p>
         <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
         <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
       </section>

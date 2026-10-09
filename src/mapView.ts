@@ -1,9 +1,16 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
+import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
+
+/** Called when someone clicks "Add to my comparison" in a building's popup. */
+export type AddToComparison = (building: BuildingWithDetails) => void;
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */
 export interface ApartmentMapView {
+  /** The user's own apartments (orange pins). */
   showApartments(apartments: Apartment[]): void;
+  /** Apartment buildings from OpenStreetMap (blue pins). */
+  showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void;
   /** Moves to one apartment and opens its popup, e.g. when its table row is clicked. */
   focusApartment(apartmentId: string): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
@@ -18,12 +25,23 @@ export function buildMainQuadLabel(): HTMLElement {
   return label;
 }
 
-/** A round pin for one apartment; blue for landlord listings, orange for ones the user added. Hover shows the rent. */
+/** A round pin for one of the user's apartments. Hover shows the rent. */
 export function buildApartmentPin(apartment: Apartment): HTMLElement {
+  const className = apartment.source === MANUAL_SOURCE ? "apartment-pin apartment-pin--manual" : "apartment-pin";
+  return buildPin(className, `${apartment.title}: ${formatRentPerPerson(apartment)}`);
+}
+
+/** A smaller blue pin for an apartment building. Hover shows its name and price, if known. */
+export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
+  const price = formatRentRange(building.details);
+  return buildPin("apartment-pin apartment-pin--building", price ? `${building.name}: ${price}` : building.name);
+}
+
+function buildPin(className: string, label: string): HTMLElement {
   const pin = document.createElement("button");
   pin.type = "button";
-  pin.className = apartment.source === MANUAL_SOURCE ? "apartment-pin apartment-pin--manual" : "apartment-pin";
-  pin.title = `${apartment.title}: ${formatRentPerPerson(apartment)}`;
-  pin.setAttribute("aria-label", pin.title);
+  pin.className = className;
+  pin.title = label;
+  pin.setAttribute("aria-label", label);
   return pin;
 }

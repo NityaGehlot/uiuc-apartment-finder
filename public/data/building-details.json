@@ -1,0 +1,25 @@
+{
+  "instructions": "Details typed in by a person from each building's own website. Key each entry by the building's exact name on the map. Every field is optional: website, landlord, rentPerPersonFrom, rentPerPersonTo (numbers, dollars per month), bedrooms, furnished, utilities, pets, notes, checkedOn (YYYY-MM-DD). Never copy descriptions or photos; just the facts.",
+  "buildings": {
+    "309 Green": {
+      "website": "https://www.americancampus.com/student-apartments/il/champaign/309-green",
+      "landlord": "American Campus Communities"
+    },
+    "The Suites at Third": {
+      "website": "https://www.americancampus.com/student-apartments/il/champaign/the-suites-at-3rd",
+      "landlord": "American Campus Communities"
+    },
+    "The Tower at Third": {
+      "website": "https://www.americancampus.com/student-apartments/il/champaign/tower-at-3rd",
+      "landlord": "American Campus Communities"
+    },
+    "Lofts 54": {
+      "website": "https://www.americancampus.com/student-apartments/il/champaign/lofts54",
+      "landlord": "American Campus Communities"
+    },
+    "Octave": {
+      "website": "https://liveatoctave.com/"
+    },
+    "Seven07": {}
+  }
+}

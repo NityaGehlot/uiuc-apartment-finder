@@ -1,0 +1,1075 @@
+{
+  "fetchedAt": "2026-10-08T05:33:01.248Z",
+  "buildings": [
+    {
+      "id": "1008 s 4th|1008 south fourth street",
+      "name": "1008 S 4th",
+      "address": "1008 South Fourth Street, Champaign",
+      "latitude": 40.106107,
+      "longitude": -88.233016,
+      "website": "https://www.theacademycampustown.com/communities/1008-s-fourth/",
+      "landlord": "GMH Communities",
+      "floors": null
+    },
+    {
+      "id": "102 e. gregory|102 east gregory drive",
+      "name": "102 E. Gregory",
+      "address": "102 East Gregory Drive, Champaign",
+      "latitude": 40.104249,
+      "longitude": -88.238125,
+      "website": "https://jsmliving.com/node/129315",
+      "landlord": "JSM",
+      "floors": 4
+    },
+    {
+      "id": "1103 euclid apartments|1103 euclid street",
+      "name": "1103 Euclid Apartments",
+      "address": "1103 Euclid Street, Champaign",
+      "latitude": 40.104842,
+      "longitude": -88.234884,
+      "website": null,
+      "landlord": "JSM Living",
+      "floors": 5
+    },
+    {
+      "id": "2085|2083-2087 s orchard st",
+      "name": "2085",
+      "address": "2083-2087 S Orchard St, Urbana",
+      "latitude": 40.091067,
+      "longitude": -88.211939,
+      "website": null,
+      "landlord": null,
+      "floors": 2
+    },
+    {
+      "id": "2116|2116 s orchard street",
+      "name": "2116",
+      "address": "2116 S Orchard Street, Urbana",
+      "latitude": 40.090046,
+      "longitude": -88.211839,
+      "website": null,
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "307 e. armory apartments|307 east armory avenue",
+      "name": "307 E. Armory Apartments",
+      "address": "307 East Armory Avenue, Champaign",
+      "latitude": 40.105146,
+      "longitude": -88.234708,
+      "website": null,
+      "landlord": "JSM Living",
+      "floors": 3
+    },
+    {
+      "id": "309 green|309 east green street",
+      "name": "309 Green",
+      "address": "309 East Green Street, Champaign",
+      "latitude": 40.109983,
+      "longitude": -88.234344,
+      "website": null,
+      "landlord": null,
+      "floors": 24
+    },
+    {
+      "id": "401 hardwick apartments|401 east university avenue",
+      "name": "401 Hardwick Apartments",
+      "address": "401 East University Avenue, Champaign",
+      "latitude": 40.11604,
+      "longitude": -88.233161,
+      "website": "https://hardwickapartments.com/property/avenue-apartments/",
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "407 hardwick apartments|407 east university avenue",
+      "name": "407 Hardwick Apartments",
+      "address": "407 East University Avenue, Champaign",
+      "latitude": 40.116066,
+      "longitude": -88.232486,
+      "website": "https://hardwickapartments.com/property/avenue-apartments/",
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "75 armory|75 east armory avenue",
+      "name": "75 Armory",
+      "address": "75 East Armory Avenue, Champaign",
+      "latitude": 40.105023,
+      "longitude": -88.239042,
+      "website": "http://www.75armory.com/",
+      "landlord": "Next Chapter Properties",
+      "floors": 5
+    },
+    {
+      "id": "901 western|901 western avenue",
+      "name": "901 Western",
+      "address": "901 Western Avenue, Urbana",
+      "latitude": 40.111941,
+      "longitude": -88.219982,
+      "website": "https://ugroupcu.com/property-details/901-western-urbana/",
+      "landlord": "University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments|1112 south second street",
+      "name": "Arbor Apartments",
+      "address": "1112 South Second Street, Champaign",
+      "latitude": 40.104289,
+      "longitude": -88.237341,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__BIRCH_202_E__Gregory_1112_S__Second__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: cedar|1112 arbor street",
+      "name": "Arbor Apartments: Cedar",
+      "address": "1112 Arbor Street, Champaign",
+      "latitude": 40.104291,
+      "longitude": -88.236297,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__CEDAR_212_E__Gregory_1112_S__Arbor__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: linden|214;216 east gregory drive",
+      "name": "Arbor Apartments: Linden",
+      "address": "214;216 East Gregory Drive, Champaign",
+      "latitude": 40.104295,
+      "longitude": -88.236066,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__LINDEN_214_E__Gregory_216_E__Gregory__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: maple|1113 south third street",
+      "name": "Arbor Apartments: Maple",
+      "address": "1113 South Third Street, Champaign",
+      "latitude": 40.104293,
+      "longitude": -88.235834,
+      "website": null,
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: pine|1110;1110 1/2 arbor street",
+      "name": "Arbor Apartments: Pine",
+      "address": "1110;1110 1/2 Arbor Street, Champaign",
+      "latitude": 40.104457,
+      "longitude": -88.236217,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__PINE_1110_S__Arbor_1110_1_2_S__Arbor__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: sycamore|1111;1111 1/2 south third street",
+      "name": "Arbor Apartments: Sycamore",
+      "address": "1111;1111 1/2 South Third Street, Champaign",
+      "latitude": 40.104459,
+      "longitude": -88.235984,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__SYCAMORE_1111_S__Third_1111_1_2_S__Third__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "arbor apartments: walnut|1107;1109 south third street",
+      "name": "Arbor Apartments: Walnut",
+      "address": "1107;1109 South Third Street, Champaign",
+      "latitude": 40.104586,
+      "longitude": -88.235831,
+      "website": "https://www.ugroupcu.com/property/Arbor_Apartments__WALNUT_1109_S__Third_1107_S__Third__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "armory house main|1010 south second street",
+      "name": "Armory House Main",
+      "address": "1010 South Second Street, Champaign",
+      "latitude": 40.105635,
+      "longitude": -88.236734,
+      "website": "https://www.armoryhouse.com/home/index.php?housing-main.html",
+      "landlord": "Armory House Properties",
+      "floors": null
+    },
+    {
+      "id": "bankier apartments|",
+      "name": "Bankier Apartments",
+      "address": "",
+      "latitude": 40.110563,
+      "longitude": -88.232372,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "boardwalk 501|501 east healey street",
+      "name": "Boardwalk 501",
+      "address": "501 East Healey Street, Champaign",
+      "latitude": 40.111155,
+      "longitude": -88.231851,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "boardwalk 505|505 east healey street",
+      "name": "Boardwalk 505",
+      "address": "505 East Healey Street, Champaign",
+      "latitude": 40.111161,
+      "longitude": -88.231356,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "burnham 310|310 east springfield avenue",
+      "name": "Burnham 310",
+      "address": "310 East Springfield Avenue, Champaign",
+      "latitude": 40.113024,
+      "longitude": -88.234747,
+      "website": "https://burnham310.com/",
+      "landlord": null,
+      "floors": 19
+    },
+    {
+      "id": "campus centre|",
+      "name": "Campus Centre",
+      "address": "",
+      "latitude": 40.110821,
+      "longitude": -88.229166,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "campus oaks|502 west green street",
+      "name": "Campus Oaks",
+      "address": "502 West Green Street, Urbana",
+      "latitude": 40.111056,
+      "longitude": -88.213618,
+      "website": "https://www.campusoaks.net/",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "carriage lane|709 west green street",
+      "name": "Carriage Lane",
+      "address": "709 West Green Street, Urbana",
+      "latitude": 40.11033,
+      "longitude": -88.217007,
+      "website": "https://gillespieapts.com/carriage-lane",
+      "landlord": "Gillespie Management",
+      "floors": null
+    },
+    {
+      "id": "carriage way|302 south busey avenue",
+      "name": "Carriage Way",
+      "address": "302 South Busey Avenue, Urbana",
+      "latitude": 40.110104,
+      "longitude": -88.217318,
+      "website": "https://gillespieapts.com/carriage-way",
+      "landlord": "Gillespie Management",
+      "floors": null
+    },
+    {
+      "id": "clark quad west apartments|406 east clark street",
+      "name": "Clark Quad West Apartments",
+      "address": "406 East Clark Street, Champaign",
+      "latitude": 40.115616,
+      "longitude": -88.232816,
+      "website": "https://www.wamplerapartments.com/on-campus/61820-4355-406-E-Clark-St-Champaign-IL/1A/",
+      "landlord": "Wampler Property Management, LLC",
+      "floors": 2
+    },
+    {
+      "id": "coler crossing|701 west green street",
+      "name": "Coler Crossing",
+      "address": "701 West Green Street, Urbana",
+      "latitude": 40.110406,
+      "longitude": -88.216328,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "cpm apartments|48 east john street",
+      "name": "CPM Apartments",
+      "address": "48 East John Street, Champaign",
+      "latitude": 40.109302,
+      "longitude": -88.239967,
+      "website": "https://www.cpm-apts.com/properties/view/19",
+      "landlord": "Campus Property Management",
+      "floors": 3
+    },
+    {
+      "id": "cpm illinois court|804 west illinois street",
+      "name": "CPM Illinois Court",
+      "address": "804 West Illinois Street, Urbana",
+      "latitude": 40.109466,
+      "longitude": -88.218357,
+      "website": "https://www.cpm-apts.com/properties/view/18",
+      "landlord": "Campus Property Management",
+      "floors": 3
+    },
+    {
+      "id": "eastview apartments|806 west green street",
+      "name": "Eastview Apartments",
+      "address": "806 West Green Street, Urbana",
+      "latitude": 40.110979,
+      "longitude": -88.218559,
+      "website": "https://www.eastview-apt.com/",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "edge of mall|109 west illinois street",
+      "name": "Edge of Mall",
+      "address": "109 West Illinois Street, Urbana",
+      "latitude": 40.108961,
+      "longitude": -88.208435,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "europa house|802 west oregon street",
+      "name": "Europa House",
+      "address": "802 West Oregon Street, Urbana",
+      "latitude": 40.107689,
+      "longitude": -88.218065,
+      "website": null,
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "europa house|603 south busey avenue",
+      "name": "Europa House",
+      "address": "603 South Busey Avenue, Urbana",
+      "latitude": 40.107928,
+      "longitude": -88.218071,
+      "website": null,
+      "landlord": null,
+      "floors": 1
+    },
+    {
+      "id": "first & armory residences|1012 south first street",
+      "name": "First & Armory Residences",
+      "address": "1012 South First Street, Champaign",
+      "latitude": 40.105648,
+      "longitude": -88.238425,
+      "website": "http://www.cu-living.com/1012_s_first.html",
+      "landlord": "Kennedy Wilson",
+      "floors": null
+    },
+    {
+      "id": "first & armory residences|1010 south first street",
+      "name": "First & Armory Residences",
+      "address": "1010 South First Street, Champaign",
+      "latitude": 40.105958,
+      "longitude": -88.238266,
+      "website": "http://www.cu-living.com/1010_s_first.html",
+      "landlord": "Kennedy Wilson",
+      "floors": null
+    },
+    {
+      "id": "flats on white|202 east white street",
+      "name": "Flats on White",
+      "address": "202 East White Street, Champaign",
+      "latitude": 40.114646,
+      "longitude": -88.2366,
+      "website": null,
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "gillespie apts|901 south second street",
+      "name": "Gillespie Apts",
+      "address": "901 South Second Street, Champaign",
+      "latitude": 40.10762,
+      "longitude": -88.237382,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "green balconies|508 east healey street",
+      "name": "Green Balconies",
+      "address": "508 East Healey Street, Champaign",
+      "latitude": 40.111747,
+      "longitude": -88.230945,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "green st realty|108 west green street",
+      "name": "Green St Realty",
+      "address": "108 West Green Street, Champaign",
+      "latitude": 40.11042,
+      "longitude": -88.244444,
+      "website": null,
+      "landlord": null,
+      "floors": 2
+    },
+    {
+      "id": "green street towers|616 east green street",
+      "name": "Green Street Towers",
+      "address": "616 East Green Street, Champaign",
+      "latitude": 40.110632,
+      "longitude": -88.229607,
+      "website": null,
+      "landlord": null,
+      "floors": 8
+    },
+    {
+      "id": "greencrest apartments|710 west green street",
+      "name": "Greencrest Apartments",
+      "address": "710 West Green Street, Urbana",
+      "latitude": 40.110842,
+      "longitude": -88.217139,
+      "website": "https://www.greencrestapts.com/",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "greencrest apartments|708 west green street",
+      "name": "Greencrest Apartments",
+      "address": "708 West Green Street, Urbana",
+      "latitude": 40.110858,
+      "longitude": -88.216949,
+      "website": "https://www.greencrestapts.com/",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "gregory place east|700 south gregory street",
+      "name": "Gregory Place East",
+      "address": "700 South Gregory Street, Urbana",
+      "latitude": 40.106493,
+      "longitude": -88.221159,
+      "website": "https://apartments.jsmliving.com/apartments?property_id=19",
+      "landlord": "JSM Apartments",
+      "floors": 5
+    },
+    {
+      "id": "gregory place west|701 south gregory street",
+      "name": "Gregory Place West",
+      "address": "701 South Gregory Street, Urbana",
+      "latitude": 40.106492,
+      "longitude": -88.221873,
+      "website": "https://apartments.jsmliving.com/apartments?property_id=14",
+      "landlord": "JSM Apartments",
+      "floors": null
+    },
+    {
+      "id": "gregory schoolhouse lofts|202 west columbia avenue",
+      "name": "Gregory Schoolhouse Lofts",
+      "address": "202 West Columbia Avenue, Champaign",
+      "latitude": 40.121523,
+      "longitude": -88.245523,
+      "website": "http://cu-living.com/gregory.html",
+      "landlord": "Kennedy Wilson",
+      "floors": 3
+    },
+    {
+      "id": "gregory towers|1107 south fourth street",
+      "name": "Gregory Towers",
+      "address": "1107 South Fourth Street, Champaign",
+      "latitude": 40.104429,
+      "longitude": -88.233773,
+      "website": "https://www.ugroupcu.com/property/1107_S__Fourth___Gregory_Towers__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "healey place|601 south first street",
+      "name": "Healey Place",
+      "address": "601 South First Street, Champaign",
+      "latitude": 40.111137,
+      "longitude": -88.239043,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "here champaign|308 east green street",
+      "name": "HERE Champaign",
+      "address": "308 East Green Street, Champaign",
+      "latitude": 40.110553,
+      "longitude": -88.234031,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "hub champaign daniel|812 south sixth street",
+      "name": "Hub Champaign Daniel",
+      "address": "812 South Sixth Street, Champaign",
+      "latitude": 40.108315,
+      "longitude": -88.229753,
+      "website": "https://huboncampus.com/champaign/",
+      "landlord": null,
+      "floors": 12
+    },
+    {
+      "id": "icon|309 east springfield avenue",
+      "name": "Icon",
+      "address": "309 East Springfield Avenue, Champaign",
+      "latitude": 40.112073,
+      "longitude": -88.234485,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "illini manor|401 east chalmers street",
+      "name": "Illini Manor",
+      "address": "401 East Chalmers Street, Champaign",
+      "latitude": 40.106631,
+      "longitude": -88.233045,
+      "website": "https://apartments.jsmliving.com/apartments?property_id=39",
+      "landlord": "JSM Apartments",
+      "floors": null
+    },
+    {
+      "id": "illini tower|409 east chalmers street",
+      "name": "Illini Tower",
+      "address": "409 East Chalmers Street, Champaign",
+      "latitude": 40.10645,
+      "longitude": -88.232361,
+      "website": "http://www.illinitower.net/",
+      "landlord": null,
+      "floors": 1
+    },
+    {
+      "id": "johnstowne|502 east john street",
+      "name": "Johnstowne",
+      "address": "502 East John Street, Champaign",
+      "latitude": 40.109247,
+      "longitude": -88.231648,
+      "website": null,
+      "landlord": null,
+      "floors": 2
+    },
+    {
+      "id": "krannert view 2|1107 west oregon street",
+      "name": "Krannert View 2",
+      "address": "1107 West Oregon Street, Urbana",
+      "latitude": 40.106748,
+      "longitude": -88.222484,
+      "website": "http://cu-living.com/1107_w_oregon.html",
+      "landlord": "Kennedy Wilson",
+      "floors": 3
+    },
+    {
+      "id": "krannert view 3|1108 west nevada street",
+      "name": "Krannert View 3",
+      "address": "1108 West Nevada Street, Urbana",
+      "latitude": 40.106241,
+      "longitude": -88.222463,
+      "website": "http://cu-living.com/1108_w_nevada.html",
+      "landlord": "Kennedy Wilson",
+      "floors": null
+    },
+    {
+      "id": "lancaster apartments|112 east chalmers street",
+      "name": "Lancaster Apartments",
+      "address": "112 East Chalmers Street, Champaign",
+      "latitude": 40.10683,
+      "longitude": -88.23728,
+      "website": "https://lancasterapts.com/",
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "latitude apartments|608 east university avenue",
+      "name": "Latitude Apartments",
+      "address": "608 East University Avenue, Champaign",
+      "latitude": 40.116647,
+      "longitude": -88.229756,
+      "website": "https://www.livelatitude.com",
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "latitude west|508 east university avenue",
+      "name": "Latitude West",
+      "address": "508 East University Avenue, Champaign",
+      "latitude": 40.11664,
+      "longitude": -88.23129,
+      "website": "https://www.livelatitude.com",
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "laura apartments|307 south prairie street",
+      "name": "Laura Apartments",
+      "address": "307 South Prairie Street, Champaign",
+      "latitude": 40.113598,
+      "longitude": -88.248853,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "legacy on park|101 west park street",
+      "name": "Legacy on Park",
+      "address": "101 West Park Street, Urbana",
+      "latitude": 40.117063,
+      "longitude": -88.207815,
+      "website": null,
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "legacy202|202 east daniel street",
+      "name": "Legacy202",
+      "address": "202 East Daniel Street, Champaign",
+      "latitude": 40.108302,
+      "longitude": -88.236588,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "locust iii apartments|908 south locust street",
+      "name": "Locust III Apartments",
+      "address": "908 South Locust Street, Champaign",
+      "latitude": 40.107215,
+      "longitude": -88.239968,
+      "website": null,
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "lofts 54|54 east chalmers street",
+      "name": "Lofts 54",
+      "address": "54 East Chalmers Street, Champaign",
+      "latitude": 40.106882,
+      "longitude": -88.239925,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "m2 on neil|301 north neil street",
+      "name": "M2 on Neil",
+      "address": "301 North Neil Street, Champaign",
+      "latitude": 40.118743,
+      "longitude": -88.243916,
+      "website": "https://1-main.com/m2/",
+      "landlord": null,
+      "floors": 9
+    },
+    {
+      "id": "maywood|51 east john street",
+      "name": "Maywood",
+      "address": "51 East John Street, Champaign",
+      "latitude": 40.10864,
+      "longitude": -88.239854,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "mhm properties|303 south fifth street",
+      "name": "MHM Properties",
+      "address": "303 South Fifth Street, Champaign",
+      "latitude": 40.114145,
+      "longitude": -88.232472,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "midtown plaza north|302 south first street",
+      "name": "Midtown Plaza North",
+      "address": "302 South First Street, Champaign",
+      "latitude": 40.113843,
+      "longitude": -88.238377,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "midtown plaza south|310 south first street",
+      "name": "Midtown Plaza South",
+      "address": "310 South First Street, Champaign",
+      "latitude": 40.113044,
+      "longitude": -88.23829,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "octave|202 south fourth street",
+      "name": "Octave",
+      "address": "202 South Fourth Street, Champaign",
+      "latitude": 40.114712,
+      "longitude": -88.233056,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "octave|210 south fourth street",
+      "name": "Octave",
+      "address": "210 South Fourth Street, Champaign",
+      "latitude": 40.115109,
+      "longitude": -88.232825,
+      "website": null,
+      "landlord": null,
+      "floors": 7
+    },
+    {
+      "id": "opera house|312 west springfield avenue",
+      "name": "Opera House",
+      "address": "312 West Springfield Avenue, Urbana",
+      "latitude": 40.112629,
+      "longitude": -88.211707,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "pacifica on green|28 east green street",
+      "name": "Pacifica on Green",
+      "address": "28 East Green Street, Champaign",
+      "latitude": 40.110808,
+      "longitude": -88.241619,
+      "website": "https://www.pacificaongreen.com",
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "park place tower|202 east green street",
+      "name": "Park Place Tower",
+      "address": "202 East Green Street, Champaign",
+      "latitude": 40.110518,
+      "longitude": -88.236705,
+      "website": null,
+      "landlord": "Bankier Apartments",
+      "floors": 9
+    },
+    {
+      "id": "round balconies|1107 south second street",
+      "name": "Round Balconies",
+      "address": "1107 South Second Street, Champaign",
+      "latitude": 40.104594,
+      "longitude": -88.237927,
+      "website": "https://www.bankierapartments.com/apartments/?unit_type_id=12",
+      "landlord": "Bankier Apartments",
+      "floors": 5
+    },
+    {
+      "id": "seven07|707 south fourth street",
+      "name": "Seven07",
+      "address": "707 South Fourth Street, Champaign",
+      "latitude": 40.109604,
+      "longitude": -88.234111,
+      "website": "https://liveseven07.com",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "sherman hall|909 south fifth street",
+      "name": "Sherman Hall",
+      "address": "909 South Fifth Street, Champaign",
+      "latitude": 40.107209,
+      "longitude": -88.232701,
+      "website": "https://housing.illinois.edu/sherman",
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "skelton place|302 east white street",
+      "name": "Skelton Place",
+      "address": "302 East White Street, Champaign",
+      "latitude": 40.114104,
+      "longitude": -88.236712,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "skyline tower|519 east green street",
+      "name": "Skyline Tower",
+      "address": "519 East Green Street, Champaign",
+      "latitude": 40.110047,
+      "longitude": -88.230762,
+      "website": null,
+      "landlord": null,
+      "floors": 14
+    },
+    {
+      "id": "smile student living|615 south wright street",
+      "name": "Smile Student Living",
+      "address": "615 South Wright Street, Champaign",
+      "latitude": 40.111051,
+      "longitude": -88.229358,
+      "website": null,
+      "landlord": null,
+      "floors": 7
+    },
+    {
+      "id": "south 3rd lofts|512 south third street",
+      "name": "South 3rd Lofts",
+      "address": "512 South Third Street, Champaign",
+      "latitude": 40.112066,
+      "longitude": -88.234992,
+      "website": "https://www.cpm-apts.com/properties/view/59",
+      "landlord": "Campus Property Management",
+      "floors": 5
+    },
+    {
+      "id": "stoughton place|704 west stoughton street",
+      "name": "Stoughton Place",
+      "address": "704 West Stoughton Street, Urbana",
+      "latitude": 40.113443,
+      "longitude": -88.216593,
+      "website": "http://cu-living.com/704_w_stoughton.html",
+      "landlord": "Kennedy Wilson",
+      "floors": null
+    },
+    {
+      "id": "stratford residences|202 north race street",
+      "name": "Stratford Residences",
+      "address": "202 North Race Street, Champaign",
+      "latitude": 40.113824,
+      "longitude": -88.208721,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "the dean|708 south sixth street",
+      "name": "The Dean",
+      "address": "708 South Sixth Street, Champaign",
+      "latitude": 40.109855,
+      "longitude": -88.230095,
+      "website": "https://thedean.com",
+      "landlord": null,
+      "floors": 16
+    },
+    {
+      "id": "the den on university|1007 west university avenue",
+      "name": "The Den on University",
+      "address": "1007 West University Avenue, Urbana",
+      "latitude": 40.116127,
+      "longitude": -88.221918,
+      "website": null,
+      "landlord": "Green Street Realty",
+      "floors": 5
+    },
+    {
+      "id": "the georgian|1005 south sixth street",
+      "name": "The Georgian",
+      "address": "1005 South Sixth Street, Champaign",
+      "latitude": 40.106242,
+      "longitude": -88.230753,
+      "website": "https://www.ugroupcu.com/property/1005_S__Sixth__Champaign.html",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "the glenn building|",
+      "name": "The Glenn Building",
+      "address": "",
+      "latitude": 40.118935,
+      "longitude": -88.248697,
+      "website": "https://www.glennbuilding.com/",
+      "landlord": null,
+      "floors": 3
+    },
+    {
+      "id": "the hartford|310 west hill street",
+      "name": "The Hartford",
+      "address": "310 West Hill Street, Champaign",
+      "latitude": 40.119431,
+      "longitude": -88.248027,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "the nevadan|903 west nevada street",
+      "name": "The Nevadan",
+      "address": "903 West Nevada Street, Champaign",
+      "latitude": 40.105759,
+      "longitude": -88.219661,
+      "website": "https://ugroupcu.com/property-details/903-w-nevada-urbana/",
+      "landlord": "The University Group",
+      "floors": null
+    },
+    {
+      "id": "the new yorker|302 south cedar street",
+      "name": "The New Yorker",
+      "address": "302 South Cedar Street, Urbana",
+      "latitude": 40.110472,
+      "longitude": -88.210136,
+      "website": "http://kennedywilson.linkedupradio.com/properties/locations/the-new-yorker",
+      "landlord": "Kennedy Wilson",
+      "floors": null
+    },
+    {
+      "id": "the oaks|405-407 west university avenue",
+      "name": "The Oaks",
+      "address": "405-407 West University Avenue, Champaign",
+      "latitude": 40.115997,
+      "longitude": -88.249296,
+      "website": null,
+      "landlord": null,
+      "floors": null
+    },
+    {
+      "id": "the organ loft apartments|112 west hill street",
+      "name": "The Organ Loft Apartments",
+      "address": "112 West Hill Street, Champaign",
+      "latitude": 40.119511,
+      "longitude": -88.244135,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "the parkview|305 west university avenue",
+      "name": "The Parkview",
+      "address": "305 West University Avenue, Champaign",
+      "latitude": 40.116032,
+      "longitude": -88.247523,
+      "website": null,
+      "landlord": null,
+      "floors": 4
+    },
+    {
+      "id": "the quarters|11 east columbia avenue",
+      "name": "The Quarters",
+      "address": "11 East Columbia Avenue, Champaign",
+      "latitude": 40.12091,
+      "longitude": -88.242807,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    },
+    {
+      "id": "the rive champaign|212 east green street",
+      "name": "The Rive Champaign",
+      "address": "212 East Green Street, Champaign",
+      "latitude": 40.110527,
+      "longitude": -88.235995,
+      "website": "https://www.therivechampaign.com",
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "the suites at third|707 south third street",
+      "name": "The Suites at Third",
+      "address": "707 South Third Street, Champaign",
+      "latitude": 40.109365,
+      "longitude": -88.235999,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "the tower at third|302 east john street",
+      "name": "The Tower at Third",
+      "address": "302 East John Street, Champaign",
+      "latitude": 40.109317,
+      "longitude": -88.234864,
+      "website": null,
+      "landlord": null,
+      "floors": 20
+    },
+    {
+      "id": "uptown on columbia|529 north hickory street",
+      "name": "Uptown on Columbia",
+      "address": "529 North Hickory Street, Champaign",
+      "latitude": 40.120644,
+      "longitude": -88.242812,
+      "website": "https://www.rdi.properties/uptown-on-columbia",
+      "landlord": null,
+      "floors": 2
+    },
+    {
+      "id": "urbana commons|809 west springfield avenue",
+      "name": "Urbana Commons",
+      "address": "809 West Springfield Avenue, Urbana",
+      "latitude": 40.11259,
+      "longitude": -88.218662,
+      "website": "https://www.cpm-apts.com/properties/view/37",
+      "landlord": "Campus Property Management",
+      "floors": null
+    },
+    {
+      "id": "urbana commons|813 west springfield avenue",
+      "name": "Urbana Commons",
+      "address": "813 West Springfield Avenue, Urbana",
+      "latitude": 40.112527,
+      "longitude": -88.21901,
+      "website": "https://www.cpm-apts.com/properties/view/37",
+      "landlord": "Campus Property Management",
+      "floors": null
+    },
+    {
+      "id": "urbana commons|105 north busey avenue",
+      "name": "Urbana Commons",
+      "address": "105 North Busey Avenue, Urbana",
+      "latitude": 40.112546,
+      "longitude": -88.218104,
+      "website": "https://www.cpm-apts.com/properties/view/37",
+      "landlord": "Campus Property Management",
+      "floors": null
+    },
+    {
+      "id": "vue|711 south fourth street",
+      "name": "VUE",
+      "address": "711 South Fourth Street, Champaign",
+      "latitude": 40.109256,
+      "longitude": -88.234125,
+      "website": null,
+      "landlord": null,
+      "floors": 7
+    },
+    {
+      "id": "washington square|108 west washington street",
+      "name": "Washington Square",
+      "address": "108 West Washington Street, Champaign",
+      "latitude": 40.12065,
+      "longitude": -88.244586,
+      "website": null,
+      "landlord": null,
+      "floors": 6
+    },
+    {
+      "id": "whitehall apartments|407 west white street",
+      "name": "Whitehall Apartments",
+      "address": "407 West White Street, Champaign",
+      "latitude": 40.113908,
+      "longitude": -88.249427,
+      "website": null,
+      "landlord": "The Weiner Companies",
+      "floors": 3
+    },
+    {
+      "id": "wright view|203 south wright street",
+      "name": "Wright View",
+      "address": "203 South Wright Street, Champaign",
+      "latitude": 40.115038,
+      "longitude": -88.229253,
+      "website": null,
+      "landlord": null,
+      "floors": 2
+    },
+    {
+      "id": "yugo urbana illinois|410 north lincoln avenue",
+      "name": "Yugo Urbana Illinois",
+      "address": "410 North Lincoln Avenue, Urbana",
+      "latitude": 40.115915,
+      "longitude": -88.218424,
+      "website": null,
+      "landlord": null,
+      "floors": 5
+    }
+  ]
+}

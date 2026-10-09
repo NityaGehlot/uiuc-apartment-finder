@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseOverpassBuildings } from "../scripts/parseOverpass.ts";
+import { parseApartmentBuildings, parseOverpassBuildings } from "../scripts/parseOverpass.ts";
 
 const response = {
   elements: [
@@ -31,5 +31,39 @@ describe("parseOverpassBuildings", () => {
     const [siebel, dean] = buildings;
     expect(siebel).toMatchObject({ kind: "university", latitude: 40.1138, longitude: -88.2249, labelPriority: 0 });
     expect(dean.labelPriority).toBeGreaterThan(siebel.labelPriority);
+  });
+});
+
+describe("parseApartmentBuildings", () => {
+  const apartments = parseApartmentBuildings({
+    elements: [
+      {
+        center: { lat: 40.1095, lon: -88.2353 },
+        tags: {
+          building: "apartments",
+          name: "Seven07",
+          "addr:housenumber": "707",
+          "addr:street": "South Fourth Street",
+          "addr:city": "Champaign",
+          website: "https://liveseven07.com",
+          "building:levels": "13",
+        },
+      },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments", name: "Seven07", "addr:housenumber": "707", "addr:street": "South Fourth Street" } },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "dormitory", name: "Allen Hall" } },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments", name: "Sigma Alpha Epsilon" } },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "university", name: "Siebel Center" } },
+    ],
+  });
+
+  it("keeps each apartment building once, with its address, website, and floors", () => {
+    expect(apartments).toHaveLength(1);
+    expect(apartments[0]).toMatchObject({
+      name: "Seven07",
+      address: "707 South Fourth Street, Champaign",
+      website: "https://liveseven07.com",
+      floors: 13,
+      landlord: null,
+    });
   });
 });

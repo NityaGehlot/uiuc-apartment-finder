@@ -71,6 +71,16 @@ h2 {
   vertical-align: middle;
 }
 
+.legend-dot.building {
+  background: var(--listing-blue);
+  width: 10px;
+  height: 10px;
+}
+
+#buildings-status[data-kind="error"] {
+  color: var(--error);
+}
+
 .legend-dot.manual {
   background: var(--manual-orange);
 }
@@ -366,6 +376,43 @@ button[type="submit"]:disabled {
   transform: scale(1.35);
 }
 
+.apartment-pin--building {
+  width: 13px;
+  height: 13px;
+  border-width: 2px;
+}
+
 .apartment-pin--manual {
+  /* The user's own apartments always sit above the building pins, which load afterward. */
+  z-index: 1;
   background: var(--manual-orange);
+}
+
+.building-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.building-popup__facts {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.building-popup__add {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  background: var(--illini-orange);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
 }
