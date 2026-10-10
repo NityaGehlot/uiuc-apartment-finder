@@ -1,6 +1,12 @@
 import "./style.css";
 import { prefillApartmentForm, setUpAddApartmentForm } from "./addApartmentForm.ts";
-import { type ApartmentBuilding, type BuildingDetails, mergeBuildingDetails } from "./apartmentBuilding.ts";
+import {
+  type ApartmentBuilding,
+  applyLinkCheck,
+  type BuildingDetails,
+  type LinkCheckResult,
+  mergeBuildingDetails,
+} from "./apartmentBuilding.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
@@ -63,11 +69,12 @@ async function loadOptionalDataFile<T>(fileName: string): Promise<T | null> {
 
 async function loadApartmentBuildings(): Promise<void> {
   try {
-    const [{ buildings }, { buildings: detailsByName }] = await Promise.all([
+    const [{ buildings }, { buildings: detailsByName }, linkCheck] = await Promise.all([
       loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
       loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
+      loadOptionalDataFile<{ results: Record<string, LinkCheckResult> }>("link-check.json"),
     ]);
-    const buildingsWithDetails = mergeBuildingDetails(buildings, detailsByName);
+    const buildingsWithDetails = applyLinkCheck(mergeBuildingDetails(buildings, detailsByName), linkCheck?.results ?? {});
     apartmentMap.showBuildings(buildingsWithDetails, (building) =>
       prefillApartmentForm(addApartmentForm, {
         name: building.name,
@@ -76,7 +83,7 @@ async function loadApartmentBuildings(): Promise<void> {
         listingUrl: building.website,
       }),
     );
-    buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin to see details or visit its website.`;
+    buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
     buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";
     buildingsStatus.dataset.kind = "error";

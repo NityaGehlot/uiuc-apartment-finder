@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseApartmentBuildings, parseOverpassBuildings } from "../scripts/parseOverpass.ts";
+import { parseApartmentBuildings, parseOverpassBuildings, shortAddress } from "../scripts/parseOverpass.ts";
 
 const response = {
   elements: [
@@ -53,17 +53,48 @@ describe("parseApartmentBuildings", () => {
       { center: { lat: 40.1, lon: -88.2 }, tags: { building: "dormitory", name: "Allen Hall" } },
       { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments", name: "Sigma Alpha Epsilon" } },
       { center: { lat: 40.1, lon: -88.2 }, tags: { building: "university", name: "Siebel Center" } },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments", name: "Sherman Hall", website: "https://housing.illinois.edu/sherman" } },
+      {
+        center: { lat: 40.108, lon: -88.233 },
+        tags: { building: "apartments", "addr:housenumber": "509", "addr:street": "South Fifth Street", operator: "JSM" },
+      },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "residential", "addr:housenumber": "12", "addr:street": "Elm Street" } },
+      { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments" } },
     ],
   });
 
-  it("keeps each apartment building once, with its address, website, and floors", () => {
-    expect(apartments).toHaveLength(1);
-    expect(apartments[0]).toMatchObject({
+  it("keeps each named apartment building once, with its address, website, and floors", () => {
+    const named = apartments.filter((apartment) => !apartment.addressOnly);
+    expect(named).toHaveLength(1);
+    expect(named[0]).toMatchObject({
       name: "Seven07",
       address: "707 South Fourth Street, Champaign",
       website: "https://liveseven07.com",
       floors: 13,
       landlord: null,
     });
+  });
+});
+
+describe("parseApartmentBuildings with address-only buildings", () => {
+  it("names unnamed apartment buildings by short address, and skips UIUC halls, houses, and buildings with no address", () => {
+    const apartments = parseApartmentBuildings({
+      elements: [
+        { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments", name: "Sherman Hall", website: "https://housing.illinois.edu/sherman" } },
+        { center: { lat: 40.108, lon: -88.233 }, tags: { building: "apartments", "addr:housenumber": "509", "addr:street": "South Fifth Street", operator: "JSM" } },
+        { center: { lat: 40.1, lon: -88.2 }, tags: { building: "residential", "addr:housenumber": "12", "addr:street": "Elm Street" } },
+        { center: { lat: 40.1, lon: -88.2 }, tags: { building: "apartments" } },
+      ],
+    });
+    expect(apartments).toEqual([
+      expect.objectContaining({ name: "509 S Fifth St", addressOnly: true, address: "509 South Fifth Street, Champaign", landlord: "JSM" }),
+    ]);
+  });
+});
+
+describe("shortAddress", () => {
+  it("abbreviates directions and street types", () => {
+    expect(shortAddress("1107", "West Green Street")).toBe("1107 W Green St");
+    expect(shortAddress("410", "North Lincoln Avenue")).toBe("410 N Lincoln Ave");
   });
 });

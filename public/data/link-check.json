@@ -1,0 +1,1237 @@
+{
+  "fetchedAt": "2026-10-10T03:13:19.890Z",
+  "results": {
+    "1004 s first st|1004 south first street": {
+      "status": "broken",
+      "reason": "couldn't connect (UND_ERR_CONNECT_TIMEOUT)",
+      "finalUrl": "http://www.jts-properties.com/inventory/?action=viewProperty&propertyId=73",
+      "url": "http://www.jts-properties.com/inventory/?action=viewProperty&propertyId=73"
+    },
+    "1004 s locust st|1004 south locust street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://smithapartments-cu.com/Content.aspx?Page=Apartments.aspx",
+      "url": "http://smithapartments-cu.com/Content.aspx?Page=Apartments.aspx"
+    },
+    "1005 s first st|1005 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://ramshaw.com/apartments/show/3",
+      "url": "http://www.ramshaw.com/apartments/show/3",
+      "homepageUrl": "https://ramshaw.com/"
+    },
+    "1006 s third st|1006 south third street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/1006_S__Third__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/1006_S__Third__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "1006 w stoughton st|1006 west stoughton street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/1006_W__Stoughton__Urbana.html",
+      "url": "https://www.ugroupcu.com/property/1006_W__Stoughton__Urbana.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "1007 s first st|1007 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://www.ugroupcu.com/property/1007_S__First__Champaign.html",
+      "url": "http://www.ugroupcu.com/property/1007_S__First__Champaign.html",
+      "homepageUrl": "http://www.ugroupcu.com/"
+    },
+    "1008 s 4th|1008 south fourth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.theacademycampustown.com/communities/1008-s-fourth/",
+      "url": "https://www.theacademycampustown.com/communities/1008-s-fourth/"
+    },
+    "1009 s first st|1009 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://ramshaw.com/apartments/show/5",
+      "url": "http://www.ramshaw.com/apartments/show/5",
+      "homepageUrl": "https://ramshaw.com/"
+    },
+    "101 e daniel st|101 east daniel street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://new.mhmproperties.com/101daniel/",
+      "url": "http://new.mhmproperties.com/101daniel/"
+    },
+    "101 e green st|101 east green street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://campustownrentals.com/floor_plan/101-e-green-st/",
+      "url": "https://campustownrentals.com/floor_plan/101-e-green-st/"
+    },
+    "101 n busey ave|101 north busey avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://ramshaw.com/properties/busey-lincoln/",
+      "url": "https://ramshaw.com/properties/busey-lincoln/",
+      "homepageUrl": "https://ramshaw.com/"
+    },
+    "101 s busey ave|101 south busey avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.mhmproperties.com/property/101-s-busey-ave/",
+      "url": "https://www.mhmproperties.com/property/101-s-busey-ave/",
+      "homepageUrl": "https://www.mhmproperties.com/"
+    },
+    "1010 w stoughton st|1010 west stoughton street": {
+      "status": "ok",
+      "finalUrl": "https://www.smilestudentliving.com/",
+      "url": "https://www.smilestudentliving.com/"
+    },
+    "102 e. gregory|102 east gregory drive": {
+      "status": "ok",
+      "finalUrl": "https://jsmliving.com/node/129315",
+      "url": "https://jsmliving.com/node/129315"
+    },
+    "102 n lincoln ave|102 north lincoln avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://ramshaw.com/properties/busey-lincoln/",
+      "url": "https://ramshaw.com/properties/busey-lincoln/",
+      "homepageUrl": "https://ramshaw.com/"
+    },
+    "102 s lincoln ave|102 south lincoln avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.mhmproperties.com/property/102-s-lincoln-avenue/",
+      "url": "https://www.mhmproperties.com/property/102-s-lincoln-avenue/",
+      "homepageUrl": "https://www.mhmproperties.com/"
+    },
+    "103 e chalmers st|103 east chalmers street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/21",
+      "url": "https://www.cpm-apts.com/properties/view/21",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "103 e daniel st|103 east daniel street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/103_E__Daniel__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/103_E__Daniel__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "104 e armory ave|104 east armory avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/104_E__Armory__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/104_E__Armory__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "105 e daniel st|105 east daniel street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/105_E__Daniel__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/105_E__Daniel__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "105 s fourth st|105 south fourth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/105f.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/105f.htm"
+    },
+    "105 s wright st|105 south wright street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/17",
+      "url": "https://www.cpm-apts.com/properties/view/17",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "106 e daniel st|106 east daniel street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/106_E__Daniel__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/106_E__Daniel__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "106 e healey st|106 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/3",
+      "url": "https://www.cpm-apts.com/properties/view/3",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "106 s gregory st|106 south gregory street": {
+      "status": "ok",
+      "finalUrl": "https://www.smilestudentliving.com/",
+      "url": "https://www.smilestudentliving.com/"
+    },
+    "107 e healey st|107 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/2",
+      "url": "https://www.cpm-apts.com/properties/view/2",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "107 e springfield ave|107 east springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/35",
+      "url": "https://www.cpm-apts.com/properties/view/35",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "108 e healey st|108 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/3",
+      "url": "https://www.cpm-apts.com/properties/view/3",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "1106 euclid st|1106 euclid street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/56",
+      "url": "https://cpm-apts.com/properties/view/56",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "1107 s euclid st|1107 south euclid street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/1107_S__Euclid__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/1107_S__Euclid__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "111 e healey st|111 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/111_E__Healey__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/111_E__Healey__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "111 e springfield ave|111 east springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/36",
+      "url": "https://www.cpm-apts.com/properties/view/36",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "1306 n lincoln ave|1306 north lincoln avenue": {
+      "status": "ok",
+      "finalUrl": "https://atriumurbana.com/",
+      "url": "https://atriumurbana.com/"
+    },
+    "135 w clark st|135 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/135_W__Clark__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/135_W__Clark__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "202 e chalmers st|202 east chalmers street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/30",
+      "url": "https://www.cpm-apts.com/properties/view/30",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "203 e healey st|203 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/203_E__Healey__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/203_E__Healey__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "203 s sixth st|203 south sixth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/203_S__Sixth__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/203_S__Sixth__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "205 s sixth st|205 south sixth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/508_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/508_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "207 e john st|207 east john street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/207_E__John__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/207_E__John__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "207 s wright st|207 south wright street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/207_S__Wright__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/207_S__Wright__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "208 e white st|208 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/210w.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/210w.htm"
+    },
+    "210 e white st|210 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/210w.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/210w.htm"
+    },
+    "211 e john st|211 east john street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/211_E__John__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/211_E__John__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "212 e white st|212 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/51",
+      "url": "https://www.cpm-apts.com/properties/view/51",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "29 e green st|29 east green street": {
+      "status": "ok",
+      "finalUrl": "https://westquad.com/",
+      "url": "https://www.westquad.com/"
+    },
+    "301 e chalmers st|301 east chalmers street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/14",
+      "url": "https://www.cpm-apts.com/properties/view/14",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "301 e clark st|301 east clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/52",
+      "url": "https://www.cpm-apts.com/properties/view/52",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "303 e green st|303 east green street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/43",
+      "url": "https://www.cpm-apts.com/properties/view/43",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "304 e daniel st|304 east daniel street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/13",
+      "url": "https://www.cpm-apts.com/properties/view/13",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "306 e armory ave|306 east armory avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/306a.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/306a.htm"
+    },
+    "306 e white st|306 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/306_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/306_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "307 e clark st|307 east clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/307_E__Clark__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/307_E__Clark__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "307 e healey st|307 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/307_E__Healey__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/307_E__Healey__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "307 e white st|307 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/307_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/307_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "307 s state st|307 south state street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/state-street",
+      "url": "https://www.roysebrinkmeyer.com/champaign/state-street/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "307 w clark st|307 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/clark-street",
+      "url": "http://www.roysebrinkmeyer.com/champaign/clark-street/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "308 e armory ave|308 east armory avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/308a.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/308a.htm"
+    },
+    "308 e white st|308 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/308_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/308_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "309 e clark st|309 east clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/309_E__Clark__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/309_E__Clark__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "309 e healey st|309 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/309_E__Healey__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/309_E__Healey__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "309 e white st|309 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/309_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/309_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "309 green|309 east green street": {
+      "status": "ok",
+      "finalUrl": "https://www.americancampus.com/student-apartments/il/champaign/309-green",
+      "url": "https://www.americancampus.com/student-apartments/il/champaign/309-green"
+    },
+    "309 s state st|309 south state street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/state-street",
+      "url": "https://www.roysebrinkmeyer.com/champaign/state-street/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "310 e white st|310 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/310_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/310_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "311 e white st|311 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/311_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/311_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "311 w clark st|311 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/clark-street",
+      "url": "http://www.roysebrinkmeyer.com/champaign/clark-street/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "312 e white st|312 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/312w.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/312w.htm"
+    },
+    "312 w clark st|312 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/clark-street",
+      "url": "http://www.roysebrinkmeyer.com/champaign/clark-street/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "32 e green st|32 east green street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.greenstrealty.com/on-campus/new-construction/property/32-e-green-st-champaign-il",
+      "url": "https://www.greenstrealty.com/on-campus/new-construction/property/32-e-green-st-champaign-il",
+      "homepageUrl": "https://www.greenstrealty.com/"
+    },
+    "401 hardwick apartments|401 east university avenue": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://hardwickapartments.com/property/avenue-apartments/",
+      "url": "https://hardwickapartments.com/property/avenue-apartments/"
+    },
+    "401 w springfield ave|401 west springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/401-w-springfield-urbana-il/",
+      "url": "https://cpm-apts.com/properties/401-w-springfield-urbana-il/",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "402 n gregory st|402 north gregory street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/46",
+      "url": "https://www.cpm-apts.com/properties/view/46",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "402 n prairie st|402 north prairie street": {
+      "status": "ok",
+      "finalUrl": "https://www.roland-realty.com/",
+      "url": "https://www.roland-realty.com/"
+    },
+    "402 s fifth st|402 south fifth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/41",
+      "url": "https://www.cpm-apts.com/properties/view/41",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "402 w church st|402 west church street": {
+      "status": "ok",
+      "finalUrl": "https://www.greenstrealty.com/",
+      "url": "https://www.greenstrealty.com"
+    },
+    "402 w clark st|402 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roysebrinkmeyer.com/champaign/clark-street-house",
+      "url": "http://www.roysebrinkmeyer.com/champaign/clark-street-house/",
+      "homepageUrl": "https://www.roysebrinkmeyer.com/"
+    },
+    "404 e clark st|404 east clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/7",
+      "url": "https://cpm-apts.com/properties/view/7",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "404 w high st|404 west high street": {
+      "status": "not-found-page",
+      "reason": "page says \"404 High &mdash; Joe Allan Properties 404 High\"",
+      "finalUrl": "https://www.joeallanproperties.com/404-high",
+      "url": "https://www.joeallanproperties.com/404-high",
+      "homepageUrl": "https://www.joeallanproperties.com/"
+    },
+    "406 w clark st|406 west clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://wamplerapartments.com/downtown/61820-4660-406-W-Clark-St-Champaign-IL/",
+      "url": "http://www.wamplerapartments.com/downtown/61820-4660-406-W-Clark-St-Champaign-IL/",
+      "homepageUrl": "https://wamplerapartments.com/"
+    },
+    "407 hardwick apartments|407 east university avenue": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://hardwickapartments.com/property/avenue-apartments/",
+      "url": "https://hardwickapartments.com/property/avenue-apartments/"
+    },
+    "408 e healey st|408 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/76",
+      "url": "https://www.cpm-apts.com/properties/view/76",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "408 e springfield ave|408 east springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/31",
+      "url": "https://www.cpm-apts.com/properties/view/31",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "408 w church st|408 west church street": {
+      "status": "ok",
+      "finalUrl": "https://www.greenstrealty.com/",
+      "url": "https://www.greenstrealty.com"
+    },
+    "410 w green st|410 west green street": {
+      "status": "ok",
+      "finalUrl": "https://jsjmanagement.managebuilding.com/Resident/portal",
+      "url": "https://jsjmanagement.managebuilding.com/Resident/public/rentals/58441"
+    },
+    "411 e healey st|411 east healey street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/411_E__Healey__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/411_E__Healey__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "500 e michigan ave|500 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "502 e healey st|502 east healey street": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/502-e-healey-champaign",
+      "url": "https://ugroupcu.com/property-details/502-e-healey-champaign/"
+    },
+    "502 e michigan ave|502 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "503 e stoughton st|503 east stoughton street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/60",
+      "url": "https://www.cpm-apts.com/properties/view/60",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "503 e white st|503 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/503_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/503_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "504 e clark st|504 east clark street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://apartments.jsmliving.com/apartments/?property_id=4",
+      "url": "https://apartments.jsmliving.com/apartments/?property_id=4"
+    },
+    "504 e michigan ave|504 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "505 e white st|505 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/505_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/505_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "506 e michigan ave|506 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "506 e stoughton st|506 east stoughton street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/506_E__Stoughton__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/506_E__Stoughton__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "506 s fourth st|506 south fourth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/10",
+      "url": "https://www.cpm-apts.com/properties/view/10",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "506 w elm st|506 west elm street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/11",
+      "url": "https://www.cpm-apts.com/properties/view/11",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "507 s fourth st|507 south fourth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/22",
+      "url": "https://www.cpm-apts.com/properties/view/22",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "508 e clark st|508 east clark street": {
+      "status": "broken",
+      "reason": "couldn't connect (UND_ERR_CONNECT_TIMEOUT)",
+      "finalUrl": "http://www.bankierapts.com/index.php?29,508-e.-clark-champaign",
+      "url": "http://www.bankierapts.com/index.php?29,508-e.-clark-champaign"
+    },
+    "508 e michigan ave|508 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "508 s first st|508 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.greenstrealty.com/listing-profile/508-s-first/826",
+      "url": "https://www.greenstrealty.com/listing-profile/508-s-first/826/",
+      "homepageUrl": "https://www.greenstrealty.com/"
+    },
+    "509 bash ct|509 bash court": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/509_Bash_Ct___Champaign.html",
+      "url": "https://www.ugroupcu.com/property/509_Bash_Ct___Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "509 e stoughton st|509 east stoughton street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/509_E__Stoughton__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/509_E__Stoughton__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "509 e white st|509 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/509_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/509_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "51 e green st|51 east green street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/38",
+      "url": "https://www.cpm-apts.com/properties/view/38",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "510 e clark st|510 east clark street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://apartments.jsmliving.com/apartments/?property_id=5",
+      "url": "https://apartments.jsmliving.com/apartments/?property_id=5"
+    },
+    "510 e michigan ave|510 east michigan avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/66",
+      "url": "https://www.cpm-apts.com/properties/view/66",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "510 s first st|510 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/510_S__First__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/510_S__First__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "512 e clark st|512 east clark street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://apartments.jsmliving.com/apartments/?property_id=31",
+      "url": "https://apartments.jsmliving.com/apartments/?property_id=31"
+    },
+    "52 e armory ave|52 east armory avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/44",
+      "url": "https://www.cpm-apts.com/properties/view/44",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "57 e chalmers st|57 east chalmers street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/45",
+      "url": "https://www.cpm-apts.com/properties/view/45",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "57 e john st|57 east john street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/55",
+      "url": "https://www.cpm-apts.com/properties/view/55",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "58 e john st|58 east john street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/58_E_John_Street__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/58_E_John_Street__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "602 e stoughton st|602 east stoughton street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/602_E__Stoughton__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/602_E__Stoughton__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "604 e white st|604 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/604_E__White__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/604_E__White__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "605 s fifth st|605 south fifth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/605_S__Fifth__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/605_S__Fifth__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "608 e chalmers st|608 east chalmers street": {
+      "status": "ok",
+      "finalUrl": "https://www.smilestudentliving.com/608-chalmers",
+      "url": "https://www.smilestudentliving.com/608-chalmers"
+    },
+    "608 e white st|608 east white street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/42",
+      "url": "https://www.cpm-apts.com/properties/view/42",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "611 w green st|611 west green street": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/611-w-green-urbana",
+      "url": "https://ugroupcu.com/property-details/611-w-green-urbana/"
+    },
+    "701 w elm st|701 west elm street": {
+      "status": "broken",
+      "reason": "timed out",
+      "finalUrl": "https://www.hunsingerapts.com/properties/701-w-elm-st-urbana-il/",
+      "url": "https://www.hunsingerapts.com/properties/701-w-elm-st-urbana-il/"
+    },
+    "705 s first st|705 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://tricountymg.com/champaign.html",
+      "url": "http://www.tricountymg.com/champaign.html#first",
+      "homepageUrl": "https://tricountymg.com/"
+    },
+    "706 s first st|706 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/706_S__First__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/706_S__First__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "708 s first st|708 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/708-s-first.html",
+      "url": "https://www.roland-realty.com/708-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "714 w green st|714 west green street": {
+      "status": "broken",
+      "reason": "timed out",
+      "finalUrl": "https://www.hunsingerapts.com/properties/714-w-green-st-urbana-il/",
+      "url": "https://www.hunsingerapts.com/properties/714-w-green-st-urbana-il/"
+    },
+    "75 armory|75 east armory avenue": {
+      "status": "moved",
+      "reason": "now lands on https://ugroupcu.com/property-details/75-e-armory-champaign",
+      "finalUrl": "https://ugroupcu.com/property-details/75-e-armory-champaign",
+      "url": "http://www.75armory.com/"
+    },
+    "802 w green st|802 west green street": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/802-w-green-urbana",
+      "url": "https://ugroupcu.com/property-details/802-w-green-urbana/"
+    },
+    "805 s first st|805 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/805-7-9-s-first.html",
+      "url": "http://www.roland-realty.com/805-7-9-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "805 s lincoln ave|805 south lincoln avenue": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/805-s-lincoln-urbana",
+      "url": "https://ugroupcu.com/property-details/805-s-lincoln-urbana/"
+    },
+    "806 s third st|806 south third street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/61",
+      "url": "https://www.cpm-apts.com/properties/view/61",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "807 s first st|807 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/805-7-9-s-first.html",
+      "url": "http://www.roland-realty.com/805-7-9-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "807 s locust st|807 south locust street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/807l.htm",
+      "url": "http://johnsonrentals.com/BlackAndBlue/Properties/Buildings/807l.htm"
+    },
+    "808 s lincoln ave|808 south lincoln avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/808_S__Lincoln__Urbana.html",
+      "url": "https://www.ugroupcu.com/property/808_S__Lincoln__Urbana.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "809 s first st|809 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/805-7-9-s-first.html",
+      "url": "http://www.roland-realty.com/805-7-9-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "812 w nevada st|812 west nevada street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/23",
+      "url": "https://www.cpm-apts.com/properties/view/23",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "901 s first st|901 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/901-s-first.html",
+      "url": "http://www.roland-realty.com/901-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "901 western|901 western avenue": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/901-western-urbana",
+      "url": "https://ugroupcu.com/property-details/901-western-urbana/"
+    },
+    "903 s first st|903 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/903-s-first.html",
+      "url": "http://www.roland-realty.com/903-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "903 s locust st|903 south locust street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/54",
+      "url": "https://www.cpm-apts.com/properties/view/54",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "905 s first st|905 south first street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.roland-realty.com/905-s-first.html",
+      "url": "http://www.roland-realty.com/905-s-first.html",
+      "homepageUrl": "https://www.roland-realty.com/"
+    },
+    "905 w oregon st|905 west oregon street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/16",
+      "url": "https://www.cpm-apts.com/properties/view/16",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "907 w oregon st|907 west oregon street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/16",
+      "url": "https://www.cpm-apts.com/properties/view/16",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "909 s locust st|909 south locust street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/54",
+      "url": "https://www.cpm-apts.com/properties/view/54",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "arbor apartments|1112 south second street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__BIRCH_202_E__Gregory_1112_S__Second__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__BIRCH_202_E__Gregory_1112_S__Second__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "arbor apartments: cedar|1112 arbor street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__CEDAR_212_E__Gregory_1112_S__Arbor__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__CEDAR_212_E__Gregory_1112_S__Arbor__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "arbor apartments: linden|214;216 east gregory drive": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__LINDEN_214_E__Gregory_216_E__Gregory__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__LINDEN_214_E__Gregory_216_E__Gregory__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "arbor apartments: pine|1110;1110 1/2 arbor street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__PINE_1110_S__Arbor_1110_1_2_S__Arbor__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__PINE_1110_S__Arbor_1110_1_2_S__Arbor__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "arbor apartments: sycamore|1111;1111 1/2 south third street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__SYCAMORE_1111_S__Third_1111_1_2_S__Third__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__SYCAMORE_1111_S__Third_1111_1_2_S__Third__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "arbor apartments: walnut|1107;1109 south third street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/Arbor_Apartments__WALNUT_1109_S__Third_1107_S__Third__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/Arbor_Apartments__WALNUT_1109_S__Third_1107_S__Third__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "armory house main|1010 south second street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.armoryhouse.com/home/index.php?housing-main.html",
+      "url": "https://www.armoryhouse.com/home/index.php?housing-main.html",
+      "homepageUrl": "https://www.armoryhouse.com/"
+    },
+    "burnham 310|310 east springfield avenue": {
+      "status": "ok",
+      "finalUrl": "https://burnham310.com/",
+      "url": "https://burnham310.com/"
+    },
+    "campus oaks|502 west green street": {
+      "status": "broken",
+      "reason": "couldn't connect (ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE)",
+      "finalUrl": "https://www.campusoaks.net/",
+      "url": "https://www.campusoaks.net/"
+    },
+    "clark quad west apartments|406 east clark street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://wamplerapartments.com/on-campus/61820-4355-406-E-Clark-St-Champaign-IL/1A/",
+      "url": "https://www.wamplerapartments.com/on-campus/61820-4355-406-E-Clark-St-Champaign-IL/1A/",
+      "homepageUrl": "https://wamplerapartments.com/"
+    },
+    "cpm apartments|48 east john street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/19",
+      "url": "https://www.cpm-apts.com/properties/view/19",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "cpm illinois court|804 west illinois street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/18",
+      "url": "https://www.cpm-apts.com/properties/view/18",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "eastview apartments|806 west green street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://www.eastview-apt.com/",
+      "url": "https://www.eastview-apt.com/"
+    },
+    "first & armory residences|1012 south first street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://www.cu-living.com/1012_s_first.html"
+    },
+    "first & armory residences|1010 south first street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://www.cu-living.com/1010_s_first.html"
+    },
+    "greencrest apartments|710 west green street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://www.greencrestapts.com/",
+      "url": "https://www.greencrestapts.com/"
+    },
+    "greencrest apartments|708 west green street": {
+      "status": "broken",
+      "reason": "the web address no longer exists",
+      "finalUrl": "https://www.greencrestapts.com/",
+      "url": "https://www.greencrestapts.com/"
+    },
+    "gregory place east|700 south gregory street": {
+      "status": "ok",
+      "finalUrl": "https://www.jsmliving.com/buildings",
+      "url": "https://www.jsmliving.com/buildings"
+    },
+    "gregory place west|701 south gregory street": {
+      "status": "ok",
+      "finalUrl": "https://www.jsmliving.com/buildings",
+      "url": "https://www.jsmliving.com/buildings"
+    },
+    "gregory schoolhouse lofts|202 west columbia avenue": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://cu-living.com/gregory.html"
+    },
+    "gregory towers|1107 south fourth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/1107_S__Fourth___Gregory_Towers__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/1107_S__Fourth___Gregory_Towers__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "hub champaign daniel|812 south sixth street": {
+      "status": "ok",
+      "finalUrl": "https://huboncampus.com/champaign/",
+      "url": "https://huboncampus.com/champaign/"
+    },
+    "illini manor|401 east chalmers street": {
+      "status": "ok",
+      "finalUrl": "https://www.jsmliving.com/buildings",
+      "url": "https://www.jsmliving.com/buildings"
+    },
+    "illini tower|409 east chalmers street": {
+      "status": "ok",
+      "finalUrl": "https://www.illinitoweruiuc.com/",
+      "url": "https://www.illinitoweruiuc.com/"
+    },
+    "krannert view 2|1107 west oregon street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://cu-living.com/1107_w_oregon.html"
+    },
+    "krannert view 3|1108 west nevada street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://cu-living.com/1108_w_nevada.html"
+    },
+    "lancaster apartments|112 east chalmers street": {
+      "status": "ok",
+      "finalUrl": "https://lancasterapts.com/",
+      "url": "https://lancasterapts.com/"
+    },
+    "latitude apartments|608 east university avenue": {
+      "status": "ok",
+      "finalUrl": "https://latitude-champaign.com/",
+      "url": "https://latitude-champaign.com/"
+    },
+    "latitude west|508 east university avenue": {
+      "status": "ok",
+      "finalUrl": "https://latitude-champaign.com/",
+      "url": "https://latitude-champaign.com/"
+    },
+    "lofts 54|54 east chalmers street": {
+      "status": "ok",
+      "finalUrl": "https://www.greenstrealty.com/",
+      "url": "https://www.greenstrealty.com/"
+    },
+    "octave|202 south fourth street": {
+      "status": "ok",
+      "finalUrl": "https://liveatoctave.com/",
+      "url": "https://liveatoctave.com/"
+    },
+    "octave|210 south fourth street": {
+      "status": "ok",
+      "finalUrl": "https://liveatoctave.com/",
+      "url": "https://liveatoctave.com/"
+    },
+    "pacifica on green|28 east green street": {
+      "status": "check-in-browser",
+      "reason": "site refused the automated check (HTTP 403)",
+      "finalUrl": "https://www.pacificaongreen.com/",
+      "url": "https://www.pacificaongreen.com"
+    },
+    "round balconies|1107 south second street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://bankierapartments.com/apartments/?unit_type_id=12",
+      "url": "https://www.bankierapartments.com/apartments/?unit_type_id=12",
+      "homepageUrl": "https://bankierapartments.com/"
+    },
+    "seven07|707 south fourth street": {
+      "status": "ok",
+      "finalUrl": "https://liveseven07.com/",
+      "url": "https://liveseven07.com"
+    },
+    "south 3rd lofts|512 south third street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/59",
+      "url": "https://www.cpm-apts.com/properties/view/59",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "stoughton place|704 west stoughton street": {
+      "status": "not-found-page",
+      "reason": "domain is parked or for sale",
+      "finalUrl": "http://ww1.cu-living.com/",
+      "url": "http://cu-living.com/704_w_stoughton.html"
+    },
+    "the dean|708 south sixth street": {
+      "status": "ok",
+      "finalUrl": "https://www.thedean.com/campustown/",
+      "url": "https://thedean.com"
+    },
+    "the georgian|1005 south sixth street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.ugroupcu.com/property/1005_S__Sixth__Champaign.html",
+      "url": "https://www.ugroupcu.com/property/1005_S__Sixth__Champaign.html",
+      "homepageUrl": "https://www.ugroupcu.com/"
+    },
+    "the glenn building|": {
+      "status": "ok",
+      "finalUrl": "https://www.glennbuilding.com/",
+      "url": "https://www.glennbuilding.com/"
+    },
+    "the nevadan|903 west nevada street": {
+      "status": "ok",
+      "finalUrl": "https://ugroupcu.com/property-details/903-w-nevada-urbana",
+      "url": "https://ugroupcu.com/property-details/903-w-nevada-urbana/"
+    },
+    "the new yorker|302 south cedar street": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "http://kennedywilson.linkedupradio.com/properties/locations/the-new-yorker",
+      "url": "http://kennedywilson.linkedupradio.com/properties/locations/the-new-yorker"
+    },
+    "the rive champaign|212 east green street": {
+      "status": "ok",
+      "finalUrl": "https://www.therivechampaign.com/",
+      "url": "https://www.therivechampaign.com"
+    },
+    "the suites at third|707 south third street": {
+      "status": "ok",
+      "finalUrl": "https://www.americancampus.com/student-apartments/il/champaign/the-suites-at-3rd",
+      "url": "https://www.americancampus.com/student-apartments/il/champaign/the-suites-at-3rd"
+    },
+    "the tower at third|302 east john street": {
+      "status": "ok",
+      "finalUrl": "https://www.americancampus.com/student-apartments/il/champaign/tower-at-3rd",
+      "url": "https://www.americancampus.com/student-apartments/il/champaign/tower-at-3rd"
+    },
+    "uptown on columbia|529 north hickory street": {
+      "status": "ok",
+      "finalUrl": "https://www.rdi.properties/uptown-on-columbia",
+      "url": "https://www.rdi.properties/uptown-on-columbia"
+    },
+    "urbana commons|809 west springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/37",
+      "url": "https://www.cpm-apts.com/properties/view/37",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "urbana commons|813 west springfield avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/37",
+      "url": "https://www.cpm-apts.com/properties/view/37",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    },
+    "urbana commons|105 north busey avenue": {
+      "status": "broken",
+      "reason": "HTTP 404",
+      "finalUrl": "https://www.cpm-apts.com/properties/view/37",
+      "url": "https://www.cpm-apts.com/properties/view/37",
+      "homepageUrl": "https://www.cpm-apts.com/"
+    }
+  }
+}

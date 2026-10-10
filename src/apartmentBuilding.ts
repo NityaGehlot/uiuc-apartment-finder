@@ -3,11 +3,15 @@ export interface ApartmentBuilding {
   /** Name plus address, lowercased: unique even when a complex has several buildings. */
   id: string;
   name: string;
+  /** True when OpenStreetMap has no name for it, so it's named by its short address ("509 S Fifth St"). */
+  addressOnly: boolean;
   /** Street address, e.g. "707 South Fourth Street, Champaign", or "" when unknown. */
   address: string;
   latitude: number;
   longitude: number;
   website: string | null;
+  /** True when the building's own page was gone, so `website` is its landlord's homepage instead. */
+  websiteIsLandlordHome?: boolean;
   /** The management company, e.g. "Bankier Apartments". */
   landlord: string | null;
   floors: number | null;
@@ -18,7 +22,8 @@ export interface ApartmentBuilding {
  * Every field is optional, so a building can have just a website, or a full price range.
  */
 export interface BuildingDetails {
-  website?: string;
+  /** A corrected link, or null when a person found the building's link dead (e.g. a parked domain). */
+  website?: string | null;
   landlord?: string;
   rentPerPersonFrom?: number;
   rentPerPersonTo?: number;
@@ -37,7 +42,8 @@ export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails
 
 /**
  * Attaches hand-entered details to buildings by name (case-insensitive). A typed-in website
- * or landlord replaces OpenStreetMap's, since a person checked it more recently.
+ * or landlord replaces OpenStreetMap's, since a person checked it more recently; a website of
+ * null removes a link a person found dead.
  */
 export function mergeBuildingDetails(
   buildings: ApartmentBuilding[],
@@ -48,10 +54,43 @@ export function mergeBuildingDetails(
     const details = lookup.get(building.name.toLowerCase()) ?? {};
     return {
       ...building,
-      website: details.website ?? building.website,
+      website: details.website === undefined ? building.website : details.website,
       landlord: details.landlord ?? building.landlord,
       details,
     };
+  });
+}
+
+/** One link's result from `npm run check-links` (public/data/link-check.json). */
+export interface LinkCheckResult {
+  status: "ok" | "broken" | "not-found-page" | "moved" | "check-in-browser";
+  /** The link that was checked; a result only applies while the building still has this link. */
+  url: string;
+  finalUrl: string;
+  /** For a dead link: the landlord's homepage on the same site, when that still works. */
+  homepageUrl?: string;
+}
+
+/**
+ * Applies the latest link check: a dead link (broken, missing page, parked domain) is replaced by the
+ * landlord's homepage when that still works, or dropped so the popup offers a web search; links that
+ * moved point at their new address.
+ */
+export function applyLinkCheck<T extends ApartmentBuilding>(buildings: T[], results: Record<string, LinkCheckResult>): T[] {
+  return buildings.map((building) => {
+    const result = results[building.id];
+    if (!result || !building.website || result.url !== building.website) {
+      return building; // Not checked yet, or the link was changed by hand after the check.
+    }
+    if (result.status === "broken" || result.status === "not-found-page") {
+      return result.homepageUrl
+        ? { ...building, website: result.homepageUrl, websiteIsLandlordHome: true }
+        : { ...building, website: null };
+    }
+    if (result.status === "moved") {
+      return { ...building, website: result.finalUrl };
+    }
+    return building;
   });
 }
 
@@ -71,7 +110,7 @@ export function formatRentRange(details: BuildingDetails): string | null {
 /** Where clicking a building goes: its website, or a web search for it when no website is known. */
 export function buildingLink(building: ApartmentBuilding): { url: string; label: string } {
   if (building.website && isWebLink(building.website)) {
-    return { url: building.website, label: "Visit website ↗" };
+    return { url: building.website, label: building.websiteIsLandlordHome ? "Landlord's website ↗" : "Visit website ↗" };
   }
   const query = `${building.name} apartments Champaign IL`;
   return { url: `https://www.google.com/search?q=${encodeURIComponent(query)}`, label: "Search for this building ↗" };

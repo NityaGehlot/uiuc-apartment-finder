@@ -67,14 +67,26 @@ h2 {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  margin: 0 4px 0 8px;
+  margin: 0 4px 0 0;
   vertical-align: middle;
+}
+
+.legend-item {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 12px;
 }
 
 .legend-dot.building {
   background: var(--listing-blue);
   width: 10px;
   height: 10px;
+}
+
+.legend-dot.address {
+  background: #6b8fe8;
+  width: 8px;
+  height: 8px;
 }
 
 #buildings-status[data-kind="error"] {
@@ -380,6 +392,18 @@ button[type="submit"]:disabled {
   width: 13px;
   height: 13px;
   border-width: 2px;
+}
+
+.apartment-pin--address {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-width: 1.5px;
+  background: #6b8fe8;
+}
+
+.show-address-buildings .apartment-pin--address {
+  display: block;
 }
 
 .apartment-pin--manual {

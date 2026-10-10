@@ -1,6 +1,6 @@
 # UIUC Apartment Finder
 
-A web app for University of Illinois students choosing an apartment. The map shows the apartment buildings near campus with key facts and a link to each building's own website; add the ones you're considering and compare them in a table (rent per person, bedrooms, square feet, walking distance to the Main Quad).
+A web app for University of Illinois students choosing an apartment. The map shows about 500 apartment buildings near campus with key facts and a link to each building's own website; add the ones you're considering and compare them in a table (rent per person, bedrooms, square feet, walking distance to the Main Quad).
 
 Built by Nitya Gehlot for CS 124 (Fall 2026).
 
@@ -21,6 +21,7 @@ npm run build          # type-check and build the site into dist/
 npm run fetch-buildings  # download campus building names (map labels) into public/data/campus-buildings.json
 npm run fetch-apartments # download apartment buildings (name, address, website, landlord, floors) into public/data/apartment-buildings.json
 npm run fetch-rents      # download Census median rent by neighborhood (needs a free key, below)
+npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
 ```
 
 ## Neighborhood rent data (free key, no credit card)
@@ -49,7 +50,11 @@ Prices and floor plans aren't downloaded automatically: apartment and listing we
 }
 ```
 
-Every field is optional. A `website` or `landlord` here replaces the one from OpenStreetMap. Reload the app to see the change.
+Every field is optional. A `website` or `landlord` here replaces the one from OpenStreetMap; `"website": null` removes a link you found dead. Reload the app to see the change.
+
+## Keeping links working
+
+Building websites change often. `npm run check-links` opens each link once (with a pause between requests) and records whether it works, moved, or is dead (missing page, parked domain, login page). The app then uses the new address for moved links, the landlord's homepage when a building's own page is gone, and a web search otherwise. Links the checker can't judge (sites that block programs) are marked `check-in-browser`: open those yourself.
 
 ## How it's organized
 

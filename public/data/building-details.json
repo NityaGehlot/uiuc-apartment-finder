@@ -14,12 +14,45 @@
       "landlord": "American Campus Communities"
     },
     "Lofts 54": {
-      "website": "https://www.americancampus.com/student-apartments/il/champaign/lofts54",
-      "landlord": "American Campus Communities"
+      "website": "https://www.greenstrealty.com/",
+      "landlord": "Green Street Realty"
     },
     "Octave": {
       "website": "https://liveatoctave.com/"
     },
-    "Seven07": {}
+    "Seven07": {},
+    "Illini Tower": {
+      "website": "https://www.illinitoweruiuc.com/"
+    },
+    "Latitude Apartments": {
+      "website": "https://latitude-champaign.com/"
+    },
+    "Latitude West": {
+      "website": "https://latitude-champaign.com/"
+    },
+    "Gregory Place East": {
+      "website": "https://www.jsmliving.com/buildings",
+      "landlord": "JSM Living"
+    },
+    "Gregory Place West": {
+      "website": "https://www.jsmliving.com/buildings",
+      "landlord": "JSM Living"
+    },
+    "Illini Manor": {
+      "website": "https://www.jsmliving.com/buildings",
+      "landlord": "JSM Living"
+    },
+    "Carriage Lane": {
+      "website": null,
+      "notes": "Old website is a parked domain (checked 2026-10-09)"
+    },
+    "Carriage Way": {
+      "website": null,
+      "notes": "Old website is a parked domain (checked 2026-10-09)"
+    },
+    "410 W Green St": {
+      "website": null,
+      "notes": "Old link goes to a resident login page (checked 2026-10-09)"
+    }
   }
 }

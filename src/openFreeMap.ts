@@ -31,6 +31,8 @@ const CLUTTER_LAYER_PATTERN = /rail|boundary|aeroway|airport|path|one_way|shield
 /** Building names downloaded from OpenStreetMap by scripts/fetchCampusBuildings.ts. */
 const BUILDINGS_URL = `${import.meta.env.BASE_URL}data/campus-buildings.json`;
 const BUILDING_LABEL_LAYER = "campus-building-names";
+/** Buildings known only by their address appear from this zoom in, so the zoomed-out map stays readable. */
+const ADDRESS_BUILDINGS_MIN_ZOOM = 15;
 const RENT_SOURCE = "neighborhood-rents";
 const RENT_FILL_LAYER = "neighborhood-rent-fill";
 const RENT_OUTLINE_LAYER = "neighborhood-rent-outline";
@@ -81,6 +83,10 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
 
     this.styleLoaded = new Promise((resolve) => this.map.once("load", () => resolve()));
     this.map.on("load", () => void this.addBuildingNames());
+    const updateAddressBuildings = () =>
+      container.classList.toggle("show-address-buildings", this.map.getZoom() >= ADDRESS_BUILDINGS_MIN_ZOOM);
+    this.map.on("zoom", updateAddressBuildings);
+    updateAddressBuildings();
     this.map.on("error", () => {
       // A single missing tile also triggers "error"; only a style that never loaded breaks the whole map.
       if (!this.map.isStyleLoaded()) {

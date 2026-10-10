@@ -61,19 +61,50 @@ function round(degrees: number): number {
 /** Building types that are apartments people lease (university residence halls, tagged "dormitory", are left out). */
 const APARTMENT_KINDS = /apartments|residential/;
 
+/** UIUC residence halls occasionally get tagged as apartments; their links go to University Housing. */
+const UNIVERSITY_HOUSING = /housing\.illinois\.edu/i;
+
 /** Fraternity and sorority houses are sometimes tagged as apartments, but aren't leased to the public. */
 const GREEK_HOUSE_NAME = /fraternity|sorority|\b(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega)\b/i;
 
-/** Turns an Overpass response into apartment buildings with whatever details OpenStreetMap has. */
+/** "South Fifth Street" -> "S Fifth St", for naming buildings that only have an address. */
+const STREET_ABBREVIATIONS: [RegExp, string][] = [
+  [/\bNorth\b/g, "N"],
+  [/\bSouth\b/g, "S"],
+  [/\bEast\b/g, "E"],
+  [/\bWest\b/g, "W"],
+  [/\bStreet\b/g, "St"],
+  [/\bAvenue\b/g, "Ave"],
+  [/\bDrive\b/g, "Dr"],
+  [/\bCourt\b/g, "Ct"],
+  [/\bBoulevard\b/g, "Blvd"],
+  [/\bPlace\b/g, "Pl"],
+  [/\bRoad\b/g, "Rd"],
+];
+
+export function shortAddress(houseNumber: string, street: string): string {
+  return STREET_ABBREVIATIONS.reduce((text, [pattern, short]) => text.replace(pattern, short), `${houseNumber} ${street}`);
+}
+
+/**
+ * Turns an Overpass response into apartment buildings with whatever details OpenStreetMap has.
+ * Named buildings come in as they are; unnamed ones tagged "apartments" with a full street address
+ * are kept too, named by their short address (many Campustown buildings are known that way).
+ */
 export function parseApartmentBuildings(response: OverpassResponse): ApartmentBuilding[] {
   const buildingsById = new Map<string, ApartmentBuilding>();
   for (const element of response.elements) {
     const tags = element.tags ?? {};
-    const name = tags.name?.trim();
-    if (!name || !element.center || !APARTMENT_KINDS.test(tags.building ?? "") || GREEK_HOUSE_NAME.test(name)) {
+    const houseNumber = tags["addr:housenumber"]?.trim();
+    const street = tags["addr:street"]?.trim();
+    const givenName = tags.name?.trim();
+    const isUniversityHall = UNIVERSITY_HOUSING.test(tags.website ?? "") || /^University of Illinois/i.test(tags.operator ?? "");
+    const isApartment = givenName ? APARTMENT_KINDS.test(tags.building ?? "") : tags.building === "apartments";
+    const name = givenName || (houseNumber && street ? shortAddress(houseNumber, street) : undefined);
+    if (!name || !element.center || !isApartment || GREEK_HOUSE_NAME.test(name) || isUniversityHall) {
       continue;
     }
-    const address = [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ");
+    const address = [houseNumber, street].filter(Boolean).join(" ");
     // Some buildings are mapped in several parts; name plus address identifies one building.
     const id = `${name}|${address}`.toLowerCase();
     if (buildingsById.has(id)) {
@@ -83,6 +114,7 @@ export function parseApartmentBuildings(response: OverpassResponse): ApartmentBu
     buildingsById.set(id, {
       id,
       name,
+      addressOnly: !givenName,
       address: address ? `${address}, ${tags["addr:city"] ?? "Champaign"}` : "",
       latitude: round(element.center.lat),
       longitude: round(element.center.lon),

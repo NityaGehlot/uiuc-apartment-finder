@@ -37,7 +37,8 @@ export function buildApartmentPin(apartment: Apartment): HTMLElement {
 /** A smaller blue pin for an apartment building. Hover shows its name and price, if known. */
 export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
   const price = formatRentRange(building.details);
-  return buildPin("apartment-pin apartment-pin--building", price ? `${building.name}: ${price}` : building.name);
+  const className = building.addressOnly ? "apartment-pin apartment-pin--building apartment-pin--address" : "apartment-pin apartment-pin--building";
+  return buildPin(className, price ? `${building.name}: ${price}` : building.name);
 }
 
 function buildPin(className: string, label: string): HTMLElement {

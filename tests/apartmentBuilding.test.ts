@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { type ApartmentBuilding, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
+import { type ApartmentBuilding, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
 import { buildingFacts } from "../src/buildingPopup.ts";
 
 const seven07: ApartmentBuilding = {
   id: "seven07|707 south fourth street",
   name: "Seven07",
+  addressOnly: false,
   address: "707 South Fourth Street, Champaign",
   latitude: 40.1095,
   longitude: -88.2353,
@@ -22,6 +23,12 @@ describe("mergeBuildingDetails", () => {
   it("lets a typed-in website and landlord replace OpenStreetMap's", () => {
     const [merged] = mergeBuildingDetails([seven07], { Seven07: { website: "https://example.com/seven07", landlord: "Acme" } });
     expect(merged).toMatchObject({ website: "https://example.com/seven07", landlord: "Acme" });
+  });
+
+  it("removes a link a person marked dead with website: null", () => {
+    const [merged] = mergeBuildingDetails([seven07], { Seven07: { website: null } });
+    expect(merged.website).toBeNull();
+    expect(buildingLink(merged).label).toBe("Search for this building ↗");
   });
 
   it("leaves buildings without details unchanged", () => {
@@ -62,5 +69,37 @@ describe("buildingFacts", () => {
     expect(facts).toContain("Pets: Cats allowed");
     expect(facts).toContain("Details checked 2026-10-08");
     expect(facts.some((fact) => fact.startsWith("Furnished"))).toBe(false);
+  });
+});
+
+describe("applyLinkCheck", () => {
+  const check = (status: string, finalUrl = "https://liveseven07.com") => ({
+    [seven07.id]: { status: status as "ok", url: "https://liveseven07.com", finalUrl },
+  });
+
+  it("drops dead links so the popup offers a web search instead", () => {
+    for (const status of ["broken", "not-found-page"]) {
+      const [checked] = applyLinkCheck([seven07], check(status));
+      expect(checked.website).toBeNull();
+      expect(buildingLink(checked).label).toBe("Search for this building ↗");
+    }
+  });
+
+  it("links to the landlord's homepage when the building's own page is gone but the homepage works", () => {
+    const results = { [seven07.id]: { status: "broken" as const, url: "https://liveseven07.com", finalUrl: "", homepageUrl: "https://landlord.example.com/" } };
+    const [checked] = applyLinkCheck([seven07], results);
+    expect(checked.website).toBe("https://landlord.example.com/");
+    expect(buildingLink(checked).label).toBe("Landlord's website ↗");
+  });
+
+  it("follows links that moved and keeps ones that work", () => {
+    expect(applyLinkCheck([seven07], check("moved", "https://new.example.com/"))[0].website).toBe("https://new.example.com/");
+    expect(applyLinkCheck([seven07], check("ok"))[0].website).toBe("https://liveseven07.com");
+    expect(applyLinkCheck([seven07], check("check-in-browser"))[0].website).toBe("https://liveseven07.com");
+  });
+
+  it("ignores an old result once the link was changed by hand", () => {
+    const changed = { ...seven07, website: "https://example.com/fixed-by-hand" };
+    expect(applyLinkCheck([changed], check("broken"))[0].website).toBe("https://example.com/fixed-by-hand");
   });
 });

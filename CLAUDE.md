@@ -33,7 +33,7 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 - **Vision:** A UIUC apartment comparison app. Students add apartments they are considering and import their class schedule; the app shows walking time/distance from each apartment to their classes to help decide which apartment to lease.
 - **Platform:** Web app (confirmed 2026-10-07). Nitya wants to publish it from GitHub so people can test and use it.
-- **Current milestone:** Apartment building directory on the map (107 OpenStreetMap buildings linking to their websites) plus comparing apartments added by hand (built 2026-10-08; waiting for Nitya to try it). Next: typical-rent data from HUD and the Census, then schedule import.
+- **Current milestone:** Apartment building directory on the map: 517 OpenStreetMap apartment buildings (named ones always, address-only ones when zoomed in) with checked links to their websites or landlords, plus comparing apartments added by hand (2026-10-09; waiting for Nitya to try it). Next: prices/photos on the map, then schedule import.
 
 ## Keeping PLAN.md
 
