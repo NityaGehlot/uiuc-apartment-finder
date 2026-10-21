@@ -37,6 +37,23 @@ export interface BuildingDetails {
   checkedOn?: string;
 }
 
+/** A building's page on its landlord's own site, found by `npm run match-landlords` (public/data/landlord-pages.json). */
+export interface LandlordPageMatch {
+  landlord: string;
+  url: string;
+}
+
+/**
+ * Uses each matched landlord page as the building's link and records who manages it. The landlord's
+ * current site is more reliable than OpenStreetMap's link, which is often years old.
+ */
+export function applyLandlordPages<T extends ApartmentBuilding>(buildings: T[], matches: Record<string, LandlordPageMatch>): T[] {
+  return buildings.map((building) => {
+    const match = matches[building.id];
+    return match ? { ...building, website: match.url, landlord: match.landlord } : building;
+  });
+}
+
 /** A building with any hand-entered details merged in. */
 export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails };
 

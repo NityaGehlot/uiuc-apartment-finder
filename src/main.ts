@@ -2,8 +2,10 @@ import "./style.css";
 import { prefillApartmentForm, setUpAddApartmentForm } from "./addApartmentForm.ts";
 import {
   type ApartmentBuilding,
+  applyLandlordPages,
   applyLinkCheck,
   type BuildingDetails,
+  type LandlordPageMatch,
   type LinkCheckResult,
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
@@ -69,12 +71,15 @@ async function loadOptionalDataFile<T>(fileName: string): Promise<T | null> {
 
 async function loadApartmentBuildings(): Promise<void> {
   try {
-    const [{ buildings }, { buildings: detailsByName }, linkCheck] = await Promise.all([
+    const [{ buildings }, { buildings: detailsByName }, landlordPages, linkCheck] = await Promise.all([
       loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
       loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
+      loadOptionalDataFile<{ matches: Record<string, LandlordPageMatch> }>("landlord-pages.json"),
       loadOptionalDataFile<{ results: Record<string, LinkCheckResult> }>("link-check.json"),
     ]);
-    const buildingsWithDetails = applyLinkCheck(mergeBuildingDetails(buildings, detailsByName), linkCheck?.results ?? {});
+    // Links, from least to most trusted: OpenStreetMap, then the landlord's own page, then details typed in by hand.
+    const withLandlordPages = applyLandlordPages(buildings, landlordPages?.matches ?? {});
+    const buildingsWithDetails = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
     apartmentMap.showBuildings(buildingsWithDetails, (building) =>
       prefillApartmentForm(addApartmentForm, {
         name: building.name,

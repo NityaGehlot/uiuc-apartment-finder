@@ -20,6 +20,15 @@ const BROWSER_FIXABLE_CERTIFICATE_ERRORS = new Set([
   "UNABLE_TO_GET_ISSUER_CERT",
 ]);
 
+/**
+ * Whether a failed check is worth retrying: no page came back at all (address lookup failed, timed
+ * out, connection dropped), which a brief internet hiccup on our side can cause. A page the server
+ * actually answered (404, parked, login) is final.
+ */
+export function isRetryable(verdict: LinkVerdict, gotResponse: boolean): boolean {
+  return verdict.status === "broken" && !gotResponse;
+}
+
 /** Classifies a request that failed before any page came back (no such domain, timeout, certificate). */
 export function classifyFailure(errorCode: string | undefined, timedOut: boolean): LinkVerdict {
   if (timedOut) {
@@ -37,7 +46,8 @@ export function classifyFailure(errorCode: string | undefined, timedOut: boolean
 /** Phrases that mean "this page doesn't exist" even when the server answers 200 OK. */
 const NOT_FOUND_PHRASES = [
   /page (?:was )?not found/i,
-  /\b404\b/,
+  // "404" only as an error code ("404 - Not found", "Error 404"), never as a house number ("404 E Clark St").
+  /(?:^|\s)404\s*(?:[-:|–—]\s*)?(?:error|not found|page)|error\s*404|^\s*404\s*$/i,
   /(?:page|site) (?:doesn['’]t|does not|no longer) exist/i,
   /no longer available/i,
   /this site can['’]t be reached/i,

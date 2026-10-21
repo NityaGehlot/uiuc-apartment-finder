@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ApartmentBuilding, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
+import { type ApartmentBuilding, applyLandlordPages, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
 import { buildingFacts } from "../src/buildingPopup.ts";
 
 const seven07: ApartmentBuilding = {
@@ -101,5 +101,20 @@ describe("applyLinkCheck", () => {
   it("ignores an old result once the link was changed by hand", () => {
     const changed = { ...seven07, website: "https://example.com/fixed-by-hand" };
     expect(applyLinkCheck([changed], check("broken"))[0].website).toBe("https://example.com/fixed-by-hand");
+  });
+});
+
+describe("applyLandlordPages", () => {
+  it("links a building to its page on its landlord's site and records the landlord", () => {
+    const unnamed = { ...seven07, id: "508 e john st|508 east john street", name: "508 E John St", website: null };
+    const [matched] = applyLandlordPages([unnamed], { [unnamed.id]: { landlord: "JSM Living", url: "https://www.jsmliving.com/node/130077" } });
+    expect(matched).toMatchObject({ website: "https://www.jsmliving.com/node/130077", landlord: "JSM Living" });
+    expect(buildingLink(matched).label).toBe("Visit website ↗");
+  });
+
+  it("lets a link typed in by hand win over a landlord match", () => {
+    const [matched] = applyLandlordPages([seven07], { [seven07.id]: { landlord: "Some Landlord", url: "https://landlord.example/707" } });
+    const [final] = mergeBuildingDetails([matched], { Seven07: { website: "https://liveseven07.com" } });
+    expect(final.website).toBe("https://liveseven07.com");
   });
 });

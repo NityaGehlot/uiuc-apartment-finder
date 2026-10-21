@@ -1,0 +1,857 @@
+{
+  "fetchedAt": "2026-10-13T18:31:54.308Z",
+  "matches": {
+    "1001 w clark st|1001 west clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/1001-w-clark"
+    },
+    "1002 w clark st|1002 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1002-w-clark-urbana"
+    },
+    "1003 w main st|1003 west main street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1003-w-main-urbana"
+    },
+    "1004 s first st|1004 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1004-s-first-champaign"
+    },
+    "1004 s locust st|1004 south locust street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1004-s-locust-champaign"
+    },
+    "1004 w stoughton st|1004 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1004-w-stoughton-urbana"
+    },
+    "1005 w stoughton st|1005 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1005-w-stoughton-urbana"
+    },
+    "1006 s third st|1006 south third street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1006-s-third-champaign"
+    },
+    "1006 w stoughton st|1006 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1006-w-stoughton-urbana"
+    },
+    "1007 s first st|1007 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1007-s-first-champaign"
+    },
+    "1007 w clark st|1007 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1007-w-clark-urbana"
+    },
+    "1007 w main st|1007 west main street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1007-w-main-urbana"
+    },
+    "1009 w clark st|1009 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1009-w-clark-urbana"
+    },
+    "1009 w main st|1009 west main street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1009-w-main-urbana"
+    },
+    "1009 w stoughton st|1009 west stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/1009-w-stoughton"
+    },
+    "101 e springfield ave|101 east springfield avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/101-e-springfield-champaign"
+    },
+    "1010 w clark st|1010 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1010-w-clark-urbana"
+    },
+    "1010 w main st|1010 west main street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1010-w-main-urbana"
+    },
+    "1010 w stoughton st|1010 west stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/1010-w-stoughton"
+    },
+    "1012 w clark st|1012 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1012-w-clark-urbana"
+    },
+    "102 e. gregory|102 east gregory drive": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129315"
+    },
+    "103 e chalmers st|103 east chalmers street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/103-e-chalmers"
+    },
+    "103 e daniel st|103 east daniel street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/103-e-daniel-champaign"
+    },
+    "104 e armory ave|104 east armory avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/104-e-armory-champaign"
+    },
+    "105 e daniel st|105 east daniel street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/105-e-daniel-champaign"
+    },
+    "105 s wright st|105 south wright street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/105-s-wright"
+    },
+    "106 e daniel st|106 east daniel street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/106-e-daniel-champaign"
+    },
+    "106 e healey st|106 east healey street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/106-e-healey"
+    },
+    "106 s gregory st|106 south gregory street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/106-s-gregory"
+    },
+    "107 e healey st|107 east healey street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/107-e-healey"
+    },
+    "107 e springfield ave|107 east springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/107-e-springfield"
+    },
+    "107 s wright st|107 south wright street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/107-wright-champaign/"
+    },
+    "108 e healey st|108 east healey street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/108-e-healey"
+    },
+    "1102 w stoughton st|1102 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1102-w-stoughton-urbana"
+    },
+    "1105 w main st|1105 west main street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/1105-main/"
+    },
+    "1105 w oregon st|1105 west oregon street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/250066"
+    },
+    "1107 s euclid st|1107 south euclid street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1107-s-euclid-champaign"
+    },
+    "1108 s lincoln ave|1108 south lincoln avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1108-s-lincoln-810-w-indiana-urbana"
+    },
+    "111 e healey st|111 east healey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/111-e-healey-champaign"
+    },
+    "111 e springfield ave|111 east springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/111-e-springfield"
+    },
+    "1110 w stoughton st|1110 west stoughton street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/stoughton-goodwin/"
+    },
+    "122 w hill st|122 west hill street": {
+      "landlord": "Campustown Rentals",
+      "url": "https://www.greenstrealty.com/properties/profile/122-w-hill-st"
+    },
+    "135 w clark st|135 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/135-w-clark-champaign"
+    },
+    "201 e healey st|201 east healey street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129504"
+    },
+    "201 s wright st|201 south wright street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129522"
+    },
+    "202 e chalmers st|202 east chalmers street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/202-e-chalmers"
+    },
+    "203 e healey st|203 east healey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/203-e-healey-champaign"
+    },
+    "203 e stoughton st|203 east stoughton street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129559"
+    },
+    "203 n gregory st|203 north gregory street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/203-n-gregory-urbana"
+    },
+    "203 s fourth st|203 south fourth street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/203-s-fourth-street/"
+    },
+    "203 s sixth st|203 south sixth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/203-s-sixth-champaign"
+    },
+    "204 n harvey st|204 north harvey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/204-n-harvey-urbana"
+    },
+    "204 w washington st|204 west washington street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/204-w-washington-urbana"
+    },
+    "205 e stoughton st|205 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/205-e-stoughton-champaign"
+    },
+    "205 s sixth st|205 south sixth street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/205-s-sixth-street/"
+    },
+    "207 e john st|207 east john street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/207-e-john-champaign"
+    },
+    "207 s fifth st|207 south fifth street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/207-s-fifth"
+    },
+    "207 s wright st|207 south wright street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/207-s-wright-champaign"
+    },
+    "211 e john st|211 east john street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/211-e-john-champaign"
+    },
+    "212 e white st|212 east white street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/212-e-white"
+    },
+    "25 e john st|25 east john street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/25-e-john-champaign"
+    },
+    "301 e chalmers st|301 east chalmers street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/301-e-chalmers"
+    },
+    "301 e clark st|301 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/301-e-clark"
+    },
+    "301 s wright st|301 south wright street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/301-s-wright-champaign"
+    },
+    "303 e green st|303 east green street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/303-e-green"
+    },
+    "303 s wright st|303 south wright street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129611"
+    },
+    "304 e daniel st|304 east daniel street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/304-e-daniel"
+    },
+    "305 e clark st|305 east clark street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/rally-apartments/"
+    },
+    "305 n lincoln ave|305 north lincoln avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/305-n-lincoln-avenue-urbana"
+    },
+    "306 e armory ave|306 east armory avenue": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129630"
+    },
+    "306 e white st|306 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/306-e-white-champaign"
+    },
+    "306 n harvey st|306 north harvey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/306-n-harvey-urbana"
+    },
+    "307 e clark st|307 east clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/307-e-clark-champaign"
+    },
+    "307 e healey st|307 east healey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/307-e-healey-champaign"
+    },
+    "307 e white st|307 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/307-e-white-champaign"
+    },
+    "307 e. armory apartments|307 east armory avenue": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129649"
+    },
+    "308 e armory ave|308 east armory avenue": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129709"
+    },
+    "308 e white st|308 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/308-e-white-champaign"
+    },
+    "309 e clark st|309 east clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/309-e-clark-champaign"
+    },
+    "309 e white st|309 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/309-e-white-champaign"
+    },
+    "310 e white st|310 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/310-e-white-champaign"
+    },
+    "311 e clark st|311 east clark street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/311-e-clark-street/"
+    },
+    "311 e john st|311 east john street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/311-e-john-st-10"
+    },
+    "311 e white st|311 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/311-e-white-champaign"
+    },
+    "311 w clark st|311 west clark street": {
+      "landlord": "Royse & Brinkmeyer",
+      "url": "https://www.roysebrinkmeyer.com/property-page/307-311-w-clark-street"
+    },
+    "312 w clark st|312 west clark street": {
+      "landlord": "Royse & Brinkmeyer",
+      "url": "https://www.roysebrinkmeyer.com/property-page/312-w-clark-street"
+    },
+    "314 e clark st|314 east clark street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/314-e-clark-street/"
+    },
+    "315 e john st|315 east john street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/315-e-john-champaign"
+    },
+    "32 e green st|32 east green street": {
+      "landlord": "Campustown Rentals",
+      "url": "https://www.greenstrealty.com/properties/profile/32-e-green-st"
+    },
+    "37 e chalmers st|37 east chalmers street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/37-e-chalmers-st-101"
+    },
+    "39 e chalmers st|39 east chalmers street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/39-e-chalmers-st-101"
+    },
+    "401 hardwick apartments|401 east university avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/401-e-university-champaign"
+    },
+    "401 w springfield ave|401 west springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/401-w-springfield"
+    },
+    "402 n gregory st|402 north gregory street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/402-n-gregory"
+    },
+    "402 n prairie st|402 north prairie street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/402-n-prairie-st-1"
+    },
+    "402 s fifth st|402 south fifth street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/402-s-fifth"
+    },
+    "402 s race st|402 south race street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/402-race-urbana/"
+    },
+    "403 e white st|403 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129910"
+    },
+    "404 e clark st|404 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/404-e-clark"
+    },
+    "404 e stoughton st|404 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/404-e-stoughton-champaign"
+    },
+    "405 e stoughton st|405 east stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/405-e-stoughton"
+    },
+    "405 s fifth st|405 south fifth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/405-s-fifth-champaign"
+    },
+    "407 hardwick apartments|407 east university avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/407-e-university-champaign"
+    },
+    "408 e healey st|408 east healey street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/408-e-healey"
+    },
+    "408 e springfield ave|408 east springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/408-e-springfield"
+    },
+    "408 e stoughton st|408 east stoughton street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129981"
+    },
+    "408 e white st|408 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130020"
+    },
+    "409 w green st|409 west green street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/409-w-green-champaign"
+    },
+    "502 e healey st|502 east healey street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/502-e-healey-champaign"
+    },
+    "502 e white st|502 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130086"
+    },
+    "503 e stoughton st|503 east stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/503-e-stoughton"
+    },
+    "503 e white st|503 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/503-e-white-champaign"
+    },
+    "504 e clark st|504 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/504-e-clark"
+    },
+    "504 e stoughton st|504 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/504-e-stoughton-champaign"
+    },
+    "505 e clark st|505 east clark street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130115"
+    },
+    "505 e white st|505 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/505-e-white-champaign"
+    },
+    "505 s first st|505 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/505-s-first"
+    },
+    "506 e stoughton st|506 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/506-e-stoughton-champaign"
+    },
+    "506 e white st|506 east white street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/506-e-white-st-10"
+    },
+    "506 s fourth st|506 south fourth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/506-s-4th-champaign"
+    },
+    "506 w elm st|506 west elm street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/506-w-elm"
+    },
+    "507 e clark st|507 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/507-e-clark"
+    },
+    "507 e white st|507 east white street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/507-e-white"
+    },
+    "507 s fourth st|507 south fourth street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/507-s-fourth"
+    },
+    "507 s second st|507 south second street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/507-s-second-champaign"
+    },
+    "508 e white st|508 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/508-e-white-champaign"
+    },
+    "509 e stoughton st|509 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/509-e-stoughton-champaign"
+    },
+    "509 e white st|509 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/509-e-white-champaign"
+    },
+    "510 e clark st|510 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/510-e-clark"
+    },
+    "510 e stoughton st|510 east stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/510-e-stoughton"
+    },
+    "510 e white st|510 east white street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/510-e-white"
+    },
+    "512 e clark st|512 east clark street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/512-e-clark"
+    },
+    "52 e armory ave|52 east armory avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/52-e-armory"
+    },
+    "53 e chalmers st|53 east chalmers street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/53-e-chalmers-champaign"
+    },
+    "56 e daniel st|56 east daniel street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/56-e-daniel-st-a1"
+    },
+    "57 e chalmers st|57 east chalmers street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/57-e-chalmers"
+    },
+    "57 e john st|57 east john street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/57-e-john"
+    },
+    "58 e armory ave|58 east armory avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/58-e-armory-champaign"
+    },
+    "58 e daniel st|58 east daniel street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/58-e-daniel-st-a1"
+    },
+    "58 e john st|58 east john street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/58-e-john-street-champaign"
+    },
+    "59 e john st|59 east john street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/59-east-john-champaign/"
+    },
+    "601 e white st|601 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130402"
+    },
+    "601 s fourth st|601 south fourth street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/601-s-4th-st-a"
+    },
+    "602 e clark st|602 east clark street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130432"
+    },
+    "602 e stoughton st|602 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/602-e-stoughton-champaign"
+    },
+    "603 e clark st|603 east clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/601-603-e-clark-champaign"
+    },
+    "603 e white st|603 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130466"
+    },
+    "604 e clark st|604 east clark street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130494"
+    },
+    "604 e white st|604 east white street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/604-e-white-champaign"
+    },
+    "604 w stoughton st|604 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/604-w-stoughton-urbana"
+    },
+    "605 e clark st|605 east clark street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/605-e-clark-street/"
+    },
+    "605 e white st|605 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130504"
+    },
+    "605 s fifth st|605 south fifth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/605-s-fifth-champaign"
+    },
+    "605 s fourth st|605 south fourth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/605-s-fourth-champaign"
+    },
+    "606 e stoughton st|606 east stoughton street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/606-e-stoughton"
+    },
+    "606 e white st|606 east white street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/606-e-white-street/"
+    },
+    "607 e white st|607 east white street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130538"
+    },
+    "608 e chalmers st|608 east chalmers street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/608-e-chalmers"
+    },
+    "608 e white st|608 east white street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/608-e-white"
+    },
+    "609 s randolph st|609 south randolph street": {
+      "landlord": "Campustown Rentals",
+      "url": "https://www.greenstrealty.com/properties/profile/609-s-randolph-st"
+    },
+    "610 e stoughton st|610 east stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/610-e-stoughton-champaign"
+    },
+    "610 w stoughton st|610 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/610-w-stoughton-urbana"
+    },
+    "611 w green st|611 west green street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/611-w-green-urbana"
+    },
+    "706 s first st|706 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/706-s-first-champaign"
+    },
+    "707 s sixth st|707 south sixth street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130895"
+    },
+    "708 s first st|708 south first street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/708-s-1st-st-1"
+    },
+    "75 armory|75 east armory avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/75-e-armory-champaign"
+    },
+    "802 w green st|802 west green street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/802-w-green-urbana"
+    },
+    "805 s first st|805 south first street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/805-s-first-st-1"
+    },
+    "805 s lincoln ave|805 south lincoln avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/805-s-lincoln-urbana"
+    },
+    "806 s third st|806 south third street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/806-s-third"
+    },
+    "807 s locust st|807 south locust street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/807-s-locust-st-1"
+    },
+    "808 s lincoln ave|808 south lincoln avenue": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/808-s-lincoln-urbana"
+    },
+    "812 w nevada st|812 west nevada street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/812-w-nevada"
+    },
+    "901 s first st|901 south first street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/901-s-first-st-1"
+    },
+    "903 s first st|903 south first street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/903-s-first-st-102"
+    },
+    "903 s locust st|903 south locust street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/903-s-locust"
+    },
+    "904 w stoughton st|904 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/904-w-stoughton-urbana"
+    },
+    "905 s first st|905 south first street": {
+      "landlord": "Roland Realty",
+      "url": "https://www.roland-realty.com/unit-listings/905-s-first-st-1"
+    },
+    "905 w oregon st|905 west oregon street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/905-w-oregon"
+    },
+    "906 w clark st|906 west clark street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/906-w-clark-urbana"
+    },
+    "907 w oregon st|907 west oregon street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/907-w-oregon"
+    },
+    "907 w stoughton st|907 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/907-w-stoughton-urbana"
+    },
+    "908 w stoughton st|908 west stoughton street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/908-w-stoughton-urbana"
+    },
+    "909 s locust st|909 south locust street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/909-s-locust"
+    },
+    "boardwalk 501|501 east healey street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130041"
+    },
+    "boardwalk 505|505 east healey street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130144"
+    },
+    "clark quad west apartments|406 east clark street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129954"
+    },
+    "coler crossing|701 west green street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/701-w-green-urbana"
+    },
+    "cpm apartments|48 east john street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/48-e-john"
+    },
+    "cpm illinois court|804 west illinois street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/804-w-illinois"
+    },
+    "first & armory residences|1012 south first street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/1012-first-champaign/"
+    },
+    "first & armory residences|1010 south first street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/1010-first-champaign/"
+    },
+    "green street towers|616 east green street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130567"
+    },
+    "gregory place east|700 south gregory street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130642"
+    },
+    "gregory place west|701 south gregory street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130789"
+    },
+    "gregory towers|1107 south fourth street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/1107-s-fourth-gregory-towers-champaign"
+    },
+    "healey place|601 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/601-s-first-champaign"
+    },
+    "illini manor|401 east chalmers street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/129751"
+    },
+    "johnstowne|502 east john street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/130077"
+    },
+    "krannert view 2|1107 west oregon street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/250071"
+    },
+    "krannert view 3|1108 west nevada street": {
+      "landlord": "JSM Living",
+      "url": "https://www.jsmliving.com/node/250075"
+    },
+    "lofts 54|54 east chalmers street": {
+      "landlord": "Campustown Rentals",
+      "url": "https://www.greenstrealty.com/properties/profile/54-e-chalmers-st"
+    },
+    "mhm properties|303 south fifth street": {
+      "landlord": "MHM Properties",
+      "url": "https://www.mhmproperties.com/property/303-s-fifth-street/"
+    },
+    "midtown plaza north|302 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/302-s-1st-midtown-plaza-champaign"
+    },
+    "midtown plaza south|310 south first street": {
+      "landlord": "University Group",
+      "url": "https://ugroupcu.com/property-details/302-310-s-1st-midtown-plaza-champaign"
+    },
+    "smile student living|615 south wright street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/615-s-wright"
+    },
+    "the new yorker|302 south cedar street": {
+      "landlord": "Ramshaw",
+      "url": "https://ramshaw.com/properties/302-cedar-urbana/"
+    },
+    "the quarters|11 east columbia avenue": {
+      "landlord": "Campustown Rentals",
+      "url": "https://www.greenstrealty.com/properties/profile/11-e-columbia"
+    },
+    "urbana commons|809 west springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/809-w-springfield"
+    },
+    "urbana commons|813 west springfield avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/813-w-springfield"
+    },
+    "urbana commons|105 north busey avenue": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/105-n-busey"
+    },
+    "wright view|203 south wright street": {
+      "landlord": "Smile Student Living",
+      "url": "https://www.smilestudentliving.com/property/203-s-wright-street"
+    }
+  }
+}

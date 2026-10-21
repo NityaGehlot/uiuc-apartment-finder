@@ -8,8 +8,14 @@
  * person clicking the link, with a short pause between requests.
  */
 import { readFile } from "node:fs/promises";
-import { type ApartmentBuilding, type BuildingDetails, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
-import { classifyFailure, classifyPage, type LinkVerdict } from "./linkCheck.ts";
+import {
+  type ApartmentBuilding,
+  applyLandlordPages,
+  type BuildingDetails,
+  type LandlordPageMatch,
+  mergeBuildingDetails,
+} from "../src/apartmentBuilding.ts";
+import { classifyFailure, classifyPage, isRetryable, type LinkVerdict } from "./linkCheck.ts";
 import { saveDataFile } from "./overpass.ts";
 
 const PAUSE_BETWEEN_REQUESTS_MS = 1000;
@@ -36,7 +42,23 @@ function checkLink(url: string): Promise<CheckedLink> {
   return result;
 }
 
+/** Waits before each retry; a short internet hiccup on our side shouldn't mark a working site dead. */
+const RETRY_DELAYS_MS = [5_000, 15_000];
+
 async function openLink(url: string): Promise<CheckedLink> {
+  let result = await openLinkOnce(url);
+  for (const delay of RETRY_DELAYS_MS) {
+    if (!isRetryable(result, result.gotResponse)) {
+      break;
+    }
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    result = await openLinkOnce(url);
+  }
+  const { gotResponse: _gotResponse, ...checked } = result;
+  return checked;
+}
+
+async function openLinkOnce(url: string): Promise<CheckedLink & { gotResponse: boolean }> {
   if (requestCount > 0) {
     await new Promise((resolve) => setTimeout(resolve, PAUSE_BETWEEN_REQUESTS_MS));
   }
@@ -48,11 +70,11 @@ async function openLink(url: string): Promise<CheckedLink> {
       headers: { "User-Agent": USER_AGENT, Accept: "text/html" },
     });
     const html = await response.text();
-    return { ...classifyPage(url, response.status, response.url, html), finalUrl: response.url };
+    return { ...classifyPage(url, response.status, response.url, html), finalUrl: response.url, gotResponse: true };
   } catch (error) {
     const timedOut = error instanceof Error && error.name === "TimeoutError";
     const code = (error as { cause?: { code?: string } }).cause?.code;
-    return { ...classifyFailure(code, timedOut), finalUrl: url };
+    return { ...classifyFailure(code, timedOut), finalUrl: url, gotResponse: false };
   }
 }
 
@@ -63,7 +85,11 @@ function homepageOf(url: string): string {
 
 const { buildings } = await readJson<{ buildings: ApartmentBuilding[] }>("public/data/apartment-buildings.json");
 const { buildings: details } = await readJson<{ buildings: Record<string, BuildingDetails> }>("public/data/building-details.json");
-const withWebsites = mergeBuildingDetails(buildings, details).filter((building) => building.website);
+const { matches: landlordPages } = await readJson<{ matches: Record<string, LandlordPageMatch> }>("public/data/landlord-pages.json").catch(() => ({
+  matches: {},
+}));
+// The same order the app uses: OpenStreetMap, then landlord pages, then details typed in by hand.
+const withWebsites = mergeBuildingDetails(applyLandlordPages(buildings, landlordPages), details).filter((building) => building.website);
 
 const results: Record<string, CheckedLink & { url: string; homepageUrl?: string }> = {};
 for (const building of withWebsites) {

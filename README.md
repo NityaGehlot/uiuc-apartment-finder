@@ -21,6 +21,7 @@ npm run build          # type-check and build the site into dist/
 npm run fetch-buildings  # download campus building names (map labels) into public/data/campus-buildings.json
 npm run fetch-apartments # download apartment buildings (name, address, website, landlord, floors) into public/data/apartment-buildings.json
 npm run fetch-rents      # download Census median rent by neighborhood (needs a free key, below)
+npm run match-landlords  # find each building's page on its landlord's site (public/data/landlord-pages.json)
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
 ```
 
@@ -51,6 +52,10 @@ Prices and floor plans aren't downloaded automatically: apartment and listing we
 ```
 
 Every field is optional. A `website` or `landlord` here replaces the one from OpenStreetMap; `"website": null` removes a link you found dead. Reload the app to see the change.
+
+## Finding each building's landlord page
+
+`npm run match-landlords` reads local landlords' property lists and sitemaps (the files sites publish so programs can find their pages), once each, only where robots.txt allows it, and matches street addresses (including the city) to the buildings on the map. A building matched this way links to its page on the landlord's own site. Green Street Realty is left out because its robots.txt blocks scraping tools; those buildings link to its homepage when known. Run `npm run check-links` afterward to verify the new links.
 
 ## Keeping links working
 

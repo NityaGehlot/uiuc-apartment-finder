@@ -53,6 +53,39 @@
     "410 W Green St": {
       "website": null,
       "notes": "Old link goes to a resident login page (checked 2026-10-09)"
+    },
+    "HERE Champaign": {
+      "website": "https://herechampaign.com/",
+      "notes": "Official site confirmed in a browser 2026-10-13"
+    },
+    "Icon": {
+      "website": "https://www.iconchampaign.com/",
+      "notes": "Official site confirmed in a browser 2026-10-13"
+    },
+    "Park Place Tower": {
+      "website": "https://bankierapartments.com/",
+      "landlord": "Bankier Apartments",
+      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+    },
+    "The Den on University": {
+      "website": "https://www.greenstrealty.com/",
+      "landlord": "Green Street Realty",
+      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+    },
+    "1103 Euclid Apartments": {
+      "website": "https://www.jsmliving.com/buildings",
+      "landlord": "JSM Living",
+      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+    },
+    "Arbor Apartments: Maple": {
+      "website": "https://www.ugroupcu.com/",
+      "landlord": "University Group",
+      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+    },
+    "Whitehall Apartments": {
+      "website": "https://www.weinercompanies.com/",
+      "landlord": "The Weiner Companies",
+      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
     }
   }
 }
