@@ -1,4 +1,5 @@
 import "./style.css";
+import { setUpAccountPanel } from "./accountPanel.ts";
 import { prefillApartmentForm, setUpAddApartmentForm } from "./addApartmentForm.ts";
 import {
   type ApartmentBuilding,
@@ -122,6 +123,7 @@ function buildLegendItem(shade: { color: string; label: string }): HTMLElement {
   return item;
 }
 
+setUpAccountPanel();
 showAll();
 void loadApartmentBuildings();
 void loadNeighborhoodRents();

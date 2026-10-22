@@ -8,9 +8,78 @@
   </head>
   <body>
     <header class="page-header">
-      <h1>UIUC Apartment Finder</h1>
-      <p>Compare apartments near campus by rent per person, space, and walking distance to the Main Quad.</p>
+      <div class="page-header__text">
+        <h1>UIUC Apartment Finder</h1>
+        <p>Compare apartments near campus by rent per person, space, and walking distance to the Main Quad.</p>
+      </div>
+      <button type="button" id="account-button" class="account-button" aria-haspopup="dialog" aria-label="Sign in or create an account">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span id="account-button-label" class="account-button__label">Sign in</span>
+      </button>
     </header>
+
+    <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
+      <div class="account-dialog__header">
+        <h2 id="account-dialog-title">Your account</h2>
+        <button type="button" class="account-dialog__close" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div id="signed-out-view">
+        <button type="button" id="google-sign-in-button" class="google-button">
+          <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z" />
+            <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" />
+            <path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z" />
+            <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z" />
+          </svg>
+          Continue with Google
+        </button>
+        <p class="form-status" id="google-status" role="status" aria-live="polite"></p>
+        <p class="account-divider"><span>or use your email</span></p>
+        <div class="account-tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="sign-in-tab" aria-selected="true" aria-controls="sign-in-form">Sign in</button>
+          <button type="button" role="tab" id="sign-up-tab" aria-selected="false" aria-controls="sign-up-form">Create account</button>
+        </div>
+
+        <form id="sign-in-form" class="account-form" role="tabpanel" aria-labelledby="sign-in-tab" novalidate>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+          <button type="submit">Sign in</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="sign-up-form" class="account-form" role="tabpanel" aria-labelledby="sign-up-tab" novalidate hidden>
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Username <input name="username" autocomplete="username" required placeholder="Shown on your reviews" /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Password <input name="password" type="password" autocomplete="new-password" required placeholder="At least 8 characters" /></label>
+          <button type="submit">Create account</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <form id="choose-username-form" class="account-form" novalidate hidden>
+        <p class="hint">Welcome! Choose the username that will appear on your reviews.</p>
+        <label>Name <input name="name" autocomplete="name" required /></label>
+        <label>Username <input name="username" autocomplete="username" required placeholder="3–20 letters, numbers, or _" /></label>
+        <button type="submit">Finish</button>
+        <button type="button" id="cancel-username-button" class="secondary-button">Cancel and sign out</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="profile-view" class="profile" hidden>
+        <dl class="profile__facts">
+          <div><dt>Name</dt><dd id="profile-name"></dd></div>
+          <div><dt>Username</dt><dd id="profile-username"></dd></div>
+          <div><dt>Email</dt><dd id="profile-email"></dd></div>
+        </dl>
+        <button type="button" id="sign-out-button" class="secondary-button">Sign out</button>
+        <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
 
     <main>
       <section id="map-section" aria-labelledby="map-heading">

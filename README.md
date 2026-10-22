@@ -25,6 +25,10 @@ npm run match-landlords  # find each building's page on its landlord's site (pub
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
 ```
 
+## Accounts (Firebase)
+
+Sign-in and profiles use Firebase (free Spark plan, no credit card). The project's web config is in `src/firebaseConfig.ts`; it isn't secret, because Firebase protects data with security rules. If you change `firestore.rules`, paste it into the Firebase console (Firestore Database → Rules → Publish). Sign-in methods turned on in the console: Email/Password and Google. When the app is published at a new address, add that address under Authentication → Settings → Authorized domains, or Google sign-in won't work there.
+
 ## Neighborhood rent data (free key, no credit card)
 
 `npm run fetch-rents` needs a free Census key in a `.env` file in the project folder (git ignores it):

@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Security rules for the app's Firestore database. Paste into the Firebase console
+// (Firestore Database -> Rules -> Publish) whenever this file changes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A person's profile: only they can read it or change their name.
+    // The username can't be changed here, since it's tied to the usernames collection.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'username', 'createdAt'])
+        && validName(request.resource.data.name)
+        && request.resource.data.username is string
+        && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
+        // The matching usernames document must be created in the same batch.
+        && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username.lower()));
+
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'username', 'createdAt'])
+        && request.resource.data.username == resource.data.username
+        && validName(request.resource.data.name);
+
+      allow delete: if false;
+    }
+
+    // One document per taken username (lowercase), so two people can't share one.
+    // Anyone may check whether a username exists; only its owner can claim it, and only once.
+    match /usernames/{username} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && username.matches('^[a-z0-9_]{3,20}$')
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username.lower() == username;
+
+      allow update, delete: if false;
+    }
+
+    function validName(name) {
+      return name is string && name.size() > 0 && name.size() <= 50;
+    }
+  }
+}
