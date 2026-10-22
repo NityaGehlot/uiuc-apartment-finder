@@ -12,6 +12,7 @@ import {
 } from "./apartmentBuilding.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
+import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
 
@@ -35,6 +36,12 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
     saveApartments(manualApartments);
     showAll();
   },
+});
+
+const accountPanel = setUpAccountPanel();
+const savedBuildingsPanel = setUpSavedBuildingsPanel({
+  showOnMap: (buildingId) => apartmentMap.focusBuilding(buildingId),
+  askToSignIn: (reason) => accountPanel.open(reason),
 });
 
 let manualApartments = loadSavedApartments();
@@ -81,14 +88,18 @@ async function loadApartmentBuildings(): Promise<void> {
     // Links, from least to most trusted: OpenStreetMap, then the landlord's own page, then details typed in by hand.
     const withLandlordPages = applyLandlordPages(buildings, landlordPages?.matches ?? {});
     const buildingsWithDetails = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
-    apartmentMap.showBuildings(buildingsWithDetails, (building) =>
-      prefillApartmentForm(addApartmentForm, {
-        name: building.name,
-        address: building.address,
-        rentPerPerson: building.details.rentPerPersonFrom ?? null,
-        listingUrl: building.website,
-      }),
-    );
+    savedBuildingsPanel.setBuildings(buildingsWithDetails);
+    apartmentMap.showBuildings(buildingsWithDetails, {
+      onAddToComparison: (building) =>
+        prefillApartmentForm(addApartmentForm, {
+          name: building.name,
+          address: building.address,
+          rentPerPerson: building.details.rentPerPersonFrom ?? null,
+          listingUrl: building.website,
+        }),
+      isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
+      onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
+    });
     buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
     buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";
@@ -123,7 +134,6 @@ function buildLegendItem(shade: { color: string; label: string }): HTMLElement {
   return item;
 }
 
-setUpAccountPanel();
 showAll();
 void loadApartmentBuildings();
 void loadNeighborhoodRents();

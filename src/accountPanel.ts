@@ -13,7 +13,12 @@ import {
  * The person icon in the header and the dialog it opens. Signed out: Google, or email sign-in and
  * sign-up. Signed in with Google for the first time: choose a username. Signed in: the profile.
  */
-export function setUpAccountPanel(): void {
+export interface AccountPanel {
+  /** Opens the account dialog, optionally with a note saying why (e.g. "Sign in to save apartments"). */
+  open(reason?: string): void;
+}
+
+export function setUpAccountPanel(): AccountPanel {
   const button = document.querySelector<HTMLButtonElement>("#account-button")!;
   const buttonLabel = document.querySelector<HTMLElement>("#account-button-label")!;
   const dialog = document.querySelector<HTMLDialogElement>("#account-dialog")!;
@@ -28,7 +33,15 @@ export function setUpAccountPanel(): void {
   const googleButton = document.querySelector<HTMLButtonElement>("#google-sign-in-button")!;
   const googleStatus = document.querySelector<HTMLElement>("#google-status")!;
 
-  button.addEventListener("click", () => dialog.showModal());
+  const prompt = document.querySelector<HTMLElement>("#account-prompt")!;
+  const open = (reason?: string) => {
+    prompt.textContent = reason ?? "";
+    prompt.hidden = !reason;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  };
+  button.addEventListener("click", () => open());
   dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
   // Clicking the dimmed area outside the dialog closes it too.
   dialog.addEventListener("click", (event) => {
@@ -120,6 +133,8 @@ export function setUpAccountPanel(): void {
       setStatus(status, "", "info");
     }
   }
+
+  return { open };
 }
 
 /** Stops a form action with a message shown to the person, e.g. a username that's too short. */

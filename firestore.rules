@@ -24,6 +24,17 @@ service cloud.firestore {
         && validName(request.resource.data.name);
 
       allow delete: if false;
+
+      // Apartments this person saved: only they can see, add, or remove them.
+      match /savedBuildings/{savedId} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['buildingId', 'name', 'address', 'savedAt'])
+          && request.resource.data.buildingId is string && request.resource.data.buildingId.size() <= 300
+          && request.resource.data.name is string && request.resource.data.name.size() <= 200
+          && request.resource.data.address is string && request.resource.data.address.size() <= 300
+          && request.resource.data.savedAt is number;
+      }
     }
 
     // One document per taken username (lowercase), so two people can't share one.

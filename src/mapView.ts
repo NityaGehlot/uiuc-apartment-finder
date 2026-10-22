@@ -3,19 +3,26 @@ import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.t
 import { formatRentPerPerson } from "./format.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
-/** Called when someone clicks "Add to my comparison" in a building's popup. */
-export type AddToComparison = (building: BuildingWithDetails) => void;
+/** What the buttons in a building's popup do. */
+export interface BuildingActions {
+  onAddToComparison: (building: BuildingWithDetails) => void;
+  isSaved: (buildingId: string) => boolean;
+  /** Saves or un-saves; resolves to whether it's saved afterward (unchanged if the person isn't signed in). */
+  onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;
+}
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */
 export interface ApartmentMapView {
   /** The user's own apartments (orange pins). */
   showApartments(apartments: Apartment[]): void;
   /** Apartment buildings from OpenStreetMap (blue pins). */
-  showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void;
+  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void;
   /** Shades neighborhoods by Census median rent, or removes the shading when given null. */
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void;
   /** Moves to one apartment and opens its popup, e.g. when its table row is clicked. */
   focusApartment(apartmentId: string): void;
+  /** Moves to one apartment building and opens its popup, e.g. from the saved list. */
+  focusBuilding(buildingId: string): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
   onShown(): void;
 }

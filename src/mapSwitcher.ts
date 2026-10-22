@@ -1,6 +1,6 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
-import type { AddToComparison, ApartmentMapView } from "./mapView.ts";
+import type { ApartmentMapView, BuildingActions } from "./mapView.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 import { OpenFreeMapApartmentMap } from "./openFreeMap.ts";
 
@@ -29,7 +29,7 @@ export class MapSwitcher {
   private current: MapChoice;
   private apartments: Apartment[] = [];
   private buildings: BuildingWithDetails[] = [];
-  private onAddToComparison: AddToComparison = () => {};
+  private buildingActions: BuildingActions | null = null;
   private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
 
   constructor(private readonly elements: MapElements) {
@@ -44,10 +44,14 @@ export class MapSwitcher {
     this.maps[this.current]?.showApartments(apartments);
   }
 
-  showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void {
+  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void {
     this.buildings = buildings;
-    this.onAddToComparison = onAddToComparison;
-    this.maps[this.current]?.showBuildings(buildings, onAddToComparison);
+    this.buildingActions = actions;
+    this.maps[this.current]?.showBuildings(buildings, actions);
+  }
+
+  focusBuilding(buildingId: string): void {
+    this.maps[this.current]?.focusBuilding(buildingId);
   }
 
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void {
@@ -71,7 +75,9 @@ export class MapSwitcher {
     const map = this.maps[choice] ?? this.createMap(choice);
     map.onShown();
     map.showNeighborhoodRents(this.neighborhoodRents);
-    map.showBuildings(this.buildings, this.onAddToComparison);
+    if (this.buildingActions) {
+      map.showBuildings(this.buildings, this.buildingActions);
+    }
     map.showApartments(this.apartments);
   }
 

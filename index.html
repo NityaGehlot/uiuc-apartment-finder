@@ -28,6 +28,7 @@
       </div>
 
       <div id="signed-out-view">
+        <p id="account-prompt" class="account-prompt" role="status" hidden></p>
         <button type="button" id="google-sign-in-button" class="google-button">
           <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true">
             <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z" />
@@ -105,6 +106,13 @@
         </div>
         <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
         <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
+      </section>
+
+      <section id="saved-section" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved apartments</h2>
+        <p id="saved-status" class="hint" role="status">Checking your account…</p>
+        <button type="button" id="saved-sign-in" class="secondary-button" hidden>Sign in to save apartments</button>
+        <ul id="saved-list" class="saved-list"></ul>
       </section>
 
       <section aria-labelledby="compare-heading">

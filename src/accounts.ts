@@ -71,6 +71,7 @@ const FRIENDLY_ERRORS: Record<string, string> = {
   "auth/popup-closed-by-user": "The Google window was closed before signing in. Try again when you're ready.",
   "auth/popup-blocked": "Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.",
   "auth/operation-not-allowed": "This sign-in method isn't turned on yet.",
+  "permission-denied": "The database's security rules didn't allow that. The latest firestore.rules may need publishing.",
 };
 
 export function friendlyError(error: unknown): string {

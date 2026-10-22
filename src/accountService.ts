@@ -27,7 +27,16 @@ export type AccountState =
 
 const usernameTakenError = Object.assign(new Error("Username taken"), { code: "username-taken" });
 
-let listener: (state: AccountState) => void = () => {};
+/** Everyone who wants to know about sign-in changes: the person icon, the saved apartments section, … */
+const listeners: ((state: AccountState) => void)[] = [];
+let currentState: AccountState | null = null;
+
+function broadcast(state: AccountState): void {
+  currentState = state;
+  for (const listener of listeners) {
+    listener(state);
+  }
+}
 /** True while an email sign-up is saving its profile, so the app doesn't briefly ask for a username. */
 let creatingProfile = false;
 
@@ -105,27 +114,36 @@ async function loadProfile(user: User): Promise<Profile | null> {
 
 async function reportState(user: User | null): Promise<void> {
   if (!user) {
-    listener({ status: "signed-out" });
+    broadcast({ status: "signed-out" });
     return;
   }
   const profile = await loadProfile(user);
-  listener(
+  broadcast(
     profile
       ? { status: "signed-in", profile }
       : { status: "needs-username", suggestedName: user.displayName ?? "", email: user.email ?? "" },
   );
 }
 
+/** The signed-in person's id, or null; used to find their saved apartments. */
+export function currentUserId(): string | null {
+  return auth.currentUser?.uid ?? null;
+}
+
 /**
  * Calls back whenever the account state changes, including when the page first loads and Firebase
- * remembers someone who signed in earlier.
+ * remembers someone who signed in earlier. Several parts of the app can each watch.
  */
 export function watchAccount(onChange: (state: AccountState) => void): void {
-  listener = onChange;
-  onAuthStateChanged(auth, (user) => {
-    if (user && creatingProfile) {
-      return; // signUp reports the finished profile itself.
-    }
-    void reportState(user).catch(() => listener({ status: "signed-out" }));
-  });
+  listeners.push(onChange);
+  if (currentState) {
+    onChange(currentState);
+  }
 }
+
+onAuthStateChanged(auth, (user) => {
+  if (user && creatingProfile) {
+    return; // signUp reports the finished profile itself.
+  }
+  void reportState(user).catch(() => broadcast({ status: "signed-out" }));
+});

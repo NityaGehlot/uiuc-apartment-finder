@@ -9,8 +9,8 @@ import { buildBuildingPopup } from "./buildingPopup.ts";
 import { formatDollars } from "./format.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
-  type AddToComparison,
   type ApartmentMapView,
+  type BuildingActions,
   buildApartmentPin,
   buildBuildingPin,
   buildMainQuadLabel,
@@ -55,6 +55,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private apartmentsById = new Map<string, Apartment>();
   private pins: maplibregl.Marker[] = [];
   private buildingPins: maplibregl.Marker[] = [];
+  private buildingsById = new Map<string, BuildingWithDetails>();
+  private buildingActions: BuildingActions | null = null;
   private openPopup: maplibregl.Popup | null = null;
   private readonly styleLoaded: Promise<void>;
   private readonly rentHoverLabel = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
@@ -111,7 +113,9 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     });
   }
 
-  showBuildings(buildings: BuildingWithDetails[], onAddToComparison: AddToComparison): void {
+  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void {
+    this.buildingsById = new Map(buildings.map((building) => [building.id, building]));
+    this.buildingActions = actions;
     for (const pin of this.buildingPins) {
       pin.remove();
     }
@@ -119,7 +123,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       const element = buildBuildingPin(building);
       element.addEventListener("click", (event) => {
         event.stopPropagation();
-        this.openPopupAt(building, buildBuildingPopup(building, onAddToComparison));
+        this.openPopupAt(building, buildBuildingPopup(building, actions));
       });
       return new maplibregl.Marker({ element }).setLngLat([building.longitude, building.latitude]).addTo(this.map);
     });
@@ -194,6 +198,23 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       duration: 800,
     });
     this.map.once("moveend", () => this.showPopup(apartment));
+  }
+
+  focusBuilding(buildingId: string): void {
+    const building = this.buildingsById.get(buildingId);
+    const actions = this.buildingActions;
+    if (!building || !actions) {
+      return;
+    }
+    this.openPopup?.remove();
+    // Zoom in far enough that buildings known only by address are shown too, and leave room for the popup.
+    this.map.flyTo({
+      center: [building.longitude, building.latitude],
+      zoom: Math.max(this.map.getZoom(), 16),
+      offset: [0, 120],
+      duration: 800,
+    });
+    this.map.once("moveend", () => this.openPopupAt(building, buildBuildingPopup(building, actions)));
   }
 
   onShown(): void {

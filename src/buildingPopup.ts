@@ -1,11 +1,13 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange } from "./apartmentBuilding.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
+import type { BuildingActions } from "./mapView.ts";
 
 /**
  * The popup for an apartment building: the important facts shown right on the map, a card that
- * opens the building's own website when clicked, and a button to add it to the comparison table.
+ * opens the building's own website when clicked, a Save button, and a button to add it to the
+ * comparison table.
  */
-export function buildBuildingPopup(building: BuildingWithDetails, onAddToComparison: (building: BuildingWithDetails) => void): HTMLElement {
+export function buildBuildingPopup(building: BuildingWithDetails, actions: BuildingActions): HTMLElement {
   const popup = document.createElement("div");
   popup.className = "building-popup";
 
@@ -37,13 +39,33 @@ export function buildBuildingPopup(building: BuildingWithDetails, onAddToCompari
   hint.textContent = link.label;
   card.append(hint);
 
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "building-popup__save";
+  const showSaved = (saved: boolean) => {
+    saveButton.textContent = saved ? "★ Saved" : "☆ Save";
+    saveButton.setAttribute("aria-pressed", String(saved));
+  };
+  showSaved(actions.isSaved(building.id));
+  saveButton.addEventListener("click", async () => {
+    saveButton.disabled = true;
+    try {
+      showSaved(await actions.onToggleSave(building));
+    } finally {
+      saveButton.disabled = false;
+    }
+  });
+
   const addButton = document.createElement("button");
   addButton.type = "button";
   addButton.className = "building-popup__add";
   addButton.textContent = "Add to my comparison";
-  addButton.addEventListener("click", () => onAddToComparison(building));
+  addButton.addEventListener("click", () => actions.onAddToComparison(building));
 
-  popup.append(card, addButton);
+  const buttons = document.createElement("div");
+  buttons.className = "building-popup__buttons";
+  buttons.append(saveButton, addButton);
+  popup.append(card, buttons);
   return popup;
 }
 
