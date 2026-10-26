@@ -115,6 +115,23 @@
         <ul id="saved-list" class="saved-list"></ul>
       </section>
 
+      <section id="classes-section" aria-labelledby="classes-heading">
+        <h2 id="classes-heading">My classes</h2>
+        <p id="classes-status" class="hint" role="status">Checking your account…</p>
+        <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
+        <ul id="classes-list" class="saved-list"></ul>
+        <form id="add-class-form" class="class-form" novalidate hidden>
+          <label>Class <input name="name" maxlength="40" placeholder="e.g. CS 124" required /></label>
+          <label>Building
+            <input name="building" list="class-building-options" autocomplete="off" placeholder="Start typing, e.g. Siebel" required />
+          </label>
+          <datalist id="class-building-options"></datalist>
+          <button type="submit">Add class</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="hint">Walking times are estimates from distance (about 3 mph, allowing for streets).</p>
+      </section>
+
       <section aria-labelledby="compare-heading">
         <h2 id="compare-heading">Compare</h2>
         <p id="listings-status" class="hint" role="status">Add the apartments you're considering below to compare them side by side.</p>

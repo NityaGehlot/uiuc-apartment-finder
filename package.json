@@ -12,7 +12,8 @@
     "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts",
     "fetch-rents": "tsx scripts/fetchRentBenchmarks.ts",
     "check-links": "tsx scripts/checkBuildingLinks.ts",
-    "match-landlords": "tsx scripts/matchLandlordPages.ts"
+    "match-landlords": "tsx scripts/matchLandlordPages.ts",
+    "fetch-listings": "tsx scripts/fetchListings.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

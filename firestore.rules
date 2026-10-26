@@ -35,6 +35,17 @@ service cloud.firestore {
           && request.resource.data.address is string && request.resource.data.address.size() <= 300
           && request.resource.data.savedAt is number;
       }
+
+      // This person's classes and the building each meets in: only they can see, add, edit, or remove them.
+      match /classes/{classId} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && validClass(request.resource.data)
+          && request.resource.data.addedAt is number;
+        allow update: if request.auth != null && request.auth.uid == uid
+          && validClass(request.resource.data)
+          && request.resource.data.addedAt == resource.data.addedAt;
+      }
     }
 
     // One document per taken username (lowercase), so two people can't share one.
@@ -53,6 +64,15 @@ service cloud.firestore {
 
     function validName(name) {
       return name is string && name.size() > 0 && name.size() <= 50;
+    }
+
+    // A class: a short name and a building in Champaign-Urbana.
+    function validClass(data) {
+      return data.keys().hasOnly(['name', 'buildingName', 'latitude', 'longitude', 'addedAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 40
+        && data.buildingName is string && data.buildingName.size() > 0 && data.buildingName.size() <= 200
+        && data.latitude is number && data.latitude > 40.03 && data.latitude < 40.2
+        && data.longitude is number && data.longitude > -88.4 && data.longitude < -88.08;
     }
   }
 }

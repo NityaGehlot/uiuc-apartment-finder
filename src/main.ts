@@ -11,7 +11,10 @@ import {
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
+import { applyListings, type BuildingListing, rentPerBedRange } from "./listings.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
+import type { CampusBuilding } from "./myClasses.ts";
+import { setUpMyClassesPanel } from "./myClassesPanel.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
@@ -43,6 +46,8 @@ const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => apartmentMap.focusBuilding(buildingId),
   askToSignIn: (reason) => accountPanel.open(reason),
 });
+const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
+myClassesPanel.onChange((classes) => comparisonTable.showClasses(classes));
 
 let manualApartments = loadSavedApartments();
 
@@ -79,26 +84,29 @@ async function loadOptionalDataFile<T>(fileName: string): Promise<T | null> {
 
 async function loadApartmentBuildings(): Promise<void> {
   try {
-    const [{ buildings }, { buildings: detailsByName }, landlordPages, linkCheck] = await Promise.all([
+    const [{ buildings }, { buildings: detailsByName }, landlordPages, linkCheck, listings] = await Promise.all([
       loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
       loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
       loadOptionalDataFile<{ matches: Record<string, LandlordPageMatch> }>("landlord-pages.json"),
       loadOptionalDataFile<{ results: Record<string, LinkCheckResult> }>("link-check.json"),
+      loadOptionalDataFile<{ listings: Record<string, BuildingListing> }>("listings.json"),
     ]);
     // Links, from least to most trusted: OpenStreetMap, then the landlord's own page, then details typed in by hand.
     const withLandlordPages = applyLandlordPages(buildings, landlordPages?.matches ?? {});
-    const buildingsWithDetails = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
+    const withLinks = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
+    const buildingsWithDetails = applyListings(withLinks, listings?.listings ?? {});
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails, {
       onAddToComparison: (building) =>
         prefillApartmentForm(addApartmentForm, {
           name: building.name,
           address: building.address,
-          rentPerPerson: building.details.rentPerPersonFrom ?? null,
+          rentPerPerson: building.details.rentPerPersonFrom ?? rentPerBedRange(building.listing)?.min ?? null,
           listingUrl: building.website,
         }),
       isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
       onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
+      myClasses: () => myClassesPanel.classes(),
     });
     buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
@@ -134,6 +142,18 @@ function buildLegendItem(shade: { color: string; label: string }): HTMLElement {
   return item;
 }
 
+async function loadClassBuildings(): Promise<void> {
+  try {
+    const { buildings } = await loadDataFile<{ buildings: CampusBuilding[] }>("campus-buildings.json");
+    myClassesPanel.setBuildings(buildings);
+  } catch {
+    const formStatus = document.querySelector<HTMLElement>("#add-class-form .form-status")!;
+    formStatus.textContent = "Couldn't load the list of campus buildings. Reload the page to try again.";
+    formStatus.dataset.kind = "error";
+  }
+}
+
 showAll();
 void loadApartmentBuildings();
+void loadClassBuildings();
 void loadNeighborhoodRents();

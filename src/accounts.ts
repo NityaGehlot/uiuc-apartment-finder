@@ -78,3 +78,14 @@ export function friendlyError(error: unknown): string {
   const code = (error as { code?: string } | null)?.code;
   return (code && FRIENDLY_ERRORS[code]) ?? "Something went wrong. Please try again.";
 }
+
+/** Explains why a list from someone's account (saved apartments, classes) couldn't load, from Firebase's error code. */
+export function listLoadError(code: string | undefined, listName: string): string {
+  if (code === "permission-denied") {
+    return `Your ${listName} are blocked by the database's security rules. If you just updated the app, publish the latest firestore.rules in the Firebase console.`;
+  }
+  if (code === "unavailable") {
+    return "Couldn't reach the database. Check your internet connection and reload the page.";
+  }
+  return `Couldn't load your ${listName}. Reload the page to try again.`;
+}

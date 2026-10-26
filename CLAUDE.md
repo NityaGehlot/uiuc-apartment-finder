@@ -32,7 +32,7 @@ If the **Project** section below is still empty, this is the first session. Befo
 
 - **Vision:** A UIUC apartment comparison app. Students add apartments they are considering and import their class schedule; the app shows walking time/distance from each apartment to their classes to help decide which apartment to lease.
 - **Platform:** Web app (confirmed 2026-10-07). Nitya wants to publish it from GitHub so people can test and use it.
-- **Current milestone:** Accounts with Firebase (email/password and Google sign-in, unique usernames, profile under the person icon) and saved apartments in the account, working 2026-10-21. Next: schedule import with walking times to classes.
+- **Current milestone:** Accounts with Firebase (email/password and Google sign-in, unique usernames, profile under the person icon) and saved apartments in the account, working 2026-10-21. Built 2026-10-24/25, waiting for Nitya to try: Green Street floor plans via Firecrawl (needs her key) and a "My classes" section with walking times saved in the account. Next: `.ics` schedule upload, then real walking routes.
 
 ## Keeping PLAN.md
 

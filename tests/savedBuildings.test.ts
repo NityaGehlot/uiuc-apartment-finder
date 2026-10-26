@@ -40,13 +40,3 @@ describe("savedBuildingViews", () => {
     expect(view).toMatchObject({ name: "Old Building", address: "Old Building address", building: null });
   });
 });
-
-describe("savedListError", async () => {
-  const { savedListError } = await import("../src/savedBuildingsPanel.ts");
-
-  it("tells a security-rules problem apart from a connection problem", () => {
-    expect(savedListError("permission-denied")).toMatch(/security rules/);
-    expect(savedListError("unavailable")).toMatch(/internet connection/);
-    expect(savedListError(undefined)).toMatch(/Reload the page/);
-  });
-});

@@ -274,10 +274,29 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
 
   private openPopupAt(place: { latitude: number; longitude: number }, content: HTMLElement): void {
     this.openPopup?.remove();
-    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "270px" })
+    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "330px" })
       .setLngLat([place.longitude, place.latitude])
       .setDOMContent(content)
       .addTo(this.map);
+    this.panToFit(this.openPopup.getElement());
+  }
+
+  /** Slides the map just enough that a popup (tall ones have floor-plan tables) isn't cut off at the edges. */
+  private panToFit(popup: HTMLElement): void {
+    const margin = 10;
+    const box = popup.getBoundingClientRect();
+    const map = this.map.getContainer().getBoundingClientRect();
+    const overflow = (start: number, end: number, mapStart: number, mapEnd: number) => {
+      if (end - start > mapEnd - mapStart - 2 * margin || start < mapStart + margin) {
+        return start - (mapStart + margin); // Too big to fit, or past the start: line up its top/left edge.
+      }
+      return end > mapEnd - margin ? end - (mapEnd - margin) : 0;
+    };
+    const dx = overflow(box.left, box.right, map.left, map.right);
+    const dy = overflow(box.top, box.bottom, map.top, map.bottom);
+    if (dx || dy) {
+      this.map.panBy([dx, dy], { duration: 300 });
+    }
   }
 }
 

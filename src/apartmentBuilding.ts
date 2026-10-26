@@ -1,3 +1,5 @@
+import type { BuildingListing } from "./listings.ts";
+
 /** An apartment building from OpenStreetMap (scripts/fetchApartmentBuildings.ts). */
 export interface ApartmentBuilding {
   /** Name plus address, lowercased: unique even when a complex has several buildings. */
@@ -54,8 +56,8 @@ export function applyLandlordPages<T extends ApartmentBuilding>(buildings: T[], 
   });
 }
 
-/** A building with any hand-entered details merged in. */
-export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails };
+/** A building with any hand-entered details merged in, and its floor plans when a landlord page lists them. */
+export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails; listing?: BuildingListing };
 
 /**
  * Attaches hand-entered details to buildings by name (case-insensitive). A typed-in website
@@ -134,7 +136,7 @@ export function buildingLink(building: ApartmentBuilding): { url: string; label:
 }
 
 /** Only http(s) links are opened, so a bad value in the data can't run code (e.g. "javascript:"). */
-function isWebLink(url: string): boolean {
+export function isWebLink(url: string): boolean {
   try {
     const { protocol } = new URL(url);
     return protocol === "https:" || protocol === "http:";

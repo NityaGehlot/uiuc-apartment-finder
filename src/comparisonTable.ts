@@ -1,12 +1,13 @@
 import { type Apartment, MANUAL_SOURCE, rentPerPerson } from "./apartment.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD, metersToMiles, straightLineMeters } from "./distance.ts";
 import { formatBedrooms, formatDollars } from "./format.ts";
+import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 
 interface Column {
   label: string;
-  /** The value used for sorting; null sorts last. */
-  sortValue: (apartment: Apartment) => number | string | null;
-  render: (apartment: Apartment) => string;
+  /** The value used for sorting; null sorts last. `classes` are the signed-in person's classes. */
+  sortValue: (apartment: Apartment, classes: CampusClass[]) => number | string | null;
+  render: (apartment: Apartment, classes: CampusClass[]) => string;
 }
 
 const COLUMNS: Column[] = [
@@ -26,6 +27,11 @@ const COLUMNS: Column[] = [
     sortValue: (a) => estimatedWalkingMinutes(a, MAIN_QUAD),
     render: (a) => `${estimatedWalkingMinutes(a, MAIN_QUAD)} min (${metersToMiles(straightLineMeters(a, MAIN_QUAD)).toFixed(1)} mi)`,
   },
+  {
+    label: "Avg walk to classes",
+    sortValue: (a, classes) => averageWalkMinutes(a, classes),
+    render: (a, classes) => (classes.length ? `${averageWalkMinutes(a, classes)} min` : "Add classes"),
+  },
   { label: "Available", sortValue: (a) => a.available, render: (a) => a.available || "—" },
   { label: "Pets", sortValue: (a) => a.petPolicy, render: (a) => a.petPolicy || "—" },
   { label: "Source", sortValue: (a) => a.source, render: (a) => a.source },
@@ -39,6 +45,7 @@ export interface TableActions {
 /** A sortable table comparing apartments side by side. Click a header to sort, a row to find it on the map. */
 export class ComparisonTable {
   private apartments: Apartment[] = [];
+  private classes: CampusClass[] = [];
   private sortColumn = 2; // Rent per person, cheapest first.
   private sortAscending = true;
 
@@ -52,6 +59,12 @@ export class ComparisonTable {
     this.render();
   }
 
+  /** Updates the "Avg walk to classes" column when the person's classes change. */
+  showClasses(classes: CampusClass[]): void {
+    this.classes = classes;
+    this.render();
+  }
+
   private sortBy(columnIndex: number): void {
     this.sortAscending = columnIndex === this.sortColumn ? !this.sortAscending : true;
     this.sortColumn = columnIndex;
@@ -62,8 +75,8 @@ export class ComparisonTable {
     const { sortValue } = COLUMNS[this.sortColumn];
     const direction = this.sortAscending ? 1 : -1;
     return [...this.apartments].sort((first, second) => {
-      const a = sortValue(first);
-      const b = sortValue(second);
+      const a = sortValue(first, this.classes);
+      const b = sortValue(second, this.classes);
       if (a === null || b === null) {
         return a === b ? 0 : a === null ? 1 : -1; // Missing values always go last.
       }
@@ -105,7 +118,7 @@ export class ComparisonTable {
     row.addEventListener("click", () => this.actions.onSelect(apartment.id));
     for (const column of COLUMNS) {
       const cell = document.createElement("td");
-      cell.textContent = column.render(apartment);
+      cell.textContent = column.render(apartment, this.classes);
       row.append(cell);
     }
 

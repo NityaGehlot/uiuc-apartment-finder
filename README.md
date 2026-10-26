@@ -23,11 +23,16 @@ npm run fetch-apartments # download apartment buildings (name, address, website,
 npm run fetch-rents      # download Census median rent by neighborhood (needs a free key, below)
 npm run match-landlords  # find each building's page on its landlord's site (public/data/landlord-pages.json)
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
+npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)
 ```
 
 ## Accounts (Firebase)
 
 Sign-in and profiles use Firebase (free Spark plan, no credit card). The project's web config is in `src/firebaseConfig.ts`; it isn't secret, because Firebase protects data with security rules. If you change `firestore.rules`, paste it into the Firebase console (Firestore Database → Rules → Publish). Sign-in methods turned on in the console: Email/Password and Google. When the app is published at a new address, add that address under Authentication → Settings → Authorized domains, or Google sign-in won't work there.
+
+## My classes
+
+Signed-in students can add their classes (a name and the campus building it meets in, from `public/data/campus-buildings.json`). Classes are saved in their account in Firestore; building popups and the Compare table then show estimated walking times to each class and the average. This needs the `classes` rules in `firestore.rules` published in the Firebase console.
 
 ## Neighborhood rent data (free key, no credit card)
 
@@ -39,9 +44,19 @@ CENSUS_API_KEY=...   # request at https://api.census.gov/data/key_signup.html (e
 
 Without it the app still works; the neighborhood rent shading just stays hidden. The survey updates yearly.
 
-## Adding prices and details for a building
+## Floor plans and prices (Firecrawl, free key, no credit card)
 
-Prices and floor plans aren't downloaded automatically: apartment and listing websites forbid scraping in their terms of use. Instead, check a building's own website and type the facts into `public/data/building-details.json`, under the building's exact name on the map. For example (made-up values):
+`npm run fetch-listings` reads floor plans (layout, square feet, rent per bed, availability) from Green Street Realty's building pages and saves them to `public/data/listings.json`; building popups then show a floor-plan table with where and when the prices were read. It needs a free [Firecrawl](https://www.firecrawl.dev/) key in `.env`:
+
+```
+FIRECRAWL_API_KEY=...   # firecrawl.dev → sign up → API Keys (1,000 credits a month)
+```
+
+Each page costs 5 credits. It only reads pages for buildings on the map, only where robots.txt allows, 10 seconds apart, and never with Firecrawl's proxies for getting past sites that block programs. Pages read in the last 25 days are skipped; add `-- --limit 2` to try two pages, or `-- --refresh` to read all of them again. Sites whose terms forbid automated collection (AppFolio sites such as Smile Student Living, Apartments.com, ACC) or that block programs (University Group) are left out.
+
+## Adding prices and details for a building by hand
+
+For buildings without a listing, check the building's own website and type the facts into `public/data/building-details.json`, under the building's exact name on the map. For example (made-up values):
 
 ```json
 "Seven07": {
@@ -59,7 +74,7 @@ Every field is optional. A `website` or `landlord` here replaces the one from Op
 
 ## Finding each building's landlord page
 
-`npm run match-landlords` reads local landlords' property lists and sitemaps (the files sites publish so programs can find their pages), once each, only where robots.txt allows it, and matches street addresses (including the city) to the buildings on the map. A building matched this way links to its page on the landlord's own site. Green Street Realty is left out because its robots.txt blocks scraping tools; those buildings link to its homepage when known. Run `npm run check-links` afterward to verify the new links.
+`npm run match-landlords` reads local landlords' property lists and sitemaps (the files sites publish so programs can find their pages), once each, only where robots.txt allows it, and matches street addresses (including the city) to the buildings on the map. A building matched this way links to its page on the landlord's own site. Green Street Realty isn't matched here; its pages are linked from the floor-plan table that `npm run fetch-listings` adds. Run `npm run check-links` afterward to verify the new links.
 
 ## Keeping links working
 
@@ -75,5 +90,6 @@ Building websites change often. `npm run check-links` opens each link once (with
 ## Data sources
 
 - Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names, apartment buildings, and address lookup: OpenStreetMap (Overpass, Nominatim).
+- Floor plans and prices: the landlords' own websites (Green Street Realty), read with Firecrawl. Prices change; confirm with the landlord.
 - Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json` and `public/data/apartment-buildings.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).

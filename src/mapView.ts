@@ -1,6 +1,7 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
+import type { CampusClass } from "./myClasses.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
 /** What the buttons in a building's popup do. */
@@ -9,6 +10,8 @@ export interface BuildingActions {
   isSaved: (buildingId: string) => boolean;
   /** Saves or un-saves; resolves to whether it's saved afterward (unchanged if the person isn't signed in). */
   onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;
+  /** The signed-in person's classes, for walking times in the popup (read when it opens). */
+  myClasses: () => CampusClass[];
 }
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */

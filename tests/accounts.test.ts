@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { friendlyError, type SignUpInput, usernameKey, validateProfile, validateSignUp } from "../src/accounts.ts";
+import { friendlyError, listLoadError, type SignUpInput, usernameKey, validateProfile, validateSignUp } from "../src/accounts.ts";
 
 const valid: SignUpInput = { name: "Nitya Gehlot", username: "NityaG", email: "nitya@illinois.edu", password: "correct-horse" };
 
@@ -49,5 +49,13 @@ describe("friendlyError", () => {
 
   it("falls back to a general message for anything unexpected", () => {
     expect(friendlyError(new Error("boom"))).toBe("Something went wrong. Please try again.");
+  });
+});
+
+describe("listLoadError", () => {
+  it("tells a security-rules problem apart from a connection problem, naming the list", () => {
+    expect(listLoadError("permission-denied", "classes")).toMatch(/Your classes are blocked by the database's security rules/);
+    expect(listLoadError("unavailable", "classes")).toMatch(/internet connection/);
+    expect(listLoadError(undefined, "saved apartments")).toBe("Couldn't load your saved apartments. Reload the page to try again.");
   });
 });

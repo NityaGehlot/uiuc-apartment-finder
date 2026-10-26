@@ -1,20 +1,9 @@
 import type { Unsubscribe } from "firebase/firestore";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
-import { friendlyError } from "./accounts.ts";
+import { friendlyError, listLoadError } from "./accounts.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
 import { type SavedBuilding, savedBuildingViews, type SavedBuildingView } from "./savedBuildings.ts";
 import { saveBuilding, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
-
-/** Explains why the saved list couldn't load, based on Firebase's error code. */
-export function savedListError(code: string | undefined): string {
-  if (code === "permission-denied") {
-    return "Your saved apartments are blocked by the database's security rules. If you just updated the app, publish the latest firestore.rules in the Firebase console.";
-  }
-  if (code === "unavailable") {
-    return "Couldn't reach the database. Check your internet connection and reload the page.";
-  }
-  return "Couldn't load your saved apartments. Reload the page to try again.";
-}
 
 export interface SavedBuildingsPanel {
   /** Tells the panel which buildings are on the map, for links and "Show on map". */
@@ -69,7 +58,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
       (error) => {
         // The code (not any personal data) helps tell a rules problem from a connection problem.
         console.error("Saved apartments couldn't load:", error.code);
-        setStatus(savedListError(error.code), "error");
+        setStatus(listLoadError(error.code, "saved apartments"), "error");
       },
     );
   });
