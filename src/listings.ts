@@ -112,9 +112,19 @@ function bedroomLabel(bedrooms: number): string {
   return bedrooms === 0 ? "Studio" : `${bedrooms} Bedroom`;
 }
 
-/** The cheapest and priciest per-bed rent across a building's floor plans, or null when none has a price. */
+/** True when the landlord marks a floor plan as already taken ("Leased"). */
+export function isLeased(plan: FloorPlan): boolean {
+  return /\bleased\b/i.test(plan.available ?? "");
+}
+
+/**
+ * The cheapest and priciest per-bed rent across a building's floor plans, or null when none has a
+ * price. Leased plans are left out when any are still open, so "From $…" is a price you could get.
+ */
 export function rentPerBedRange(listing: BuildingListing | undefined): { min: number; max: number } | null {
-  const prices = (listing?.floorPlans ?? []).flatMap((plan) => [plan.rentPerBedMin, plan.rentPerBedMax]).filter((price) => price !== null);
+  const plans = listing?.floorPlans ?? [];
+  const openPlans = plans.filter((plan) => !isLeased(plan));
+  const prices = (openPlans.length ? openPlans : plans).flatMap((plan) => [plan.rentPerBedMin, plan.rentPerBedMax]).filter((price) => price !== null);
   return prices.length ? { min: Math.min(...prices), max: Math.max(...prices) } : null;
 }
 
@@ -144,7 +154,19 @@ export function formatSquareFeet(plan: FloorPlan): string {
   return max === null || max === min ? min.toLocaleString("en-US") : `${min.toLocaleString("en-US")}–${max.toLocaleString("en-US")}`;
 }
 
-/** Attaches each building's listing (listings are keyed by building id). */
-export function applyListings<T extends { id: string }>(buildings: T[], listings: Record<string, BuildingListing>): (T & { listing?: BuildingListing })[] {
-  return buildings.map((building) => (listings[building.id] ? { ...building, listing: listings[building.id] } : building));
+/**
+ * Attaches each building's listing (listings are keyed by building id). A building with no website
+ * of its own links to its listing page instead, and takes the listing's landlord if it had none.
+ */
+export function applyListings<T extends { id: string; website: string | null; landlord: string | null }>(
+  buildings: T[],
+  listings: Record<string, BuildingListing>,
+): (T & { listing?: BuildingListing })[] {
+  return buildings.map((building) => {
+    const listing = listings[building.id];
+    if (!listing) {
+      return building;
+    }
+    return { ...building, listing, website: building.website ?? listing.url, landlord: building.landlord ?? listing.landlord };
+  });
 }

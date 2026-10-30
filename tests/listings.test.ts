@@ -69,9 +69,28 @@ describe("prices shown in the popup", () => {
     expect(formatSquareFeet(listing.floorPlans[0])).toBe("—");
   });
 
-  it("attaches listings to the matching buildings only", () => {
-    const [withListing, without] = applyListings([{ id: "a" }, { id: "b" }], { a: listing });
-    expect(withListing.listing).toBe(listing);
+  it("starts from the cheapest plan you could still get, skipping leased ones", () => {
+    const partlyLeased: BuildingListing = {
+      ...listing,
+      floorPlans: cleanFloorPlans({
+        floorPlans: [
+          { name: "2 Bedroom", bedrooms: 2, rentPerBedMin: 707.5, available: "August 2027" },
+          { name: "4 Bedroom", bedrooms: 4, rentPerBedMin: 600, rentPerBedMax: 700, available: "Leased" },
+        ],
+      }),
+    };
+    expect(rentPerBedRange(partlyLeased)).toEqual({ min: 707.5, max: 707.5 });
+  });
+
+  it("attaches listings to the matching buildings only, linking to the listing when a building has no website", () => {
+    const buildings = [
+      { id: "a", website: null, landlord: null },
+      { id: "b", website: null, landlord: null },
+      { id: "c", website: "https://example.com/c", landlord: "Someone Else" },
+    ];
+    const [withListing, without, withOwnSite] = applyListings(buildings, { a: listing, c: listing });
+    expect(withListing).toMatchObject({ listing, website: listing.url, landlord: "Green Street Realty" });
     expect(without.listing).toBeUndefined();
+    expect(withOwnSite).toMatchObject({ website: "https://example.com/c", landlord: "Someone Else" });
   });
 });

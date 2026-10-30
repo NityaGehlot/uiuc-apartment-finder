@@ -93,10 +93,12 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
   // Most buildings lease every layout for the same term, so say it once instead of in every row.
   const terms = new Set(listing.floorPlans.map((plan) => plan.available));
   const sharedTerm = terms.size === 1 ? [...terms][0] : null;
+  // Many pages don't list square feet; skip the column rather than fill it with dashes.
+  const showSquareFeet = listing.floorPlans.some((plan) => plan.squareFeetMin !== null);
   const caption = document.createElement("caption");
   caption.textContent = sharedTerm ? `Floor plans · available ${sharedTerm}` : "Floor plans";
   const headings = document.createElement("tr");
-  for (const heading of ["Layout", "Sq ft", "Rent", ...(sharedTerm ? [] : ["Available"])]) {
+  for (const heading of ["Layout", ...(showSquareFeet ? ["Sq ft"] : []), "Rent", ...(sharedTerm ? [] : ["Available"])]) {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = heading;
@@ -105,7 +107,11 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
   table.append(caption, headings);
   for (const plan of listing.floorPlans) {
     const row = document.createElement("tr");
-    const values = [formatLayout(plan), formatSquareFeet(plan), formatPerBed(plan.rentPerBedMin, plan.rentPerBedMax)];
+    const values = [
+      formatLayout(plan),
+      ...(showSquareFeet ? [formatSquareFeet(plan)] : []),
+      formatPerBed(plan.rentPerBedMin, plan.rentPerBedMax),
+    ];
     for (const value of sharedTerm ? values : [...values, plan.available ?? "—"]) {
       const cell = document.createElement("td");
       cell.textContent = value;
