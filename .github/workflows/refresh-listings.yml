@@ -1,0 +1,42 @@
+# Re-reads landlords' floor plans and prices with Firecrawl once a month, and commits the new
+# public/data/listings.json so the app shows fresh prices. Runs on GitHub's computers, so it works
+# even when Nitya's laptop is off. Start it any time from the Actions tab with "Run workflow".
+# Needs a repository secret named FIRECRAWL_API_KEY (Settings -> Secrets and variables -> Actions).
+name: Refresh floor plans and prices
+
+on:
+  schedule:
+    - cron: "0 14 1 * *" # The 1st of each month, 9 a.m. in Champaign (14:00 UTC during daylight time).
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh-listings
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # About 90 pages, 10 seconds apart, plus Firecrawl's reading time.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch-listings
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+      - name: Commit the refreshed listings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/listings.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+            exit 0
+          fi
+          git commit -m "Refresh floor plans and prices from landlords' sites"
+          git push

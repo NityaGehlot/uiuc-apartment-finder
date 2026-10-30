@@ -54,6 +54,8 @@ FIRECRAWL_API_KEY=...   # firecrawl.dev → sign up → API Keys (1,000 credits 
 
 Each page costs 5 credits. It only reads pages for buildings on the map, only where robots.txt allows, 10 seconds apart, and never with Firecrawl's proxies for getting past sites that block programs. Pages read in the last 25 days are skipped; add `-- --limit 2` to try two pages, or `-- --refresh` to read all of them again. Sites whose terms forbid automated collection (AppFolio sites such as Smile Student Living, Apartments.com, ACC) or that block programs (University Group) are left out.
 
+**Automatic monthly refresh.** A GitHub Actions job (`.github/workflows/refresh-listings.yml`) runs the same command on GitHub's computers on the 1st of each month and commits the refreshed `listings.json`. It reads the key from a repository secret named `FIRECRAWL_API_KEY` (GitHub → Settings → Secrets and variables → Actions), so the key is never in the code. To refresh any time: GitHub → Actions → "Refresh floor plans and prices" → Run workflow.
+
 ## Adding prices and details for a building by hand
 
 For buildings without a listing, check the building's own website and type the facts into `public/data/building-details.json`, under the building's exact name on the map. For example (made-up values):
