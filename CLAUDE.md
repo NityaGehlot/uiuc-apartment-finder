@@ -53,6 +53,7 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
 - **Collaboration style:** Conversational + explained: Nitya steers and Claude codes, but Claude explains the code it writes.
 - **Standing corrections:**
   - Nitya will say what done looks like before asking for a change (added 2026-10-13).
+  - Whenever we have finished something properly, the way we wanted it and the way we talked about it, update Nitya's Google Doc (CS 124 Project Ideas, https://docs.google.com/document/d/1oQm3pnG_l11d_8jBqX4WNBVKd7xd8x76rmNuCosCNm8/edit, Apartment Finder list) and let them know. Green is done, yellow is partly done, red is not started; never delete an item, and use sub-points for notes (added 2026-10-31).
 
 ## Working Together
 

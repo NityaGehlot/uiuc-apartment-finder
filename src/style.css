@@ -3,7 +3,6 @@
   --illini-orange: #e84a27;
   --listing-blue: #1d4ed8;
   --manual-orange: #c2410c;
-  --nearby-red: #e11d48;
   --text: #1f2933;
   --muted: #52606d;
   --border: #d9dee5;
@@ -104,7 +103,7 @@ h2 {
 }
 
 .legend-dot.nearby {
-  background: var(--nearby-red);
+  background: var(--illini-orange);
 }
 
 .legend-dot.manual {
@@ -463,7 +462,7 @@ button[type="submit"]:disabled {
   width: 10px;
   height: 10px;
   border-width: 1.5px;
-  background: var(--nearby-red);
+  background: var(--illini-orange);
 }
 
 /* The pin whose details are open. A ring, because the map positions pins with their transform. */

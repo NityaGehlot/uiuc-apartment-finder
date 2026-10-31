@@ -2,19 +2,46 @@
  * Sets up the monthly floor-plan refresh on this Mac, using macOS's scheduler (launchd). On the 1st
  * of each month at 9 a.m. it runs scripts/refreshListings.sh; if the Mac is asleep then, it runs when
  * the Mac wakes. A Mac that's shut down skips that month.
+ *
+ * macOS doesn't let background jobs open the Documents folder, so the job runs from its own copy of
+ * the project in Application Support. That copy gets only the Firecrawl key, in a private file.
  * Run with: npm run schedule-listings            (turn it on)
  *           npm run schedule-listings -- --remove  (turn it off)
  * What happened is logged to ~/Library/Logs/uiuc-apartment-finder-listings.log.
  */
 import { execFileSync } from "node:child_process";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, userInfo } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 
 const LABEL = "edu.illinois.cs124.apartment-finder.refresh-listings";
 const plistPath = join(homedir(), "Library", "LaunchAgents", `${LABEL}.plist`);
 const logPath = join(homedir(), "Library", "Logs", "uiuc-apartment-finder-listings.log");
 const launchdDomain = `gui/${userInfo().uid}`;
+const jobCopy = join(homedir(), "Library", "Application Support", "uiuc-apartment-finder-refresh");
+
+function git(...args: string[]): string {
+  return execFileSync("git", args, { encoding: "utf8" }).trim();
+}
+
+/** Makes or updates the job's own copy of the project, signed as the same person. */
+async function prepareJobCopy(): Promise<void> {
+  if (existsSync(join(jobCopy, ".git"))) {
+    execFileSync("git", ["-C", jobCopy, "pull", "--ff-only"], { stdio: "inherit" });
+  } else {
+    await mkdir(dirname(jobCopy), { recursive: true });
+    execFileSync("git", ["clone", git("remote", "get-url", "origin"), jobCopy], { stdio: "inherit" });
+  }
+  execFileSync("git", ["-C", jobCopy, "config", "user.name", git("config", "user.name")]);
+  execFileSync("git", ["-C", jobCopy, "config", "user.email", git("config", "user.email")]);
+  execFileSync("npm", ["ci"], { cwd: jobCopy, stdio: "inherit" });
+  const key = (await readFile(".env", "utf8")).match(/^FIRECRAWL_API_KEY=.*$/m)?.[0];
+  if (!key) {
+    throw new Error("Add FIRECRAWL_API_KEY to .env first.");
+  }
+  await writeFile(join(jobCopy, ".env"), `${key}\n`, { mode: 0o600 });
+}
 
 function escapeXml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -37,7 +64,7 @@ function toolFolders(): string {
 }
 
 function buildPlist(): string {
-  const script = resolve("scripts/refreshListings.sh");
+  const script = join(jobCopy, "scripts", "refreshListings.sh");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -75,8 +102,10 @@ function buildPlist(): string {
 unload();
 if (process.argv.includes("--remove")) {
   await rm(plistPath, { force: true });
+  await rm(jobCopy, { recursive: true, force: true });
   console.log("The monthly refresh is off.");
 } else {
+  await prepareJobCopy();
   await mkdir(dirname(plistPath), { recursive: true });
   await writeFile(plistPath, buildPlist());
   execFileSync("launchctl", ["bootstrap", launchdDomain, plistPath]);
