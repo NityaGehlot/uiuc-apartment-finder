@@ -49,7 +49,7 @@ body {
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 16px 32px;
 }
@@ -142,9 +142,69 @@ h2 {
   display: none;
 }
 
+/* The details panel sits inside the map's frame, along its right edge; on phones it moves below the map. */
+.map-layout {
+  --map-height: 640px;
+  position: relative;
+}
+
+.details-panel {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  /* Above the map's pins. */
+  z-index: 5;
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 45%;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  box-shadow: -2px 0 8px rgb(0 0 0 / 10%);
+}
+
+.details-panel__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.details-panel__close:hover {
+  background: var(--background);
+}
+
+@media (max-width: 800px) {
+  .map-layout {
+    --map-height: 420px;
+  }
+
+  .details-panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: none;
+    scroll-margin-top: 8px;
+  }
+}
+
 .map {
   position: relative;
-  height: 480px;
+  height: var(--map-height);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -341,41 +401,20 @@ button[type="submit"]:disabled {
   font-size: 0.9rem;
 }
 
-.apartment-popup {
+.apartment-details {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.apartment-popup img {
-  width: 100%;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 4px;
+.apartment-details h3 {
+  margin: 0;
+  padding-right: 32px;
+  font-size: 1.25rem;
 }
 
-.apartment-popup--link {
-  color: inherit;
-  text-decoration: none;
-  margin: -6px;
-  padding: 6px;
-  border-radius: 8px;
-  transition: background 0.15s;
-}
-
-.apartment-popup--link:hover,
-.apartment-popup--link:focus-visible {
-  background: #eef2ff;
-}
-
-.apartment-popup__hint {
-  font-size: 0.8rem;
-  color: var(--listing-blue);
-  font-weight: 600;
-}
-
-.apartment-popup__rent {
+.apartment-details__rent {
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--listing-blue);
 }
@@ -415,22 +454,28 @@ button[type="submit"]:disabled {
   display: block;
 }
 
+/* The pin whose details are open. A ring, because the map positions pins with their transform. */
+.apartment-pin--selected,
+.apartment-pin--selected.apartment-pin--address {
+  display: block;
+  z-index: 1;
+  border-color: white;
+  box-shadow: 0 0 0 3px var(--illini-orange), 0 2px 6px rgb(0 0 0 / 40%);
+}
+
 .apartment-pin--manual {
   /* The user's own apartments always sit above the building pins, which load afterward. */
   z-index: 1;
   background: var(--manual-orange);
 }
 
-.building-popup {
+.building-details {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  /* Long floor-plan lists scroll inside the popup instead of running off the map. */
-  max-height: 400px;
-  overflow-y: auto;
+  gap: 14px;
 }
 
-.building-popup__facts {
+.building-details__facts {
   list-style: none;
   margin: 2px 0 0;
   padding: 0;
@@ -679,16 +724,38 @@ button[type="submit"]:disabled {
   transition: color 0.2s;
 }
 
-.building-popup__buttons {
+.building-details__buttons {
   display: flex;
   gap: 8px;
 }
 
-.building-popup__buttons button {
+.building-details__buttons > * {
   flex: 1;
 }
 
-.building-popup__save {
+/* The main action in the details, so it can't be missed. */
+.building-details__website {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background: var(--illini-orange);
+  border-radius: 6px;
+}
+
+.building-details__website:hover,
+.building-details__website:focus-visible {
+  background: var(--manual-orange);
+}
+
+.building-details__save {
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -700,7 +767,7 @@ button[type="submit"]:disabled {
   cursor: pointer;
 }
 
-.building-popup__save[aria-pressed="true"] {
+.building-details__save[aria-pressed="true"] {
   color: white;
   background: var(--illini-blue);
 }
@@ -768,14 +835,14 @@ button[type="submit"]:disabled {
   background: none;
 }
 
-.building-popup__walks {
+.building-details__walks {
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: 0.85rem;
 }
 
-.building-popup__walks strong {
+.building-details__walks strong {
   color: var(--illini-blue);
 }
 

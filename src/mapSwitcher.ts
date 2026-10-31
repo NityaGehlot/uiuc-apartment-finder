@@ -1,6 +1,6 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
-import type { ApartmentMapView, BuildingActions } from "./mapView.ts";
+import type { ApartmentMapView, MapSelection } from "./mapView.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 import { OpenFreeMapApartmentMap } from "./openFreeMap.ts";
 
@@ -18,6 +18,9 @@ interface MapElements {
   threeDContainer: HTMLElement;
   flatButton: HTMLButtonElement;
   threeDButton: HTMLButtonElement;
+  onSelect: (selection: MapSelection) => void;
+  /** How much of the map the details panel covers, in pixels from its right edge. */
+  coveredWidth: () => number;
 }
 
 /**
@@ -29,7 +32,7 @@ export class MapSwitcher {
   private current: MapChoice;
   private apartments: Apartment[] = [];
   private buildings: BuildingWithDetails[] = [];
-  private buildingActions: BuildingActions | null = null;
+  private selection: MapSelection | null = null;
   private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
 
   constructor(private readonly elements: MapElements) {
@@ -44,10 +47,15 @@ export class MapSwitcher {
     this.maps[this.current]?.showApartments(apartments);
   }
 
-  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void {
+  showBuildings(buildings: BuildingWithDetails[]): void {
     this.buildings = buildings;
-    this.buildingActions = actions;
-    this.maps[this.current]?.showBuildings(buildings, actions);
+    this.maps[this.current]?.showBuildings(buildings);
+  }
+
+  /** Removes the highlight when the details panel is closed. */
+  clearSelection(): void {
+    this.selection = null;
+    this.maps[this.current]?.highlight(null);
   }
 
   focusBuilding(buildingId: string): void {
@@ -75,15 +83,21 @@ export class MapSwitcher {
     const map = this.maps[choice] ?? this.createMap(choice);
     map.onShown();
     map.showNeighborhoodRents(this.neighborhoodRents);
-    if (this.buildingActions) {
-      map.showBuildings(this.buildings, this.buildingActions);
-    }
+    map.showBuildings(this.buildings);
     map.showApartments(this.apartments);
+    map.highlight(this.selection);
   }
 
   private createMap(choice: MapChoice): ApartmentMapView {
     const container = choice === "flat" ? this.elements.flatContainer : this.elements.threeDContainer;
-    const map = new OpenFreeMapApartmentMap(container, { threeD: choice === "threeD" });
+    const map = new OpenFreeMapApartmentMap(container, {
+      threeD: choice === "threeD",
+      coveredWidth: this.elements.coveredWidth,
+      onSelect: (selection) => {
+        this.selection = selection;
+        this.elements.onSelect(selection);
+      },
+    });
     this.maps[choice] = map;
     return map;
   }

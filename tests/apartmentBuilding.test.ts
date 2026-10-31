@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { type ApartmentBuilding, applyLandlordPages, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
-import { buildingFacts } from "../src/buildingPopup.ts";
+import { buildingFacts } from "../src/buildingDetails.ts";
 
 const seven07: ApartmentBuilding = {
   id: "seven07|707 south fourth street",

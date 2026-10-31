@@ -92,7 +92,7 @@ export interface LinkCheckResult {
 
 /**
  * Applies the latest link check: a dead link (broken, missing page, parked domain) is replaced by the
- * landlord's homepage when that still works, or dropped so the popup offers a web search; links that
+ * landlord's homepage when that still works, or dropped so the app offers a web search; links that
  * moved point at their new address.
  */
 export function applyLinkCheck<T extends ApartmentBuilding>(buildings: T[], results: Record<string, LinkCheckResult>): T[] {

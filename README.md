@@ -46,7 +46,7 @@ Without it the app still works; the neighborhood rent shading just stays hidden.
 
 ## Floor plans and prices (Firecrawl, free key, no credit card)
 
-`npm run fetch-listings` reads floor plans (layout, square feet, rent per bed, availability) from landlords' own pages (Green Street Realty, University Group, MHM, JSM, and Seven07) and saves them to `public/data/listings.json`; building popups then show a floor-plan table with where and when the prices were read. It needs a free [Firecrawl](https://www.firecrawl.dev/) key in `.env`:
+`npm run fetch-listings` reads floor plans (layout, square feet, rent per bed, availability) from landlords' own pages (Green Street Realty, University Group, MHM, JSM, and Seven07) and saves them to `public/data/listings.json`; the details panel on the map then shows a floor-plan table with where and when the prices were read. It needs a free [Firecrawl](https://www.firecrawl.dev/) key in `.env`:
 
 ```
 FIRECRAWL_API_KEY=...   # firecrawl.dev → sign up → API Keys (1,000 credits a month)

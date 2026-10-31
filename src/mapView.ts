@@ -1,30 +1,25 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
-import type { CampusClass } from "./myClasses.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
-/** What the buttons in a building's popup do. */
-export interface BuildingActions {
-  isSaved: (buildingId: string) => boolean;
-  /** Saves or un-saves; resolves to whether it's saved afterward (unchanged if the person isn't signed in). */
-  onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;
-  /** The signed-in person's classes, for walking times in the popup (read when it opens). */
-  myClasses: () => CampusClass[];
-}
+/** The pin someone chose on the map. */
+export type MapSelection = { kind: "building"; building: BuildingWithDetails } | { kind: "apartment"; apartment: Apartment };
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */
 export interface ApartmentMapView {
   /** The user's own apartments (orange pins). */
   showApartments(apartments: Apartment[]): void;
   /** Apartment buildings from OpenStreetMap (blue pins). */
-  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void;
+  showBuildings(buildings: BuildingWithDetails[]): void;
   /** Shades neighborhoods by Census median rent, or removes the shading when given null. */
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void;
-  /** Moves to one apartment and opens its popup, e.g. when its table row is clicked. */
+  /** Moves to one apartment and selects it, e.g. when its table row is clicked. */
   focusApartment(apartmentId: string): void;
-  /** Moves to one apartment building and opens its popup, e.g. from the saved list. */
+  /** Moves to one apartment building and selects it, e.g. from search or the saved list. */
   focusBuilding(buildingId: string): void;
+  /** Highlights the pin for what's selected, or none when given null. */
+  highlight(selection: MapSelection | null): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
   onShown(): void;
 }

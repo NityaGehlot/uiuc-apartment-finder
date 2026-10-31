@@ -117,7 +117,6 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       mapButton.textContent = "Show on map";
       mapButton.addEventListener("click", () => {
         showOnMap(entry.buildingId);
-        document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       const link = buildingLink(entry.building);
       const website = document.createElement("a");

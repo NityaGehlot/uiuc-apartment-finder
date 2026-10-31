@@ -1,0 +1,32 @@
+import type { Apartment } from "./apartment.ts";
+import { formatBedrooms, formatRentPerPerson } from "./format.ts";
+
+/** Details for the side panel about an apartment someone added by hand. */
+export function buildApartmentDetails(apartment: Apartment): HTMLElement {
+  const details = document.createElement("div");
+  details.className = "building-details";
+
+  const summary = document.createElement("div");
+  summary.className = "apartment-details";
+  const title = document.createElement("h3");
+  title.textContent = apartment.title;
+  const rent = document.createElement("div");
+  rent.className = "apartment-details__rent";
+  rent.textContent = formatRentPerPerson(apartment);
+  const facts = document.createElement("div");
+  const bedrooms = formatBedrooms(apartment.bedrooms);
+  facts.textContent = `${bedrooms === "Studio" ? "Studio" : `${bedrooms} bed`} · ${apartment.address}`;
+  summary.append(title, rent, facts);
+  details.append(summary);
+
+  if (apartment.listingUrl) {
+    const link = document.createElement("a");
+    link.className = "building-details__website";
+    link.href = apartment.listingUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open the listing ↗";
+    details.append(link);
+  }
+  return details;
+}

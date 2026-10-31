@@ -4,13 +4,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
-import { buildApartmentPopup } from "./apartmentPopup.ts";
-import { buildBuildingPopup } from "./buildingPopup.ts";
 import { formatDollars } from "./format.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
   type ApartmentMapView,
-  type BuildingActions,
+  type MapSelection,
   buildApartmentPin,
   buildBuildingPin,
   buildMainQuadLabel,
@@ -47,6 +45,9 @@ interface CampusBuildingsFile {
 export interface OpenFreeMapOptions {
   /** True tilts the map so buildings stand up; false is a flat, Google-style map. */
   threeD: boolean;
+  onSelect: (selection: MapSelection) => void;
+  /** How much of the map the details panel covers, in pixels from its right edge. */
+  coveredWidth: () => number;
 }
 
 /** A free map (MapLibre + OpenFreeMap) of Champaign-Urbana, flat or 3D, with apartment pins and building names. */
@@ -56,14 +57,18 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private pins: maplibregl.Marker[] = [];
   private buildingPins: maplibregl.Marker[] = [];
   private buildingsById = new Map<string, BuildingWithDetails>();
-  private buildingActions: BuildingActions | null = null;
-  private openPopup: maplibregl.Popup | null = null;
+  private readonly pinElements = new Map<string, HTMLElement>();
+  private highlightedKey: string | null = null;
   private readonly styleLoaded: Promise<void>;
   private readonly rentHoverLabel = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
 
-  constructor(container: HTMLElement, options: OpenFreeMapOptions) {
+  constructor(
+    container: HTMLElement,
+    private readonly options: OpenFreeMapOptions,
+  ) {
     const { south, west, north, east } = CHAMPAIGN_URBANA_BOUNDS;
     this.map = new maplibregl.Map({
+      attributionControl: false,
       container,
       center: [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
       zoom: options.threeD ? 14.6 : 14.3,
@@ -79,6 +84,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.map.setStyle(MAP_STYLE_URL, { transformStyle: (_previous, style) => cleanUpStyle(style, options.threeD) });
     this.map.touchZoomRotate.disableRotation();
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    // Bottom left, because the details panel covers the right side and the credit must stay visible.
+    this.map.addControl(new maplibregl.AttributionControl(), "bottom-left");
     new maplibregl.Marker({ element: buildMainQuadLabel(), anchor: "center" })
       .setLngLat([MAIN_QUAD.longitude, MAIN_QUAD.latitude])
       .addTo(this.map);
@@ -105,28 +112,33 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     // Pins are page elements rather than map graphics so 3D buildings and labels can never hide them.
     this.pins = apartments.map((apartment) => {
       const element = buildApartmentPin(apartment);
+      this.pinElements.set(apartmentKey(apartment), element);
       element.addEventListener("click", (event) => {
         event.stopPropagation();
-        this.showPopup(apartment);
+        this.select({ kind: "apartment", apartment });
+        this.keepClearOfPanel(apartment);
       });
       return new maplibregl.Marker({ element }).setLngLat([apartment.longitude, apartment.latitude]).addTo(this.map);
     });
+    this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
   }
 
-  showBuildings(buildings: BuildingWithDetails[], actions: BuildingActions): void {
+  showBuildings(buildings: BuildingWithDetails[]): void {
     this.buildingsById = new Map(buildings.map((building) => [building.id, building]));
-    this.buildingActions = actions;
     for (const pin of this.buildingPins) {
       pin.remove();
     }
     this.buildingPins = buildings.map((building) => {
       const element = buildBuildingPin(building);
+      this.pinElements.set(buildingKey(building), element);
       element.addEventListener("click", (event) => {
         event.stopPropagation();
-        this.openPopupAt(building, buildBuildingPopup(building, actions));
+        this.select({ kind: "building", building });
+        this.keepClearOfPanel(building);
       });
       return new maplibregl.Marker({ element }).setLngLat([building.longitude, building.latitude]).addTo(this.map);
     });
+    this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
   }
 
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void {
@@ -186,35 +198,24 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
 
   focusApartment(apartmentId: string): void {
     const apartment = this.apartmentsById.get(apartmentId);
-    if (!apartment) {
-      return;
+    if (apartment) {
+      this.select({ kind: "apartment", apartment });
+      this.flyTo(apartment);
     }
-    this.openPopup?.remove();
-    // Offset the pin below center so its popup, which opens above it, fits on screen.
-    this.map.flyTo({
-      center: [apartment.longitude, apartment.latitude],
-      zoom: Math.max(this.map.getZoom(), 16),
-      offset: [0, 120],
-      duration: 800,
-    });
-    this.map.once("moveend", () => this.showPopup(apartment));
   }
 
   focusBuilding(buildingId: string): void {
     const building = this.buildingsById.get(buildingId);
-    const actions = this.buildingActions;
-    if (!building || !actions) {
-      return;
+    if (building) {
+      this.select({ kind: "building", building });
+      this.flyTo(building);
     }
-    this.openPopup?.remove();
-    // Zoom in far enough that buildings known only by address are shown too, and leave room for the popup.
-    this.map.flyTo({
-      center: [building.longitude, building.latitude],
-      zoom: Math.max(this.map.getZoom(), 16),
-      offset: [0, 120],
-      duration: 800,
-    });
-    this.map.once("moveend", () => this.openPopupAt(building, buildBuildingPopup(building, actions)));
+  }
+
+  highlight(selection: MapSelection | null): void {
+    this.pinElements.get(this.highlightedKey ?? "")?.classList.remove("apartment-pin--selected");
+    this.highlightedKey = selection && (selection.kind === "building" ? buildingKey(selection.building) : apartmentKey(selection.apartment));
+    this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
   }
 
   onShown(): void {
@@ -268,36 +269,38 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     }
   }
 
-  private showPopup(apartment: Apartment): void {
-    this.openPopupAt(apartment, buildApartmentPopup(apartment));
+  private select(selection: MapSelection): void {
+    this.highlight(selection);
+    this.options.onSelect(selection);
   }
 
-  private openPopupAt(place: { latitude: number; longitude: number }, content: HTMLElement): void {
-    this.openPopup?.remove();
-    this.openPopup = new maplibregl.Popup({ offset: 12, maxWidth: "330px" })
-      .setLngLat([place.longitude, place.latitude])
-      .setDOMContent(content)
-      .addTo(this.map);
-    this.panToFit(this.openPopup.getElement());
+  /** Zooms in far enough that buildings known only by address are shown too, centered in the uncovered part of the map. */
+  private flyTo(place: { latitude: number; longitude: number }): void {
+    this.map.flyTo({
+      center: [place.longitude, place.latitude],
+      zoom: Math.max(this.map.getZoom(), 16),
+      offset: [-this.options.coveredWidth() / 2, 0],
+      duration: 800,
+    });
   }
 
-  /** Slides the map just enough that a popup (tall ones have floor-plan tables) isn't cut off at the edges. */
-  private panToFit(popup: HTMLElement): void {
-    const margin = 10;
-    const box = popup.getBoundingClientRect();
-    const map = this.map.getContainer().getBoundingClientRect();
-    const overflow = (start: number, end: number, mapStart: number, mapEnd: number) => {
-      if (end - start > mapEnd - mapStart - 2 * margin || start < mapStart + margin) {
-        return start - (mapStart + margin); // Too big to fit, or past the start: line up its top/left edge.
-      }
-      return end > mapEnd - margin ? end - (mapEnd - margin) : 0;
-    };
-    const dx = overflow(box.left, box.right, map.left, map.right);
-    const dy = overflow(box.top, box.bottom, map.top, map.bottom);
-    if (dx || dy) {
-      this.map.panBy([dx, dy], { duration: 300 });
+  /** Slides the map when the chosen pin is hidden behind the details panel. */
+  private keepClearOfPanel(place: { latitude: number; longitude: number }): void {
+    const margin = 40;
+    const clearEdge = this.map.getContainer().clientWidth - this.options.coveredWidth() - margin;
+    const pinX = this.map.project([place.longitude, place.latitude]).x;
+    if (pinX > clearEdge) {
+      this.map.panBy([pinX - clearEdge, 0], { duration: 300 });
     }
   }
+}
+
+function buildingKey(building: BuildingWithDetails): string {
+  return `building:${building.id}`;
+}
+
+function apartmentKey(apartment: Apartment): string {
+  return `apartment:${apartment.id}`;
 }
 
 /** "Census Tract 57.02: median rent $1,050 (±$120)". MapLibre turns null properties into the text "null". */

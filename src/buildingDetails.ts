@@ -1,53 +1,53 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink } from "./apartmentBuilding.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, formatLayout, formatPerBed, formatSquareFeet, rentPerBedRange } from "./listings.ts";
-import type { BuildingActions } from "./mapView.ts";
 import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasses.ts";
 
+/** What the buttons in a building's details do. */
+export interface BuildingActions {
+  isSaved: (buildingId: string) => boolean;
+  /** Saves or un-saves; resolves to whether it's saved afterward (unchanged if the person isn't signed in). */
+  onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;
+  /** The signed-in person's classes, for walking times. */
+  myClasses: () => CampusClass[];
+}
+
 /**
- * The popup for an apartment building: the important facts shown right on the map, a card that
- * opens the building's own website when clicked, its floor plans when a landlord page lists them,
- * and a Save button, which also adds it to the comparison table.
+ * An apartment building's details for the side panel: its important facts, a button to its own
+ * website, a Save button (which also adds it to Compare), and its floor plans when a landlord page
+ * lists them.
  */
-export function buildBuildingPopup(building: BuildingWithDetails, actions: BuildingActions): HTMLElement {
-  const popup = document.createElement("div");
-  popup.className = "building-popup";
+export function buildBuildingDetails(building: BuildingWithDetails, actions: BuildingActions): HTMLElement {
+  const details = document.createElement("div");
+  details.className = "building-details";
 
   const link = buildingLink(building);
-  const card = document.createElement("a");
-  card.className = "apartment-popup apartment-popup--link";
-  card.href = link.url;
-  card.target = "_blank";
-  card.rel = "noopener";
+  const summary = document.createElement("div");
+  summary.className = "apartment-details";
 
-  const title = document.createElement("strong");
+  const title = document.createElement("h3");
   title.textContent = building.name;
   const rent = document.createElement("div");
-  rent.className = "apartment-popup__rent";
+  rent.className = "apartment-details__rent";
   rent.textContent = startingRent(building) ?? "Price not added yet";
-  card.append(title, rent);
+  summary.append(title, rent);
 
   const facts = document.createElement("ul");
-  facts.className = "building-popup__facts";
+  facts.className = "building-details__facts";
   const classes = actions.myClasses();
   for (const fact of buildingFacts(building, classes.length > 0)) {
     const item = document.createElement("li");
     item.textContent = fact;
     facts.append(item);
   }
-  card.append(facts);
+  summary.append(facts);
   if (classes.length) {
-    card.append(buildClassWalks(building, classes));
+    summary.append(buildClassWalks(building, classes));
   }
-
-  const hint = document.createElement("span");
-  hint.className = "apartment-popup__hint";
-  hint.textContent = link.label;
-  card.append(hint);
 
   const saveButton = document.createElement("button");
   saveButton.type = "button";
-  saveButton.className = "building-popup__save";
+  saveButton.className = "building-details__save";
   const showSaved = (saved: boolean) => {
     saveButton.textContent = saved ? "★ Saved" : "☆ Save";
     saveButton.setAttribute("aria-pressed", String(saved));
@@ -63,14 +63,20 @@ export function buildBuildingPopup(building: BuildingWithDetails, actions: Build
   });
 
   const buttons = document.createElement("div");
-  buttons.className = "building-popup__buttons";
-  buttons.append(saveButton);
-  popup.append(card);
+  buttons.className = "building-details__buttons";
+  const websiteButton = document.createElement("a");
+  websiteButton.className = "building-details__website";
+  websiteButton.href = link.url;
+  websiteButton.target = "_blank";
+  websiteButton.rel = "noopener";
+  websiteButton.textContent = link.label;
+  buttons.append(websiteButton, saveButton);
+  // The buttons go above the floor plans, so a long table can't push them out of sight.
+  details.append(summary, buttons);
   if (building.listing) {
-    popup.append(buildFloorPlans(building.listing));
+    details.append(buildFloorPlans(building.listing));
   }
-  popup.append(buttons);
-  return popup;
+  return details;
 }
 
 /** "From $900/bed" from the landlord's floor plans, or the hand-entered range. */
@@ -92,7 +98,9 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
   const caption = document.createElement("caption");
   caption.textContent = sharedTerm ? `Floor plans · available ${sharedTerm}` : "Floor plans";
   const headings = document.createElement("tr");
-  for (const heading of ["Layout", ...(showSquareFeet ? ["Sq ft"] : []), "Rent", ...(sharedTerm ? [] : ["Available"])]) {
+  // A column is only worth showing when the plans differ; otherwise the caption says it, or the page doesn't.
+  const showAvailable = !sharedTerm && listing.floorPlans.some((plan) => plan.available !== null);
+  for (const heading of ["Layout", ...(showSquareFeet ? ["Sq ft"] : []), "Rent", ...(showAvailable ? ["Available"] : [])]) {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = heading;
@@ -106,7 +114,7 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
       ...(showSquareFeet ? [formatSquareFeet(plan)] : []),
       formatPerBed(plan.rentPerBedMin, plan.rentPerBedMax),
     ];
-    for (const value of sharedTerm ? values : [...values, plan.available ?? "—"]) {
+    for (const value of showAvailable ? [...values, plan.available ?? "—"] : values) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.append(cell);
@@ -137,7 +145,7 @@ function formatCheckedOn(isoDate: string): string {
 /** "Avg walk to your classes: 11 min", then each class's walk, e.g. "CS 124 · Siebel Center…: 12 min". */
 function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
   const walks = document.createElement("ul");
-  walks.className = "building-popup__walks";
+  walks.className = "building-details__walks";
   const average = document.createElement("li");
   const averageText = document.createElement("strong");
   averageText.textContent = `Avg walk to your classes: ${averageWalkMinutes(building, classes)} min`;
@@ -161,7 +169,7 @@ export function buildingFacts(building: BuildingWithDetails, hasClasses = false)
   const facts = [
     building.address || null,
     details.bedrooms ?? null,
-    [building.landlord, floors].filter(Boolean).join(" · ") || null,
+    [building.landlord === building.name ? null : building.landlord, floors].filter(Boolean).join(" · ") || null,
     hasClasses ? null : `About ${estimatedWalkingMinutes(building, MAIN_QUAD)} min walk to the Main Quad`,
     details.furnished ? `Furnished: ${details.furnished}` : null,
     details.utilities ? `Utilities: ${details.utilities}` : null,

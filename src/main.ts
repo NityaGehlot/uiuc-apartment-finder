@@ -13,6 +13,7 @@ import {
 } from "./apartmentBuilding.ts";
 import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
+import { isStackedLayout, setUpDetailsPanel } from "./detailsPanel.ts";
 import { applyListings, type BuildingListing } from "./listings.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
@@ -31,7 +32,25 @@ const apartmentMap = new MapSwitcher({
   threeDContainer: document.querySelector<HTMLElement>("#three-d-map")!,
   flatButton: document.querySelector<HTMLButtonElement>("#flat-map-button")!,
   threeDButton: document.querySelector<HTMLButtonElement>("#three-d-map-button")!,
+  onSelect: (selection) => detailsPanel.show(selection),
+  coveredWidth: () => detailsPanel.coveredWidth(),
 });
+const detailsPanel = setUpDetailsPanel(
+  {
+    isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
+    onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
+    myClasses: () => myClassesPanel.classes(),
+  },
+  () => apartmentMap.clearSelection(),
+);
+
+/** Brings the map into view; on phones the details panel scrolls itself into view instead. */
+function revealMap(): void {
+  if (!isStackedLayout()) {
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElement>("#comparison-table")!, document.querySelector<HTMLSelectElement>("#compare-sort")!, {
   onSelect: (apartmentId) => {
     const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
@@ -40,7 +59,7 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
     } else {
       apartmentMap.focusApartment(apartmentId);
     }
-    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
+    revealMap();
   },
   onRemove: (apartmentId) => {
     const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
@@ -56,16 +75,22 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
 
 const accountPanel = setUpAccountPanel();
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
-  showOnMap: (buildingId) => apartmentMap.focusBuilding(buildingId),
+  showOnMap: (buildingId) => {
+    apartmentMap.focusBuilding(buildingId);
+    revealMap();
+  },
   askToSignIn: (reason) => accountPanel.open(reason),
   classes: () => myClassesPanel.classes(),
 });
 const apartmentSearchBox = setUpApartmentSearchBox((building) => {
   apartmentMap.focusBuilding(building.id);
-  document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
+  revealMap();
 });
 const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
-myClassesPanel.onChange((classes) => comparisonTable.showClasses(classes));
+myClassesPanel.onChange((classes) => {
+  comparisonTable.showClasses(classes);
+  detailsPanel.refresh();
+});
 
 let manualApartments = loadSavedApartments();
 /** The buildings saved from the map, shown in the Compare table next to hand-added apartments. */
@@ -73,6 +98,7 @@ let comparedBuildings: BuildingWithDetails[] = [];
 savedBuildingsPanel.onChange((buildings) => {
   comparedBuildings = buildings;
   showAll();
+  detailsPanel.refresh();
 });
 
 function showAll(): void {
@@ -121,11 +147,7 @@ async function loadApartmentBuildings(): Promise<void> {
     const buildingsWithDetails = applyListings(withLinks, listings?.listings ?? {});
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
     apartmentSearchBox.setBuildings(buildingsWithDetails);
-    apartmentMap.showBuildings(buildingsWithDetails, {
-      isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
-      onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
-      myClasses: () => myClassesPanel.classes(),
-    });
+    apartmentMap.showBuildings(buildingsWithDetails);
     buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
     buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";

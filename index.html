@@ -121,8 +121,16 @@
           <ul id="rent-legend" class="rent-legend" hidden></ul>
           <p id="rent-overlay-source" class="hint" hidden></p>
         </div>
-        <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
-        <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
+        <div class="map-layout">
+          <div>
+            <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
+            <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
+          </div>
+          <aside id="details-panel" class="details-panel" aria-label="Apartment details" hidden>
+            <button type="button" id="details-close" class="details-panel__close" aria-label="Close details">✕</button>
+            <div id="details-content"></div>
+          </aside>
+        </div>
       </section>
 
       <section id="saved-section" aria-labelledby="saved-heading">
