@@ -15,7 +15,8 @@
     "match-landlords": "tsx scripts/matchLandlordPages.ts",
     "fetch-listings": "tsx scripts/fetchListings.ts",
     "schedule-listings": "tsx scripts/scheduleListings.ts",
-    "fetch-photos": "tsx scripts/fetchBuildingPhotos.ts"
+    "fetch-photos": "tsx scripts/fetchBuildingPhotos.ts",
+    "fetch-places": "tsx scripts/fetchNearbyPlaces.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

@@ -1,6 +1,7 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { ApartmentMapView, MapSelection } from "./mapView.ts";
+import type { NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 import { OpenFreeMapApartmentMap } from "./openFreeMap.ts";
 
@@ -33,6 +34,7 @@ export class MapSwitcher {
   private apartments: Apartment[] = [];
   private buildings: BuildingWithDetails[] = [];
   private selection: MapSelection | null = null;
+  private nearbyPlaces: NearbyPlace[] = [];
   private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
 
   constructor(private readonly elements: MapElements) {
@@ -52,10 +54,15 @@ export class MapSwitcher {
     this.maps[this.current]?.showBuildings(buildings);
   }
 
-  /** Removes the highlight when the details panel is closed. */
-  clearSelection(): void {
-    this.selection = null;
-    this.maps[this.current]?.highlight(null);
+  showNearbyPlaces(places: NearbyPlace[]): void {
+    this.nearbyPlaces = places;
+    this.maps[this.current]?.showNearbyPlaces(places);
+  }
+
+  /** Highlights what the details panel is showing, or nothing when it's closed. */
+  setSelection(selection: MapSelection | null): void {
+    this.selection = selection;
+    this.maps[this.current]?.highlight(selection);
   }
 
   focusBuilding(buildingId: string): void {
@@ -86,6 +93,7 @@ export class MapSwitcher {
     map.showBuildings(this.buildings);
     map.showApartments(this.apartments);
     map.highlight(this.selection);
+    map.showNearbyPlaces(this.nearbyPlaces);
   }
 
   private createMap(choice: MapChoice): ApartmentMapView {

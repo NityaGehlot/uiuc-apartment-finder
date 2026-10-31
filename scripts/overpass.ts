@@ -12,6 +12,10 @@ const OVERPASS_SERVERS = [
 ];
 
 export interface OverpassElement {
+  /** For a single point. */
+  lat?: number;
+  lon?: number;
+  /** For an outline such as a building. */
   center?: { lat: number; lon: number };
   tags?: Partial<Record<string, string>>;
 }

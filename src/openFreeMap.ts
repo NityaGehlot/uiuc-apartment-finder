@@ -12,7 +12,9 @@ import {
   buildApartmentPin,
   buildBuildingPin,
   buildMainQuadLabel,
+  buildNearbyPin,
 } from "./mapView.ts";
+import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { NO_DATA_SHADE, type NeighborhoodRentFeature, RENT_SHADES } from "./rentBenchmarks.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
@@ -56,6 +58,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private apartmentsById = new Map<string, Apartment>();
   private pins: maplibregl.Marker[] = [];
   private buildingPins: maplibregl.Marker[] = [];
+  private nearbyPins: maplibregl.Marker[] = [];
   private buildingsById = new Map<string, BuildingWithDetails>();
   private readonly pinElements = new Map<string, HTMLElement>();
   private highlightedKey: string | null = null;
@@ -141,6 +144,23 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
   }
 
+  showNearbyPlaces(places: NearbyPlace[]): void {
+    for (const pin of this.nearbyPins) {
+      pin.remove();
+    }
+    this.nearbyPins = places.map((place) => {
+      const element = buildNearbyPin(place);
+      this.pinElements.set(placeKey(place), element);
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        this.select({ kind: "place", place });
+        this.keepClearOfPanel(place);
+      });
+      return new maplibregl.Marker({ element }).setLngLat([place.longitude, place.latitude]).addTo(this.map);
+    });
+    this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
+  }
+
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void {
     void this.styleLoaded.then(() => {
       if (!features) {
@@ -214,7 +234,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
 
   highlight(selection: MapSelection | null): void {
     this.pinElements.get(this.highlightedKey ?? "")?.classList.remove("apartment-pin--selected");
-    this.highlightedKey = selection && (selection.kind === "building" ? buildingKey(selection.building) : apartmentKey(selection.apartment));
+    this.highlightedKey = selection && selectionKey(selection);
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
   }
 
@@ -293,6 +313,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       this.map.panBy([pinX - clearEdge, 0], { duration: 300 });
     }
   }
+}
+
+function selectionKey(selection: MapSelection): string {
+  if (selection.kind === "building") {
+    return buildingKey(selection.building);
+  }
+  return selection.kind === "apartment" ? apartmentKey(selection.apartment) : placeKey(selection.place);
+}
+
+function placeKey(place: NearbyPlace): string {
+  return `place:${place.category}:${place.name}:${place.latitude}:${place.longitude}`;
 }
 
 function buildingKey(building: BuildingWithDetails): string {

@@ -1,0 +1,7030 @@
+{
+  "fetchedAt": "2026-10-31T06:23:37.244Z",
+  "source": "OpenStreetMap contributors (ODbL)",
+  "places": [
+    {
+      "category": "restaurant",
+      "name": "Siam Terrace",
+      "latitude": 40.1125742,
+      "longitude": -88.2095509,
+      "address": "212 West Main Street",
+      "website": "https://www.siamterrace.com/index.php",
+      "phone": "+1-206-928-6447",
+      "hours": "Mo-Fr 11:00-15:00, 17:00-22:00; Sa 11:00-22:00; Su 12:00-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Terminal",
+      "latitude": 40.1153903,
+      "longitude": -88.2418399
+    },
+    {
+      "category": "coffee",
+      "name": "Caffe Paradiso",
+      "latitude": 40.1057621,
+      "longitude": -88.2194361,
+      "address": "801 South Lincoln Avenue",
+      "website": "https://caffeparadiso.wordpress.com/",
+      "phone": "+1-217-384-6066",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs Mid-Block North‎",
+      "latitude": 40.0944126,
+      "longitude": -88.2117063
+    },
+    {
+      "category": "restaurant",
+      "name": "Ikenberry Dining Hall",
+      "latitude": 40.1038377,
+      "longitude": -88.2353246
+    },
+    {
+      "category": "restaurant",
+      "name": "Houlihan's",
+      "latitude": 40.0938474,
+      "longitude": -88.2377005,
+      "address": "1902 South First Street",
+      "website": "https://www.houlihans.com/location/houlihans-champaign/",
+      "phone": "+1-217-819-5005",
+      "hours": "Mo-Sa 11:00-14:00,17:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Chipotle",
+      "latitude": 40.1104049,
+      "longitude": -88.2306333,
+      "address": "528 East Green Street",
+      "website": "https://locations.chipotle.com/il/champaign/528-e-green-st",
+      "phone": "+1-217-344-0466",
+      "hours": "Mo-Su 10:30-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Zhang Liang DIY Malatang",
+      "latitude": 40.1106842,
+      "longitude": -88.2305667,
+      "address": "607 South Sixth Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jerusalem Restaurant",
+      "latitude": 40.1113865,
+      "longitude": -88.2290892,
+      "address": "601 South Wright Street",
+      "phone": "+1-217-344-8760"
+    },
+    {
+      "category": "restaurant",
+      "name": "Shi Miao Dao Yunnan Rice Noodle",
+      "latitude": 40.1112093,
+      "longitude": -88.2290863,
+      "address": "607 South Wright Street",
+      "website": "https://www.tensecondsricenoodle1848.com/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Noodles & Company",
+      "latitude": 40.1104675,
+      "longitude": -88.2305751,
+      "address": "528 East Green Street",
+      "website": "https://locations.noodles.com/il/champaign/528-east-green",
+      "phone": "+1-217-367-2000",
+      "hours": "Mo-Th 10:45-21:00; Fr-Su 10:45-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Etc. Coffeehouse",
+      "latitude": 40.1102485,
+      "longitude": -88.2241455,
+      "address": "1203 West Green Street",
+      "website": "https://www.uiucwesley.org/etc-coffeehouse",
+      "hours": "Mo-Tu 12:00-20:00; We 12:00-17:00; Th-Fr 12:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Ko-Fusion",
+      "latitude": 40.1176877,
+      "longitude": -88.2423514,
+      "address": "30 Main Street",
+      "website": "https://www.kofusion.com/",
+      "phone": "+1-217-531-1166",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-21:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Peking Garden",
+      "latitude": 40.1179954,
+      "longitude": -88.2449585,
+      "address": "206 North Randolph Street",
+      "website": "https://www.pekinggardenil.com/",
+      "phone": "+1-217-355-8888",
+      "hours": "We-Mo 11:00-22:00; Tu 16:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "The Himalayan Chimney",
+      "latitude": 40.1184129,
+      "longitude": -88.2450031,
+      "address": "134 West Church Street",
+      "website": "https://www.thehimalayanchimneyil.com/",
+      "phone": "+1-217-552-1834",
+      "hours": "Mo-Sa 11:00-15:00, 17:00-22:00; Su 12:00-15:00, 17:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Golden Harbor",
+      "latitude": 40.1111542,
+      "longitude": -88.2437892,
+      "address": "505 South Neil Street",
+      "website": "https://www.goldenharboronline.com/",
+      "phone": "+1-217-398-8988",
+      "hours": "Tu-Sa 11:00-14:45, 16:00-21:00; Su 11:00-14:45, 16:00-20:00"
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania Ave. Residence Hall",
+      "latitude": 40.0995625,
+      "longitude": -88.2205321
+    },
+    {
+      "category": "bus",
+      "name": "Florida Ave. Residence Hall",
+      "latitude": 40.0991984,
+      "longitude": -88.2208867
+    },
+    {
+      "category": "restaurant",
+      "name": "Sushi Ichiban",
+      "latitude": 40.1108466,
+      "longitude": -88.2290784
+    },
+    {
+      "category": "restaurant",
+      "name": "Dunkin'",
+      "latitude": 40.1101835,
+      "longitude": -88.2299993,
+      "address": "607 East Green Street",
+      "website": "https://locations.dunkindonuts.com/en/il/champaign/607-e-green-st/347329",
+      "phone": "+1-217-384-3375",
+      "hours": "Mo-Su 06:00-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "The Red Herring",
+      "latitude": 40.106735,
+      "longitude": -88.2251262,
+      "address": "1209 West Oregon Street",
+      "website": "https://www.channingmurray.org/the-red-herring",
+      "phone": "+1-217-367-2340",
+      "hours": "closed"
+    },
+    {
+      "category": "bus",
+      "name": "Chemical & Life Sciences",
+      "latitude": 40.1078806,
+      "longitude": -88.2240152,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/chemls/"
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs North Shelter",
+      "latitude": 40.0963776,
+      "longitude": -88.2141415
+    },
+    {
+      "category": "restaurant",
+      "name": "Mia Za's",
+      "latitude": 40.1101957,
+      "longitude": -88.2292323,
+      "address": "629 East Green Street",
+      "website": "http://www.miazas.com",
+      "phone": "+1-217-298-3198",
+      "hours": "Mo-Sa 10:00-21:30; Su 10:00-20:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Silvermine",
+      "latitude": 40.1079179,
+      "longitude": -88.2296681
+    },
+    {
+      "category": "restaurant",
+      "name": "Dunkin'",
+      "latitude": 40.1167409,
+      "longitude": -88.2114576,
+      "address": "404 West University Avenue",
+      "website": "https://locations.dunkindonuts.com/en/il/urbana/404-w-university-ave/339235",
+      "phone": "+1-217-328-3513",
+      "hours": "Mo-Su 05:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Po' Boys",
+      "latitude": 40.1176433,
+      "longitude": -88.205704,
+      "address": "202 East University Avenue",
+      "website": "https://www.poboysurbana.com/",
+      "phone": "+1-217-367-2255",
+      "hours": "We-Su 11:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Insomnia Cookies",
+      "latitude": 40.1091817,
+      "longitude": -88.2312669,
+      "address": "502 East John Street",
+      "website": "https://insomniacookies.com/store/illinois",
+      "phone": "+1-217-284-6172",
+      "hours": "Mo-We 11:00-00:00; Th-Fr 11:00-01:00; Sa 12:00-01:00; Su 12:00-00:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Yangguofu Malatang",
+      "latitude": 40.1101848,
+      "longitude": -88.2298478,
+      "address": "611 East Green Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mid Summer Lounge",
+      "latitude": 40.1101864,
+      "longitude": -88.2294515,
+      "address": "623 East Green Street",
+      "website": "https://www.midsummerlounge.com/",
+      "phone": "+1-217-607-1434",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Cao's Hot Pot",
+      "latitude": 40.1108388,
+      "longitude": -88.2302439,
+      "address": "608 South Sixth Street",
+      "hours": "11:30-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Fat Sandwich Company",
+      "latitude": 40.1091985,
+      "longitude": -88.2316164,
+      "address": "502 East John Street",
+      "website": "https://www.fatsandwichchampaign.com/",
+      "phone": "+1-217-328-5035",
+      "hours": "Mo-Su 11:00-02:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Rosati's Pizza",
+      "latitude": 40.106536,
+      "longitude": -88.2216909,
+      "address": "700 South Gregory Street",
+      "website": "https://myrosatis.com/urbana/",
+      "phone": "+1-217-552-1202",
+      "hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Cravings Restaurant",
+      "latitude": 40.1113297,
+      "longitude": -88.229086
+    },
+    {
+      "category": "restaurant",
+      "name": "Subway",
+      "latitude": 40.1104394,
+      "longitude": -88.2295487,
+      "address": "616 East Green Street",
+      "website": "https://restaurants.subway.com/united-states/il/champaign/616-east-green-street",
+      "phone": "+1-217-239-0108",
+      "hours": "24/7"
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Library",
+      "latitude": 40.1040592,
+      "longitude": -88.2286696,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grglib/"
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Library",
+      "latitude": 40.1042679,
+      "longitude": -88.2289209,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grglib/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Courtyard Cafe",
+      "latitude": 40.1093897,
+      "longitude": -88.227202
+    },
+    {
+      "category": "restaurant",
+      "name": "Basil Thai",
+      "latitude": 40.1064226,
+      "longitude": -88.2216843,
+      "address": "701 South Gregory Street",
+      "website": "https://www.tsthel-restaurant.dev/",
+      "phone": "+1-217-344-8662",
+      "hours": "Mo-Su 11:00-20:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Evo",
+      "latitude": 40.1094916,
+      "longitude": -88.230544
+    },
+    {
+      "category": "restaurant",
+      "name": "Chopstix",
+      "latitude": 40.1103614,
+      "longitude": -88.2368797,
+      "address": "202 East Green Street",
+      "website": "https://chopstix.carry-out.com/",
+      "phone": "+1-217-359-2222",
+      "hours": "Su-Th 16:00-03:00; Fr,Sa 16:00-03:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Bangkok Thai Restaurant & Pho 911",
+      "latitude": 40.1104498,
+      "longitude": -88.2324782,
+      "address": "410 East Green Street",
+      "website": "https://bangkokthairestaurantpho911.shop/",
+      "phone": "+1-217-954-1641",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Cocomero",
+      "latitude": 40.1099872,
+      "longitude": -88.2290808,
+      "address": "709 South Wright Street",
+      "website": "https://www.cocomerocu.com/",
+      "phone": "+1-217-328-3888",
+      "hours": "Mo-Su 12:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Spoon House",
+      "latitude": 40.1104271,
+      "longitude": -88.2294153,
+      "address": "616 East Green Street",
+      "website": "https://www.yelp.com/biz/spoon-house-korean-kitchen-champaign",
+      "hours": "Mo-Su 10:30-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "D.P. Dough",
+      "latitude": 40.1099767,
+      "longitude": -88.2410274,
+      "address": "33 East Green Street",
+      "website": "https://www.dpdough.com/",
+      "phone": "+1-217-365-9663",
+      "hours": "Su-We 11:00-01:00; Th 11:00-02:00; Fr 11:00-03:00; Sa 03:00-03:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Neil Street Blues",
+      "latitude": 40.1190953,
+      "longitude": -88.2437221,
+      "address": "301 North Neil Street",
+      "website": "https://www.neilstblues.com/",
+      "phone": "+1-217-531-1150",
+      "hours": "Tu-Th 11:00-21:00; Fr,Sa 11:00-22:00; Su 11:00-19:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Array Cafe",
+      "latitude": 40.1050262,
+      "longitude": -88.2254292,
+      "website": "https://www.igb.illinois.edu/facilities-services/array-cafe",
+      "hours": "Mo-Fr 08:00-15:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Subway",
+      "latitude": 40.1061566,
+      "longitude": -88.2216875,
+      "address": "701 South Gregory Street",
+      "website": "https://restaurants.subway.com/united-states/il/urbana/701-s-gregory-street",
+      "phone": "+1-217-239-7329",
+      "hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Dubai Grill",
+      "latitude": 40.1068605,
+      "longitude": -88.22197,
+      "address": "701 South Gregory Street",
+      "website": "https://www.dubai-grill.com/",
+      "phone": "+1-217-552-1276",
+      "hours": "Mo-Fr 07:30-21:30; Sa 09:00-21:30; Su 09:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jimmy John's",
+      "latitude": 40.1055571,
+      "longitude": -88.2193799,
+      "address": "807 Lincoln Avenue",
+      "website": "https://locations.jimmyjohns.com/il/urbana/sandwiches-9008.html",
+      "phone": "+1-217-328-3100",
+      "hours": "Su-We 10:00-01:00; Th-Sa 10:00-03:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Beckman Cafe",
+      "latitude": 40.1158564,
+      "longitude": -88.2277629,
+      "website": "https://beckman.illinois.edu/cafe",
+      "hours": "Mo-Fr 08:30-14:00"
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Clark",
+      "latitude": 40.1155573,
+      "longitude": -88.2241536
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Main",
+      "latitude": 40.1146186,
+      "longitude": -88.2240789
+    },
+    {
+      "category": "restaurant",
+      "name": "Jimmy John's",
+      "latitude": 40.1098208,
+      "longitude": -88.2408444,
+      "address": "43 East Green Street",
+      "website": "https://locations.jimmyjohns.com/il/champaign/sandwiches-9003.html",
+      "phone": "+1-217-344-6200",
+      "hours": "Su-Th 10:00-03:00; Fr,Sa 10:00-04:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Signature Grill",
+      "latitude": 40.1101083,
+      "longitude": -88.2313167
+    },
+    {
+      "category": "bus",
+      "name": "State & Clark",
+      "latitude": 40.1154152,
+      "longitude": -88.2469017
+    },
+    {
+      "category": "grocery",
+      "name": "Common Ground",
+      "latitude": 40.1104387,
+      "longitude": -88.2064158,
+      "address": "300 South Broadway Avenue",
+      "website": "https://www.commonground.coop/",
+      "phone": "+1-217-352-3347",
+      "hours": "Mo-Su 07:30-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "First at Ashton Woods",
+      "latitude": 40.0851272,
+      "longitude": -88.2383703,
+      "website": "http://www.cumtd.com/maps-and-schedules/bus-stops/info/ashton-1"
+    },
+    {
+      "category": "bus",
+      "name": "First & Stadium",
+      "latitude": 40.1027896,
+      "longitude": -88.238702,
+      "website": "http://www.cumtd.com/maps-and-schedules/bus-stops/info/1ststdm-4"
+    },
+    {
+      "category": "coffee",
+      "name": "I Cafe",
+      "latitude": 40.0936106,
+      "longitude": -88.2375604,
+      "address": "1902 South First Street",
+      "website": "https://stayatthei.com/i-cafe/",
+      "hours": "06:00-19:00"
+    },
+    {
+      "category": "bus",
+      "name": "First at Ashton Woods",
+      "latitude": 40.0850979,
+      "longitude": -88.2380635
+    },
+    {
+      "category": "bus",
+      "name": "First & Stadium",
+      "latitude": 40.1026094,
+      "longitude": -88.2385461
+    },
+    {
+      "category": "bus",
+      "name": "First & Gregory",
+      "latitude": 40.103878,
+      "longitude": -88.2385539
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Terminal",
+      "latitude": 40.1153958,
+      "longitude": -88.2414319,
+      "website": "https://www.cumtd.com/maps-and-schedules/bus-stops/info/it-5"
+    },
+    {
+      "category": "bus",
+      "name": "White & Second",
+      "latitude": 40.1143711,
+      "longitude": -88.2365182,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/wht2nd/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Locust",
+      "latitude": 40.1102672,
+      "longitude": -88.2401061,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnlcst/"
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Prairie",
+      "latitude": 40.1126756,
+      "longitude": -88.2483768,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/spfldprre/"
+    },
+    {
+      "category": "bus",
+      "name": "State & Springfield",
+      "latitude": 40.1127032,
+      "longitude": -88.2466668,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/stespfld/"
+    },
+    {
+      "category": "coffee",
+      "name": "The Library Café",
+      "latitude": 40.1112034,
+      "longitude": -88.2457704,
+      "address": "200 West Green Street",
+      "website": "https://champaign.org/visit/cafe",
+      "phone": "+1-217-403-2000",
+      "hours": "Mo-Fr 09:00-21:00; Sa 09:00-18:00; Su 12:00-18:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Elm City Roastery",
+      "latitude": 40.1125856,
+      "longitude": -88.2094237,
+      "address": "208 West Main Street",
+      "website": "https://www.elmcityroastery.com",
+      "phone": "+1-312-248-3541",
+      "hours": "Mo-Sa 07:00-12:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "El Oasis",
+      "latitude": 40.1170365,
+      "longitude": -88.2028895,
+      "address": "510 North Cunningham Avenue",
+      "phone": "+1-217-954-0215",
+      "hours": "Mo-Su 12:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Shawarma Joint",
+      "latitude": 40.1168127,
+      "longitude": -88.2070681,
+      "address": "102 East University Avenue",
+      "website": "https://shawarmajointil.com/",
+      "phone": "+1-217-693-7667",
+      "hours": "Mo-Th 11:00-20:00; Fr,Sa 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jimmy John's",
+      "latitude": 40.1167761,
+      "longitude": -88.2071798,
+      "address": "102 West University Avenue",
+      "website": "https://locations.jimmyjohns.com/il/urbana/sandwiches-9036.html",
+      "phone": "+1-217-328-2700",
+      "hours": "Sa-Mo 10:00-23:00; Tu-Fr 10:00-00:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Susuru Ramen",
+      "latitude": 40.1101932,
+      "longitude": -88.2295375,
+      "address": "621 East Green Street",
+      "website": "https://susururamenuiuc.com/",
+      "phone": "+1-217-552-1266"
+    },
+    {
+      "category": "restaurant",
+      "name": "Cracked on Green",
+      "latitude": 40.1101893,
+      "longitude": -88.2296208,
+      "address": "619 East Green Street",
+      "website": "https://www.crackedongreen.com/champaign",
+      "phone": "+1-217-954-0361",
+      "hours": "Mo-We 08:00-14:00; Th 08:00-02:00; Fr-Sa 08:00-03:00; Su 08:00-16:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mama's Kitchen",
+      "latitude": 40.1112653,
+      "longitude": -88.2290866,
+      "address": "605 South Wright Street",
+      "website": "https://www.ambarindiarestaurant.com/"
+    },
+    {
+      "category": "bus",
+      "name": "First & Hazelwood",
+      "latitude": 40.0910142,
+      "longitude": -88.238315
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Ikenberry Commons",
+      "latitude": 40.1039968,
+      "longitude": -88.2346567
+    },
+    {
+      "category": "bus",
+      "name": "Third & Daniel",
+      "latitude": 40.1078845,
+      "longitude": -88.2355234
+    },
+    {
+      "category": "bus",
+      "name": "Fourth and Chalmers",
+      "latitude": 40.106707,
+      "longitude": -88.2335719
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Chalmers",
+      "latitude": 40.1068955,
+      "longitude": -88.2318724
+    },
+    {
+      "category": "coffee",
+      "name": "Caffé Bene Urbana",
+      "latitude": 40.1061055,
+      "longitude": -88.2213112,
+      "address": "700 South Gregory Street",
+      "phone": "+1-217-607-1049",
+      "hours": "09:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Kaja",
+      "latitude": 40.1068667,
+      "longitude": -88.2217175,
+      "address": "701 South Gregory Street",
+      "website": "https://eatkocampus.com/",
+      "phone": "+1-217-954-1572",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Aroma Garden",
+      "latitude": 40.1176482,
+      "longitude": -88.2055739,
+      "address": "202 East University Avenue",
+      "website": "https://www.aromagardenus.com/",
+      "phone": "+1-217-552-1036",
+      "hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-21:30; Su 12:00-21:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Starbucks",
+      "latitude": 40.1082201,
+      "longitude": -88.2290667,
+      "address": "809 South Wright Street",
+      "website": "https://www.starbucks.com/store-locator/store/1006685/univ-illinois-champaign-books-809-s-wright-st-champaign-il-618206219-us",
+      "phone": "+1 217-244-1775",
+      "hours": "07:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Atomic Wings",
+      "latitude": 40.1104074,
+      "longitude": -88.2292426,
+      "address": "622 South Wright Street",
+      "website": "https://www.atomicwings.com/locations/champaign-il",
+      "phone": "+1-217-661-7155",
+      "hours": "Su-We 11:00-00:00; Th-Sa 11:00-03:00"
+    },
+    {
+      "category": "bus",
+      "name": "Church & Orchard",
+      "latitude": 40.1183508,
+      "longitude": -88.214205
+    },
+    {
+      "category": "restaurant",
+      "name": "Big Grove Tavern",
+      "latitude": 40.1182728,
+      "longitude": -88.2432508,
+      "address": "1 Main Street",
+      "website": "https://www.biggrovetavern.com/",
+      "phone": "+1-217-239-3505",
+      "hours": "Mo-Tu 11:00-21:00; We-Th 11:00-22:00; Fr 11:00-22:30; Sa 10:00-22:30; Su 10:00-20:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Rainbow Garden",
+      "latitude": 40.1006313,
+      "longitude": -88.2439226,
+      "address": "1402 South Neil Street",
+      "website": "https://rainbow-garden.com/",
+      "phone": "+1-217-398-2670",
+      "hours": "Mo-Th 11:00-21:30; Fr,Sa 11:00-22:00; Su 12:00-21:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Wingstop",
+      "latitude": 40.1106852,
+      "longitude": -88.2430708,
+      "address": "125 South Neil Street",
+      "website": "https://www.wingstop.com/illinois/champaign/wingstop-653-champaign-il-61820",
+      "phone": "+1-217-954-0352",
+      "hours": "Mo-Su 10:30-01:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Sakayana",
+      "latitude": 40.1101419,
+      "longitude": -88.2330977,
+      "address": "403 East Green Street",
+      "website": "https://www.sakanayarestaurant.com/",
+      "phone": "+1-217-344-1400",
+      "hours": "Tu-Th 16:00-21:00; Fr-Su 16:00-21:30"
+    },
+    {
+      "category": "bus",
+      "name": "Activities & Recreation",
+      "latitude": 40.1013948,
+      "longitude": -88.2359102
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.1047272,
+      "longitude": -88.2275633,
+      "address": "1402 West Gregory Drive",
+      "hours": "Mo-Th 07:00-01:00; Fr 07:00-19:00; Sa 11:00-19:00; Su 11:00-01:00"
+    },
+    {
+      "category": "coffee",
+      "name": "The Daily Byte",
+      "latitude": 40.1149947,
+      "longitude": -88.2280339,
+      "website": "https://ece.illinois.edu/about/dailybyte",
+      "phone": "+1-217-300-2992",
+      "hours": "Mo-Fr 07:30-18:00"
+    },
+    {
+      "category": "bus",
+      "name": "Campus Circle",
+      "latitude": 40.1165275,
+      "longitude": -88.221589,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/campuscir/"
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Gregory St.",
+      "latitude": 40.1127249,
+      "longitude": -88.2207892
+    },
+    {
+      "category": "restaurant",
+      "name": "Thai Fusion",
+      "latitude": 40.110185,
+      "longitude": -88.2297892,
+      "address": "611 East Green Street",
+      "website": "https://www.thaifusionchampaign.com/home",
+      "phone": "+1-217-552-1255",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.1139805,
+      "longitude": -88.2245786,
+      "address": "201 North Goodwin Avenue",
+      "hours": "Mo-Th 08:00-20:00; Fr 08:00-18:00; Sa off; Su 12:00-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "McDonald's",
+      "latitude": 40.1104563,
+      "longitude": -88.229815,
+      "address": "616 East Green Street",
+      "website": "https://www.mcdonalds.com/us/en-us/location/36750.html",
+      "phone": "+1-217-384-4834",
+      "hours": "24/7"
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Busey",
+      "latitude": 40.1128433,
+      "longitude": -88.2176154
+    },
+    {
+      "category": "coffee",
+      "name": "Latea Bubble Tea Lounge",
+      "latitude": 40.1110921,
+      "longitude": -88.2305736,
+      "address": "601 South Sixth Street",
+      "website": "https://www.latealounge.com/location-champaign",
+      "phone": "+1-217-954-1855",
+      "hours": "Mo-Su 12:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Einstein Bros. Bagels",
+      "latitude": 40.1161871,
+      "longitude": -88.2196505,
+      "address": "901 West University Avenue",
+      "website": "https://locations.einsteinbros.com/us/il/urbana/901-w-university-ave",
+      "phone": "+1-217-344-7520",
+      "hours": "Mo-Fr 06:00-13:30; Sa 06:00-13:00; Su 07:00-13:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Maize",
+      "latitude": 40.1166841,
+      "longitude": -88.2407225,
+      "address": "100 North Chestnut Street",
+      "website": "https://www.maizemexicangrill.com/",
+      "phone": "+1-217-636-3953",
+      "hours": "Mo-We 10:30-21:00; Th,Fr 10:30-22:00; Sa 10:00-22:00; Su 10:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Subway",
+      "latitude": 40.1159912,
+      "longitude": -88.2412138,
+      "address": "45 East University Avenue",
+      "website": "https://restaurants.subway.com/united-states/il/champaign/45-east-university-ave",
+      "phone": "+1-217-239-3030",
+      "hours": "Mo-Fr 06:30-21:00; Sa 08:00-20:00; Su 09:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Tacos & Arepas House",
+      "latitude": 40.0880311,
+      "longitude": -88.2480139,
+      "address": "2135 South Neil Street",
+      "hours": "Mo-Su 08:30-20:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.1124815,
+      "longitude": -88.2267481,
+      "address": "1301 West Springfield Avenue",
+      "website": "https://www.espressoroyalecu.com/",
+      "phone": "+1-217-552-1263",
+      "hours": "Mo-Th 08:00-24:00; Fr 08:00-22:00; Sa 10:30-20:00; Su 10:30-24:00"
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Gregory",
+      "latitude": 40.1045775,
+      "longitude": -88.2239026,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwngrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Mumford Hall",
+      "latitude": 40.1042477,
+      "longitude": -88.2255232,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grgmum/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Gregory",
+      "latitude": 40.1036575,
+      "longitude": -88.2335073,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thgrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Gregory",
+      "latitude": 40.1039945,
+      "longitude": -88.2333381,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thgrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Peabody",
+      "latitude": 40.1015782,
+      "longitude": -88.2334608,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Street Residence Halls",
+      "latitude": 40.108985,
+      "longitude": -88.2217713
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Street Residence Halls",
+      "latitude": 40.1091547,
+      "longitude": -88.2220864
+    },
+    {
+      "category": "bus",
+      "name": "Atrium Apts",
+      "latitude": 40.1246026,
+      "longitude": -88.219398
+    },
+    {
+      "category": "park",
+      "name": "Patterson Parklet",
+      "latitude": 40.1129344,
+      "longitude": -88.2115969,
+      "address": "401 West Main Street",
+      "website": "https://www.urbanaparks.org/location/patterson-parklet",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "pharmacy",
+      "name": "CVS Pharmacy",
+      "latitude": 40.1143574,
+      "longitude": -88.2032955,
+      "address": "200 North Vine Street",
+      "website": "https://www.cvs.com/store-locator/urbana-il-pharmacies/200-n-vine-st-urbana-il-61802/storeid=18083",
+      "phone": "+1-217-337-6551",
+      "hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00; Su 11:00-16:00"
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Vine",
+      "latitude": 40.0984177,
+      "longitude": -88.2050353
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Michigan",
+      "latitude": 40.1023919,
+      "longitude": -88.2051006
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Fairlawn",
+      "latitude": 40.1034782,
+      "longitude": -88.2051187
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Washington",
+      "latitude": 40.1057013,
+      "longitude": -88.2050413
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Lincoln",
+      "latitude": 40.09798,
+      "longitude": -88.2189515
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Broadway",
+      "latitude": 40.0983558,
+      "longitude": -88.2069111
+    },
+    {
+      "category": "restaurant",
+      "name": "Writer's Room",
+      "latitude": 40.1108958,
+      "longitude": -88.2080349,
+      "address": "210 South Race Street",
+      "website": "https://www.hilton.com/en/hotels/chiulup-hotel-royer-urbana-champaign/dining/",
+      "hours": "Mo-Th 06:30-10:00,11:00-14:00,17:00-21:00; Fr 06:30-10:00,17:00-22:00; Sa 07:00-14:00,17:00-22:00; Su 07:00-14:00,17:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Patricio’s Pizza",
+      "latitude": 40.1109613,
+      "longitude": -88.207612,
+      "address": "300 South Broadway Avenue",
+      "website": "https://www.patriciospizzaurbana.com",
+      "phone": "+1-217-437-6686",
+      "hours": "Mo 11:00-17:00; Tu-We,Fr-Sa 11:00-19:00; Th,Su closed"
+    },
+    {
+      "category": "coffee",
+      "name": "Lazy Daisy Diner & Cafe",
+      "latitude": 40.1101325,
+      "longitude": -88.2071746,
+      "address": "300 South Broadway Avenue",
+      "website": "https://lazydaisydiner.com/cafe-menu/",
+      "phone": "+1-217-279-5299",
+      "hours": "Mo-Fr 07:00-18:00; Sa-Su 07:00-16:00"
+    },
+    {
+      "category": "gym",
+      "name": "Defy Gravity",
+      "latitude": 40.1110523,
+      "longitude": -88.2073824,
+      "address": "300 South Broadway Avenue",
+      "website": "https://www.defygravitycu.com/",
+      "hours": "Mo-Fr 17:30-21:30; Sa 11:00-19:00; Su 11:00-16:00"
+    },
+    {
+      "category": "gym",
+      "name": "Amara Yoga & Arts",
+      "latitude": 40.1109615,
+      "longitude": -88.2062928,
+      "address": "300 South Broadway Avenue",
+      "website": "https://www.amarayoga.com/",
+      "hours": "\"for scheduled classes\""
+    },
+    {
+      "category": "restaurant",
+      "name": "Jurassic Grill",
+      "latitude": 40.1103981,
+      "longitude": -88.2331124,
+      "address": "404 East Green Street",
+      "website": "https://jurassicgrillchampaign.com/",
+      "phone": "+1-217-210-0011",
+      "hours": "Mo-Sa 11:00-03:00; Su 11:00-24:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Dave's Hot Chicken",
+      "latitude": 40.0917104,
+      "longitude": -88.2462265,
+      "address": "2009 South Neil Street",
+      "website": "https://restaurants.daveshotchicken.com/il/champaign/best-hot-chicken-sandwich-in-champaign/",
+      "phone": "+1-217-689-1940",
+      "hours": "Su-Th 10:30-00:00; Fr-Sa 10:30-01:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Starbucks",
+      "latitude": 40.0916336,
+      "longitude": -88.2462315,
+      "address": "2011 South Neil Street",
+      "website": "https://www.starbucks.com/store-locator/store/1013006/south-neil-carriage-center-2011-s-neil-st-champaign-il-618207219-us",
+      "phone": "+1-217-722-3209",
+      "hours": "Mo-Su 04:30-20:00"
+    },
+    {
+      "category": "gym",
+      "name": "Orangetheory Fitness",
+      "latitude": 40.0910272,
+      "longitude": -88.2464482,
+      "address": "2035 South Neil Street",
+      "website": "https://www.orangetheory.com/en-us/locations/champaign-illinois-1010",
+      "phone": "+1-217-302-6500",
+      "hours": "Mo-Su 05:00-18:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Moe's Southwest Grill",
+      "latitude": 40.0902056,
+      "longitude": -88.246479,
+      "address": "2041 South Neil Street",
+      "website": "https://locations.moes.com/il/champaign/2041-south-neil-street",
+      "phone": "+1-217-352-6637",
+      "hours": "Mo-Su 10:30-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Farmhouse",
+      "latitude": 40.0906142,
+      "longitude": -88.2479596,
+      "website": "https://www.goharvestmarket.com/store-features/farmhouse-restaurant"
+    },
+    {
+      "category": "restaurant",
+      "name": "Sumo Kitchen",
+      "latitude": 40.0917653,
+      "longitude": -88.2477437,
+      "address": "2017 South Neil Street",
+      "website": "https://sumokitchenchampaign.com/",
+      "phone": "+1-217-552-1600",
+      "hours": "Mo-We 10:30-21:00; Th 10:30-22:00; Fr-Sa 10:30-23:00; Su 11:00-21:00"
+    },
+    {
+      "category": "gym",
+      "name": "Club Pilates",
+      "latitude": 40.0918844,
+      "longitude": -88.247741,
+      "address": "2017 South Neil Street",
+      "website": "https://www.clubpilates.com/location/champaign",
+      "phone": "+1-217-931-0640",
+      "hours": "Mo-We 06:00-20:30; Fr 06:00-19:30; Sa 08:00-13:00; Su 08:00-12:00"
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Griffith",
+      "latitude": 40.0945405,
+      "longitude": -88.2431162
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Oak",
+      "latitude": 40.0946016,
+      "longitude": -88.2415352
+    },
+    {
+      "category": "coffee",
+      "name": "Strawberry Fields Café",
+      "latitude": 40.1124948,
+      "longitude": -88.2114574,
+      "address": "306 West Springfield Avenue",
+      "website": "https://worldharvestfoods.com/strawberry-fields/",
+      "phone": "+1-217-328-1655",
+      "hours": "Mo-Su 10:00-20:00"
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Birch",
+      "latitude": 40.1122846,
+      "longitude": -88.2120538
+    },
+    {
+      "category": "gym",
+      "name": "Iyengar Yoga",
+      "latitude": 40.1121661,
+      "longitude": -88.2127866,
+      "address": "407 West Springfield Avenue",
+      "website": "https://www.yoga-cu.com/",
+      "phone": "+1-217-344-9642"
+    },
+    {
+      "category": "bus",
+      "name": "Springfield at Phillips Rec. Ctr.",
+      "latitude": 40.1122605,
+      "longitude": -88.2140907
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Busey",
+      "latitude": 40.1127462,
+      "longitude": -88.217917
+    },
+    {
+      "category": "bus",
+      "name": "Green & Busey",
+      "latitude": 40.1106524,
+      "longitude": -88.2180771
+    },
+    {
+      "category": "bus",
+      "name": "Main & Urbana",
+      "latitude": 40.1124225,
+      "longitude": -88.2039023
+    },
+    {
+      "category": "restaurant",
+      "name": "Jipbap Taste of Korea",
+      "latitude": 40.1113787,
+      "longitude": -88.230584,
+      "address": "601 South Sixth Street",
+      "website": "https://www.jipbapcu.com/",
+      "phone": "+1-217-552-1688",
+      "hours": "Mo-Su 10:30-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Nevada",
+      "latitude": 40.1060711,
+      "longitude": -88.2236621,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwnnv/"
+    },
+    {
+      "category": "bus",
+      "name": "Gregory & Dorner",
+      "latitude": 40.1041038,
+      "longitude": -88.2217088
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Ikenberry Commons",
+      "latitude": 40.104167,
+      "longitude": -88.2347841
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Healey",
+      "latitude": 40.1120308,
+      "longitude": -88.2288477
+    },
+    {
+      "category": "bus",
+      "name": "Lot E-14",
+      "latitude": 40.0957393,
+      "longitude": -88.2405694
+    },
+    {
+      "category": "bus",
+      "name": "LAR",
+      "latitude": 40.1040987,
+      "longitude": -88.2193254
+    },
+    {
+      "category": "bus",
+      "name": "LAR",
+      "latitude": 40.1041763,
+      "longitude": -88.2191046
+    },
+    {
+      "category": "restaurant",
+      "name": "Bab Plus",
+      "latitude": 40.1066495,
+      "longitude": -88.2213204,
+      "address": "700 South Gregory Street",
+      "website": "https://bab-plus-restaurant.menu-page.com/",
+      "phone": "+1-217-607-5906",
+      "hours": "Mo-Su 11:00-20:30"
+    },
+    {
+      "category": "bus",
+      "name": "Nevada & Gregory Place",
+      "latitude": 40.1059018,
+      "longitude": -88.2217228
+    },
+    {
+      "category": "bus",
+      "name": "Plant Sciences Lab",
+      "latitude": 40.1024988,
+      "longitude": -88.2217288
+    },
+    {
+      "category": "bus",
+      "name": "Plant Sciences Lab",
+      "latitude": 40.102304,
+      "longitude": -88.2219087
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Oregon",
+      "latitude": 40.1073063,
+      "longitude": -88.2191548
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Illinois",
+      "latitude": 40.1091551,
+      "longitude": -88.2197969
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Nevada",
+      "latitude": 40.1060829,
+      "longitude": -88.223936,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwnnv/"
+    },
+    {
+      "category": "bus",
+      "name": "First & Armory",
+      "latitude": 40.1055988,
+      "longitude": -88.2385752
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin at Materials Research Lab",
+      "latitude": 40.1116894,
+      "longitude": -88.2237973
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Main",
+      "latitude": 40.1143433,
+      "longitude": -88.2239453
+    },
+    {
+      "category": "bus",
+      "name": "University & Goodwin",
+      "latitude": 40.1161671,
+      "longitude": -88.2239124
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Terminal",
+      "latitude": 40.115602,
+      "longitude": -88.2411133,
+      "website": "https://www.cumtd.com/maps-and-schedules/bus-stops/info/it-5"
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Terminal",
+      "latitude": 40.1159029,
+      "longitude": -88.2409961,
+      "website": "https://www.cumtd.com/maps-and-schedules/bus-stops/info/it-5"
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Fairlawn",
+      "latitude": 40.1038256,
+      "longitude": -88.2048003
+    },
+    {
+      "category": "coffee",
+      "name": "Caffe Bene",
+      "latitude": 40.1104009,
+      "longitude": -88.2308895,
+      "address": "524 East Green Street",
+      "phone": "+1-217-607-2611",
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "University & Prairie",
+      "latitude": 40.1162234,
+      "longitude": -88.2485981
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Prairie",
+      "latitude": 40.1125541,
+      "longitude": -88.2485891,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/spfldprre/"
+    },
+    {
+      "category": "bus",
+      "name": "White Street Mid-Block",
+      "latitude": 40.1144868,
+      "longitude": -88.2328437
+    },
+    {
+      "category": "bus",
+      "name": "University & Goodwin",
+      "latitude": 40.1164874,
+      "longitude": -88.2238204
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Park",
+      "latitude": 40.1173464,
+      "longitude": -88.2242002
+    },
+    {
+      "category": "restaurant",
+      "name": "Burrito King",
+      "latitude": 40.1126909,
+      "longitude": -88.2276625
+    },
+    {
+      "category": "bus",
+      "name": "Fox & Knollwood",
+      "latitude": 40.0861872,
+      "longitude": -88.2494122
+    },
+    {
+      "category": "bus",
+      "name": "Fox & Knollwood",
+      "latitude": 40.0864705,
+      "longitude": -88.2495116
+    },
+    {
+      "category": "bus",
+      "name": "Fox at Christie Clinic",
+      "latitude": 40.0885852,
+      "longitude": -88.2499715
+    },
+    {
+      "category": "bus",
+      "name": "Fox Drive at Rosecrance",
+      "latitude": 40.0934966,
+      "longitude": -88.2492676
+    },
+    {
+      "category": "bus",
+      "name": "Fox Drive at Rosecrance",
+      "latitude": 40.09366,
+      "longitude": -88.2491035
+    },
+    {
+      "category": "bus",
+      "name": "Fox Drive & State",
+      "latitude": 40.0945276,
+      "longitude": -88.2466847
+    },
+    {
+      "category": "bus",
+      "name": "Fox Drive & State",
+      "latitude": 40.094362,
+      "longitude": -88.2467532
+    },
+    {
+      "category": "bus",
+      "name": "Fox Drive & State",
+      "latitude": 40.0944721,
+      "longitude": -88.2463889
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Griffith",
+      "latitude": 40.0943906,
+      "longitude": -88.2432963
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Oak",
+      "latitude": 40.0943951,
+      "longitude": -88.2416214
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Oak",
+      "latitude": 40.0943263,
+      "longitude": -88.2413662
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road & Oak",
+      "latitude": 40.0945519,
+      "longitude": -88.2412196
+    },
+    {
+      "category": "bus",
+      "name": "First & St. Mary's Rd.",
+      "latitude": 40.0944005,
+      "longitude": -88.2387992
+    },
+    {
+      "category": "bus",
+      "name": "First & St. Mary's Rd.",
+      "latitude": 40.0943426,
+      "longitude": -88.2384487
+    },
+    {
+      "category": "bus",
+      "name": "First & St. Mary's Rd.",
+      "latitude": 40.0947267,
+      "longitude": -88.238669
+    },
+    {
+      "category": "bus",
+      "name": "First & St. Mary's Rd.",
+      "latitude": 40.0945546,
+      "longitude": -88.2382994
+    },
+    {
+      "category": "bus",
+      "name": "First & St. Mary's Rd.",
+      "latitude": 40.0948209,
+      "longitude": -88.238451
+    },
+    {
+      "category": "bus",
+      "name": "Lot E-14",
+      "latitude": 40.0955859,
+      "longitude": -88.2405638
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & Oak",
+      "latitude": 40.0976001,
+      "longitude": -88.2415574
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & Oak",
+      "latitude": 40.0978927,
+      "longitude": -88.2413616
+    },
+    {
+      "category": "bus",
+      "name": "First & Stadium",
+      "latitude": 40.1026588,
+      "longitude": -88.2387707
+    },
+    {
+      "category": "bus",
+      "name": "First & Gregory",
+      "latitude": 40.1041932,
+      "longitude": -88.2387215
+    },
+    {
+      "category": "bus",
+      "name": "First & Gregory",
+      "latitude": 40.1041523,
+      "longitude": -88.2384959
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Armory",
+      "latitude": 40.1053121,
+      "longitude": -88.2333633
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Armory",
+      "latitude": 40.1055485,
+      "longitude": -88.2335569
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Armory",
+      "latitude": 40.1052117,
+      "longitude": -88.2303827
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Gregory",
+      "latitude": 40.1042716,
+      "longitude": -88.2303608,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/6thgrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Gregory",
+      "latitude": 40.1040009,
+      "longitude": -88.2301902,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/6thgrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Healey",
+      "latitude": 40.1117402,
+      "longitude": -88.2289833
+    },
+    {
+      "category": "bus",
+      "name": "White Street Mid-Block",
+      "latitude": 40.1143743,
+      "longitude": -88.2329648
+    },
+    {
+      "category": "bus",
+      "name": "White & Second",
+      "latitude": 40.1144636,
+      "longitude": -88.2369653,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/wht2nd/"
+    },
+    {
+      "category": "bus",
+      "name": "White & First",
+      "latitude": 40.1144557,
+      "longitude": -88.2385828
+    },
+    {
+      "category": "bus",
+      "name": "White & First",
+      "latitude": 40.1142841,
+      "longitude": -88.2386464
+    },
+    {
+      "category": "bus",
+      "name": "Logan & First",
+      "latitude": 40.1144972,
+      "longitude": -88.2388166
+    },
+    {
+      "category": "bus",
+      "name": "Logan & First",
+      "latitude": 40.1143296,
+      "longitude": -88.2388639
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & Logan",
+      "latitude": 40.1153354,
+      "longitude": -88.2429392
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & Logan",
+      "latitude": 40.1151898,
+      "longitude": -88.2430777
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & University",
+      "latitude": 40.1162028,
+      "longitude": -88.2426202
+    },
+    {
+      "category": "bus",
+      "name": "Main & Chestnut",
+      "latitude": 40.1174219,
+      "longitude": -88.2408385
+    },
+    {
+      "category": "bus",
+      "name": "Main & Walnut",
+      "latitude": 40.1176458,
+      "longitude": -88.2420606
+    },
+    {
+      "category": "bus",
+      "name": "Main & Walnut",
+      "latitude": 40.1177338,
+      "longitude": -88.2422412
+    },
+    {
+      "category": "bus",
+      "name": "Main & Walnut",
+      "latitude": 40.1178006,
+      "longitude": -88.2418879
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Hill St.",
+      "latitude": 40.1193383,
+      "longitude": -88.2436458
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & Washington",
+      "latitude": 40.1197894,
+      "longitude": -88.2411454
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & Washington",
+      "latitude": 40.1199837,
+      "longitude": -88.2415603
+    },
+    {
+      "category": "bus",
+      "name": "Walnut & Columbia",
+      "latitude": 40.1209911,
+      "longitude": -88.2411382
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Washington",
+      "latitude": 40.1199893,
+      "longitude": -88.2433974
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Washington",
+      "latitude": 40.1203031,
+      "longitude": -88.2436358
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Columbia",
+      "latitude": 40.1213082,
+      "longitude": -88.2436491
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Columbia",
+      "latitude": 40.1211759,
+      "longitude": -88.2433794
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Columbia",
+      "latitude": 40.1211002,
+      "longitude": -88.2436941
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Columbia",
+      "latitude": 40.1209919,
+      "longitude": -88.2434558
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Columbia",
+      "latitude": 40.1212639,
+      "longitude": -88.2450415
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Columbia",
+      "latitude": 40.1210304,
+      "longitude": -88.2451127
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Columbia",
+      "latitude": 40.1211004,
+      "longitude": -88.2454156
+    },
+    {
+      "category": "bus",
+      "name": "State & Columbia",
+      "latitude": 40.1213946,
+      "longitude": -88.2469357
+    },
+    {
+      "category": "bus",
+      "name": "State & Vine",
+      "latitude": 40.1221877,
+      "longitude": -88.2467305
+    },
+    {
+      "category": "bus",
+      "name": "State & Vine",
+      "latitude": 40.1222029,
+      "longitude": -88.2469548
+    },
+    {
+      "category": "bus",
+      "name": "State & Vine",
+      "latitude": 40.1220815,
+      "longitude": -88.2470104
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Vine",
+      "latitude": 40.1220359,
+      "longitude": -88.2451198
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Vine",
+      "latitude": 40.1221816,
+      "longitude": -88.2456478
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Tremont",
+      "latitude": 40.1245097,
+      "longitude": -88.2451331
+    },
+    {
+      "category": "bus",
+      "name": "State & Tremont",
+      "latitude": 40.1246803,
+      "longitude": -88.2469622
+    },
+    {
+      "category": "bus",
+      "name": "Green & Gregory St.",
+      "latitude": 40.1104626,
+      "longitude": -88.2207026
+    },
+    {
+      "category": "bus",
+      "name": "Main & Fremont",
+      "latitude": 40.1180194,
+      "longitude": -88.242702
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin at Ceramics Building",
+      "latitude": 40.1116023,
+      "longitude": -88.2240777
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Eureka",
+      "latitude": 40.1249943,
+      "longitude": -88.2436738
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Eureka",
+      "latitude": 40.1248083,
+      "longitude": -88.2434742
+    },
+    {
+      "category": "bus",
+      "name": "Neil & North",
+      "latitude": 40.1236056,
+      "longitude": -88.2436557
+    },
+    {
+      "category": "bus",
+      "name": "Neil & North",
+      "latitude": 40.1233894,
+      "longitude": -88.2434686
+    },
+    {
+      "category": "bus",
+      "name": "Green & Goodwin",
+      "latitude": 40.1104223,
+      "longitude": -88.223159,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grngwn/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Goodwin",
+      "latitude": 40.1095552,
+      "longitude": -88.2240231,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grngwn/"
+    },
+    {
+      "category": "bus",
+      "name": "Nevada & Lincoln",
+      "latitude": 40.1059189,
+      "longitude": -88.2195469
+    },
+    {
+      "category": "bus",
+      "name": "Nevada & Lincoln",
+      "latitude": 40.1060477,
+      "longitude": -88.2195884
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Nevada",
+      "latitude": 40.1058593,
+      "longitude": -88.2237587,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwnnv/"
+    },
+    {
+      "category": "bus",
+      "name": "Nevada & Gregory Place",
+      "latitude": 40.1060369,
+      "longitude": -88.2213594
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Pennsylvania",
+      "latitude": 40.1006926,
+      "longitude": -88.2189165
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Pennsylvania",
+      "latitude": 40.1005749,
+      "longitude": -88.218763
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Orchard",
+      "latitude": 40.1006024,
+      "longitude": -88.214485
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Orchard",
+      "latitude": 40.1007268,
+      "longitude": -88.2142452
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Carle",
+      "latitude": 40.1006276,
+      "longitude": -88.2121101
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Carle",
+      "latitude": 40.1007447,
+      "longitude": -88.2118764
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Race",
+      "latitude": 40.1006469,
+      "longitude": -88.2097752
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Race",
+      "latitude": 40.1005828,
+      "longitude": -88.2095773
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Race",
+      "latitude": 40.1007906,
+      "longitude": -88.2095073
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Race",
+      "latitude": 40.1008284,
+      "longitude": -88.2097089
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Florida Dr.",
+      "latitude": 40.098249,
+      "longitude": -88.2088053
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Pleasant Dr.",
+      "latitude": 40.0982552,
+      "longitude": -88.2066296
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Vine",
+      "latitude": 40.0982684,
+      "longitude": -88.2050605
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Vine",
+      "latitude": 40.0982089,
+      "longitude": -88.2048365
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Vine",
+      "latitude": 40.0984062,
+      "longitude": -88.2043127
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Maple",
+      "latitude": 40.0982802,
+      "longitude": -88.2023712
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Maple",
+      "latitude": 40.0984299,
+      "longitude": -88.2022289
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Anderson",
+      "latitude": 40.0982837,
+      "longitude": -88.2003792
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Anderson",
+      "latitude": 40.0982395,
+      "longitude": -88.2000235
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Anderson",
+      "latitude": 40.0984795,
+      "longitude": -88.2001882
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Burkwood",
+      "latitude": 40.0967001,
+      "longitude": -88.1995217
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Burkwood",
+      "latitude": 40.0963065,
+      "longitude": -88.1990831
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Colorado",
+      "latitude": 40.0948342,
+      "longitude": -88.1987421
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Colorado",
+      "latitude": 40.0947514,
+      "longitude": -88.1984862
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Colorado",
+      "latitude": 40.0946036,
+      "longitude": -88.1985694
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Harding",
+      "latitude": 40.0937129,
+      "longitude": -88.1988351
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Harding",
+      "latitude": 40.0937643,
+      "longitude": -88.1986299
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Silver",
+      "latitude": 40.0915531,
+      "longitude": -88.1996433
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Silver",
+      "latitude": 40.0913644,
+      "longitude": -88.1994828
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Mumford",
+      "latitude": 40.0907581,
+      "longitude": -88.1996529
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Mumford",
+      "latitude": 40.0905706,
+      "longitude": -88.1994944
+    },
+    {
+      "category": "bus",
+      "name": "McHenry & Anderson",
+      "latitude": 40.0878998,
+      "longitude": -88.1995759
+    },
+    {
+      "category": "bus",
+      "name": "McHenry & Anderson",
+      "latitude": 40.0878683,
+      "longitude": -88.1993853
+    },
+    {
+      "category": "bus",
+      "name": "McHenry & Lynn",
+      "latitude": 40.0877559,
+      "longitude": -88.1978001
+    },
+    {
+      "category": "bus",
+      "name": "McHenry & Lynn",
+      "latitude": 40.0877628,
+      "longitude": -88.1970348
+    },
+    {
+      "category": "bus",
+      "name": "McHenry & Lynn",
+      "latitude": 40.0878791,
+      "longitude": -88.1967657
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Mitchem",
+      "latitude": 40.0924661,
+      "longitude": -88.1956863
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Mitchem",
+      "latitude": 40.0922968,
+      "longitude": -88.1955695
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Brighton",
+      "latitude": 40.0930593,
+      "longitude": -88.1952492
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Brighton",
+      "latitude": 40.0930161,
+      "longitude": -88.1954309
+    },
+    {
+      "category": "bus",
+      "name": "Silver & Cottage Grove",
+      "latitude": 40.0915126,
+      "longitude": -88.1955718
+    },
+    {
+      "category": "bus",
+      "name": "Silver & Cottage Grove",
+      "latitude": 40.0915503,
+      "longitude": -88.1957688
+    },
+    {
+      "category": "coffee",
+      "name": "Starbucks",
+      "latitude": 40.10956,
+      "longitude": -88.227027,
+      "address": "1401 West Green Street",
+      "website": "https://www.starbucks.com/store-locator/store/1012558/university-of-illinois-illini-1401-w-green-st-urbana-il-618012953-us",
+      "phone": "+1-217-300-3152",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Just BEE Açaí UIUC",
+      "latitude": 40.1092321,
+      "longitude": -88.2274297,
+      "address": "1401 West Green Street",
+      "website": "https://www.justbeeacaicu.com/",
+      "phone": "+1-217-649-3437",
+      "hours": "Mo-Fr 10:00-15:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Maize",
+      "latitude": 40.1095604,
+      "longitude": -88.2271606,
+      "address": "1401 West Green Street",
+      "website": "https://www.maizemexicangrill.com/maize-illini-union",
+      "phone": "+1-217-991-8657",
+      "hours": "Mo-Fr 10:00-17:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mia Za’s Express",
+      "latitude": 40.1094605,
+      "longitude": -88.2271051,
+      "address": "629 East Green Street",
+      "website": "https://miazas.com/",
+      "phone": "+1-217-298-3198"
+    },
+    {
+      "category": "coffee",
+      "name": "BrewLab Coffee",
+      "latitude": 40.1106269,
+      "longitude": -88.2319273,
+      "address": "630 South Fifth Street",
+      "website": "https://www.brewlab.coffee/",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "category": "bus",
+      "name": "Fairlawn & Cottage Grove",
+      "latitude": 40.1025147,
+      "longitude": -88.195455
+    },
+    {
+      "category": "bus",
+      "name": "Fairlawn & Cottage Grove",
+      "latitude": 40.1023604,
+      "longitude": -88.1952424
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Eastern",
+      "latitude": 40.1041936,
+      "longitude": -88.1955919
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Eastern",
+      "latitude": 40.1043169,
+      "longitude": -88.195726
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Washington",
+      "latitude": 40.1055467,
+      "longitude": -88.1956192
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Washington",
+      "latitude": 40.1057752,
+      "longitude": -88.1957624
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Oregon",
+      "latitude": 40.107843,
+      "longitude": -88.1957829
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Oregon",
+      "latitude": 40.1076665,
+      "longitude": -88.1956645
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Illinois",
+      "latitude": 40.1092993,
+      "longitude": -88.1956814
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Illinois",
+      "latitude": 40.1094434,
+      "longitude": -88.1958194
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Green",
+      "latitude": 40.1108146,
+      "longitude": -88.1957048
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Green",
+      "latitude": 40.110857,
+      "longitude": -88.1959071
+    },
+    {
+      "category": "bus",
+      "name": "Green & Lynn",
+      "latitude": 40.1108403,
+      "longitude": -88.1979389
+    },
+    {
+      "category": "bus",
+      "name": "Green & Lynn",
+      "latitude": 40.1109334,
+      "longitude": -88.1976606
+    },
+    {
+      "category": "bus",
+      "name": "Green & Anderson",
+      "latitude": 40.1109047,
+      "longitude": -88.2002058
+    },
+    {
+      "category": "bus",
+      "name": "Green & Anderson",
+      "latitude": 40.1108041,
+      "longitude": -88.2004092
+    },
+    {
+      "category": "bus",
+      "name": "Green & Maple",
+      "latitude": 40.1108825,
+      "longitude": -88.2025104
+    },
+    {
+      "category": "bus",
+      "name": "Green & Maple",
+      "latitude": 40.1107704,
+      "longitude": -88.2026972
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Green",
+      "latitude": 40.1108611,
+      "longitude": -88.2048067
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Green",
+      "latitude": 40.1107431,
+      "longitude": -88.2044326
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Green",
+      "latitude": 40.1106496,
+      "longitude": -88.2048848
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Green",
+      "latitude": 40.1109092,
+      "longitude": -88.2051718
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln Square",
+      "latitude": 40.1119649,
+      "longitude": -88.2075197
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln Square",
+      "latitude": 40.1120067,
+      "longitude": -88.2072787
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln Square",
+      "latitude": 40.1116754,
+      "longitude": -88.2080472
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Race",
+      "latitude": 40.0983656,
+      "longitude": -88.2095127
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Race",
+      "latitude": 40.0982037,
+      "longitude": -88.2098164
+    },
+    {
+      "category": "bus",
+      "name": "Krannert Center",
+      "latitude": 40.1082473,
+      "longitude": -88.2237129,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/krannert/"
+    },
+    {
+      "category": "bus",
+      "name": "Main & Fremont",
+      "latitude": 40.1179008,
+      "longitude": -88.2428423
+    },
+    {
+      "category": "bus",
+      "name": "Church & Neil",
+      "latitude": 40.118334,
+      "longitude": -88.2440883
+    },
+    {
+      "category": "bus",
+      "name": "Church & Neil",
+      "latitude": 40.1182097,
+      "longitude": -88.2437198
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Hill",
+      "latitude": 40.1191093,
+      "longitude": -88.2451135
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Washington",
+      "latitude": 40.1200769,
+      "longitude": -88.2451061
+    },
+    {
+      "category": "bus",
+      "name": "State & Washington",
+      "latitude": 40.1203417,
+      "longitude": -88.2469339
+    },
+    {
+      "category": "bus",
+      "name": "Church & State",
+      "latitude": 40.1181951,
+      "longitude": -88.2463182
+    },
+    {
+      "category": "bus",
+      "name": "Church & State",
+      "latitude": 40.1183297,
+      "longitude": -88.2466913
+    },
+    {
+      "category": "bus",
+      "name": "State & Hill",
+      "latitude": 40.1193143,
+      "longitude": -88.2469239
+    },
+    {
+      "category": "bus",
+      "name": "University & Second",
+      "latitude": 40.1162432,
+      "longitude": -88.2366991
+    },
+    {
+      "category": "bus",
+      "name": "University & Second",
+      "latitude": 40.1164449,
+      "longitude": -88.2369519
+    },
+    {
+      "category": "bus",
+      "name": "University & Second",
+      "latitude": 40.116441,
+      "longitude": -88.2371868
+    },
+    {
+      "category": "bus",
+      "name": "University & Second",
+      "latitude": 40.1165865,
+      "longitude": -88.2369923
+    },
+    {
+      "category": "bus",
+      "name": "University & Fourth",
+      "latitude": 40.1164366,
+      "longitude": -88.2334478
+    },
+    {
+      "category": "bus",
+      "name": "University & Fourth",
+      "latitude": 40.1162622,
+      "longitude": -88.2337431
+    },
+    {
+      "category": "bus",
+      "name": "University & Sixth",
+      "latitude": 40.1162776,
+      "longitude": -88.2305885
+    },
+    {
+      "category": "bus",
+      "name": "University & Sixth",
+      "latitude": 40.1165074,
+      "longitude": -88.2305251
+    },
+    {
+      "category": "bus",
+      "name": "University & Wright",
+      "latitude": 40.1162835,
+      "longitude": -88.2291703
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Peabody",
+      "latitude": 40.1016645,
+      "longitude": -88.2303648,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/6thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Peabody",
+      "latitude": 40.1014191,
+      "longitude": -88.2303732,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/6thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Sixth & Peabody",
+      "latitude": 40.1013196,
+      "longitude": -88.2301379,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/6thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Peabody",
+      "latitude": 40.1014021,
+      "longitude": -88.2335336,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Peabody",
+      "latitude": 40.101322,
+      "longitude": -88.2332846,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Peabody",
+      "latitude": 40.1015345,
+      "longitude": -88.2330082,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Peabody",
+      "latitude": 40.1018656,
+      "longitude": -88.2332967,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpdy/"
+    },
+    {
+      "category": "bus",
+      "name": "Activities & Recreation",
+      "latitude": 40.1015167,
+      "longitude": -88.2364011
+    },
+    {
+      "category": "bus",
+      "name": "Stadium & Oak",
+      "latitude": 40.1026347,
+      "longitude": -88.241668
+    },
+    {
+      "category": "bus",
+      "name": "Stadium & Oak",
+      "latitude": 40.1027622,
+      "longitude": -88.241819
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Stadium",
+      "latitude": 40.1027805,
+      "longitude": -88.2435489
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Stadium",
+      "latitude": 40.1024896,
+      "longitude": -88.2437504
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Hessel",
+      "latitude": 40.1023641,
+      "longitude": -88.2442367
+    },
+    {
+      "category": "bus",
+      "name": "Hessel & Randolph",
+      "latitude": 40.1023394,
+      "longitude": -88.244888
+    },
+    {
+      "category": "bus",
+      "name": "Hessel & Randolph",
+      "latitude": 40.1021971,
+      "longitude": -88.2449396
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Avondale",
+      "latitude": 40.1033568,
+      "longitude": -88.2449681
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Stanage",
+      "latitude": 40.1048745,
+      "longitude": -88.2449809
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & William",
+      "latitude": 40.1066454,
+      "longitude": -88.2450075
+    },
+    {
+      "category": "bus",
+      "name": "State & John",
+      "latitude": 40.109035,
+      "longitude": -88.2466332
+    },
+    {
+      "category": "bus",
+      "name": "State & John",
+      "latitude": 40.1089327,
+      "longitude": -88.2469229
+    },
+    {
+      "category": "bus",
+      "name": "State & John",
+      "latitude": 40.1090764,
+      "longitude": -88.2468594
+    },
+    {
+      "category": "bus",
+      "name": "John & Prairie",
+      "latitude": 40.1090411,
+      "longitude": -88.2483164
+    },
+    {
+      "category": "bus",
+      "name": "John & Prairie",
+      "latitude": 40.1089208,
+      "longitude": -88.2485511
+    },
+    {
+      "category": "bus",
+      "name": "State & William",
+      "latitude": 40.1069168,
+      "longitude": -88.246841
+    },
+    {
+      "category": "bus",
+      "name": "State & Stanage",
+      "latitude": 40.1050414,
+      "longitude": -88.2468126
+    },
+    {
+      "category": "bus",
+      "name": "State & Avondale",
+      "latitude": 40.1034627,
+      "longitude": -88.2468015
+    },
+    {
+      "category": "coffee",
+      "name": "Intermezzo Cafe",
+      "latitude": 40.1085116,
+      "longitude": -88.2229689,
+      "address": "500 South Goodwin Avenue",
+      "website": "https://krannertcenter.com/your-visit/food-drink"
+    },
+    {
+      "category": "bus",
+      "name": "State & Springfield",
+      "latitude": 40.1127517,
+      "longitude": -88.2468922,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/stespfld/"
+    },
+    {
+      "category": "bus",
+      "name": "State & Springfield",
+      "latitude": 40.1125017,
+      "longitude": -88.2469632,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/stespfld/"
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Springfield",
+      "latitude": 40.1125082,
+      "longitude": -88.2452906,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/rndlfspfld/"
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Springfield",
+      "latitude": 40.1126973,
+      "longitude": -88.245006,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/rndlfspfld/"
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Springfield",
+      "latitude": 40.1129875,
+      "longitude": -88.2450652
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & White",
+      "latitude": 40.1142772,
+      "longitude": -88.2450734
+    },
+    {
+      "category": "bus",
+      "name": "Randolph & Clark",
+      "latitude": 40.1152167,
+      "longitude": -88.2450794
+    },
+    {
+      "category": "bus",
+      "name": "University & Randolph",
+      "latitude": 40.116213,
+      "longitude": -88.2450971
+    },
+    {
+      "category": "bus",
+      "name": "University & Randolph",
+      "latitude": 40.116221,
+      "longitude": -88.2452965
+    },
+    {
+      "category": "bus",
+      "name": "University & Neil",
+      "latitude": 40.1162196,
+      "longitude": -88.2436432
+    },
+    {
+      "category": "bus",
+      "name": "Neil & White",
+      "latitude": 40.114451,
+      "longitude": -88.2436137
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Marshall",
+      "latitude": 40.1137127,
+      "longitude": -88.2434074
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Springfield",
+      "latitude": 40.1126902,
+      "longitude": -88.2436138
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Springfield",
+      "latitude": 40.1124946,
+      "longitude": -88.2436775
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Springfield",
+      "latitude": 40.1124357,
+      "longitude": -88.2433566
+    },
+    {
+      "category": "bus",
+      "name": "Neil & Healey",
+      "latitude": 40.1119277,
+      "longitude": -88.2436164
+    },
+    {
+      "category": "bus",
+      "name": "Green & Neil",
+      "latitude": 40.1101125,
+      "longitude": -88.2427413,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnneil/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Neil",
+      "latitude": 40.1103147,
+      "longitude": -88.2431729,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnneil/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Neil",
+      "latitude": 40.1105839,
+      "longitude": -88.2433529
+    },
+    {
+      "category": "bus",
+      "name": "Green & Neil",
+      "latitude": 40.110266,
+      "longitude": -88.2439388,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnneil/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Locust",
+      "latitude": 40.1101319,
+      "longitude": -88.2404051,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnlcst/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Second",
+      "latitude": 40.1101768,
+      "longitude": -88.2372183,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn2nd/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Second",
+      "latitude": 40.1102939,
+      "longitude": -88.2368927,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn2nd/"
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Oregon",
+      "latitude": 40.1077225,
+      "longitude": -88.2049884
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Oregon",
+      "latitude": 40.1075466,
+      "longitude": -88.20488
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Washington",
+      "latitude": 40.1055154,
+      "longitude": -88.2051738
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Washington",
+      "latitude": 40.1054529,
+      "longitude": -88.2049246
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Fairlawn",
+      "latitude": 40.1037111,
+      "longitude": -88.2043416
+    },
+    {
+      "category": "bus",
+      "name": "Fairlawn",
+      "latitude": 40.1037187,
+      "longitude": -88.2026218
+    },
+    {
+      "category": "bus",
+      "name": "Green & Fourth",
+      "latitude": 40.1101944,
+      "longitude": -88.2337288,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn4th/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Fourth",
+      "latitude": 40.110143,
+      "longitude": -88.2334508
+    },
+    {
+      "category": "bus",
+      "name": "Green & Fourth",
+      "latitude": 40.1103225,
+      "longitude": -88.2334134,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn4th/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Sixth",
+      "latitude": 40.1102262,
+      "longitude": -88.2305434,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn6th/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Sixth",
+      "latitude": 40.1103505,
+      "longitude": -88.2302789,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn6th/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Gregory St.",
+      "latitude": 40.1106239,
+      "longitude": -88.2216531
+    },
+    {
+      "category": "bus",
+      "name": "Green & Busey",
+      "latitude": 40.1105521,
+      "longitude": -88.2179096
+    },
+    {
+      "category": "bus",
+      "name": "Green & Orchard",
+      "latitude": 40.1105833,
+      "longitude": -88.2146592
+    },
+    {
+      "category": "bus",
+      "name": "Green & Orchard",
+      "latitude": 40.1107013,
+      "longitude": -88.214388
+    },
+    {
+      "category": "bus",
+      "name": "Green & Birch",
+      "latitude": 40.1106334,
+      "longitude": -88.2118922
+    },
+    {
+      "category": "bus",
+      "name": "Green & Birch",
+      "latitude": 40.1107482,
+      "longitude": -88.2115294
+    },
+    {
+      "category": "bus",
+      "name": "Green & Cedar",
+      "latitude": 40.1106468,
+      "longitude": -88.2104457
+    },
+    {
+      "category": "bus",
+      "name": "Green & Cedar",
+      "latitude": 40.1107668,
+      "longitude": -88.2102795
+    },
+    {
+      "category": "bus",
+      "name": "Green & Race",
+      "latitude": 40.1110881,
+      "longitude": -88.2087821
+    },
+    {
+      "category": "bus",
+      "name": "Green & Race",
+      "latitude": 40.1110097,
+      "longitude": -88.2090261
+    },
+    {
+      "category": "bus",
+      "name": "Race & Main",
+      "latitude": 40.112285,
+      "longitude": -88.2088899
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Illinois",
+      "latitude": 40.1093949,
+      "longitude": -88.2050975
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Illinois",
+      "latitude": 40.1091431,
+      "longitude": -88.2047718
+    },
+    {
+      "category": "bus",
+      "name": "Fairlawn",
+      "latitude": 40.1037249,
+      "longitude": -88.20192
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Fairlawn",
+      "latitude": 40.103241,
+      "longitude": -88.2003593
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Fairlawn",
+      "latitude": 40.103354,
+      "longitude": -88.2005726
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Michigan",
+      "latitude": 40.1019322,
+      "longitude": -88.2002421
+    },
+    {
+      "category": "bus",
+      "name": "Anderson & Michigan",
+      "latitude": 40.1014754,
+      "longitude": -88.2001085
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Anderson",
+      "latitude": 40.1008934,
+      "longitude": -88.2002198
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Anderson",
+      "latitude": 40.1008253,
+      "longitude": -88.2000318
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Wiley Dr.",
+      "latitude": 40.1006799,
+      "longitude": -88.1979147
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania Ct.",
+      "latitude": 40.1004467,
+      "longitude": -88.1971392
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Penn.",
+      "latitude": 40.0999308,
+      "longitude": -88.1957282
+    },
+    {
+      "category": "bus",
+      "name": "Cottage Grove & Penn.",
+      "latitude": 40.0998711,
+      "longitude": -88.1954806
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Cottage Grove",
+      "latitude": 40.0985164,
+      "longitude": -88.1956393
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Cottage Grove",
+      "latitude": 40.0984536,
+      "longitude": -88.1953497
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Cottage Grove",
+      "latitude": 40.0982951,
+      "longitude": -88.1957655
+    },
+    {
+      "category": "bus",
+      "name": "State & Park",
+      "latitude": 40.1174109,
+      "longitude": -88.2469133
+    },
+    {
+      "category": "bus",
+      "name": "State & White",
+      "latitude": 40.1144738,
+      "longitude": -88.2468953
+    },
+    {
+      "category": "bus",
+      "name": "Park & Wright",
+      "latitude": 40.1172899,
+      "longitude": -88.2287088
+    },
+    {
+      "category": "bus",
+      "name": "Park & Wright",
+      "latitude": 40.117419,
+      "longitude": -88.2286508
+    },
+    {
+      "category": "bus",
+      "name": "Park & Wright",
+      "latitude": 40.1173052,
+      "longitude": -88.2283751
+    },
+    {
+      "category": "bus",
+      "name": "Park & Romine",
+      "latitude": 40.1174257,
+      "longitude": -88.226999
+    },
+    {
+      "category": "bus",
+      "name": "Park & Romine",
+      "latitude": 40.1173321,
+      "longitude": -88.2272603
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Park",
+      "latitude": 40.1174496,
+      "longitude": -88.2243303
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Park",
+      "latitude": 40.1174969,
+      "longitude": -88.2241356
+    },
+    {
+      "category": "bus",
+      "name": "University & Goodwin",
+      "latitude": 40.1163147,
+      "longitude": -88.2237323
+    },
+    {
+      "category": "bus",
+      "name": "Church & Busey",
+      "latitude": 40.1182318,
+      "longitude": -88.2171447
+    },
+    {
+      "category": "bus",
+      "name": "Church & Busey",
+      "latitude": 40.1183419,
+      "longitude": -88.2167468
+    },
+    {
+      "category": "bus",
+      "name": "Coler & Church",
+      "latitude": 40.1182696,
+      "longitude": -88.2161357
+    },
+    {
+      "category": "bus",
+      "name": "Coler & Church",
+      "latitude": 40.1183716,
+      "longitude": -88.2155318
+    },
+    {
+      "category": "bus",
+      "name": "Coler & Church",
+      "latitude": 40.1184065,
+      "longitude": -88.215811
+    },
+    {
+      "category": "bus",
+      "name": "Church & Orchard",
+      "latitude": 40.1182893,
+      "longitude": -88.214539
+    },
+    {
+      "category": "bus",
+      "name": "Park & Central",
+      "latitude": 40.1173805,
+      "longitude": -88.2109833
+    },
+    {
+      "category": "bus",
+      "name": "Park & Central",
+      "latitude": 40.1174802,
+      "longitude": -88.2107455
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Park",
+      "latitude": 40.1171955,
+      "longitude": -88.2076805
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Park",
+      "latitude": 40.1173483,
+      "longitude": -88.2079132
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Park",
+      "latitude": 40.1173433,
+      "longitude": -88.2076329
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Park",
+      "latitude": 40.1173838,
+      "longitude": -88.2074851
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & University",
+      "latitude": 40.1167428,
+      "longitude": -88.2076387
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & University",
+      "latitude": 40.1165112,
+      "longitude": -88.207167
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & University",
+      "latitude": 40.1155591,
+      "longitude": -88.2075937
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & University",
+      "latitude": 40.1154855,
+      "longitude": -88.2074003
+    },
+    {
+      "category": "bus",
+      "name": "Broadway north of Water",
+      "latitude": 40.1141509,
+      "longitude": -88.2075868,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/bdwynwtr/"
+    },
+    {
+      "category": "bus",
+      "name": "Broadway north of Water",
+      "latitude": 40.1144409,
+      "longitude": -88.2073167,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/bdwynwtr/"
+    },
+    {
+      "category": "bus",
+      "name": "Main & Vine",
+      "latitude": 40.1123868,
+      "longitude": -88.2051856
+    },
+    {
+      "category": "bus",
+      "name": "Main & Vine",
+      "latitude": 40.1126314,
+      "longitude": -88.2051249
+    },
+    {
+      "category": "bus",
+      "name": "Main & Vine",
+      "latitude": 40.1123198,
+      "longitude": -88.204875
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Water",
+      "latitude": 40.1136211,
+      "longitude": -88.2051377
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Water",
+      "latitude": 40.1133918,
+      "longitude": -88.2048597
+    },
+    {
+      "category": "bus",
+      "name": "University & Vine",
+      "latitude": 40.1160929,
+      "longitude": -88.2048042
+    },
+    {
+      "category": "bus",
+      "name": "University & Vine",
+      "latitude": 40.1153523,
+      "longitude": -88.2052456
+    },
+    {
+      "category": "bus",
+      "name": "University & Vine",
+      "latitude": 40.1165099,
+      "longitude": -88.204614
+    },
+    {
+      "category": "bus",
+      "name": "University & Vine",
+      "latitude": 40.1165162,
+      "longitude": -88.2051692
+    },
+    {
+      "category": "bus",
+      "name": "University & Maple",
+      "latitude": 40.1164004,
+      "longitude": -88.2022911
+    },
+    {
+      "category": "bus",
+      "name": "University & Maple",
+      "latitude": 40.1162131,
+      "longitude": -88.2025632
+    },
+    {
+      "category": "bus",
+      "name": "University & Sycamore",
+      "latitude": 40.1162366,
+      "longitude": -88.2003085
+    },
+    {
+      "category": "bus",
+      "name": "University & Sycamore",
+      "latitude": 40.1164162,
+      "longitude": -88.2004679
+    },
+    {
+      "category": "bus",
+      "name": "University & Hickory",
+      "latitude": 40.1162505,
+      "longitude": -88.1976013
+    },
+    {
+      "category": "bus",
+      "name": "University & Hickory",
+      "latitude": 40.1164242,
+      "longitude": -88.197255
+    },
+    {
+      "category": "bus",
+      "name": "University & Cottage Grove",
+      "latitude": 40.1161445,
+      "longitude": -88.196011
+    },
+    {
+      "category": "bus",
+      "name": "University & Cottage Grove",
+      "latitude": 40.116288,
+      "longitude": -88.1956966
+    },
+    {
+      "category": "bus",
+      "name": "Second & Park",
+      "latitude": 40.1174119,
+      "longitude": -88.2371679
+    },
+    {
+      "category": "bus",
+      "name": "Second & Park",
+      "latitude": 40.1172663,
+      "longitude": -88.2369682
+    },
+    {
+      "category": "bus",
+      "name": "Second & Church",
+      "latitude": 40.1184319,
+      "longitude": -88.2371595
+    },
+    {
+      "category": "bus",
+      "name": "Second & Church",
+      "latitude": 40.1181962,
+      "longitude": -88.237032
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Second",
+      "latitude": 40.1199259,
+      "longitude": -88.2370378
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Second",
+      "latitude": 40.1197658,
+      "longitude": -88.2371692
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Third",
+      "latitude": 40.1199759,
+      "longitude": -88.2356028
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Phillips",
+      "latitude": 40.1200739,
+      "longitude": -88.2349508
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Fourth",
+      "latitude": 40.1199794,
+      "longitude": -88.2339099
+    },
+    {
+      "category": "bus",
+      "name": "Washington & Fourth",
+      "latitude": 40.1200972,
+      "longitude": -88.2336521
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Washington",
+      "latitude": 40.1201832,
+      "longitude": -88.2322535
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Washington",
+      "latitude": 40.1203287,
+      "longitude": -88.2321933
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Columbia",
+      "latitude": 40.1213021,
+      "longitude": -88.2321991
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Columbia",
+      "latitude": 40.1210739,
+      "longitude": -88.2320494
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Grove",
+      "latitude": 40.1232068,
+      "longitude": -88.2321839
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Grove",
+      "latitude": 40.1230098,
+      "longitude": -88.2320536
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Tremont",
+      "latitude": 40.1247096,
+      "longitude": -88.227564
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Tremont",
+      "latitude": 40.1247165,
+      "longitude": -88.227439
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Eads",
+      "latitude": 40.1232188,
+      "longitude": -88.2272591
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Eads",
+      "latitude": 40.1230221,
+      "longitude": -88.227111
+    },
+    {
+      "category": "bus",
+      "name": "Beech & Romine",
+      "latitude": 40.1222617,
+      "longitude": -88.2272463
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Eads",
+      "latitude": 40.1220774,
+      "longitude": -88.2271062
+    },
+    {
+      "category": "bus",
+      "name": "Romine & Eads",
+      "latitude": 40.1221051,
+      "longitude": -88.227309
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Beech",
+      "latitude": 40.1220669,
+      "longitude": -88.2287641
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Beech",
+      "latitude": 40.1222234,
+      "longitude": -88.2287066
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Beslin",
+      "latitude": 40.1201647,
+      "longitude": -88.2287477
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Washington",
+      "latitude": 40.1203387,
+      "longitude": -88.2288901
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Church",
+      "latitude": 40.118447,
+      "longitude": -88.2288619
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Church",
+      "latitude": 40.118283,
+      "longitude": -88.2287308
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Church",
+      "latitude": 40.1181742,
+      "longitude": -88.2240144
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Church",
+      "latitude": 40.1184742,
+      "longitude": -88.2241384
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Goodwin",
+      "latitude": 40.1199356,
+      "longitude": -88.2240321
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Goodwin",
+      "latitude": 40.1201023,
+      "longitude": -88.2239656
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Harvey",
+      "latitude": 40.1201022,
+      "longitude": -88.2219027
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Harvey",
+      "latitude": 40.1199939,
+      "longitude": -88.2218978
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Lincoln",
+      "latitude": 40.1200027,
+      "longitude": -88.2198956
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Lincoln",
+      "latitude": 40.119903,
+      "longitude": -88.2193408
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Lincoln",
+      "latitude": 40.1201246,
+      "longitude": -88.219237
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Lincoln",
+      "latitude": 40.1207205,
+      "longitude": -88.2195676
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Busey",
+      "latitude": 40.1201442,
+      "longitude": -88.2168088
+    },
+    {
+      "category": "bus",
+      "name": "Fairview & Busey",
+      "latitude": 40.1200337,
+      "longitude": -88.2171641
+    },
+    {
+      "category": "bus",
+      "name": "Coler & Fairview",
+      "latitude": 40.1200437,
+      "longitude": -88.2159922
+    },
+    {
+      "category": "bus",
+      "name": "Coler & Fairview",
+      "latitude": 40.1199385,
+      "longitude": -88.215689
+    },
+    {
+      "category": "bus",
+      "name": "University & McCullough",
+      "latitude": 40.1165692,
+      "longitude": -88.2125749
+    },
+    {
+      "category": "bus",
+      "name": "University & Central",
+      "latitude": 40.1165737,
+      "longitude": -88.21072
+    },
+    {
+      "category": "bus",
+      "name": "University & Central",
+      "latitude": 40.1164132,
+      "longitude": -88.2112717
+    },
+    {
+      "category": "bus",
+      "name": "University & Race",
+      "latitude": 40.1166169,
+      "longitude": -88.2089629
+    },
+    {
+      "category": "bus",
+      "name": "University & Race",
+      "latitude": 40.116423,
+      "longitude": -88.2092588
+    },
+    {
+      "category": "bus",
+      "name": "Main & Urbana",
+      "latitude": 40.1126662,
+      "longitude": -88.203621
+    },
+    {
+      "category": "bus",
+      "name": "Main & Grove",
+      "latitude": 40.1128086,
+      "longitude": -88.2015737
+    },
+    {
+      "category": "bus",
+      "name": "Main & Grove",
+      "latitude": 40.1129574,
+      "longitude": -88.2014693
+    },
+    {
+      "category": "bus",
+      "name": "Main & Lynn",
+      "latitude": 40.1128958,
+      "longitude": -88.1979935
+    },
+    {
+      "category": "bus",
+      "name": "Main & Lynn",
+      "latitude": 40.1130376,
+      "longitude": -88.1977598
+    },
+    {
+      "category": "bus",
+      "name": "Main & Cottage Grove",
+      "latitude": 40.1128928,
+      "longitude": -88.1952805
+    },
+    {
+      "category": "bus",
+      "name": "Main & Cottage Grove",
+      "latitude": 40.1130311,
+      "longitude": -88.1955897
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Gregory",
+      "latitude": 40.1041168,
+      "longitude": -88.2239773,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwngrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Goodwin & Gregory",
+      "latitude": 40.1042426,
+      "longitude": -88.223665,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/gwngrg/"
+    },
+    {
+      "category": "bus",
+      "name": "Gregory & Dorner",
+      "latitude": 40.1041079,
+      "longitude": -88.2220048
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania at PAR",
+      "latitude": 40.1005487,
+      "longitude": -88.2208204
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania at PAR",
+      "latitude": 40.100689,
+      "longitude": -88.2203886
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Lincoln",
+      "latitude": 40.0982937,
+      "longitude": -88.2188445
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Lincoln",
+      "latitude": 40.0983245,
+      "longitude": -88.2192922
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Busey",
+      "latitude": 40.0982867,
+      "longitude": -88.2172546
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Busey",
+      "latitude": 40.0981631,
+      "longitude": -88.2176568
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Orchard",
+      "latitude": 40.0981842,
+      "longitude": -88.2145416
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Orchard",
+      "latitude": 40.098148,
+      "longitude": -88.2142381
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs North Shelter",
+      "latitude": 40.0963617,
+      "longitude": -88.2143202
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs Mid-Block North‎",
+      "latitude": 40.094375,
+      "longitude": -88.2114461
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs Mid-Block South",
+      "latitude": 40.0925717,
+      "longitude": -88.2114654
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs South Shelter",
+      "latitude": 40.090907,
+      "longitude": -88.2110486
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs South Shelter",
+      "latitude": 40.0908979,
+      "longitude": -88.2113387
+    },
+    {
+      "category": "bus",
+      "name": "George Huff & Race",
+      "latitude": 40.0908542,
+      "longitude": -88.209696
+    },
+    {
+      "category": "bus",
+      "name": "George Huff & Race",
+      "latitude": 40.0910237,
+      "longitude": -88.2096066
+    },
+    {
+      "category": "bus",
+      "name": "George Huff & Race",
+      "latitude": 40.0908,
+      "longitude": -88.2094656
+    },
+    {
+      "category": "bus",
+      "name": "Race & Holmes",
+      "latitude": 40.0886321,
+      "longitude": -88.2093903
+    },
+    {
+      "category": "bus",
+      "name": "Race & Holmes",
+      "latitude": 40.0887415,
+      "longitude": -88.209566
+    },
+    {
+      "category": "bus",
+      "name": "Race at Stone Creek Church",
+      "latitude": 40.0850031,
+      "longitude": -88.2095108
+    },
+    {
+      "category": "bus",
+      "name": "Race & McHenry",
+      "latitude": 40.0869329,
+      "longitude": -88.2095334
+    },
+    {
+      "category": "bus",
+      "name": "Race & McHenry",
+      "latitude": 40.0868115,
+      "longitude": -88.209369
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Scovill",
+      "latitude": 40.0853519,
+      "longitude": -88.2019922
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Scovill",
+      "latitude": 40.0852025,
+      "longitude": -88.2017487
+    },
+    {
+      "category": "bus",
+      "name": "Vine & McHenry",
+      "latitude": 40.0874395,
+      "longitude": -88.2038919
+    },
+    {
+      "category": "bus",
+      "name": "Vine & McHenry",
+      "latitude": 40.0873619,
+      "longitude": -88.2035698
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Holmes",
+      "latitude": 40.0888632,
+      "longitude": -88.2048492
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Holmes",
+      "latitude": 40.0886966,
+      "longitude": -88.204668
+    },
+    {
+      "category": "bus",
+      "name": "Vine & George Huff",
+      "latitude": 40.0911942,
+      "longitude": -88.2049027
+    },
+    {
+      "category": "bus",
+      "name": "Vine & George Huff",
+      "latitude": 40.0910352,
+      "longitude": -88.2047105
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Mumford",
+      "latitude": 40.093279,
+      "longitude": -88.2049151
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Mumford",
+      "latitude": 40.0928333,
+      "longitude": -88.2047439
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Colorado",
+      "latitude": 40.0945644,
+      "longitude": -88.2047632
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Colorado",
+      "latitude": 40.094741,
+      "longitude": -88.2049322
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Burkwood Court West",
+      "latitude": 40.0965309,
+      "longitude": -88.204969
+    },
+    {
+      "category": "bus",
+      "name": "Vine & Burkwood Court West",
+      "latitude": 40.0963997,
+      "longitude": -88.2048207
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Vine",
+      "latitude": 40.1006764,
+      "longitude": -88.2050817
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Vine",
+      "latitude": 40.1008426,
+      "longitude": -88.205021
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Vine",
+      "latitude": 40.1007853,
+      "longitude": -88.2053914
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Broadway",
+      "latitude": 40.1006659,
+      "longitude": -88.2073181
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Broadway",
+      "latitude": 40.1007933,
+      "longitude": -88.206991
+    },
+    {
+      "category": "bus",
+      "name": "Race & Michigan",
+      "latitude": 40.1020135,
+      "longitude": -88.2097117
+    },
+    {
+      "category": "bus",
+      "name": "Race & Michigan",
+      "latitude": 40.1018643,
+      "longitude": -88.209565
+    },
+    {
+      "category": "bus",
+      "name": "Urbana High School",
+      "latitude": 40.1033553,
+      "longitude": -88.2095691
+    },
+    {
+      "category": "bus",
+      "name": "Urbana High School",
+      "latitude": 40.1035868,
+      "longitude": -88.2096972
+    },
+    {
+      "category": "bus",
+      "name": "Race & Iowa",
+      "latitude": 40.1044137,
+      "longitude": -88.2095706
+    },
+    {
+      "category": "bus",
+      "name": "Race & Iowa",
+      "latitude": 40.1047425,
+      "longitude": -88.2097146
+    },
+    {
+      "category": "bus",
+      "name": "Race & Washington",
+      "latitude": 40.1055074,
+      "longitude": -88.2090446
+    },
+    {
+      "category": "bus",
+      "name": "Race & Washington",
+      "latitude": 40.1057096,
+      "longitude": -88.2088698
+    },
+    {
+      "category": "bus",
+      "name": "Race & Oregon",
+      "latitude": 40.1076573,
+      "longitude": -88.2088885
+    },
+    {
+      "category": "bus",
+      "name": "Race & Oregon",
+      "latitude": 40.1074995,
+      "longitude": -88.2087492
+    },
+    {
+      "category": "bus",
+      "name": "Race & Illinois",
+      "latitude": 40.1090504,
+      "longitude": -88.2087282
+    },
+    {
+      "category": "bus",
+      "name": "Race & Illinois",
+      "latitude": 40.1089049,
+      "longitude": -88.2089713
+    },
+    {
+      "category": "bus",
+      "name": "Illinois & Broadway",
+      "latitude": 40.109329,
+      "longitude": -88.2071665
+    },
+    {
+      "category": "bus",
+      "name": "Gregory at Mumford Hall",
+      "latitude": 40.1041281,
+      "longitude": -88.2257865,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grgmum/"
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Goodwin",
+      "latitude": 40.1006671,
+      "longitude": -88.2241122
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Ag. Engineering",
+      "latitude": 40.1006674,
+      "longitude": -88.2263519
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Sixth",
+      "latitude": 40.1006488,
+      "longitude": -88.2300695,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/pa6th/"
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Sixth",
+      "latitude": 40.1006957,
+      "longitude": -88.2303145,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/pa6th/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Pennsylvania",
+      "latitude": 40.1006055,
+      "longitude": -88.2331511,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpa/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Kirby",
+      "latitude": 40.0979081,
+      "longitude": -88.2332367
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Kirby",
+      "latitude": 40.0979499,
+      "longitude": -88.2335198
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Kirby",
+      "latitude": 40.098864,
+      "longitude": -88.2334602
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Kirby",
+      "latitude": 40.0986622,
+      "longitude": -88.2332596
+    },
+    {
+      "category": "bus",
+      "name": "Fourth at Bielfeldt",
+      "latitude": 40.0961684,
+      "longitude": -88.2334052
+    },
+    {
+      "category": "bus",
+      "name": "Fourth at Bielfeldt",
+      "latitude": 40.0963063,
+      "longitude": -88.2331948
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & St. Mary's",
+      "latitude": 40.0946557,
+      "longitude": -88.2333624
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & St. Mary's",
+      "latitude": 40.0948904,
+      "longitude": -88.2331688
+    },
+    {
+      "category": "bus",
+      "name": "St. Mary's Road at iHotel",
+      "latitude": 40.0944122,
+      "longitude": -88.237121
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & Valley Rd.",
+      "latitude": 40.0980016,
+      "longitude": -88.2497952
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & Valley Rd.",
+      "latitude": 40.0981678,
+      "longitude": -88.2494781
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & State",
+      "latitude": 40.0980137,
+      "longitude": -88.2470316
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & State",
+      "latitude": 40.0982058,
+      "longitude": -88.246749
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & State",
+      "latitude": 40.0981595,
+      "longitude": -88.2465199
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & State",
+      "latitude": 40.0979721,
+      "longitude": -88.2465761
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & Neil",
+      "latitude": 40.0979446,
+      "longitude": -88.2448656
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Harvey",
+      "latitude": 40.1127074,
+      "longitude": -88.2224956
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Harvey",
+      "latitude": 40.1128368,
+      "longitude": -88.2221378
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Gregory St.",
+      "latitude": 40.1128505,
+      "longitude": -88.2205017
+    },
+    {
+      "category": "bus",
+      "name": "Springfield at Phillips Rec. Ctr.",
+      "latitude": 40.1124565,
+      "longitude": -88.214656
+    },
+    {
+      "category": "bus",
+      "name": "Springfield & Birch",
+      "latitude": 40.112386,
+      "longitude": -88.2119197
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Stebbins",
+      "latitude": 40.1200275,
+      "longitude": -88.207538
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Stebbins",
+      "latitude": 40.1200003,
+      "longitude": -88.2076713
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Kerr",
+      "latitude": 40.1218492,
+      "longitude": -88.2075805
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Kerr",
+      "latitude": 40.1219795,
+      "longitude": -88.2075456
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Kerr",
+      "latitude": 40.1219918,
+      "longitude": -88.2077066
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Oakland",
+      "latitude": 40.1236518,
+      "longitude": -88.2076268
+    },
+    {
+      "category": "bus",
+      "name": "Broadway & Oakland",
+      "latitude": 40.1238267,
+      "longitude": -88.2077829
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Oakland",
+      "latitude": 40.1237016,
+      "longitude": -88.2010652
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Oakland",
+      "latitude": 40.1239367,
+      "longitude": -88.2012008
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Oakland",
+      "latitude": 40.1234675,
+      "longitude": -88.2014094
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Cunningham (SE Corner)",
+      "latitude": 40.1218392,
+      "longitude": -88.2019255
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Cunningham (SW Corner)",
+      "latitude": 40.1219289,
+      "longitude": -88.2024519
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Cunningham",
+      "latitude": 40.1221889,
+      "longitude": -88.2020259
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Cunningham (SE Far Side)",
+      "latitude": 40.1219408,
+      "longitude": -88.2014861
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Cunningham (NE Corner)",
+      "latitude": 40.1220764,
+      "longitude": -88.2011735
+    },
+    {
+      "category": "bus",
+      "name": "Independent Living (South Side)",
+      "latitude": 40.122003,
+      "longitude": -88.2002148
+    },
+    {
+      "category": "bus",
+      "name": "Independent Living (North Side)",
+      "latitude": 40.1221258,
+      "longitude": -88.2001725
+    },
+    {
+      "category": "bus",
+      "name": "Town & Country Apts. (North Side)",
+      "latitude": 40.1221431,
+      "longitude": -88.1978369
+    },
+    {
+      "category": "bus",
+      "name": "Town & Country Apts. (South Side)",
+      "latitude": 40.1220245,
+      "longitude": -88.1975528
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Sixth",
+      "latitude": 40.1004924,
+      "longitude": -88.2303219,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/pa6th/"
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Park",
+      "latitude": 40.1175996,
+      "longitude": -88.2041269
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Park",
+      "latitude": 40.1177077,
+      "longitude": -88.2043851
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Crystal Lake",
+      "latitude": 40.1187437,
+      "longitude": -88.2035627
+    },
+    {
+      "category": "bus",
+      "name": "Cunningham & Crystal Lake",
+      "latitude": 40.1189825,
+      "longitude": -88.2036772
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Maryland Dr.",
+      "latitude": 40.1005235,
+      "longitude": -88.2227859
+    },
+    {
+      "category": "bus",
+      "name": "Pennsylvania & Dorner",
+      "latitude": 40.1007459,
+      "longitude": -88.2219077
+    },
+    {
+      "category": "restaurant",
+      "name": "Royal BBQ",
+      "latitude": 40.1103913,
+      "longitude": -88.231648,
+      "address": "508 East Green Street",
+      "website": "https://www.royalbbquiuc.com/",
+      "phone": "+1-217-607-1862",
+      "hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "La Paloma",
+      "latitude": 40.1107884,
+      "longitude": -88.2238687
+    },
+    {
+      "category": "bus",
+      "name": "First & Gerty",
+      "latitude": 40.0871754,
+      "longitude": -88.2380901
+    },
+    {
+      "category": "bus",
+      "name": "First & Gerty",
+      "latitude": 40.0874008,
+      "longitude": -88.2382893
+    },
+    {
+      "category": "bus",
+      "name": "First & Gerty",
+      "latitude": 40.0869649,
+      "longitude": -88.2383151
+    },
+    {
+      "category": "bus",
+      "name": "First & Hazelwood",
+      "latitude": 40.0906542,
+      "longitude": -88.2381357
+    },
+    {
+      "category": "bus",
+      "name": "First at iHotel",
+      "latitude": 40.0931882,
+      "longitude": -88.2382371
+    },
+    {
+      "category": "bus",
+      "name": "First at iHotel",
+      "latitude": 40.0930253,
+      "longitude": -88.2384004
+    },
+    {
+      "category": "bus",
+      "name": "First & Armory",
+      "latitude": 40.1054799,
+      "longitude": -88.2387375
+    },
+    {
+      "category": "bus",
+      "name": "First & Daniel",
+      "latitude": 40.1080079,
+      "longitude": -88.2387658
+    },
+    {
+      "category": "bus",
+      "name": "First & Daniel",
+      "latitude": 40.1079741,
+      "longitude": -88.2385435
+    },
+    {
+      "category": "bus",
+      "name": "First & Daniel",
+      "latitude": 40.1081867,
+      "longitude": -88.2386011
+    },
+    {
+      "category": "bus",
+      "name": "First & Daniel",
+      "latitude": 40.1078455,
+      "longitude": -88.2382873
+    },
+    {
+      "category": "bus",
+      "name": "Green & First",
+      "latitude": 40.1103589,
+      "longitude": -88.238818,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn1st/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & First",
+      "latitude": 40.1100747,
+      "longitude": -88.2386233,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grn1st/"
+    },
+    {
+      "category": "bus",
+      "name": "First & Springfield",
+      "latitude": 40.112719,
+      "longitude": -88.2388143
+    },
+    {
+      "category": "bus",
+      "name": "First & Springfield",
+      "latitude": 40.1125339,
+      "longitude": -88.238641
+    },
+    {
+      "category": "bus",
+      "name": "Vet-Med",
+      "latitude": 40.0926232,
+      "longitude": -88.2204482
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln at Japan House",
+      "latitude": 40.0925783,
+      "longitude": -88.218902
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln at Japan House",
+      "latitude": 40.092037,
+      "longitude": -88.2190908
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & St. Marys Rd",
+      "latitude": 40.0943397,
+      "longitude": -88.2189305
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & St. Marys Rd",
+      "latitude": 40.0946696,
+      "longitude": -88.2191268
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Oregon",
+      "latitude": 40.1071479,
+      "longitude": -88.219354
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Illinois",
+      "latitude": 40.1089946,
+      "longitude": -88.2197553
+    },
+    {
+      "category": "bus",
+      "name": "Third & Daniel",
+      "latitude": 40.1079908,
+      "longitude": -88.2357885
+    },
+    {
+      "category": "bus",
+      "name": "Fourth and Chalmers",
+      "latitude": 40.1068748,
+      "longitude": -88.2332308
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Armory",
+      "latitude": 40.1053565,
+      "longitude": -88.2324618
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Church",
+      "latitude": 40.1179795,
+      "longitude": -88.2192943,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/lnclnchch/"
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Church",
+      "latitude": 40.1178233,
+      "longitude": -88.2195517,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/lnclnchch/"
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Wascher",
+      "latitude": 40.1224896,
+      "longitude": -88.2195868
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Wascher",
+      "latitude": 40.1225415,
+      "longitude": -88.2193676
+    },
+    {
+      "category": "coffee",
+      "name": "Sinclaire's Coffee",
+      "latitude": 40.1009977,
+      "longitude": -88.2308893,
+      "address": "504 East Pennsylvania Avenue",
+      "website": "https://sinclairescoffee.com/",
+      "hours": "Mo-Fr 08:00-17:00, Sa 09:00-15:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Domino's",
+      "latitude": 40.1100571,
+      "longitude": -88.2398128,
+      "address": "55 East Green Street",
+      "website": "https://pizza.dominos.com/illinois/champaign/55-e-green-street",
+      "phone": "+1-217-355-0717",
+      "hours": "Su-Th 10:30-01:00; Fr,Sa 10:30-02:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Shiquan Wonton",
+      "latitude": 40.1103406,
+      "longitude": -88.23617,
+      "address": "212 East Green Street",
+      "phone": "+1-217-607-2635",
+      "hours": "Su-Mo 11:30-21:00; We-Sa 11:30-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Naya Indian Cuisine",
+      "latitude": 40.1103785,
+      "longitude": -88.2355377,
+      "address": "212 East Green Street",
+      "website": "https://nayaindiancuisineil.com/",
+      "phone": "+1-217-607-1161",
+      "hours": "Mo-Su 11:00-23:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jimmy John's",
+      "latitude": 40.1101856,
+      "longitude": -88.2302306,
+      "address": "601 East Green Street",
+      "website": "https://locations.jimmyjohns.com/il/champaign/sandwiches-9025.html",
+      "phone": "+1-217-344-4443",
+      "hours": "Su-We 10:00-24:00; Th-Sa 10:00-03:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Target",
+      "latitude": 40.1101808,
+      "longitude": -88.2301787,
+      "address": "603 East Green Street",
+      "website": "https://www.target.com/sl/champaign-campustown/3341",
+      "phone": "+1-217-402-9137",
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "CVS Pharmacy",
+      "latitude": 40.1094629,
+      "longitude": -88.2439436,
+      "address": "107 West Green Street",
+      "website": "https://www.cvs.com/store-locator/champaign-il-pharmacies/107-w-green-st-champaign-il-61820/storeid=8683",
+      "phone": "+1-217-355-8123",
+      "hours": "Mo-Fr 08:00-12:30, 13:00-20:00; Sa 09:00-12:30, 13:00-18:00; Su 10:00-12:30, 13:00-18:00"
+    },
+    {
+      "category": "library",
+      "name": "Mathematics Library",
+      "latitude": 40.1094968,
+      "longitude": -88.2283862,
+      "address": "1409 West Green Street",
+      "website": "https://math.illinois.edu/",
+      "phone": "+1-217-333-0258"
+    },
+    {
+      "category": "coffee",
+      "name": "Starbucks",
+      "latitude": 40.110858,
+      "longitude": -88.2243279,
+      "address": "1206 West Green Street",
+      "website": "https://www.starbucks.com/store-locator/store/1031944/univ-of-illinois-sidney-lu-me-1206-w-green-street-urbana-il-61801-us",
+      "phone": "+1 217-300-2605"
+    },
+    {
+      "category": "bus",
+      "name": "Armory & Wright",
+      "latitude": 40.1058565,
+      "longitude": -88.2287362
+    },
+    {
+      "category": "bus",
+      "name": "Transit Plaza",
+      "latitude": 40.1082106,
+      "longitude": -88.2289166
+    },
+    {
+      "category": "bus",
+      "name": "Transit Plaza",
+      "latitude": 40.1084849,
+      "longitude": -88.2289173
+    },
+    {
+      "category": "bus",
+      "name": "Transit Plaza",
+      "latitude": 40.1085283,
+      "longitude": -88.2287881
+    },
+    {
+      "category": "bus",
+      "name": "Transit Plaza",
+      "latitude": 40.1083183,
+      "longitude": -88.2287892
+    },
+    {
+      "category": "bus",
+      "name": "Illini Union",
+      "latitude": 40.1104071,
+      "longitude": -88.2281649,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/iu/"
+    },
+    {
+      "category": "bus",
+      "name": "Illini Union",
+      "latitude": 40.1103753,
+      "longitude": -88.2275788,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/iu/"
+    },
+    {
+      "category": "bus",
+      "name": "Illini Union",
+      "latitude": 40.110357,
+      "longitude": -88.2268262,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/iu/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Pokelab Champaign",
+      "latitude": 40.1108081,
+      "longitude": -88.2305615,
+      "address": "605 South Sixth Street",
+      "phone": "+1-217-552-1880",
+      "hours": "Mo-Su 11:30-21:30"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Goodwin",
+      "latitude": 40.1105712,
+      "longitude": -88.2250757,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grngwn/"
+    },
+    {
+      "category": "bus",
+      "name": "Wright & Stoughton",
+      "latitude": 40.1136589,
+      "longitude": -88.2290058,
+      "website": "https://www.cumtd.com/maps-and-schedules/bus-stops/info/whtwrt-3"
+    },
+    {
+      "category": "bus",
+      "name": "White & Wright",
+      "latitude": 40.1142887,
+      "longitude": -88.2288824
+    },
+    {
+      "category": "restaurant",
+      "name": "Paris Super Crepes",
+      "latitude": 40.1109569,
+      "longitude": -88.2305761,
+      "address": "601 South Sixth Street",
+      "website": "https://www.parissupercrepesuiuc.com/",
+      "phone": "+1-217-607-1404",
+      "hours": "Su-Th 12:00-22:30; Fr-Sa 12:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Tropical Smoothie Cafe",
+      "latitude": 40.1092931,
+      "longitude": -88.2274304,
+      "address": "1401 West Green Street",
+      "website": "https://locations.tropicalsmoothiecafe.com/il/urbana/1401-west-green-street",
+      "phone": "+1-217-552-1117",
+      "hours": "Mo-Th 09:00-17:00; Fr 09:00-15:00; Sa-Su 11:00-14:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.1125493,
+      "longitude": -88.2280397,
+      "website": "https://www.espressoroyalecu.com/locations/rd-lab/",
+      "hours": "08:00-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Oozu Ramen Bar",
+      "latitude": 40.1112774,
+      "longitude": -88.2305821,
+      "address": "601 South Sixth Street",
+      "website": "https://oozuramen.com/",
+      "phone": "+1-217-552-1081",
+      "hours": "Su-Th 11:30-22:00; Fr-Sa 11:30-22:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Pho Noodle Station",
+      "latitude": 40.1111907,
+      "longitude": -88.230581,
+      "address": "601 South Sixth Street",
+      "website": "https://phostationchampaign.uorder.io/",
+      "phone": "+1-217-607-2350",
+      "hours": "Su-Th 11:30-21:30; Fr-Sa 11:30-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Cotti Coffee",
+      "latitude": 40.1101743,
+      "longitude": -88.2309118,
+      "address": "509 East Green Street",
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Teamoji",
+      "latitude": 40.1101896,
+      "longitude": -88.2293759,
+      "address": "625 East Green Street"
+    },
+    {
+      "category": "coffee",
+      "name": "Kung Fu Tea",
+      "latitude": 40.106501,
+      "longitude": -88.2213242,
+      "address": "700 South Gregory Street",
+      "website": "https://www.kungfutea.com/location/?l=urbana-45652863"
+    },
+    {
+      "category": "restaurant",
+      "name": "C-U La La Noodle",
+      "latitude": 40.1104155,
+      "longitude": -88.2322717,
+      "address": "410 East Green Street",
+      "phone": "+1-217-550-2357",
+      "hours": "Mo 11:00-21:00; Tu-Su 11:00-01:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Shawarma Joint",
+      "latitude": 40.1101955,
+      "longitude": -88.2292983,
+      "address": "627 East Green Street",
+      "website": "https://shawarmajointil.com/",
+      "phone": "+1-217-697-4790",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Taco Bell",
+      "latitude": 40.1103955,
+      "longitude": -88.231455,
+      "address": "512 East Green Street",
+      "website": "https://locations.tacobell.com/il/champaign/512-e--green-street.html",
+      "phone": "+1-217-344-9649"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.1156123,
+      "longitude": -88.2439906,
+      "address": "101 West University Avenue",
+      "website": "https://www.walgreens.com/locator/walgreens+specialty+pharmacy-101+w+university+ave-champaign-il-61820/id=15283",
+      "phone": "+1-217-366-1278",
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    {
+      "category": "gym",
+      "name": "CrossFit",
+      "latitude": 40.1164931,
+      "longitude": -88.2319317,
+      "address": "508 E university Avenue",
+      "website": "https://www.universityavecrossfit.com/"
+    },
+    {
+      "category": "coffee",
+      "name": "BakeLab",
+      "latitude": 40.1158964,
+      "longitude": -88.2190945,
+      "address": "410 North Lincoln Avenue",
+      "website": "https://www.bakelab.coffee/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Panda Express",
+      "latitude": 40.1104344,
+      "longitude": -88.2290979,
+      "address": "627 South Wright Street",
+      "website": "https://www.pandaexpress.com/locations/il/champaign/2341",
+      "phone": "+1-217-344-3629",
+      "hours": "Mo-Su 10:00-21:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Masijta Grill",
+      "latitude": 40.1135446,
+      "longitude": -88.2087962,
+      "address": "202 North Race Street",
+      "website": "https://masijtagrillkoreanbbq.squarespace.com/",
+      "phone": "+1-217-552-1188",
+      "hours": "Mo-Su 10:30-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Le Peep",
+      "latitude": 40.0872334,
+      "longitude": -88.2480003,
+      "address": "2209 South Neil Street",
+      "website": "https://champaignlepeep.com/",
+      "phone": "+1-217-352-7599",
+      "hours": "We-Su 07:00-13:30"
+    },
+    {
+      "category": "bus",
+      "name": "Illinois Street Residence Halls",
+      "latitude": 40.1089649,
+      "longitude": -88.2211445
+    },
+    {
+      "category": "bus",
+      "name": "North Campus Parking Deck Lot B4",
+      "latitude": 40.1157495,
+      "longitude": -88.2256131
+    },
+    {
+      "category": "restaurant",
+      "name": "Sakura",
+      "latitude": 40.1125849,
+      "longitude": -88.2086642,
+      "address": "132 West Main Street",
+      "website": "https://www.sakurajapanesecuisineil.com",
+      "phone": "+1-217-954-1257",
+      "hours": "Mo-Sa 11:00-22:00; Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Thai Fusion",
+      "latitude": 40.1095347,
+      "longitude": -88.2271162,
+      "address": "1401 West Green Street",
+      "website": "https://www.thaifusionchampaign.com/illini-union",
+      "hours": "Mo-Fr 11:00-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "J6 Kimbap",
+      "latitude": 40.1091922,
+      "longitude": -88.2305337,
+      "address": "516 East John Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Northern Cuisine",
+      "latitude": 40.1103982,
+      "longitude": -88.2332459,
+      "address": "404 East Green Street",
+      "website": "https://www.northerncuisineuiuc.com/",
+      "phone": "+1-217-607-1299",
+      "hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Juanito's Tacos",
+      "latitude": 40.1107578,
+      "longitude": -88.225514
+    },
+    {
+      "category": "restaurant",
+      "name": "Yogi",
+      "latitude": 40.1104177,
+      "longitude": -88.2300265,
+      "address": "608 East Green Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jurassic Burger",
+      "latitude": 40.0992759,
+      "longitude": -88.220686
+    },
+    {
+      "category": "restaurant",
+      "name": "Baldarotta’s Porketta & Sicilian Sausage",
+      "latitude": 40.1145962,
+      "longitude": -88.2102218,
+      "address": "208 West Griggs Street",
+      "website": "https://www.baldarottas.com/sandwichshop",
+      "phone": "+1-206-928-6493",
+      "hours": "Tu-Th 11:00-19:00; Fr,Sa 11:00-20:00; Su 12:00-17:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Moge Tee",
+      "latitude": 40.1101152,
+      "longitude": -88.2313769,
+      "address": "505 East Green Street",
+      "website": "https://www.mogeteeusa.com/store-locations-1/il"
+    },
+    {
+      "category": "restaurant",
+      "name": "Four Chicago Grill",
+      "latitude": 40.1126929,
+      "longitude": -88.2277408
+    },
+    {
+      "category": "coffee",
+      "name": "Yummy Future Original",
+      "latitude": 40.1101826,
+      "longitude": -88.2299262,
+      "address": "609 East Green Street",
+      "website": "https://yummy-future.com/",
+      "hours": "Mo-Fr 07:30-22:00; Sa 09:00-23:00; Su 09:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Kajiken",
+      "latitude": 40.1101897,
+      "longitude": -88.2296972,
+      "address": "617 East Green Street",
+      "website": "https://www.kajiken-usa.com/locations",
+      "phone": "+1-217-628-6683",
+      "hours": "Mo-Su 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Qdoba",
+      "latitude": 40.1099053,
+      "longitude": -88.2290576,
+      "address": "711 South Wright Street",
+      "website": "https://locations.qdoba.com/us/il/champaign/711-s-wright-st.",
+      "phone": "+1-217-281-4880;+1-888-736-2224",
+      "hours": "Mo-Su 10:30-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "La Mixteca",
+      "latitude": 40.1174754,
+      "longitude": -88.2032493,
+      "address": "510 North Cunningham Avenue",
+      "website": "https://lamixtecarestaurantil.com/",
+      "phone": "+1-217-846-9516",
+      "hours": "Mo-Fr 10:00-21:00; Sa-Su 09:00-21:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Yummy Future Matcha House",
+      "latitude": 40.110129,
+      "longitude": -88.2332015,
+      "address": "401 East Green Street",
+      "website": "https://www.yummy-future.com",
+      "hours": "Mo-Su 06:00-23:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Kung Fu Tea",
+      "latitude": 40.1095472,
+      "longitude": -88.2305473,
+      "address": "707 South Sixth Street",
+      "website": "https://www.facebook.com/kfteauiuc",
+      "phone": "+1-217-552-1668",
+      "hours": "Mo-Su 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Szechuan Taste",
+      "latitude": 40.1096398,
+      "longitude": -88.2305443,
+      "address": "707 South Sixth Street"
+    },
+    {
+      "category": "coffee",
+      "name": "Matcha En",
+      "latitude": 40.1097305,
+      "longitude": -88.2302265,
+      "address": "706 South Sixth Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "bb.q Chicken",
+      "latitude": 40.1063542,
+      "longitude": -88.2213251,
+      "address": "700 South Gregory Street",
+      "website": "https://bbqchicken.order.online/store/bb.q-chicken-urbana-24049634/",
+      "phone": "+1-217-607-2782",
+      "hours": "Mo off; Tu-Th 11:00-21:00; Fr 11:00-21:30; Sa 11:30-21:30; Su 11:30-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Florida & Meadow",
+      "latitude": 40.0965475,
+      "longitude": -88.2097151
+    },
+    {
+      "category": "bus",
+      "name": "Race & Montclair",
+      "latitude": 40.0950686,
+      "longitude": -88.2096879
+    },
+    {
+      "category": "restaurant",
+      "name": "China King",
+      "latitude": 40.0877517,
+      "longitude": -88.2480176,
+      "address": "2145 South Neil Street",
+      "website": "https://www.chinakingchampaignil.com/",
+      "phone": "+1-217-351-8885",
+      "hours": "Mo,We-Th 10:30-21:30; Fr-Sa 10:30-22:00; Su 12:00-21:30"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.0987632,
+      "longitude": -88.24531,
+      "address": "1509 South Neil Street",
+      "website": "https://www.walgreens.com/locator/walgreens-1509+s+neil+st-champaign-il-61820/id=9921",
+      "hours": "Mo-Fr 10:00-13:30, 14:00-18:00; Sa 09:00-13:30, 14:00-18:00; Su 10:00-13:30, 14:00-18:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.0994931,
+      "longitude": -88.2447494,
+      "address": "1411 South Neil Street",
+      "website": "https://espressoroyale.com/location.php?id=7",
+      "phone": "+1-217-351-0928",
+      "hours": "Mo-Fr 06:30-22:00; Sa 07:30-22:00; Su 07:30-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Cactus Grill",
+      "latitude": 40.0995755,
+      "longitude": -88.2447361,
+      "address": "1405 South Neil Street",
+      "website": "http://www.cactusgrillchampaign.com/",
+      "phone": "+1-217-351-8226",
+      "hours": "Mo-Sa 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Subway",
+      "latitude": 40.0996497,
+      "longitude": -88.2447242,
+      "address": "1403 South Neil Street",
+      "website": "https://restaurants.subway.com/united-states/il/champaign/1403-s-neil-st",
+      "phone": "+1-217-359-8565",
+      "hours": "Mo-Sa 08:00-21:00; Su 09:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Ye Olde Donut Shoppe",
+      "latitude": 40.0997155,
+      "longitude": -88.2447135,
+      "address": "1401 South Neil Street",
+      "phone": "+1-217-359-3311",
+      "hours": "Mo-Su 06:00-13:00"
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Springfield",
+      "latitude": 40.1122585,
+      "longitude": -88.2194871
+    },
+    {
+      "category": "bus",
+      "name": "Lincoln & Main",
+      "latitude": 40.1143446,
+      "longitude": -88.2194619
+    },
+    {
+      "category": "bus",
+      "name": "University & Lincoln",
+      "latitude": 40.1159345,
+      "longitude": -88.2194836
+    },
+    {
+      "category": "bus",
+      "name": "University & Wright",
+      "latitude": 40.116114,
+      "longitude": -88.2288792
+    },
+    {
+      "category": "pharmacy",
+      "name": "CarleRx Pharmacy",
+      "latitude": 40.1168313,
+      "longitude": -88.2150681,
+      "address": "611 West Park Street",
+      "website": "https://carle.org/services/carle-rx-pharmacy",
+      "phone": "+1-217-326-5500",
+      "hours": "Mo-Fr 08:00-21:00; Sa,Su 09:00-13:00, 13:30-17:30"
+    },
+    {
+      "category": "coffee",
+      "name": "Mad Goat Coffee",
+      "latitude": 40.1175833,
+      "longitude": -88.2406926,
+      "address": "57 Main Street",
+      "website": "https://www.madgoatcoffee.com/pages/champaign",
+      "phone": "+1-217-607-1430",
+      "hours": "Mo-Fr 06:00-20:00; Sa,Su 07:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jupiter's Pizzeria & Billiards",
+      "latitude": 40.1177708,
+      "longitude": -88.2413967,
+      "address": "39 Main Street",
+      "website": "http://www.jupiterspizza.com/",
+      "phone": "+1-217-398-5988",
+      "hours": "Su-Th 11:00-00:00; Fr,Sa 11:00-01:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Sticky Rice",
+      "latitude": 40.1198582,
+      "longitude": -88.2436732,
+      "address": "415 North Neil Street",
+      "website": "https://stickyricechampaign.com/",
+      "phone": "+1-217-954-1929",
+      "hours": "Mo,We-Sa 11:00-21:00; Su 12:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Stango Zambian Cuisine",
+      "latitude": 40.1200554,
+      "longitude": -88.2410127,
+      "address": "500 North Walnut Street",
+      "website": "https://www.stangocu.com/",
+      "phone": "+1-217-369-3566",
+      "hours": "Tu-Th 11:00-19:00; Fr 11:00-19:45; Sa 12:00-18:45; Su 15:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Wood N' Hog BBQ",
+      "latitude": 40.1201514,
+      "longitude": -88.2410168,
+      "address": "500 North Walnut Street",
+      "website": "https://woodnhogbarbecue.com/",
+      "phone": "+1-217-607-0120",
+      "hours": "Mo-Fr 11:00-16:00"
+    },
+    {
+      "category": "gym",
+      "name": "Luyando Boxing & Fitness",
+      "latitude": 40.1200603,
+      "longitude": -88.2407476,
+      "address": "52 East Washington Street",
+      "website": "https://www.luyandoboxingfitness.com/",
+      "phone": "+1-217-202-0958",
+      "hours": "Mo-Sa 06:00-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Water Survey",
+      "latitude": 40.0865981,
+      "longitude": -88.2414596
+    },
+    {
+      "category": "bus",
+      "name": "Oak & Gerty",
+      "latitude": 40.087115,
+      "longitude": -88.2410706
+    },
+    {
+      "category": "bus",
+      "name": "First & Gerty",
+      "latitude": 40.0873435,
+      "longitude": -88.2388388
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & First",
+      "latitude": 40.0980823,
+      "longitude": -88.238296
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Pennsylvania",
+      "latitude": 40.1005916,
+      "longitude": -88.2334499,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpa/"
+    },
+    {
+      "category": "bus",
+      "name": "Fourth & Pennsylvania",
+      "latitude": 40.1004026,
+      "longitude": -88.2332842,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/4thpa/"
+    },
+    {
+      "category": "bus",
+      "name": "Fifth & Armory",
+      "latitude": 40.1055069,
+      "longitude": -88.2322663
+    },
+    {
+      "category": "bus",
+      "name": "Hazelwood & Oak",
+      "latitude": 40.0906697,
+      "longitude": -88.2407237
+    },
+    {
+      "category": "bus",
+      "name": "Oak between Hazelwood & St. Mary's",
+      "latitude": 40.0933899,
+      "longitude": -88.2410447
+    },
+    {
+      "category": "bus",
+      "name": "Kirby & First",
+      "latitude": 40.0979405,
+      "longitude": -88.2388608
+    },
+    {
+      "category": "bus",
+      "name": "Orchard Downs Mid-Block South",
+      "latitude": 40.0927407,
+      "longitude": -88.211622
+    },
+    {
+      "category": "bus",
+      "name": "University & Cottage Grove",
+      "latitude": 40.1158143,
+      "longitude": -88.1953289
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Division (NE Corner)",
+      "latitude": 40.122003,
+      "longitude": -88.2052057
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Division (South Side)",
+      "latitude": 40.1219053,
+      "longitude": -88.2054101
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Highlands (NE Corner)",
+      "latitude": 40.1220419,
+      "longitude": -88.2042939
+    },
+    {
+      "category": "bus",
+      "name": "Kerr & Highlands (South Side)",
+      "latitude": 40.1219391,
+      "longitude": -88.2044946
+    },
+    {
+      "category": "restaurant",
+      "name": "Asian Taste",
+      "latitude": 40.1092528,
+      "longitude": -88.2312696
+    },
+    {
+      "category": "restaurant",
+      "name": "TerraBYTE",
+      "latitude": 40.1102595,
+      "longitude": -88.2218604
+    },
+    {
+      "category": "coffee",
+      "name": "InfiniTEA",
+      "latitude": 40.1102922,
+      "longitude": -88.2217017
+    },
+    {
+      "category": "restaurant",
+      "name": "Smith Burger Company",
+      "latitude": 40.1152571,
+      "longitude": -88.2081212,
+      "address": "401 North Broadway Avenue",
+      "website": "https://smithburgerco.com/",
+      "phone": "+1-217-729-2043",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Fernando’s Tacos",
+      "latitude": 40.1152485,
+      "longitude": -88.2079762,
+      "address": "401 North Broadway Avenue"
+    },
+    {
+      "category": "coffee",
+      "name": "Columbia St Café",
+      "latitude": 40.1152482,
+      "longitude": -88.2079313,
+      "address": "401 North Broadway Avenue",
+      "hours": "Mo-Fr 06:00-14:00; Sa-Su 07:00-14:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Regal Pig Pizza & Grinders",
+      "latitude": 40.1152515,
+      "longitude": -88.2080696,
+      "address": "401 North Broadway Avenue",
+      "website": "https://www.regalpig.com/",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Watson’s Shack & Rail",
+      "latitude": 40.1152513,
+      "longitude": -88.2080157,
+      "address": "401 North Broadway Avenue",
+      "website": "https://www.watsonschicken.com/the-yard",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Tasty Tart",
+      "latitude": 40.1119666,
+      "longitude": -88.243773,
+      "address": "405 South Neil Street",
+      "website": "https://www.tasty-tart.com/",
+      "phone": "+1-331-303-2477",
+      "hours": "Tu-Th 10:00-18:00; Fr-Su 10:00-16:30; Mo closed"
+    },
+    {
+      "category": "restaurant",
+      "name": "Little Caesars",
+      "latitude": 40.1085908,
+      "longitude": -88.2438342,
+      "address": "703 South Neil Street",
+      "website": "https://littlecaesars.com/en-us/store/10838/",
+      "phone": "+1-217-600-7538",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jet's Pizza",
+      "latitude": 40.1105995,
+      "longitude": -88.2430704,
+      "address": "512 South Neil Street",
+      "website": "https://www.jetspizza.com/stores/illinois/champaign/512-s-neil-st/",
+      "phone": "+1-217-352-3333",
+      "hours": "Mo-Th 10:00-22:00; Fr-Sa 10:00-23:00; Su 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Yatai",
+      "latitude": 40.1160486,
+      "longitude": -88.2311874,
+      "address": "507 East University Avenue",
+      "website": "https://www.yatai-restaurant.com/",
+      "phone": "+1-217-607-1199",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Pennsylvania Avenue Dining Hall",
+      "latitude": 40.1000152,
+      "longitude": -88.2203876,
+      "address": "906 College Court",
+      "phone": "+1 217 333 2160"
+    },
+    {
+      "category": "coffee",
+      "name": "Corner Café",
+      "latitude": 40.0986978,
+      "longitude": -88.2210855
+    },
+    {
+      "category": "restaurant",
+      "name": "Four American Grill",
+      "latitude": 40.0992783,
+      "longitude": -88.2206634
+    },
+    {
+      "category": "bus",
+      "name": "Colorado & Larch",
+      "latitude": 40.0947681,
+      "longitude": -88.1969282
+    },
+    {
+      "category": "restaurant",
+      "name": "Bevier Cafe",
+      "latitude": 40.1052066,
+      "longitude": -88.2245839,
+      "website": "https://beviercafe.illinois.edu/",
+      "hours": "Mo-Fr 11:30-02:30"
+    },
+    {
+      "category": "coffee",
+      "name": "Dutch Bros. Coffee",
+      "latitude": 40.1104173,
+      "longitude": -88.2189723,
+      "address": "809 West Green Street",
+      "website": "https://www.dutchbros.com/locations/il/urbana/809-w-green-st",
+      "hours": "Su-Th 05:00-22:00; Fr-Sa 05:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mo's Burritos",
+      "latitude": 40.1070568,
+      "longitude": -88.2439421,
+      "address": "705 South Neil Street",
+      "website": "https://mosburritos.com/",
+      "phone": "+1-217-607-8131",
+      "hours": "Tu-Su 11:00-20:00; Mo 09:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Yeah! BBQ",
+      "latitude": 40.1112386,
+      "longitude": -88.24458,
+      "address": "505 South Neil Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Lanxang Thai-Lao Cuisine",
+      "latitude": 40.1050738,
+      "longitude": -88.2438377,
+      "address": "905 South Neil Street",
+      "website": "https://www.lanxangchampaign.com/",
+      "phone": "+1-217-974-0520",
+      "hours": "Mo-Sa 11:00-20:30; Su closed"
+    },
+    {
+      "category": "restaurant",
+      "name": "El Toro",
+      "latitude": 40.1042893,
+      "longitude": -88.2440483,
+      "address": "1005 South Neil Street",
+      "website": "https://www.eltororestaurante.com/",
+      "phone": "+1-217-378-7807",
+      "hours": "Su-Sa 11:00-22:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.1170381,
+      "longitude": -88.203901,
+      "address": "302 East University Avenue",
+      "website": "https://www.walgreens.com/locator/walgreens-302+e+university+ave-urbana-il-61802/id=9852",
+      "phone": "+1 217 344 7201",
+      "hours": "Mo-Fr 08:00-11:00,11:30-18:45,19:15-20:00; Sa 09:00-13:00,13:30-18:00; Su 10:00-13:00,13:30-18:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Pekara Bakery & Bistro",
+      "latitude": 40.1203134,
+      "longitude": -88.2406043,
+      "address": "500 North Walnut Street",
+      "website": "https://www.pekarabistro.com/",
+      "phone": "+1-217-607-8179",
+      "hours": "Mo-Sa 07:00-19:00; Su 08:00-16:00"
+    },
+    {
+      "category": "laundry",
+      "name": "Starcrest Cleaners",
+      "latitude": 40.1092792,
+      "longitude": -88.2441508,
+      "address": "614 South Neil Street",
+      "website": "https://starcrestcleaners.com/communities/champaign-urbana-il/",
+      "phone": "+1 217 352 4801",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Choong Man Chicken",
+      "latitude": 40.1098214,
+      "longitude": -88.2404981,
+      "address": "49 East Green Street",
+      "website": "https://www.cmchickenchampaign.com/",
+      "phone": "+1-217-607-1051",
+      "hours": "Mo-Su 15:00-01:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Indian Chaat Café",
+      "latitude": 40.1098206,
+      "longitude": -88.2410007,
+      "address": "37 East Green Street",
+      "website": "https://indianchaatcafe.com/",
+      "phone": "+1-610-698-3256",
+      "hours": "Mo-Sa 11:00-15:00,17:00-22:00; Su 11:00-15:00,17:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Elite",
+      "latitude": 40.1103684,
+      "longitude": -88.236592,
+      "address": "202 East Green Street",
+      "hours": "Mo-Fr 08:00-17:00; Sa-Su 10:00-16:00"
+    },
+    {
+      "category": "coffee",
+      "name": "BakeLab Patisserie",
+      "latitude": 40.0941376,
+      "longitude": -88.2472837,
+      "address": "1807 South Neil Street",
+      "website": "https://www.bakelab.coffee/",
+      "phone": "+1-217-979-7123",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "category": "coffee",
+      "name": "7 Brew Coffee",
+      "latitude": 40.0941352,
+      "longitude": -88.245735,
+      "address": "1805 South Neil Street",
+      "website": "https://locations.7brew.com/il/champaign/1805-south-neil-street",
+      "phone": "+1-479-358-9274",
+      "hours": "Su-Th 05:30-22:00; Fr-Sa 05:30-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "reFresh Eatery",
+      "latitude": 40.1174356,
+      "longitude": -88.2154358,
+      "address": "611 West Park Street",
+      "website": "https://carle.org/locations/carle-foundation-hospital/amenities",
+      "hours": "Mo-Su 06:00-02:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Coffee Bar",
+      "latitude": 40.1159872,
+      "longitude": -88.2153335,
+      "address": "601 West University Avenue",
+      "website": "https://carle.org/locations/carle-foundation-hospital/amenities",
+      "hours": "Mo-Fr 06:30-13:30"
+    },
+    {
+      "category": "coffee",
+      "name": "North Star Café",
+      "latitude": 40.1174743,
+      "longitude": -88.2147589,
+      "address": "611 West Park Street",
+      "website": "https://carle.org/locations/carle-foundation-hospital/amenities",
+      "hours": "Mo-Fr 06:00-18:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Napoli's Italian Restaurant",
+      "latitude": 40.094273,
+      "longitude": -88.2472777,
+      "address": "1807 South Neil Street",
+      "website": "https://www.napolisitalianchampaign.com/",
+      "phone": "+1-217-600-3011",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-21:45"
+    },
+    {
+      "category": "park",
+      "name": "Anniversary Plaza",
+      "latitude": 40.1089014,
+      "longitude": -88.2272154
+    },
+    {
+      "category": "coffee",
+      "name": "The Scratching Post",
+      "latitude": 40.1164732,
+      "longitude": -88.2380776,
+      "address": "114 East University Avenue",
+      "website": "https://scratchingpostcu.com/",
+      "hours": "We-Su 14:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Jim's Texas Craft BBQ",
+      "latitude": 40.1108788,
+      "longitude": -88.2077437,
+      "address": "300 South Broadway Avenue",
+      "website": "https://www.lincolnsquareurbana.com/jms-texas-craft-bbq/",
+      "hours": "Tu-Sa 11:00-19:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Ashar African Market",
+      "latitude": 40.1174745,
+      "longitude": -88.2034144,
+      "address": "510 North Cunningham Avenue",
+      "phone": "+1-217-607-5909",
+      "hours": "Mo-Sa 09:00-20:00; Su 13:00-20:00"
+    },
+    {
+      "category": "grocery",
+      "name": "La Morenita",
+      "latitude": 40.117337,
+      "longitude": -88.2028917,
+      "address": "510 North Cunningham Avenue",
+      "phone": "+1-217-530-4023",
+      "hours": "Mo-Su 09:00-20:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Chili Bistro",
+      "latitude": 40.1165247,
+      "longitude": -88.2294974,
+      "address": "608 East University Avenue",
+      "website": "https://www.chilibistro.com/",
+      "phone": "+1-217-363-3735",
+      "hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Hey Bobo Café",
+      "latitude": 40.1165268,
+      "longitude": -88.2293038,
+      "address": "608 East University Avenue",
+      "website": "https://heybobocafe.com/",
+      "phone": "+1-217-903-4380",
+      "hours": "Mo-Th 06:00-18:00; Fr 06:00-20:00; Sa-Su 07:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Farren's at the Inman",
+      "latitude": 40.1161196,
+      "longitude": -88.2424643,
+      "address": "17 East University Avenue",
+      "website": "https://www.farrensattheinman.com/",
+      "phone": "+1-217-359-6977",
+      "hours": "Mo-Sa 09:00-21:00 open \"cafe\"; Mo-Th 11:00-21:00 open \"kitchen/bar\"; Fr-Sa 11:00-22:00 open \"kitchen/bar\""
+    },
+    {
+      "category": "restaurant",
+      "name": "The Space",
+      "latitude": 40.11816,
+      "longitude": -88.2428716,
+      "address": "1 Main Street",
+      "website": "https://thespacecu.com/",
+      "phone": "+1-815-575-9514",
+      "hours": "We 16:00-21:00; Th 16:00-22:00; Fr-Sa 11:00-22:00; Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "El Paraiso",
+      "latitude": 40.1125959,
+      "longitude": -88.2084609,
+      "address": "126 West Main Street",
+      "phone": "+1-312-971-7149",
+      "hours": "Tu-Sa 12:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Baxters Grille",
+      "latitude": 40.097141,
+      "longitude": -88.2455417,
+      "address": "100 Trade Centre Drive",
+      "website": "https://baxtersgrille.com/",
+      "phone": "+1-217-239-9299",
+      "hours": "Mo-Fr 11:00-21:00; Sa 15:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mezza House",
+      "latitude": 40.1184136,
+      "longitude": -88.2448615,
+      "address": "132 West Church Street",
+      "phone": "+1-217-695-4548",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Y-Thai Eatery",
+      "latitude": 40.1066643,
+      "longitude": -88.2292525,
+      "address": "1001 South Wright Street",
+      "website": "https://www.universityymca.org/what-we-offer/y-thai-eatery",
+      "phone": "+1-217-337-1500",
+      "hours": "\"school year\" Mo-Fr 10:30-15:30; \"summer\" Mo-Fr 11:00-14:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Smith Burger Company",
+      "latitude": 40.1191881,
+      "longitude": -88.2429019,
+      "address": "340 North Neil Street",
+      "website": "https://smithburgerco.com/",
+      "phone": "+1-217-552-2241",
+      "hours": "Mo-Sa 11:00-21:00; Su 11:00-16:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "MOVOC China Malatang",
+      "latitude": 40.1100726,
+      "longitude": -88.2332989,
+      "address": "401 East Green Street",
+      "website": "https://fourbreakfast.com/",
+      "phone": "+1-217-607-1441"
+    },
+    {
+      "category": "restaurant",
+      "name": "Burrito King",
+      "latitude": 40.1104281,
+      "longitude": -88.2326737,
+      "address": "408 East Green Street",
+      "website": "https://burritoking.us/",
+      "phone": "+1-217-607-0073",
+      "hours": "Mo-Su 11:00-03:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Mo's Burritos",
+      "latitude": 40.1225226,
+      "longitude": -88.2439926,
+      "address": "705 North Neil Street",
+      "website": "https://www.mosburritos.us/",
+      "phone": "+1-217-607-8131",
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Goodwin",
+      "latitude": 40.1104192,
+      "longitude": -88.2242589,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grngwn/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Randolph",
+      "latitude": 40.1102537,
+      "longitude": -88.2450003,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnrndlf/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & Randolph",
+      "latitude": 40.1100865,
+      "longitude": -88.2452986,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnrndlf/"
+    },
+    {
+      "category": "bus",
+      "name": "Edison Middle School",
+      "latitude": 40.1102631,
+      "longitude": -88.2475218,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnste/"
+    },
+    {
+      "category": "bus",
+      "name": "Green & State",
+      "latitude": 40.1105942,
+      "longitude": -88.2469309,
+      "website": "https://mtd.org/maps-and-schedules/bus-stops/info/grnste/"
+    },
+    {
+      "category": "library",
+      "name": "Communications Library",
+      "latitude": 40.1057655,
+      "longitude": -88.2284094,
+      "address": "810 South Wright Street",
+      "website": "https://www.library.illinois.edu/commedia/",
+      "phone": "+1 217-333-2216",
+      "hours": "Mo-Th 08:00-24:00; Fr 08:00-18:00; Sa 10:00-17:00, Su 13:00-24:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Cafe Sababa",
+      "latitude": 40.1087338,
+      "longitude": -88.2315771,
+      "address": "503 East John Street",
+      "website": "https://www.illinihillel.org/cafesababa",
+      "phone": "+1-217-344-1328",
+      "hours": "Mo-Th 11:30-13:30"
+    },
+    {
+      "category": "grocery",
+      "name": "Asian Supermarket",
+      "latitude": 40.1115748,
+      "longitude": -88.2388815,
+      "address": "505 South First Street",
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Ishi",
+      "latitude": 40.0988021,
+      "longitude": -88.2470682,
+      "address": "305 Cedar Street",
+      "phone": "+1-217-254-5653",
+      "hours": "We-Th 11:00-14:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Tienda Guatemala",
+      "latitude": 40.115838,
+      "longitude": -88.2088502,
+      "address": "408 North Race Street",
+      "phone": "+1-217-344-2770",
+      "hours": "Mo-Sa 09:00-20:00; Su 12:30-18:00"
+    },
+    {
+      "category": "bus",
+      "name": "Race & Mumford",
+      "latitude": 40.0941717,
+      "longitude": -88.2097026
+    },
+    {
+      "category": "restaurant",
+      "name": "LL Sushi",
+      "latitude": 40.1171846,
+      "longitude": -88.2028906,
+      "address": "510 North Cunningham Avenue"
+    },
+    {
+      "category": "park",
+      "name": "Blair Park",
+      "latitude": 40.0995362,
+      "longitude": -88.2060606,
+      "address": "1406 South Broadway Avenue",
+      "website": "https://www.urbanaparks.org/location/blair-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Carle Park",
+      "latitude": 40.1037349,
+      "longitude": -88.2114682,
+      "address": "400 Indiana Avenue",
+      "website": "https://www.urbanaparks.org/location/carle-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "West Side Park",
+      "latitude": 40.1172545,
+      "longitude": -88.2484863,
+      "address": "400 West University Avenue",
+      "website": "https://champaignparks.org/places/west-side-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Hessel Park",
+      "latitude": 40.0996872,
+      "longitude": -88.2505016,
+      "address": "1400 Grandview Drive",
+      "website": "https://champaignparks.org/places/hessel-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "library",
+      "name": "Funk Library",
+      "latitude": 40.1028356,
+      "longitude": -88.2251329,
+      "address": "1101 South Goodwin Avenue",
+      "website": "https://www.library.illinois.edu/funkaces/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Culver's",
+      "latitude": 40.0854577,
+      "longitude": -88.2461426,
+      "address": "2302 South Neil Street",
+      "website": "https://www.culvers.com/restaurants/champaign-neil",
+      "phone": "+1-217-352-1699",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "category": "park",
+      "name": "Illini Grove",
+      "latitude": 40.1015256,
+      "longitude": -88.2201178
+    },
+    {
+      "category": "library",
+      "name": "Grainger Engineering Library",
+      "latitude": 40.112443,
+      "longitude": -88.2268606,
+      "address": "1301 West Springfield Avenue"
+    },
+    {
+      "category": "park",
+      "name": "John Bardeen Engineering Quadrangle",
+      "latitude": 40.1119199,
+      "longitude": -88.2270928
+    },
+    {
+      "category": "park",
+      "name": "Main Quad",
+      "latitude": 40.1075479,
+      "longitude": -88.2272189
+    },
+    {
+      "category": "park",
+      "name": "South Quad",
+      "latitude": 40.1027576,
+      "longitude": -88.2270894
+    },
+    {
+      "category": "park",
+      "name": "Scott Park",
+      "latitude": 40.112051,
+      "longitude": -88.2362379,
+      "address": "207 East Springfield Avenue",
+      "website": "https://champaignparks.org/places/scott-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Beckman Quadrangle",
+      "latitude": 40.1145118,
+      "longitude": -88.2273345
+    },
+    {
+      "category": "library",
+      "name": "Champaign Public Library",
+      "latitude": 40.11129,
+      "longitude": -88.245908,
+      "address": "200 West Green Street",
+      "website": "https://www.champaign.org/",
+      "phone": "+1-217-403-2070",
+      "hours": "Mo-Fr 09:00-21:00; Sa 09:00-18:00; Su 12:00-18:00"
+    },
+    {
+      "category": "park",
+      "name": "University of Illinois Arboretum",
+      "latitude": 40.0909082,
+      "longitude": -88.2156863,
+      "address": "1800 South Lincoln Avenue",
+      "website": "https://arboretum.illinois.edu/",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Crystal Lake Park",
+      "latitude": 40.1223795,
+      "longitude": -88.2110372,
+      "address": "206 West Park Street",
+      "website": "https://www.urbanaparks.org/location/crystal-lake-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "King Park",
+      "latitude": 40.1219017,
+      "longitude": -88.2212998,
+      "address": "915 West Wascher Drive",
+      "website": "https://www.urbanaparks.org/location/king-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Skelton Park",
+      "latitude": 40.1196391,
+      "longitude": -88.2382009,
+      "address": "101 East Washington Street",
+      "website": "https://champaignparks.org/places/skelton-park/",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Beardsley Park",
+      "latitude": 40.1254778,
+      "longitude": -88.2405182,
+      "address": "1000 North Walnut Street",
+      "website": "https://champaignparks.org/places/beardsley-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Douglass Park",
+      "latitude": 40.1245067,
+      "longitude": -88.2300234,
+      "address": "501 East Eureka Street",
+      "website": "https://champaignparks.org/places/moore-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Wesley Park",
+      "latitude": 40.1252709,
+      "longitude": -88.235843,
+      "address": "915 North 3rd Street",
+      "website": "https://champaignparks.org/places/wesley-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Leal Park",
+      "latitude": 40.1158789,
+      "longitude": -88.2103862,
+      "address": "303 West University Avenue",
+      "website": "https://www.urbanaparks.org/location/leal-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Chief Shemauger Park",
+      "latitude": 40.1210858,
+      "longitude": -88.1975851,
+      "address": "1001 East Kerr Avenue",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "AMBUCS Park",
+      "latitude": 40.1169844,
+      "longitude": -88.193418,
+      "address": "1200 East University Avenue",
+      "website": "https://www.urbanaparks.org/location/ambucs-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Crestview Park",
+      "latitude": 40.096591,
+      "longitude": -88.1940223,
+      "address": "1802 South Cottage Grove Avenue",
+      "website": "https://www.urbanaparks.org/location/crestview-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "restaurant",
+      "name": "The Bread Company",
+      "latitude": 40.1066842,
+      "longitude": -88.2236243,
+      "address": "706 South Goodwin Avenue",
+      "website": "https://thebread.co/",
+      "phone": "+1-217-383-1007",
+      "hours": "Mo 09:00-10:45,11:15-14:45; Tu-Th 09:00-10:45,11:15-16:30,17:00-20:00; Fr 09:00-10:45,11:15-16:30,17:00-21:00; Sa 16:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Arby's",
+      "latitude": 40.1178105,
+      "longitude": -88.2048116,
+      "address": "509 North Cunningham Avenue",
+      "website": "https://www.arbys.com/locations/us/il/urbana/509-n-cunningham/store-249/",
+      "phone": "+1-217-367-5624",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "KFC",
+      "latitude": 40.1167623,
+      "longitude": -88.2122481,
+      "address": "410 West University Avenue",
+      "website": "https://locations.kfc.com/il/urbana/410-university-avenue",
+      "phone": "+1-217-991-8053",
+      "hours": "Mo-Sa 10:30-23:00; Su 11:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Maize",
+      "latitude": 40.1014323,
+      "longitude": -88.2443689,
+      "address": "1305 South Neil Street",
+      "website": "https://www.maizemexicangrill.com/south-neil",
+      "phone": "+1-217-355-3611",
+      "hours": "Mo-Su 10:30-21:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.0986171,
+      "longitude": -88.2451658,
+      "address": "1509 South Neil Street",
+      "website": "https://www.walgreens.com/locator/walgreens-1509+s+neil+st-champaign-il-61820/id=9921",
+      "phone": "+1-217-351-1516",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.1169125,
+      "longitude": -88.2040334,
+      "address": "302 East University Avenue",
+      "website": "https://www.walgreens.com/locator/walgreens-302+e+university+ave-urbana-il-61802/id=9852",
+      "phone": "+1 217 344 7201",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "NYC Halal Bros",
+      "latitude": 40.10997,
+      "longitude": -88.2351549,
+      "address": "301 East Green Street",
+      "phone": "+1-917-292-2855",
+      "hours": "Su-We 11:00-02:00; Th-Sa 11:00-03:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "Walgreens",
+      "latitude": 40.1099804,
+      "longitude": -88.2327403,
+      "address": "407 East Green Street",
+      "website": "https://www.walgreens.com/locator/walgreens-407+e+green+st-champaign-il-61820/id=1156",
+      "phone": "+1-217-344-0121",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    {
+      "category": "pharmacy",
+      "name": "CVS Pharmacy",
+      "latitude": 40.1095624,
+      "longitude": -88.2443207,
+      "address": "107 West Green Street",
+      "website": "https://www.cvs.com/store-locator/champaign-il-pharmacies/107-w-green-st-champaign-il-61820/storeid=8683",
+      "phone": "+1-217-355-8123",
+      "hours": "Mo-Su 07:00-00:00"
+    },
+    {
+      "category": "park",
+      "name": "Stadium Terrace Playing Field",
+      "latitude": 40.0998043,
+      "longitude": -88.240063
+    },
+    {
+      "category": "park",
+      "name": "Larson Park",
+      "latitude": 40.086813,
+      "longitude": -88.194912,
+      "address": "1105 East McHenry Street",
+      "website": "https://www.urbanaparks.org/location/larson-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Victory Park",
+      "latitude": 40.1119196,
+      "longitude": -88.1970671,
+      "address": "1000 East Green Street",
+      "website": "https://www.urbanaparks.org/location/victory-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "restaurant",
+      "name": "Tres Nopales",
+      "latitude": 40.1119451,
+      "longitude": -88.2086681,
+      "address": "114 South Race Street",
+      "website": "https://tresnopales.menufy.com/",
+      "phone": "+1-217-954-1211",
+      "hours": "Su-Th 10:30-21:30; Fr-Sa 10:30-22:00"
+    },
+    {
+      "category": "library",
+      "name": "Urbana Free Library",
+      "latitude": 40.1113103,
+      "longitude": -88.2094827,
+      "address": "210 West Green Street",
+      "website": "https://urbanafreelibrary.org/",
+      "phone": "+1-217-367-4057",
+      "hours": "Mo-Th 09:00-21:00; Fr-Sa 09:00-18:00; Su 13:00-17:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Starbucks",
+      "latitude": 40.1129682,
+      "longitude": -88.2046225,
+      "address": "102 North Vine Street",
+      "website": "https://www.starbucks.com/store-locator/store/7493/urbana-main-vine-102-n-vine-street-urbana-il-618022727-us",
+      "phone": "+1-217-344-4502",
+      "hours": "Mo-Su 05:00-20:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Niemanns",
+      "latitude": 40.1130777,
+      "longitude": -88.2339659,
+      "address": "331 East Stoughton Street",
+      "website": "https://www.niemanns.com/stores/champaign-illinois-61820/",
+      "phone": "+1-217-352-4123",
+      "hours": "07:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Perkins",
+      "latitude": 40.1166463,
+      "longitude": -88.2254496,
+      "address": "1214 West University Avenue",
+      "website": "https://www.perkinsrestaurants.com/locations/us/il/urbana/1214-west-university-ave/",
+      "phone": "+1-217-560-7347",
+      "hours": "Mo-Su 06:00-00:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Fiesta Cafe",
+      "latitude": 40.1147731,
+      "longitude": -88.2384771,
+      "address": "216 South First Street",
+      "website": "http://www.fiestacafe.com/",
+      "phone": "+1-217-352-5902",
+      "hours": "Mo-Su 11:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Manzella's",
+      "latitude": 40.1158422,
+      "longitude": -88.2389889,
+      "address": "115 South First Street",
+      "website": "http://manzellasitalianrestaurant.com/",
+      "phone": "+1-217-352-7624",
+      "hours": "Tu-Th 11:00-13:30, 17:00-20:30; Fr,Sa 11:00-13:30, 17:00-21:30"
+    },
+    {
+      "category": "gym",
+      "name": "Living Yoga Center",
+      "latitude": 40.1149369,
+      "longitude": -88.2385232,
+      "address": "212 South First Street",
+      "website": "https://livingyogacenter.net/",
+      "phone": "+1-217-351-8359"
+    },
+    {
+      "category": "park",
+      "name": "Firefighter's Park",
+      "latitude": 40.1140649,
+      "longitude": -88.245432,
+      "address": "305 South Randolph Street",
+      "website": "https://champaignparks.org/places/firefighters-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "restaurant",
+      "name": "McDonald's",
+      "latitude": 40.1182474,
+      "longitude": -88.2044391,
+      "address": "601 North Cunningham Avenue",
+      "website": "https://www.mcdonalds.com/us/en-us/location/il/urbana/601-n-cunningham/4006.html",
+      "phone": "+1-217-367-3722",
+      "hours": "Mo-Su 05:00-01:00"
+    },
+    {
+      "category": "grocery",
+      "name": "World Harvest",
+      "latitude": 40.1126245,
+      "longitude": -88.211447,
+      "address": "306 Springfield Avenue",
+      "website": "https://worldharvestfoods.com/world-harvest/",
+      "phone": "+1-217-328-1655",
+      "hours": "Mo-Su 10:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Courier Cafe",
+      "latitude": 40.1129442,
+      "longitude": -88.2093747,
+      "address": "111 North Race Street",
+      "website": "https://couriercafeu.com/index.html",
+      "phone": "+1-217-328-1811",
+      "hours": "Mo-Fr 08:00-20:00; Sa,Su 07:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Burger King",
+      "latitude": 40.1166527,
+      "longitude": -88.2231918,
+      "address": "1106 West University Avenue",
+      "website": "https://www.bk.com/store-locator/store/restaurant_62722",
+      "phone": "+1-217-607-1351",
+      "hours": "Mo,We,Th 06:00-22:00; Tu,Fr,Sa 06:00-23:00; Su 07:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Taco Bell",
+      "latitude": 40.1162242,
+      "longitude": -88.2211308,
+      "address": "1003 West University Avenue",
+      "website": "https://locations.tacobell.com/il/urbana/1003-university.html",
+      "phone": "+1-217-367-2871",
+      "hours": "Su-Th 09:00-23:00; Fr,Sa 09:00-02:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Wendy's",
+      "latitude": 40.1172369,
+      "longitude": -88.2051149,
+      "address": "505 North Cunningham Avenue",
+      "website": "https://locations.wendys.com/united-states/il/urbana/505-n-cunningham",
+      "phone": "+1-217-344-2899",
+      "hours": "Su-We 06:00-02:00; Th-Sa 09:00-03:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Bombay Market",
+      "latitude": 40.1165897,
+      "longitude": -88.2373843,
+      "address": "134 East University Avenue",
+      "phone": "+1-217-552-1516",
+      "hours": "Mo-Sa 10:00-20:00; Su 11:00-19:00"
+    },
+    {
+      "category": "grocery",
+      "name": "Far East Grocery",
+      "latitude": 40.1157338,
+      "longitude": -88.2323424,
+      "address": "105 South Fifth Street"
+    },
+    {
+      "category": "restaurant",
+      "name": "Potbelly",
+      "latitude": 40.110068,
+      "longitude": -88.2318662,
+      "address": "501 East Green Street",
+      "website": "https://potbelly.com/locations/illinois/champaign",
+      "phone": "+1-217-344-5601",
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "McDonald's",
+      "latitude": 40.0975248,
+      "longitude": -88.2452439,
+      "address": "1605 South Neil Street",
+      "website": "https://www.mcdonalds.com/us/en-us/location/1018.html",
+      "phone": "+1-217-356-6679",
+      "hours": "24/7"
+    },
+    {
+      "category": "restaurant",
+      "name": "The Ribeye",
+      "latitude": 40.0961553,
+      "longitude": -88.2454132,
+      "address": "1701 South Neil Street",
+      "website": "https://www.theribeyerestaurant.org/",
+      "phone": "+1-217-351-9115",
+      "hours": "Mo-Th 16:30-21:00; Fr 16:30-21:30; Sa 12:00-21:30; Su 12:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Steak 'n Shake",
+      "latitude": 40.0949601,
+      "longitude": -88.2458215,
+      "address": "1709 South Neil Street",
+      "website": "https://www.steaknshake.com/locations/il-champaign-s-neil-street/",
+      "phone": "+1 217 352 5001",
+      "hours": "Mo-Su 10:00-00:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Sooie Bros.",
+      "latitude": 40.097743,
+      "longitude": -88.2457321,
+      "address": "103 West Kirby Avenue",
+      "website": "https://www.sooiebrosbbq.com/",
+      "phone": "+1-217-607-1479",
+      "hours": "Su 12:00-18:00; Tu-Th 11:00-20:00; Fr-Sa 11:00-21:00; Mo closed"
+    },
+    {
+      "category": "restaurant",
+      "name": "Dunkin'",
+      "latitude": 40.1104955,
+      "longitude": -88.2439385,
+      "address": "515 South Neil Street",
+      "website": "https://www.dunkindonuts.com/locations/us/il/champaign/515-s--neil-st/store-336486/",
+      "phone": "+1-217-359-7005",
+      "hours": "Mo-Su 05:00-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Espresso Royale",
+      "latitude": 40.1068233,
+      "longitude": -88.2236257,
+      "address": "1117 West Oregon Street",
+      "website": "https://www.espressoroyalecu.com/",
+      "phone": "+1-309-232-8844",
+      "hours": "Mo-Fr 07:00-19:00; Sa 07:00-18:00; Su 08:00-18:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Silvercreek",
+      "latitude": 40.1154962,
+      "longitude": -88.2087366,
+      "address": "402 North Race Street",
+      "website": "https://www.silvercreekrestaurant.com/",
+      "phone": "+1-217-328-3402",
+      "hours": "Tu-Sa 11:00-14:30, 17:00-21:00; Su 10:00-14:30, 16:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Black Dog Smoke & Ale House",
+      "latitude": 40.1179415,
+      "longitude": -88.2402615,
+      "address": "320 North Chestnut Street",
+      "website": "https://www.blackdogchampaign.com/home-1",
+      "phone": "+1-217-954-0465",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Encanto Restaurant and Bar",
+      "latitude": 40.1121737,
+      "longitude": -88.208107,
+      "address": "115 West Main Street",
+      "website": "https://www.encantourbana.com/",
+      "phone": "+1-217-607-1120",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00"
+    },
+    {
+      "category": "park",
+      "name": "Sculpture Garden",
+      "latitude": 40.1020715,
+      "longitude": -88.2318429
+    },
+    {
+      "category": "park",
+      "name": "H. I. Gelvin and Mabery D. Gelvin Garden",
+      "latitude": 40.1016855,
+      "longitude": -88.2314851
+    },
+    {
+      "category": "restaurant",
+      "name": "DQ Grill & Chill",
+      "latitude": 40.1161295,
+      "longitude": -88.2202774,
+      "address": "911 West University Avenue",
+      "website": "https://www.dairyqueen.com/locations/il/urbana/911-w-university/1395",
+      "phone": "+1-217-344-4108",
+      "hours": "Mo-Su 10:30-22:00"
+    },
+    {
+      "category": "park",
+      "name": "Alma Mater Plaza",
+      "latitude": 40.1099935,
+      "longitude": -88.2284911
+    },
+    {
+      "category": "restaurant",
+      "name": "Papa John's",
+      "latitude": 40.1103857,
+      "longitude": -88.2380457,
+      "address": "106 East Green Street",
+      "website": "https://locations.papajohns.com/united-states/il/61820/champaign/106-east-green-street",
+      "phone": "+1-217-355-5858",
+      "hours": "Mo-Sa 09:30-02:30; Su 10:00-00:00"
+    },
+    {
+      "category": "gym",
+      "name": "Anytime Fitness",
+      "latitude": 40.1084094,
+      "longitude": -88.2443164,
+      "address": "109 West John Street",
+      "website": "https://www.anytimefitness.com/locations/champaign-illinois-4149",
+      "phone": "+1-217-417-7169",
+      "hours": "24/7"
+    },
+    {
+      "category": "restaurant",
+      "name": "Ittonken",
+      "latitude": 40.1076828,
+      "longitude": -88.2439217,
+      "address": "715 South Neil Street",
+      "phone": "+1-217-778 6068",
+      "hours": "Su,Tu-Th 11:00-21:00; Fr-Sa 11:00-21:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Chophouse on Main",
+      "latitude": 40.1178504,
+      "longitude": -88.2433105,
+      "address": "2 Main Street",
+      "website": "https://www.chophouseonmain.com/",
+      "phone": "+1-217-359-3148",
+      "hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Nando Milano",
+      "latitude": 40.1175372,
+      "longitude": -88.2433054,
+      "address": "204 North Neil Street",
+      "website": "https://www.nandomilanochampaign.com/",
+      "phone": "+1-217-954-1439",
+      "hours": "Mo-Th 17:00-21:30; Fr-Sa 17:00-22:00; Su 16:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Dim Sum House",
+      "latitude": 40.1104736,
+      "longitude": -88.2333088,
+      "address": "402 East Green Street",
+      "website": "https://www.dimsumhouseuiuc.com/"
+    },
+    {
+      "category": "restaurant",
+      "name": "Forage Kitchen",
+      "latitude": 40.1100811,
+      "longitude": -88.2317376,
+      "address": "503 East Green Street",
+      "website": "https://www.eatforage.com/locations/champaign-il",
+      "phone": "+1-217-607-5983",
+      "hours": "Mo-Su 10:30-21:00"
+    },
+    {
+      "category": "park",
+      "name": "Hallene Gateway Plaza",
+      "latitude": 40.1085861,
+      "longitude": -88.2199079
+    },
+    {
+      "category": "park",
+      "name": "McCollum Park",
+      "latitude": 40.1044259,
+      "longitude": -88.2433615,
+      "address": "1060 South Neil Street",
+      "website": "https://champaignparks.org/places/mccollum-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Robert Hosier Memorial Garden",
+      "latitude": 40.1024678,
+      "longitude": -88.2436595,
+      "address": "1 Stadium Drive",
+      "website": "https://champaignparks.org/places/hosier-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Bannon Mini Park",
+      "latitude": 40.1242294,
+      "longitude": -88.2429148,
+      "address": "902 North Neil Street",
+      "website": "https://champaignparks.org/places/bannon-mini-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Stampofski Park",
+      "latitude": 40.1164151,
+      "longitude": -88.2424247,
+      "address": "16 East University Avenue",
+      "website": "https://champaignparks.org/places/stampofski-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Sunnycrest Park",
+      "latitude": 40.0969518,
+      "longitude": -88.2019109,
+      "address": "505 Sunnycrest Court East",
+      "website": "https://www.urbanaparks.org/location/sunnycrest-park",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "grocery",
+      "name": "Harvest Market",
+      "latitude": 40.0908829,
+      "longitude": -88.2480393,
+      "address": "2029 South Neil Street",
+      "website": "https://www.goharvestmarket.com/stores/champaign-il-61820/",
+      "phone": "+1-217-355-7878",
+      "hours": "Mo-Su 06:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Sam's Cafe",
+      "latitude": 40.1169863,
+      "longitude": -88.2426694,
+      "address": "115 North Walnut Street",
+      "phone": "+1-217-352-7102",
+      "hours": "Mo-We 06:00-14:00; Th-Fr 06:00-14:00,16:30-20:30; Sa 07:00-13:30; Su 07:00-14:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Les Gourmets Cuisine",
+      "latitude": 40.1169079,
+      "longitude": -88.2427013,
+      "address": "113 North Walnut Street",
+      "website": "https://www.lesgourmetsbychris.com/",
+      "phone": "+1-217-419-9162",
+      "hours": "Tu-Th 11:00-14:00,16:00-21:00; Fr-Sa 12:00-22:00; Su 14:00-22:00"
+    },
+    {
+      "category": "coffee",
+      "name": "The Caffeine Rx",
+      "latitude": 40.1167997,
+      "longitude": -88.2427467,
+      "address": "107 North Walnut Street",
+      "hours": "We-Sa 08:00-18:00; Su 09:00-15:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Pizzeria Antica",
+      "latitude": 40.116863,
+      "longitude": -88.2429939,
+      "address": "10 East Chester Street",
+      "website": "https://www.pizzeriaanticachampaign.com/",
+      "phone": "+1-217-530-4137",
+      "hours": "Mo-Th 11:00-15:00,17:00-21:00; Fr-Sa 11:00-22:00; Su 17:00-21:00"
+    },
+    {
+      "category": "coffee",
+      "name": "The Literary",
+      "latitude": 40.1172758,
+      "longitude": -88.2432506,
+      "address": "122 North Neil Street",
+      "website": "https://www.literarybookbar.com/",
+      "phone": "+1-217-954-1500",
+      "hours": "Tu-Sa 08:00-21:00; Su 08:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Watson's Shack and Rail",
+      "latitude": 40.117738,
+      "longitude": -88.2438969,
+      "address": "211 North Neil Street",
+      "website": "https://www.watsonschicken.com/",
+      "phone": "+1-217-607-0168",
+      "hours": "Tu-Th 11:00-22:00; Fr-Sa 11:00-02:00; Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Hamilton Walker's",
+      "latitude": 40.1174924,
+      "longitude": -88.2438958,
+      "address": "201 North Neil Street",
+      "website": "https://www.hamiltonwalkers.com/",
+      "phone": "+1-217-350-0363",
+      "hours": "Su-Th 16:00-20:30; Fr-Sa 16:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Huaraches Moroleon",
+      "latitude": 40.1058307,
+      "longitude": -88.1951868,
+      "address": "805 Philo Road",
+      "phone": "+1-217-344-6772",
+      "hours": "Mo-Fr 10:00-21:00; Sa 09:00-21:00; Su 09:00-20:00"
+    },
+    {
+      "category": "coffee",
+      "name": "Avionics",
+      "latitude": 40.1151976,
+      "longitude": -88.2385343,
+      "address": "202 South First Street",
+      "hours": "Mo-Fr 07:00-18:00; Sa-Su 08:00-15:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Xinh Xinh Café",
+      "latitude": 40.1131956,
+      "longitude": -88.2030928,
+      "address": "114 North Vine Street",
+      "website": "http://xinhxinh-cafe.com/",
+      "phone": "+1-217-337-7600",
+      "hours": "Mo-Sa 11:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Wingstop",
+      "latitude": 40.1128579,
+      "longitude": -88.2040447,
+      "address": "114 North Vine Street",
+      "website": "https://locations.wingstop.com/il/urbana/wingstop-2319-urbana-il-61802",
+      "phone": "+1-217-350-8661",
+      "hours": "Mo-Su 10:30-01:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "China Garden",
+      "latitude": 40.1134586,
+      "longitude": -88.2030915,
+      "address": "114 North Vine Street",
+      "website": "https://www.chinagardeniltogo.com/",
+      "phone": "+1-217-367-6588",
+      "hours": "Mo-Sa 11:00-21:30; Sep 21-Oct 26 off"
+    },
+    {
+      "category": "grocery",
+      "name": "Schnucks",
+      "latitude": 40.1139989,
+      "longitude": -88.2030217,
+      "address": "200 North Vine Street",
+      "website": "https://locations.schnucks.com/il-urbana-720",
+      "phone": "+1-217-337-6016",
+      "hours": "Mo-Su 06:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "DD Fish",
+      "latitude": 40.1128209,
+      "longitude": -88.239191,
+      "address": "401 South First Street",
+      "website": "https://www.didifishil.com/",
+      "phone": "+1-217-398-9999",
+      "hours": "Mo-Th 16:00-01:30; Fr-Sa 16:00-02:00; Su 16:00-01:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Biaggi's Ristorante Italiano",
+      "latitude": 40.0865541,
+      "longitude": -88.246983,
+      "address": "2235 South Neil Street",
+      "website": "https://biaggis.com/locations/illinois-champaign/",
+      "phone": "+1-217-356-4300",
+      "hours": "Su-Th 11:00-21:00; Fr,Sa 11:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Chipotle",
+      "latitude": 40.0905346,
+      "longitude": -88.2463844,
+      "address": "2037 South Neil Street",
+      "website": "https://locations.chipotle.com/il/champaign/2037-s-neil-st",
+      "phone": "+1-217-550-0514",
+      "hours": "Mo-Su 10:30-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "SangEat Indian Restaurant & Bar",
+      "latitude": 40.0929521,
+      "longitude": -88.2460487,
+      "address": "1905 South Neil Street",
+      "website": "https://www.sangeat.com/",
+      "phone": "+1-217-363-3740",
+      "hours": "Mo-Su 11:00-15:00,16:30-21:45"
+    },
+    {
+      "category": "restaurant",
+      "name": "Golden Wok",
+      "latitude": 40.1160204,
+      "longitude": -88.2328475,
+      "address": "405 East University Avenue",
+      "website": "https://www.champaigngoldenwok.com",
+      "phone": "+1-217-356-8383",
+      "hours": "Mo-Fr 11:00-19:45; Sa 12:00-20:45"
+    },
+    {
+      "category": "restaurant",
+      "name": "Kohinoor",
+      "latitude": 40.1212726,
+      "longitude": -88.2422174,
+      "address": "6 East Columbia Avenue",
+      "website": "https://www.kohinoorchampaign.com/",
+      "phone": "+1-217-552-1384",
+      "hours": "Mo,We,Th 11:00-15:00, 16:30-21:30; Fr,Sa 11:00-15:00, 16:30-22:00; Su 12:00-15:00, 16:30-21:30"
+    },
+    {
+      "category": "restaurant",
+      "name": "Papa Del's",
+      "latitude": 40.1032431,
+      "longitude": -88.2441829,
+      "address": "1201 South Neil Street",
+      "website": "https://www.papadels.com/",
+      "phone": "+1-217-359-7700",
+      "hours": "Su-Th 10:00-21:00; Fr,Sa 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Vinny's By The Slice & More",
+      "latitude": 40.1105137,
+      "longitude": -88.240021,
+      "address": "50 East Green Street",
+      "website": "https://vinnysbytheslice.com/",
+      "phone": "+1-217-485-9500",
+      "hours": "Mo-Fr 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Taco Bell",
+      "latitude": 40.0954573,
+      "longitude": -88.2455542,
+      "address": "1707 South Neil Street",
+      "website": "https://locations.tacobell.com/il/champaign/1707-s--neil-street.html",
+      "phone": "+1-217-403-9803",
+      "hours": "Mo-Su 09:00-22:00"
+    },
+    {
+      "category": "grocery",
+      "name": "H Mart",
+      "latitude": 40.1144216,
+      "longitude": -88.2058418,
+      "address": "220 North Broadway Avenue",
+      "website": "https://www.hmart.com/store/urbana-il-61801/0244aa4b-e8f8-4c5d-9ffd-ea32f228892f",
+      "phone": "+1-217-866-9455",
+      "hours": "08:00-22:00"
+    },
+    {
+      "category": "park",
+      "name": "Webber Street Park",
+      "latitude": 40.111565,
+      "longitude": -88.1985288
+    },
+    {
+      "category": "restaurant",
+      "name": "Merry Ann's Diner",
+      "latitude": 40.0983917,
+      "longitude": -88.2442471,
+      "address": "1510 South Neil Street",
+      "website": "https://www.merryannsdiner.com/",
+      "phone": "+1-217-352-5399",
+      "hours": "24/7"
+    },
+    {
+      "category": "laundry",
+      "name": "Courtesy Cleaners Laundromat",
+      "latitude": 40.1158163,
+      "longitude": -88.2071572,
+      "address": "402 North Broadway Avenue",
+      "phone": "+1-217-344-7401",
+      "hours": "Mo-Su 07:30-22:30"
+    },
+    {
+      "category": "coffee",
+      "name": "7 Brew",
+      "latitude": 40.1161039,
+      "longitude": -88.2071122,
+      "address": "410 North Broadway Avenue",
+      "website": "https://7brew.com/location/illinois-urbana-000233",
+      "phone": "+1-479-358-9274",
+      "hours": "Su-Th 05:30-22:00; Fr,Sa 05:30-23:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Windy City Express",
+      "latitude": 40.1161973,
+      "longitude": -88.2086877,
+      "address": "410 North Race Street",
+      "phone": "+1-217-344-9404",
+      "hours": "Mo-Th,Sa 10:30-22:00; Fr 10:30-23:00; Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Subway",
+      "latitude": 40.1167105,
+      "longitude": -88.2176717,
+      "address": "802 West University Avenue",
+      "website": "https://restaurants.subway.com/united-states/il/urbana/802-w-university",
+      "phone": "+1-217-367-1400",
+      "hours": "Mo-Th 08:30-22:30; Fr 08:30-23:30; Sa 09:30-23:30; Su 09:30-22:30"
+    },
+    {
+      "category": "park",
+      "name": "Vetmed Dog Park",
+      "latitude": 40.0914106,
+      "longitude": -88.2213536
+    },
+    {
+      "category": "park",
+      "name": "Art in the Park",
+      "latitude": 40.1104105,
+      "longitude": -88.2045736,
+      "address": "South Vine Street",
+      "website": "https://www.urbanail.gov/community-development-services/page/explore-art-urbana",
+      "phone": "+1-217-367-1544",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "category": "park",
+      "name": "Grange Grove",
+      "latitude": 40.0990553,
+      "longitude": -88.2378671
+    },
+    {
+      "category": "restaurant",
+      "name": "Kung Fu BBQ",
+      "latitude": 40.10936,
+      "longitude": -88.2308589,
+      "address": "510 East John Street",
+      "website": "https://kungfubbq.web.illinois.edu/",
+      "phone": "+1-217-355-1888",
+      "hours": "Mo-Sa 11:00-21:00; Su closed"
+    },
+    {
+      "category": "park",
+      "name": "Detention Recreation Area",
+      "latitude": 40.1250268,
+      "longitude": -88.2495959
+    },
+    {
+      "category": "restaurant",
+      "name": "Smoothie King",
+      "latitude": 40.0929284,
+      "longitude": -88.2451394,
+      "address": "1904 South Neil Street",
+      "website": "https://locations.smoothieking.com/ll/us/il/champaign/1904-s-neil-st/",
+      "phone": "+1-217-607-2627",
+      "hours": "Mo-Sa 07:00-21:00; Su 10:00-20:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Raising Cane's",
+      "latitude": 40.1100568,
+      "longitude": -88.232278,
+      "address": "411 East Green Street",
+      "website": "https://locations.raisingcanes.com/il/champaign/411-e.-green-st.",
+      "phone": "+1-217-866-9986",
+      "hours": "Mo-Su 10:00-03:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Premium Concession",
+      "latitude": 40.0959766,
+      "longitude": -88.2354425
+    },
+    {
+      "category": "coffee",
+      "name": "Café Kopi",
+      "latitude": 40.103706,
+      "longitude": -88.2312827
+    },
+    {
+      "category": "restaurant",
+      "name": "Oskee Favorites",
+      "latitude": 40.1001427,
+      "longitude": -88.2359854
+    },
+    {
+      "category": "restaurant",
+      "name": "Watson’s",
+      "latitude": 40.0996815,
+      "longitude": -88.2368392
+    },
+    {
+      "category": "restaurant",
+      "name": "Corndog Depot",
+      "latitude": 40.0995609,
+      "longitude": -88.2368395
+    },
+    {
+      "category": "restaurant",
+      "name": "Sooie Bros BBQ",
+      "latitude": 40.0994387,
+      "longitude": -88.2368091
+    },
+    {
+      "category": "restaurant",
+      "name": "Domino's",
+      "latitude": 40.0993176,
+      "longitude": -88.2368079
+    },
+    {
+      "category": "restaurant",
+      "name": "Champaign Classics",
+      "latitude": 40.0991957,
+      "longitude": -88.2368076
+    },
+    {
+      "category": "restaurant",
+      "name": "Brien’s Bistro",
+      "latitude": 40.0990748,
+      "longitude": -88.2368339
+    },
+    {
+      "category": "restaurant",
+      "name": "U of I Grill Zone",
+      "latitude": 40.0989529,
+      "longitude": -88.2368293
+    },
+    {
+      "category": "restaurant",
+      "name": "Wood N’ Hog BBQ",
+      "latitude": 40.1162126,
+      "longitude": -88.2078887,
+      "address": "101 West University Avenue",
+      "website": "https://www.woodnhogbarbecue.com",
+      "phone": "+1-217-367-1018",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Panda Express",
+      "latitude": 40.1168069,
+      "longitude": -88.2066994,
+      "address": "106 East University Avenue",
+      "website": "https://www.pandaexpress.com/locations/il/urbana/2836",
+      "phone": "+1-217-367-1371",
+      "hours": "Su-Th 10:00-21:30; Fr,Sa 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Culver's",
+      "latitude": 40.1161373,
+      "longitude": -88.2095111,
+      "address": "201 West University Avenue",
+      "website": "https://www.culvers.com/restaurants/urbana-il-w-university-ave",
+      "phone": "+1-217-607-1162",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Niro’s Gyros",
+      "latitude": 40.0977916,
+      "longitude": -88.2484834,
+      "address": "401 West Kirby Avenue",
+      "website": "https://champaign.nirosgyroskirby.com/",
+      "phone": "+1-217-693-7969",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Bangkok Thai Restaurant & Pho 911",
+      "latitude": 40.123636,
+      "longitude": -88.2005842,
+      "address": "1104 North Cunningham Avenue",
+      "website": "https://bangkokthairestaurantpho911.shop/",
+      "phone": "+1-217-607-5828",
+      "hours": "Mo,We-Fr 11:00-21:30; Sa-Su 12:00-21:30"
+    },
+    {
+      "category": "library",
+      "name": "Champaign Public Library - Douglass Branch",
+      "latitude": 40.1233543,
+      "longitude": -88.231463,
+      "address": "504 East Grove Street",
+      "website": "https://champaign.org/visit/hours-locations/douglass-branch-library",
+      "phone": "+1-217-403-2090",
+      "hours": "Mo-Th 10:00-20:00; Fr 10:00-18:00; Sa 10:00-16:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Lincoln/Allen Dining Hall",
+      "latitude": 40.1040914,
+      "longitude": -88.220425
+    },
+    {
+      "category": "restaurant",
+      "name": "Blue Ethiopian Cuisine & Cafe",
+      "latitude": 40.1170415,
+      "longitude": -88.2426133,
+      "address": "117 North Walnut Street",
+      "website": "https://blue-ethiopian.com/",
+      "phone": "+1-217-372-7347;+1-217-344-2930",
+      "hours": "Tu-Su 11:00-15:00,17:00-21:00"
+    },
+    {
+      "category": "restaurant",
+      "name": "Domino's",
+      "latitude": 40.1159227,
+      "longitude": -88.2029472,
+      "address": "407 East University Avenue",
+      "website": "https://pizza.dominos.com/illinois/urbana/407-e-university-ave",
+      "phone": "+1-217-328-6800",
+      "hours": "Su-Tu 10:30-00:00; We 10:30-22:00; Th 16:00-23:00; Fr-Sa 10:30-01:00"
+    },
+    {
+      "category": "library",
+      "name": "Main Library",
+      "latitude": 40.1047193,
+      "longitude": -88.2289898,
+      "address": "1408 West Gregory Drive",
+      "hours": "Mo-Th 08:30-22:00; Fr 08:30-18:00; Sa 13:00-17:00; Su 13:00-22:00"
+    },
+    {
+      "category": "library",
+      "name": "Archives and Special Collections Facility",
+      "latitude": 40.1047106,
+      "longitude": -88.2271691,
+      "address": "1402 West Gregory Drive",
+      "hours": "closed"
+    },
+    {
+      "category": "park",
+      "name": "Harris Park",
+      "latitude": 40.1072702,
+      "longitude": -88.2500601,
+      "address": "700 South Elm Boulevard",
+      "website": "https://champaignparks.org/places/harris-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Washington Park",
+      "latitude": 40.1066686,
+      "longitude": -88.236187,
+      "address": "245 East Chalmers Street",
+      "website": "https://champaignparks.org/places/washington-park/",
+      "phone": "+1-217-398-2550",
+      "hours": "dawn-dusk"
+    },
+    {
+      "category": "park",
+      "name": "Boneyard Greenway",
+      "latitude": 40.1110311,
+      "longitude": -88.2348693
+    },
+    {
+      "category": "park",
+      "name": "Boneyard Greenway",
+      "latitude": 40.1144745,
+      "longitude": -88.2373222
+    },
+    {
+      "category": "coffee",
+      "name": "Fernie’s High Horse",
+      "latitude": 40.1118248,
+      "longitude": -88.2087293,
+      "address": "South Race Street"
+    }
+  ]
+}

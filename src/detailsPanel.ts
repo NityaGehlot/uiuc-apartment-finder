@@ -1,6 +1,7 @@
 import { buildApartmentDetails } from "./apartmentDetails.ts";
 import { type BuildingActions, buildBuildingDetails } from "./buildingDetails.ts";
 import type { MapSelection } from "./mapView.ts";
+import { buildPlaceDetails, type PlaceOrigin } from "./placeDetails.ts";
 
 /** Below this width the panel sits under the map; must match the breakpoint in style.css. */
 const STACKED_LAYOUT = "(max-width: 800px)";
@@ -19,32 +20,57 @@ export interface DetailsPanel {
 }
 
 /** The panel inside the map's frame: hidden until a pin is chosen, then that apartment's details. */
-export function setUpDetailsPanel(actions: BuildingActions, onClose: () => void): DetailsPanel {
+export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (selection: MapSelection | null) => void): DetailsPanel {
   const panel = document.querySelector<HTMLElement>("#details-panel")!;
   const closeButton = document.querySelector<HTMLButtonElement>("#details-close")!;
   const content = document.querySelector<HTMLElement>("#details-content")!;
   let selection: MapSelection | null = null;
+  /** The apartment whose nearby places are showing, so a place can link back to it. */
+  let apartment: Exclude<MapSelection, { kind: "place" }> | null = null;
 
   closeButton.addEventListener("click", () => {
     selection = null;
+    apartment = null;
     render();
-    onClose();
+    onSelectionChange(null);
   });
+
+  function origin(from: Exclude<MapSelection, { kind: "place" }>): PlaceOrigin {
+    if (from.kind === "building") {
+      return from.building;
+    }
+    return { name: from.apartment.title, latitude: from.apartment.latitude, longitude: from.apartment.longitude };
+  }
+
+  function backToApartment(): void {
+    selection = apartment;
+    render();
+    panel.scrollTop = 0;
+    onSelectionChange(selection);
+  }
 
   function render(): void {
     panel.hidden = selection === null;
     if (!selection) {
       content.replaceChildren();
+      actions.markPlaces([]);
+    } else if (selection.kind === "place") {
+      if (apartment) {
+        content.replaceChildren(buildPlaceDetails(selection.place, origin(apartment), backToApartment));
+      }
     } else if (selection.kind === "building") {
       content.replaceChildren(buildBuildingDetails(selection.building, actions));
     } else {
-      content.replaceChildren(buildApartmentDetails(selection.apartment));
+      content.replaceChildren(buildApartmentDetails(selection.apartment, actions));
     }
   }
 
   return {
     show(next) {
       selection = next;
+      if (next.kind !== "place") {
+        apartment = next;
+      }
       render();
       panel.scrollTop = 0;
       if (isStackedLayout()) {

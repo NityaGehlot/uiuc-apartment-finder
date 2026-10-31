@@ -1,10 +1,11 @@
 import type { Apartment } from "./apartment.ts";
 import { streetViewUrl } from "./apartmentBuilding.ts";
-import { buildStreetViewLink } from "./buildingDetails.ts";
+import { type BuildingActions, buildStreetViewLink } from "./buildingDetails.ts";
 import { formatBedrooms, formatRentPerPerson } from "./format.ts";
+import { buildNearbySection } from "./nearbySection.ts";
 
 /** Details for the side panel about an apartment someone added by hand. */
-export function buildApartmentDetails(apartment: Apartment): HTMLElement {
+export function buildApartmentDetails(apartment: Apartment, actions: BuildingActions): HTMLElement {
   const details = document.createElement("div");
   details.className = "building-details";
 
@@ -31,5 +32,8 @@ export function buildApartmentDetails(apartment: Apartment): HTMLElement {
     details.append(link);
   }
   details.append(buildStreetViewLink(streetViewUrl(apartment)));
+  if (actions.nearbyPlaces().length) {
+    details.append(buildNearbySection(apartment, actions.nearbyPlaces(), actions.markPlaces));
+  }
   return details;
 }

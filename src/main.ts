@@ -19,6 +19,7 @@ import { applyListings, type BuildingListing } from "./listings.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
+import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
@@ -41,8 +42,10 @@ const detailsPanel = setUpDetailsPanel(
     isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
     onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
     myClasses: () => myClassesPanel.classes(),
+    nearbyPlaces: () => nearbyPlaces,
+    markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
   },
-  () => apartmentMap.clearSelection(),
+  (selection) => apartmentMap.setSelection(selection),
 );
 
 /** Brings the map into view; on phones the details panel scrolls itself into view instead. */
@@ -94,6 +97,7 @@ myClassesPanel.onChange((classes) => {
 });
 
 let manualApartments = loadSavedApartments();
+let nearbyPlaces: NearbyPlace[] = [];
 /** The buildings saved from the map, shown in the Compare table next to hand-added apartments. */
 let comparedBuildings: BuildingWithDetails[] = [];
 savedBuildingsPanel.onChange((buildings) => {
@@ -195,7 +199,14 @@ async function loadClassBuildings(): Promise<void> {
   }
 }
 
+async function loadNearbyPlaces(): Promise<void> {
+  const data = await loadOptionalDataFile<{ places: NearbyPlace[] }>("nearby-places.json");
+  nearbyPlaces = data?.places ?? [];
+  detailsPanel.refresh();
+}
+
 showAll();
 void loadApartmentBuildings();
+void loadNearbyPlaces();
 void loadClassBuildings();
 void loadNeighborhoodRents();

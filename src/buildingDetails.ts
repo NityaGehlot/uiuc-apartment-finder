@@ -3,6 +3,8 @@ import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from 
 import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, formatLayout, formatPerBed, formatSquareFeet, rentPerBedRange } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasses.ts";
+import type { NearbyPlace } from "./nearbyPlaces.ts";
+import { buildNearbySection } from "./nearbySection.ts";
 
 /** What the buttons in a building's details do. */
 export interface BuildingActions {
@@ -11,6 +13,10 @@ export interface BuildingActions {
   onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;
   /** The signed-in person's classes, for walking times. */
   myClasses: () => CampusClass[];
+  /** Places around campus, for the Nearby list. */
+  nearbyPlaces: () => NearbyPlace[];
+  /** Marks places on the map around the apartment that's open. */
+  markPlaces: (places: NearbyPlace[]) => void;
 }
 
 /**
@@ -77,6 +83,9 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
     details.append(buildPhoto(building.photo, building.name));
   }
   details.append(summary, buttons, buildStreetViewLink(streetViewUrl(building)));
+  if (actions.nearbyPlaces().length) {
+    details.append(buildNearbySection(building, actions.nearbyPlaces(), actions.markPlaces));
+  }
   if (building.listing) {
     details.append(buildFloorPlans(building.listing));
   }
@@ -204,7 +213,7 @@ function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]):
  */
 export function buildingFacts(building: BuildingWithDetails, hasClasses = false): string[] {
   const { details } = building;
-  const floors = building.floors ? `${building.floors} floors` : null;
+  const floors = building.floors ? `${building.floors} floor${building.floors === 1 ? "" : "s"}` : null;
   const facts = [
     building.address || null,
     details.bedrooms ?? null,

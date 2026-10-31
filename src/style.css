@@ -3,6 +3,7 @@
   --illini-orange: #e84a27;
   --listing-blue: #1d4ed8;
   --manual-orange: #c2410c;
+  --nearby-red: #e11d48;
   --text: #1f2933;
   --muted: #52606d;
   --border: #d9dee5;
@@ -100,6 +101,10 @@ h2 {
 
 #buildings-status[data-kind="error"] {
   color: var(--error);
+}
+
+.legend-dot.nearby {
+  background: var(--nearby-red);
 }
 
 .legend-dot.manual {
@@ -452,6 +457,13 @@ button[type="submit"]:disabled {
 
 .show-address-buildings .apartment-pin--address {
   display: block;
+}
+
+.apartment-pin--nearby {
+  width: 10px;
+  height: 10px;
+  border-width: 1.5px;
+  background: var(--nearby-red);
 }
 
 /* The pin whose details are open. A ring, because the map positions pins with their transform. */
@@ -977,4 +989,67 @@ button[type="submit"]:disabled {
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
+}
+
+.place-details__back {
+  align-self: flex-start;
+  padding: 4px 36px 4px 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--listing-blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Nearby places in the details panel */
+.nearby h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+.nearby__list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.nearby__list li {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nearby__list li.nearby__empty {
+  display: block;
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.nearby__kind,
+.nearby__walk {
+  color: var(--muted);
+}
+
+.nearby__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 0.8rem;
+}
+
+.nearby__choices legend {
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+}
+
+.nearby__choices label {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
 }

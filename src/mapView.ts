@@ -1,10 +1,14 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
+import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
 /** The pin someone chose on the map. */
-export type MapSelection = { kind: "building"; building: BuildingWithDetails } | { kind: "apartment"; apartment: Apartment };
+export type MapSelection =
+  | { kind: "building"; building: BuildingWithDetails }
+  | { kind: "apartment"; apartment: Apartment }
+  | { kind: "place"; place: NearbyPlace };
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */
 export interface ApartmentMapView {
@@ -12,6 +16,8 @@ export interface ApartmentMapView {
   showApartments(apartments: Apartment[]): void;
   /** Apartment buildings from OpenStreetMap (blue pins). */
   showBuildings(buildings: BuildingWithDetails[]): void;
+  /** Marks places around the open apartment with small dots, replacing any already marked. */
+  showNearbyPlaces(places: NearbyPlace[]): void;
   /** Shades neighborhoods by Census median rent, or removes the shading when given null. */
   showNeighborhoodRents(features: NeighborhoodRentFeature[] | null): void;
   /** Moves to one apartment and selects it, e.g. when its table row is clicked. */
@@ -43,6 +49,11 @@ export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
   const price = formatRentRange(building.details);
   const className = building.addressOnly ? "apartment-pin apartment-pin--building apartment-pin--address" : "apartment-pin apartment-pin--building";
   return buildPin(className, price ? `${building.name}: ${price}` : building.name);
+}
+
+/** A small dot for a nearby place. Hover shows what it is. */
+export function buildNearbyPin(place: NearbyPlace): HTMLElement {
+  return buildPin("apartment-pin apartment-pin--nearby", `${categoryLabel(place.category)}: ${place.name}`);
 }
 
 function buildPin(className: string, label: string): HTMLElement {
