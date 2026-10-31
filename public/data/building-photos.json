@@ -1,0 +1,906 @@
+{
+  "fetchedAt": "2026-10-31T05:59:10.491Z",
+  "source": "Mapillary (CC BY-SA)",
+  "photos": {
+    "1002 w springfield ave|1002 west springfield avenue": {
+      "imageId": "2050891715723589",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1003 w stoughton st|1003 west stoughton street": {
+      "imageId": "660335610233059",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1004 w springfield ave|1004 west springfield avenue": {
+      "imageId": "819565500455320",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1005 w stoughton st|1005 west stoughton street": {
+      "imageId": "819565500455320",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1006 w springfield ave|1006 west springfield avenue": {
+      "imageId": "1137755071890555",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1009 w stoughton st|1009 west stoughton street": {
+      "imageId": "1417180683097801",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "101 e green st|101 east green street": {
+      "imageId": "367578428409684",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "101 e springfield ave|101 east springfield avenue": {
+      "imageId": "824820053461343",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1010 w springfield ave|1010 west springfield avenue": {
+      "imageId": "2015888795918952",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1010 w university ave|1010 west university avenue": {
+      "imageId": "654915024161567",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1011 w stoughton st|1011 west stoughton street": {
+      "imageId": "1479882909911447",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "102 e. gregory|102 east gregory drive": {
+      "imageId": "1200488511913502",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "102 n gregory st|102 north gregory street": {
+      "imageId": "1105451698984817",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "106 s gregory st|106 south gregory street": {
+      "imageId": "1650133493192681",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "107 e springfield ave|107 east springfield avenue": {
+      "imageId": "2225021808023012",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "108 w charles st|108 west charles street": {
+      "imageId": "1337880884583367",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1103 euclid apartments|1103 euclid street": {
+      "imageId": "832635589450465",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1105 w oregon st|1105 west oregon street": {
+      "imageId": "1514312078908987",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "1106 euclid st|1106 euclid street": {
+      "imageId": "841696401756184",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1107 s euclid st|1107 south euclid street": {
+      "imageId": "1358524629023856",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "1107 w green st|1107 west green street": {
+      "imageId": "318600803396866",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "1108 s lincoln ave|1108 south lincoln avenue": {
+      "imageId": "192585029611346",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "111 e springfield ave|111 east springfield avenue": {
+      "imageId": "4328578597424791",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "112 e green st|112 east green street": {
+      "imageId": "811961992806265",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "122 w hill st|122 west hill street": {
+      "imageId": "1076561847165345",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "135 w clark st|135 west clark street": {
+      "imageId": "1649848098953787",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "1514 grandview dr|1514 grandview drive": {
+      "imageId": "1282355593794418",
+      "year": 2026,
+      "creator": "smichae"
+    },
+    "200 s vine st|200 south vine street": {
+      "imageId": "1284476360362350",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "201 w green st|201 west green street": {
+      "imageId": "219479783317110",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "202 e springfield ave|202 east springfield avenue": {
+      "imageId": "1330908141836913",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "202 s lincoln ave|202 south lincoln avenue": {
+      "imageId": "3130272177202697",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "203 e stoughton st|203 east stoughton street": {
+      "imageId": "1180901923926530",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "204 w washington st|204 west washington street": {
+      "imageId": "1181237735649597",
+      "year": 2017,
+      "creator": "kevin_garcia"
+    },
+    "205 e stoughton st|205 east stoughton street": {
+      "imageId": "835701415603121",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "206 w washington st|206 west washington street": {
+      "imageId": "1684976758802342",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "213 w green st|213 west green street": {
+      "imageId": "159881586087006",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "29 e green st|29 east green street": {
+      "imageId": "969212410302180",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "300 s goodwin ave|300 south goodwin avenue": {
+      "imageId": "626838038302744",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "301 s fourth st|301 south fourth street": {
+      "imageId": "1342781737258344",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "301 w green st|301 west green street": {
+      "imageId": "568978130733591",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "301 w university ave|301 west university avenue": {
+      "imageId": "2365725943880717",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "302 e fairlawn dr|302 east fairlawn drive": {
+      "imageId": "1472865177342772",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "303 e green st|303 east green street": {
+      "imageId": "117523990571610",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "303 w green st|303 west green street": {
+      "imageId": "1116721702200513",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "305 e green st|305 east green street": {
+      "imageId": "117523990571610",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "307 e white st|307 east white street": {
+      "imageId": "1491586448777110",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "307 s state st|307 south state street": {
+      "imageId": "789010547444302",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "309 e daniel st|309 east daniel street": {
+      "imageId": "1358229605659861",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "309 e healey st|309 east healey street": {
+      "imageId": "3780467142086309",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "309 e white st|309 east white street": {
+      "imageId": "1491586448777110",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "309 green|309 east green street": {
+      "imageId": "1357853919240514",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "309 s state st|309 south state street": {
+      "imageId": "789010547444302",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "310 s prairie st|310 south prairie street": {
+      "imageId": "3104903656420837",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "311 e daniel st|311 east daniel street": {
+      "imageId": "803931595564311",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "311 e john st|311 east john street": {
+      "imageId": "1144486277237370",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "311 e white st|311 east white street": {
+      "imageId": "1474470817165565",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "311 s prairie st|311 south prairie street": {
+      "imageId": "772008622505512",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "312 s prairie st|312 south prairie street": {
+      "imageId": "3104903656420837",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "314 s prairie st|314 south prairie street": {
+      "imageId": "1772077180139828",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "314 s state st|314 south state street": {
+      "imageId": "833735589209218",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "315 e john st|315 east john street": {
+      "imageId": "2206083189886937",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "316 s prairie st|316 south prairie street": {
+      "imageId": "1351510396603772",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "318 s state st|318 south state street": {
+      "imageId": "1190220776321051",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "32 e green st|32 east green street": {
+      "imageId": "566914304548721",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "402 s fifth st|402 south fifth street": {
+      "imageId": "2123178011419190",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "402 s race st|402 south race street": {
+      "imageId": "404965401014900",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "402 w church st|402 west church street": {
+      "imageId": "685770959484527",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "404 e stoughton st|404 east stoughton street": {
+      "imageId": "1164606104001413",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "405 e stoughton st|405 east stoughton street": {
+      "imageId": "1149335006668960",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "405 s fifth st|405 south fifth street": {
+      "imageId": "1811087486194240",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "406 e stoughton st|406 east stoughton street": {
+      "imageId": "4686682764681601",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "407 w green st|407 west green street": {
+      "imageId": "308197907370095",
+      "year": 2018,
+      "creator": "kevin_garcia"
+    },
+    "408 e springfield ave|408 east springfield avenue": {
+      "imageId": "2718939161648995",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "408 e stoughton st|408 east stoughton street": {
+      "imageId": "4686682764681601",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "408 w church st|408 west church street": {
+      "imageId": "511831966581448",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "409 w elm st|409 west elm street": {
+      "imageId": "183076573677356",
+      "year": 2018,
+      "creator": "kevin_garcia"
+    },
+    "409 w green st|409 west green street": {
+      "imageId": "3077512605810320",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "410 w green st|410 west green street": {
+      "imageId": "766300460916718",
+      "year": 2018,
+      "creator": "kevin_garcia"
+    },
+    "501 e springfield ave|501 east springfield avenue": {
+      "imageId": "553942385869778",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "501 n randolph st|501 north randolph street": {
+      "imageId": "1388359362439958",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "501 s sixth st|501 south sixth street": {
+      "imageId": "1441470493594459",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "502 e springfield ave|502 east springfield avenue": {
+      "imageId": "2123178011419190",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "503 e springfield ave|503 east springfield avenue": {
+      "imageId": "571252600692031",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "503 e stoughton st|503 east stoughton street": {
+      "imageId": "2123178011419190",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "505 e stoughton st|505 east stoughton street": {
+      "imageId": "2120200878510995",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "505 s busey ave|505 south busey avenue": {
+      "imageId": "952425022152454",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "505 s fourth st|505 south fourth street": {
+      "imageId": "1251965306974911",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "505 s second st|505 south second street": {
+      "imageId": "273870977727017",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "506 s fourth st|506 south fourth street": {
+      "imageId": "833037952574894",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "507 s fourth st|507 south fourth street": {
+      "imageId": "1560227585411954",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "509 bash ct|509 bash court": {
+      "imageId": "1441470493594459",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "509 e stoughton st|509 east stoughton street": {
+      "imageId": "2319445231843750",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "51 e green st|51 east green street": {
+      "imageId": "2946548108993507",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "513 bash ct|513 bash court": {
+      "imageId": "1441470493594459",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "52 e green st|52 east green street": {
+      "imageId": "1278762752574756",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "520 n neil st|520 north neil street": {
+      "imageId": "1393323721719160",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "55 e green st|55 east green street": {
+      "imageId": "4331530970274066",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "56 1/2 e green st|56 1/2 east green street": {
+      "imageId": "589177842438528",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "601 s fourth st|601 south fourth street": {
+      "imageId": "784149771152834",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "604 w stoughton st|604 west stoughton street": {
+      "imageId": "24534370896248283",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "605 s fourth st|605 south fourth street": {
+      "imageId": "2269886156850437",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "606 s prairie st|606 south prairie street": {
+      "imageId": "272290867923951",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "609 s randolph st|609 south randolph street": {
+      "imageId": "297358338638895",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "610 w stoughton st|610 west stoughton street": {
+      "imageId": "1480240829860284",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "702 e green st|702 east green street": {
+      "imageId": "754594625239906",
+      "year": 2017,
+      "creator": "kevin_garcia"
+    },
+    "704 e green st|704 east green street": {
+      "imageId": "798771761021366",
+      "year": 2017,
+      "creator": "kevin_garcia"
+    },
+    "706 s locust st|706 south locust street": {
+      "imageId": "2946548108993507",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "709 s locust st|709 south locust street": {
+      "imageId": "111371101293230",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "709 s randolph st|709 south randolph street": {
+      "imageId": "334372164946504",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "711 s randolph st|711 south randolph street": {
+      "imageId": "193121199219176",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "713 s randolph st|713 south randolph street": {
+      "imageId": "202721914999323",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "805 s fourth st|805 south fourth street": {
+      "imageId": "25239287825689927",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "805 s lincoln ave|805 south lincoln avenue": {
+      "imageId": "908144106770656",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "808 n lincoln ave|808 north lincoln avenue": {
+      "imageId": "826446616914361",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "808 s lincoln ave|808 south lincoln avenue": {
+      "imageId": "289460729289782",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "808 w illinois st|808 west illinois street": {
+      "imageId": "1543095182693648",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "809 w nevada st|809 west nevada street": {
+      "imageId": "197598535772919",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "812 w nevada st|812 west nevada street": {
+      "imageId": "1275608902877586",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "901 s fourth st|901 south fourth street": {
+      "imageId": "2731656593846600",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "901 western|901 western avenue": {
+      "imageId": "1784778112733343",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "903 s fourth st|903 south fourth street": {
+      "imageId": "1151902796467455",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "903 w springfield ave|903 west springfield avenue": {
+      "imageId": "843931415447740",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "904 w stoughton st|904 west stoughton street": {
+      "imageId": "2043088632994662",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "905 w oregon st|905 west oregon street": {
+      "imageId": "228096965947208",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "905 w springfield ave|905 west springfield avenue": {
+      "imageId": "843931415447740",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "906 1/2 s vine st|906 1/2 south vine street": {
+      "imageId": "1112985811010431",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "906 s vine st|906 south vine street": {
+      "imageId": "1133312578475031",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "907 w oregon st|907 west oregon street": {
+      "imageId": "1019087148863733",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "907 w stoughton st|907 west stoughton street": {
+      "imageId": "2043088632994662",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "909 w stoughton st|909 west stoughton street": {
+      "imageId": "807565552068334",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments|1112 south second street": {
+      "imageId": "836175045592204",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: cedar|1112 arbor street": {
+      "imageId": "1233006641908376",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: linden|214;216 east gregory drive": {
+      "imageId": "1176434154405797",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: maple|1113 south third street": {
+      "imageId": "1572311724208218",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: pine|1110;1110 1/2 arbor street": {
+      "imageId": "1049601903890564",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: sycamore|1111;1111 1/2 south third street": {
+      "imageId": "791532703706954",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "arbor apartments: walnut|1107;1109 south third street": {
+      "imageId": "779167018447137",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "bankier apartments|": {
+      "imageId": "1057838638308804",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "burnham 310|310 east springfield avenue": {
+      "imageId": "1487303002697075",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "campus centre|": {
+      "imageId": "1192302041259130",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "campus oaks|502 west green street": {
+      "imageId": "493886738406109",
+      "year": 2018,
+      "creator": "kevin_garcia"
+    },
+    "cpm illinois court|804 west illinois street": {
+      "imageId": "435554481420768",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "edge of mall|109 west illinois street": {
+      "imageId": "649628819383306",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "europa house|802 west oregon street": {
+      "imageId": "481065336505104",
+      "year": 2020,
+      "creator": "kevin_garcia"
+    },
+    "europa house|603 south busey avenue": {
+      "imageId": "901188677404617",
+      "year": 2020,
+      "creator": "kevin_garcia"
+    },
+    "green st realty|108 west green street": {
+      "imageId": "236313931626515",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "green street towers|616 east green street": {
+      "imageId": "1171840826641297",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "gregory place east|700 south gregory street": {
+      "imageId": "968294303717461",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "gregory place west|701 south gregory street": {
+      "imageId": "381026620330398",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "gregory towers|1107 south fourth street": {
+      "imageId": "1128196612792454",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "here champaign|308 east green street": {
+      "imageId": "1596049771360319",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "icon|309 east springfield avenue": {
+      "imageId": "525259838490264",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "krannert view 2|1107 west oregon street": {
+      "imageId": "582966872840057",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "krannert view 3|1108 west nevada street": {
+      "imageId": "540409967217804",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "laura apartments|307 south prairie street": {
+      "imageId": "3161850877411965",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "legacy on park|101 west park street": {
+      "imageId": "1588482815472375",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "midtown plaza south|310 south first street": {
+      "imageId": "1726217914751103",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "opera house|312 west springfield avenue": {
+      "imageId": "2198660193992445",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pacifica on green|28 east green street": {
+      "imageId": "367481251686756",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "park place tower|202 east green street": {
+      "imageId": "1724369877748946",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "round balconies|1107 south second street": {
+      "imageId": "1026837519531890",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "seven07|707 south fourth street": {
+      "imageId": "1709534389893479",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "skelton place|302 east white street": {
+      "imageId": "795076889975727",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "south 3rd lofts|512 south third street": {
+      "imageId": "147313090747731",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "stoughton place|704 west stoughton street": {
+      "imageId": "845284428176495",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "stratford residences|202 north race street": {
+      "imageId": "1156303633261253",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "the dean|708 south sixth street": {
+      "imageId": "750086899143621",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "the glenn building|": {
+      "imageId": "685770959484527",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "the nevadan|903 west nevada street": {
+      "imageId": "951688982080483",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "the organ loft apartments|112 west hill street": {
+      "imageId": "1775828379813364",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "the parkview|305 west university avenue": {
+      "imageId": "2365725943880717",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "the quarters|11 east columbia avenue": {
+      "imageId": "122658577245237",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "the rive champaign|212 east green street": {
+      "imageId": "847757872777253",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "uptown on columbia|529 north hickory street": {
+      "imageId": "122658577245237",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "urbana commons|809 west springfield avenue": {
+      "imageId": "2262343851277891",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "urbana commons|813 west springfield avenue": {
+      "imageId": "1595187525721950",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "vue|711 south fourth street": {
+      "imageId": "1507701403880170",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "washington square|108 west washington street": {
+      "imageId": "1640029493377472",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "whitehall apartments|407 west white street": {
+      "imageId": "163481152934352",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "yugo urbana illinois|410 north lincoln avenue": {
+      "imageId": "847370484299519",
+      "year": 2025,
+      "creator": "apmwa"
+    }
+  }
+}

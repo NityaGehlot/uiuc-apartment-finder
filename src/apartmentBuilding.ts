@@ -1,3 +1,4 @@
+import type { BuildingPhoto } from "./buildingPhoto.ts";
 import type { BuildingListing } from "./listings.ts";
 
 /** An apartment building from OpenStreetMap (scripts/fetchApartmentBuildings.ts). */
@@ -35,6 +36,8 @@ export interface BuildingDetails {
   utilities?: string;
   pets?: string;
   notes?: string;
+  /** True hides a street-level photo a person found to be bad (wrong building, all trees). */
+  hidePhoto?: boolean;
   /** When the details were last checked on the building's website, e.g. "2026-10-08". */
   checkedOn?: string;
 }
@@ -57,7 +60,7 @@ export function applyLandlordPages<T extends ApartmentBuilding>(buildings: T[], 
 }
 
 /** A building with any hand-entered details merged in, and its floor plans when a landlord page lists them. */
-export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails; listing?: BuildingListing };
+export type BuildingWithDetails = ApartmentBuilding & { details: BuildingDetails; listing?: BuildingListing; photo?: BuildingPhoto };
 
 /**
  * Attaches hand-entered details to buildings by name (case-insensitive). A typed-in website
@@ -133,6 +136,11 @@ export function buildingLink(building: ApartmentBuilding): { url: string; label:
   }
   const query = `${building.name} apartments Champaign IL`;
   return { url: `https://www.google.com/search?q=${encodeURIComponent(query)}`, label: "Search for this building ↗" };
+}
+
+/** Google Maps' free link to the street-level view nearest a place. */
+export function streetViewUrl(place: { latitude: number; longitude: number }): string {
+  return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${place.latitude},${place.longitude}`;
 }
 
 /** Only http(s) links are opened, so a bad value in the data can't run code (e.g. "javascript:"). */

@@ -1,4 +1,6 @@
 import type { Apartment } from "./apartment.ts";
+import { streetViewUrl } from "./apartmentBuilding.ts";
+import { buildStreetViewLink } from "./buildingDetails.ts";
 import { formatBedrooms, formatRentPerPerson } from "./format.ts";
 
 /** Details for the side panel about an apartment someone added by hand. */
@@ -28,5 +30,6 @@ export function buildApartmentDetails(apartment: Apartment): HTMLElement {
     link.textContent = "Open the listing ↗";
     details.append(link);
   }
+  details.append(buildStreetViewLink(streetViewUrl(apartment)));
   return details;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ApartmentBuilding, applyLandlordPages, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails } from "../src/apartmentBuilding.ts";
+import { type ApartmentBuilding, applyLandlordPages, applyLinkCheck, buildingLink, formatRentRange, mergeBuildingDetails, streetViewUrl } from "../src/apartmentBuilding.ts";
 import { buildingFacts } from "../src/buildingDetails.ts";
 
 const seven07: ApartmentBuilding = {
@@ -116,5 +116,13 @@ describe("applyLandlordPages", () => {
     const [matched] = applyLandlordPages([seven07], { [seven07.id]: { landlord: "Some Landlord", url: "https://landlord.example/707" } });
     const [final] = mergeBuildingDetails([matched], { Seven07: { website: "https://liveseven07.com" } });
     expect(final.website).toBe("https://liveseven07.com");
+  });
+});
+
+describe("streetViewUrl", () => {
+  it("opens Google's street-level view at the place's coordinates", () => {
+    expect(streetViewUrl({ latitude: 40.1104, longitude: -88.2408 })).toBe(
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.1104,-88.2408",
+    );
   });
 });

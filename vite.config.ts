@@ -3,6 +3,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   // Relative paths let the built site work from a subfolder, such as a GitHub Pages project URL.
   base: "./",
+  // Lets the app read MAPILLARY_TOKEN from .env at build time. It's a public, read-only token,
+  // unlike the other keys in .env, which must never get this prefix.
+  envPrefix: ["VITE_", "MAPILLARY_"],
   build: {
     rolldownOptions: {
       output: {

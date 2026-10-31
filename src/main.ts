@@ -12,6 +12,7 @@ import {
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
 import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
+import { applyBuildingPhotos, type BuildingPhoto } from "./buildingPhoto.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { isStackedLayout, setUpDetailsPanel } from "./detailsPanel.ts";
 import { applyListings, type BuildingListing } from "./listings.ts";
@@ -134,17 +135,18 @@ async function loadOptionalDataFile<T>(fileName: string): Promise<T | null> {
 
 async function loadApartmentBuildings(): Promise<void> {
   try {
-    const [{ buildings }, { buildings: detailsByName }, landlordPages, linkCheck, listings] = await Promise.all([
+    const [{ buildings }, { buildings: detailsByName }, landlordPages, linkCheck, listings, photos] = await Promise.all([
       loadDataFile<{ buildings: ApartmentBuilding[] }>("apartment-buildings.json"),
       loadDataFile<{ buildings: Record<string, BuildingDetails> }>("building-details.json"),
       loadOptionalDataFile<{ matches: Record<string, LandlordPageMatch> }>("landlord-pages.json"),
       loadOptionalDataFile<{ results: Record<string, LinkCheckResult> }>("link-check.json"),
       loadOptionalDataFile<{ listings: Record<string, BuildingListing> }>("listings.json"),
+      loadOptionalDataFile<{ photos: Record<string, BuildingPhoto> }>("building-photos.json"),
     ]);
     // Links, from least to most trusted: OpenStreetMap, then the landlord's own page, then details typed in by hand.
     const withLandlordPages = applyLandlordPages(buildings, landlordPages?.matches ?? {});
     const withLinks = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
-    const buildingsWithDetails = applyListings(withLinks, listings?.listings ?? {});
+    const buildingsWithDetails = applyBuildingPhotos(applyListings(withLinks, listings?.listings ?? {}), photos?.photos ?? {});
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails);

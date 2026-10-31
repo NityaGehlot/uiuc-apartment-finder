@@ -23,12 +23,17 @@ npm run fetch-apartments # download apartment buildings (name, address, website,
 npm run fetch-rents      # download Census median rent by neighborhood (needs a free key, below)
 npm run match-landlords  # find each building's page on its landlord's site (public/data/landlord-pages.json)
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
+npm run fetch-photos     # find a street-level photo of each building from Mapillary (needs a free token, below)
 npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)
 ```
 
 ## Accounts (Firebase)
 
 Sign-in and profiles use Firebase (free Spark plan, no credit card). The project's web config is in `src/firebaseConfig.ts`; it isn't secret, because Firebase protects data with security rules. If you change `firestore.rules`, paste it into the Firebase console (Firestore Database → Rules → Publish). Sign-in methods turned on in the console: Email/Password and Google. When the app is published at a new address, add that address under Authentication → Settings → Authorized domains, or Google sign-in won't work there.
+
+## Building photos (Mapillary, free token, no card)
+
+`npm run fetch-photos` picks a recent street-level photo aimed at each building and saves its ID to `public/data/building-photos.json`. It needs `MAPILLARY_TOKEN` in `.env` (mapillary.com/dashboard/developers, read access only). The app also reads that token when it's built, to load each photo, so it reaches visitors' browsers; that's expected for this public, read-only token. To hide a bad photo, add `"hidePhoto": true` to the building in `building-details.json`.
 
 ## My classes
 
@@ -93,5 +98,6 @@ Building websites change often. `npm run check-links` opens each link once (with
 
 - Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names, apartment buildings, and address lookup: OpenStreetMap (Overpass, Nominatim).
 - Floor plans and prices: the landlords' own websites, read with Firecrawl. Prices change; confirm with the landlord.
+- Building photos: Mapillary contributors, CC BY-SA, credited on each photo.
 - Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json` and `public/data/apartment-buildings.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).

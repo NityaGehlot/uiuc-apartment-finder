@@ -1,4 +1,5 @@
-import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink } from "./apartmentBuilding.ts";
+import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
+import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from "./buildingPhoto.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, formatLayout, formatPerBed, formatSquareFeet, rentPerBedRange } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasses.ts";
@@ -72,11 +73,49 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   websiteButton.textContent = link.label;
   buttons.append(websiteButton, saveButton);
   // The buttons go above the floor plans, so a long table can't push them out of sight.
-  details.append(summary, buttons);
+  if (building.photo) {
+    details.append(buildPhoto(building.photo, building.name));
+  }
+  details.append(summary, buttons, buildStreetViewLink(streetViewUrl(building)));
   if (building.listing) {
     details.append(buildFloorPlans(building.listing));
   }
   return details;
+}
+
+/** A street-level photo with its required credit; it removes itself if the photo can't load. */
+function buildPhoto(photo: BuildingPhoto, buildingName: string): HTMLElement {
+  const figure = document.createElement("figure");
+  figure.className = "building-details__photo";
+  const image = document.createElement("img");
+  image.alt = `Street-level photo of ${buildingName}`;
+  image.addEventListener("error", () => figure.remove());
+  const caption = document.createElement("figcaption");
+  const credit = document.createElement("a");
+  credit.href = photoPageUrl(photo);
+  credit.target = "_blank";
+  credit.rel = "noopener";
+  credit.textContent = photoCredit(photo);
+  caption.append(credit, " (CC BY-SA)");
+  figure.append(image, caption);
+  void loadPhotoAddress(photo).then((address) => {
+    if (address) {
+      image.src = address;
+    } else {
+      figure.remove();
+    }
+  });
+  return figure;
+}
+
+export function buildStreetViewLink(url: string): HTMLAnchorElement {
+  const link = document.createElement("a");
+  link.className = "building-details__street-view";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "See it on Google Street View ↗";
+  return link;
 }
 
 /** "From $900/bed" from the landlord's floor plans, or the hand-entered range. */
