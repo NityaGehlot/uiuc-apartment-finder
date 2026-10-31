@@ -1,7 +1,7 @@
 /**
  * Floor plans and prices read from landlords' own pages by `npm run fetch-listings`
- * (public/data/listings.json). Firecrawl reads each page with an AI model, so everything it returns
- * is checked here before the app shows it.
+ * (public/data/listings.json). Web pages are messy and change without warning, so everything read
+ * from them is checked here before the app shows it.
  */
 
 /** One layout in a building, e.g. "3 Bedroom": 3 bed, 3 bath, 1306–1364 sq ft, $950–$983/bed. */
@@ -26,37 +26,7 @@ export interface BuildingListing {
   floorPlans: FloorPlan[];
 }
 
-/** What we ask Firecrawl to read from each page (a JSON schema). */
-export const FLOOR_PLAN_SCHEMA = {
-  type: "object",
-  properties: {
-    floorPlans: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          name: { type: "string" },
-          bedrooms: { type: "number", description: "0 for a studio" },
-          bathrooms: { type: "number" },
-          squareFeetMin: { type: "number" },
-          squareFeetMax: { type: "number" },
-          rentPerBedMin: { type: "number", description: "Monthly rent per bed (per person)" },
-          rentPerBedMax: { type: "number" },
-          rentPerUnitMin: { type: "number", description: "Monthly rent for the whole unit" },
-          rentPerUnitMax: { type: "number" },
-          available: { type: "string", description: "When it's available, e.g. August 2027" },
-        },
-        required: ["name"],
-      },
-    },
-  },
-  required: ["floorPlans"],
-} as const;
-
-export const FLOOR_PLAN_PROMPT =
-  "List every floor plan on this apartment page. Copy numbers exactly as shown; leave out any value the page doesn't show. Never guess.";
-
-/** A number from Firecrawl, or null when it's missing or outside what makes sense for a campus apartment. */
+/** A number read from a page, or null when it's missing or outside what makes sense for a campus apartment. */
 function numberBetween(value: unknown, min: number, max: number): number | null {
   return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max ? value : null;
 }
@@ -74,12 +44,11 @@ function range(low: number | null, high: number | null): [number | null, number 
 }
 
 /**
- * Turns Firecrawl's answer into floor plans we trust: drops plans with nothing useful, ignores
+ * Turns plans read from a page into floor plans we trust: drops plans with nothing useful, ignores
  * impossible numbers, works out per-bed rent from the unit price when only that is shown, and
  * sorts by bedrooms.
  */
-export function cleanFloorPlans(extracted: unknown): FloorPlan[] {
-  const rawPlans = (extracted as { floorPlans?: unknown } | null)?.floorPlans;
+export function cleanFloorPlans(rawPlans: unknown): FloorPlan[] {
   if (!Array.isArray(rawPlans)) {
     return [];
   }

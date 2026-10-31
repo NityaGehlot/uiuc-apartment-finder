@@ -46,15 +46,15 @@ Without it the app still works; the neighborhood rent shading just stays hidden.
 
 ## Floor plans and prices (Firecrawl, free key, no credit card)
 
-`npm run fetch-listings` reads floor plans (layout, square feet, rent per bed, availability) from Green Street Realty's building pages and saves them to `public/data/listings.json`; building popups then show a floor-plan table with where and when the prices were read. It needs a free [Firecrawl](https://www.firecrawl.dev/) key in `.env`:
+`npm run fetch-listings` reads floor plans (layout, square feet, rent per bed, availability) from landlords' own pages (Green Street Realty, University Group, MHM, JSM, and Seven07) and saves them to `public/data/listings.json`; building popups then show a floor-plan table with where and when the prices were read. It needs a free [Firecrawl](https://www.firecrawl.dev/) key in `.env`:
 
 ```
 FIRECRAWL_API_KEY=...   # firecrawl.dev → sign up → API Keys (1,000 credits a month)
 ```
 
-Each page costs 5 credits. It only reads pages for buildings on the map, only where robots.txt allows, 10 seconds apart, and never with Firecrawl's proxies for getting past sites that block programs. Pages read in the last 25 days are skipped; add `-- --limit 2` to try two pages, or `-- --refresh` to read all of them again. Sites whose terms forbid automated collection (AppFolio sites such as Smile Student Living, Apartments.com, ACC) or that block programs (University Group) are left out.
+Each page costs 5 credits. It only reads pages for buildings on the map, only where robots.txt allows, 10 seconds apart, and never with Firecrawl's proxies for getting past sites that block programs. Pages read in the last 25 days are skipped; add `-- --limit 2` to try two pages, or `-- --refresh` to read all of them again. Sites whose terms forbid automated collection or that block programs are left out: AppFolio sites such as Smile Student Living, Apartments.com, ACC, The Rive, Icon's own site, and Pacifica on Green.
 
-**Automatic monthly refresh.** A GitHub Actions job (`.github/workflows/refresh-listings.yml`) runs the same command on GitHub's computers on the 1st of each month and commits the refreshed `listings.json`. It reads the key from a repository secret named `FIRECRAWL_API_KEY` (GitHub → Settings → Secrets and variables → Actions), so the key is never in the code. To refresh any time: GitHub → Actions → "Refresh floor plans and prices" → Run workflow.
+**Automatic monthly refresh.** `npm run schedule-listings` sets up a job on your Mac (launchd) that runs `scripts/refreshListings.sh` on the 1st of each month at 9 a.m., or when the Mac wakes, and commits the new `listings.json` to GitHub. A Mac that's shut down skips that month. Turn it off with `npm run schedule-listings -- --remove`. The log is at `~/Library/Logs/uiuc-apartment-finder-listings.log`. A GitHub Actions version (`.github/workflows/refresh-listings.yml`) also exists but is turned off, because runs stayed queued in the course's GitHub organization.
 
 ## Adding prices and details for a building by hand
 
@@ -92,6 +92,6 @@ Building websites change often. `npm run check-links` opens each link once (with
 ## Data sources
 
 - Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names, apartment buildings, and address lookup: OpenStreetMap (Overpass, Nominatim).
-- Floor plans and prices: the landlords' own websites (Green Street Realty), read with Firecrawl. Prices change; confirm with the landlord.
+- Floor plans and prices: the landlords' own websites, read with Firecrawl. Prices change; confirm with the landlord.
 - Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json` and `public/data/apartment-buildings.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
