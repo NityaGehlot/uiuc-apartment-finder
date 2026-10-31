@@ -790,3 +790,60 @@ button[type="submit"]:disabled {
 .building-popup__walks strong {
   color: var(--illini-blue);
 }
+
+/* Find an apartment */
+.apartment-search {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.apartment-search label {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.apartment-search input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+.apartment-search .hint {
+  margin: 0;
+}
+
+.apartment-search__results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  /* Above the map's pins and controls. */
+  z-index: 10;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 15%);
+}
+
+.apartment-search__result {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.apartment-search__result span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.apartment-search__result:hover,
+.apartment-search__result[aria-selected="true"] {
+  background: #eef2ff;
+}

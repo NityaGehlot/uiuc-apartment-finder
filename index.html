@@ -83,6 +83,23 @@
     </dialog>
 
     <main>
+      <section id="apartment-search" class="apartment-search" aria-labelledby="apartment-search-label">
+        <label id="apartment-search-label" for="apartment-search-input">Find an apartment</label>
+        <input
+          id="apartment-search-input"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="apartment-search-results"
+          autocomplete="off"
+          placeholder="Loading apartments…"
+          disabled
+        />
+        <ul id="apartment-search-results" class="apartment-search__results" role="listbox" aria-label="Matching apartments" hidden></ul>
+        <p id="apartment-search-message" class="hint" role="status" hidden></p>
+      </section>
+
       <section id="map-section" aria-labelledby="map-heading">
         <div class="map-header">
           <h2 id="map-heading">Map</h2>

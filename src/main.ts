@@ -10,6 +10,7 @@ import {
   type LinkCheckResult,
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
+import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { applyListings, type BuildingListing, rentPerBedRange } from "./listings.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
@@ -45,6 +46,10 @@ const accountPanel = setUpAccountPanel();
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => apartmentMap.focusBuilding(buildingId),
   askToSignIn: (reason) => accountPanel.open(reason),
+});
+const apartmentSearchBox = setUpApartmentSearchBox((building) => {
+  apartmentMap.focusBuilding(building.id);
+  document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
 myClassesPanel.onChange((classes) => comparisonTable.showClasses(classes));
@@ -96,6 +101,7 @@ async function loadApartmentBuildings(): Promise<void> {
     const withLinks = applyLinkCheck(mergeBuildingDetails(withLandlordPages, detailsByName), linkCheck?.results ?? {});
     const buildingsWithDetails = applyListings(withLinks, listings?.listings ?? {});
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
+    apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails, {
       onAddToComparison: (building) =>
         prefillApartmentForm(addApartmentForm, {
