@@ -1,21 +1,23 @@
 import "./style.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
-import { prefillApartmentForm, setUpAddApartmentForm } from "./addApartmentForm.ts";
+import { setUpAddApartmentForm } from "./addApartmentForm.ts";
 import {
   type ApartmentBuilding,
   applyLandlordPages,
   applyLinkCheck,
   type BuildingDetails,
+  type BuildingWithDetails,
   type LandlordPageMatch,
   type LinkCheckResult,
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
 import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
-import { applyListings, type BuildingListing, rentPerBedRange } from "./listings.ts";
+import { applyListings, type BuildingListing } from "./listings.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
+import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
@@ -30,12 +32,22 @@ const apartmentMap = new MapSwitcher({
   flatButton: document.querySelector<HTMLButtonElement>("#flat-map-button")!,
   threeDButton: document.querySelector<HTMLButtonElement>("#three-d-map-button")!,
 });
-const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElement>("#comparison-table")!, {
+const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElement>("#comparison-table")!, document.querySelector<HTMLSelectElement>("#compare-sort")!, {
   onSelect: (apartmentId) => {
-    apartmentMap.focusApartment(apartmentId);
+    const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
+    if (saved) {
+      apartmentMap.focusBuilding(saved.id);
+    } else {
+      apartmentMap.focusApartment(apartmentId);
+    }
     document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "center" });
   },
   onRemove: (apartmentId) => {
+    const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
+    if (saved) {
+      void savedBuildingsPanel.toggleSave(saved);
+      return;
+    }
     manualApartments = manualApartments.filter((apartment) => apartment.id !== apartmentId);
     saveApartments(manualApartments);
     showAll();
@@ -46,6 +58,7 @@ const accountPanel = setUpAccountPanel();
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => apartmentMap.focusBuilding(buildingId),
   askToSignIn: (reason) => accountPanel.open(reason),
+  classes: () => myClassesPanel.classes(),
 });
 const apartmentSearchBox = setUpApartmentSearchBox((building) => {
   apartmentMap.focusBuilding(building.id);
@@ -55,10 +68,16 @@ const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPan
 myClassesPanel.onChange((classes) => comparisonTable.showClasses(classes));
 
 let manualApartments = loadSavedApartments();
+/** The buildings saved from the map, shown in the Compare table next to hand-added apartments. */
+let comparedBuildings: BuildingWithDetails[] = [];
+savedBuildingsPanel.onChange((buildings) => {
+  comparedBuildings = buildings;
+  showAll();
+});
 
 function showAll(): void {
   apartmentMap.showApartments(manualApartments);
-  comparisonTable.showApartments(manualApartments);
+  comparisonTable.showApartments([...comparedBuildings.map(savedBuildingToApartment), ...manualApartments]);
 }
 
 setUpAddApartmentForm(addApartmentForm, (apartment) => {
@@ -103,13 +122,6 @@ async function loadApartmentBuildings(): Promise<void> {
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails, {
-      onAddToComparison: (building) =>
-        prefillApartmentForm(addApartmentForm, {
-          name: building.name,
-          address: building.address,
-          rentPerPerson: building.details.rentPerPersonFrom ?? rentPerBedRange(building.listing)?.min ?? null,
-          listingUrl: building.website,
-        }),
       isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
       onToggleSave: (building) => savedBuildingsPanel.toggleSave(building),
       myClasses: () => myClassesPanel.classes(),

@@ -441,18 +441,6 @@ button[type="submit"]:disabled {
   font-size: 0.85rem;
 }
 
-.building-popup__add {
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: white;
-  background: var(--illini-orange);
-  border: none;
-  border-radius: 6px;
-  padding: 7px 10px;
-  cursor: pointer;
-}
-
 .rent-overlay {
   margin: 0 0 12px;
 }
@@ -846,4 +834,50 @@ button[type="submit"]:disabled {
 .apartment-search__result:hover,
 .apartment-search__result[aria-selected="true"] {
   background: #eef2ff;
+}
+
+/* "Removed Seven07. Undo" */
+.undo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 10px 16px;
+  color: white;
+  background: var(--illini-blue);
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 25%);
+}
+
+.undo-toast button {
+  font: inherit;
+  font-weight: 700;
+  color: white;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.sort-control {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sort-control select {
+  font: inherit;
+  font-weight: 400;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
 }

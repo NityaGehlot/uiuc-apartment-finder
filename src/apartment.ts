@@ -20,6 +20,10 @@ export interface Apartment {
   /** Link to the original listing, so users can check details and apply there. */
   listingUrl: string | null;
   photoUrl: string | null;
+  /** Set on a row for a building saved from the map, so the table can show or un-save it. */
+  savedBuildingId?: string;
+  /** Text for buildings with several floor plans, shown instead of the single number, e.g. "2–4". */
+  labels?: { listedRent?: string; bedrooms?: string; bathrooms?: string; squareFeet?: string };
 }
 
 export const MANUAL_SOURCE = "Added by you";

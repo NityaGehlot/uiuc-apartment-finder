@@ -126,34 +126,6 @@ export function setUpAddApartmentForm(form: HTMLFormElement, onAdded: (apartment
   });
 }
 
-/** What "Add to my comparison" knows about a building, used to fill in the form. */
-export interface ApartmentPrefill {
-  name: string;
-  address: string;
-  rentPerPerson: number | null;
-  listingUrl: string | null;
-}
-
-/**
- * Fills the form from a building on the map, then moves the user to it so they can check the rent
- * and bedrooms before pressing "Add apartment". Nothing is added until they confirm.
- */
-export function prefillApartmentForm(form: HTMLFormElement, prefill: ApartmentPrefill): void {
-  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
-  form.reset();
-  field("name").value = prefill.name;
-  field("address").value = prefill.address;
-  field("listingUrl").value = prefill.listingUrl ?? "";
-  if (prefill.rentPerPerson !== null) {
-    field("monthlyRent").value = String(prefill.rentPerPerson);
-    form.querySelector<HTMLInputElement>('input[name="rentType"][value="perPerson"]')!.checked = true;
-  }
-  const status = form.querySelector<HTMLElement>(".form-status")!;
-  showStatus(status, `Filled in from ${prefill.name}. Check the rent and bedrooms, then press "Add apartment".`, "info");
-  form.scrollIntoView({ behavior: "smooth", block: "center" });
-  field(prefill.rentPerPerson === null ? "monthlyRent" : "bedrooms").focus({ preventScroll: true });
-}
-
 function showStatus(element: HTMLElement, message: string, kind: "info" | "error" | "success"): void {
   element.textContent = message;
   element.dataset.kind = kind;

@@ -17,11 +17,11 @@ const COLUMNS: Column[] = [
   {
     label: "Listed rent",
     sortValue: (a) => a.monthlyRent,
-    render: (a) => (a.monthlyRent === null ? "—" : `${formatDollars(a.monthlyRent)} ${a.rentIsPerPerson ? "per person" : "whole unit"}`),
+    render: (a) => a.labels?.listedRent ?? (a.monthlyRent === null ? "—" : `${formatDollars(a.monthlyRent)} ${a.rentIsPerPerson ? "per person" : "whole unit"}`),
   },
-  { label: "Beds", sortValue: (a) => a.bedrooms, render: (a) => formatBedrooms(a.bedrooms) },
-  { label: "Baths", sortValue: (a) => a.bathrooms, render: (a) => (a.bathrooms === null ? "—" : String(a.bathrooms)) },
-  { label: "Sq ft", sortValue: (a) => a.squareFeet, render: (a) => (a.squareFeet === null ? "—" : a.squareFeet.toLocaleString()) },
+  { label: "Beds", sortValue: (a) => a.bedrooms, render: (a) => a.labels?.bedrooms ?? formatBedrooms(a.bedrooms) },
+  { label: "Baths", sortValue: (a) => a.bathrooms, render: (a) => a.labels?.bathrooms ?? (a.bathrooms === null ? "—" : String(a.bathrooms)) },
+  { label: "Sq ft", sortValue: (a) => a.squareFeet, render: (a) => a.labels?.squareFeet ?? (a.squareFeet === null ? "—" : a.squareFeet.toLocaleString()) },
   {
     label: "Walk to Quad",
     sortValue: (a) => estimatedWalkingMinutes(a, MAIN_QUAD),
@@ -42,17 +42,32 @@ export interface TableActions {
   onRemove: (apartmentId: string) => void;
 }
 
-/** A sortable table comparing apartments side by side. Click a header to sort, a row to find it on the map. */
+/** How the table is ordered: the order things were added, newest first, or by a column. */
+const ADDED = "added";
+const NEWEST = "newest";
+
+/**
+ * A table comparing apartments side by side, in the order they were added. A Sort by menu or a click
+ * on a column header reorders it, and a click on a row finds that apartment on the map.
+ */
 export class ComparisonTable {
   private apartments: Apartment[] = [];
   private classes: CampusClass[] = [];
-  private sortColumn = 2; // Rent per person, cheapest first.
+  private sortChoice = ADDED;
   private sortAscending = true;
 
   constructor(
     private readonly table: HTMLTableElement,
+    private readonly sortSelect: HTMLSelectElement,
     private readonly actions: TableActions,
-  ) {}
+  ) {
+    COLUMNS.forEach((column, index) => sortSelect.add(new Option(column.label, String(index))));
+    sortSelect.addEventListener("change", () => {
+      this.sortChoice = sortSelect.value;
+      this.sortAscending = true;
+      this.render();
+    });
+  }
 
   showApartments(apartments: Apartment[]): void {
     this.apartments = apartments;
@@ -66,13 +81,21 @@ export class ComparisonTable {
   }
 
   private sortBy(columnIndex: number): void {
-    this.sortAscending = columnIndex === this.sortColumn ? !this.sortAscending : true;
-    this.sortColumn = columnIndex;
+    const choice = String(columnIndex);
+    this.sortAscending = choice === this.sortChoice ? !this.sortAscending : true;
+    this.sortChoice = choice;
+    this.sortSelect.value = choice;
     this.render();
   }
 
   private sortedApartments(): Apartment[] {
-    const { sortValue } = COLUMNS[this.sortColumn];
+    if (this.sortChoice === ADDED) {
+      return this.apartments;
+    }
+    if (this.sortChoice === NEWEST) {
+      return [...this.apartments].reverse();
+    }
+    const { sortValue } = COLUMNS[Number(this.sortChoice)];
     const direction = this.sortAscending ? 1 : -1;
     return [...this.apartments].sort((first, second) => {
       const a = sortValue(first, this.classes);
@@ -91,7 +114,7 @@ export class ComparisonTable {
       header.scope = "col";
       const button = document.createElement("button");
       button.type = "button";
-      const arrow = index === this.sortColumn ? (this.sortAscending ? " ▲" : " ▼") : "";
+      const arrow = String(index) === this.sortChoice ? (this.sortAscending ? " ▲" : " ▼") : "";
       button.textContent = column.label + arrow;
       button.addEventListener("click", () => this.sortBy(index));
       header.append(button);
@@ -132,7 +155,7 @@ export class ComparisonTable {
       link.addEventListener("click", (event) => event.stopPropagation());
       actionCell.append(link);
     }
-    if (apartment.source === MANUAL_SOURCE) {
+    if (apartment.source === MANUAL_SOURCE || apartment.savedBuildingId) {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove-button";
@@ -153,7 +176,7 @@ function buildEmptyRow(): HTMLTableRowElement {
   row.className = "empty-row";
   const cell = document.createElement("td");
   cell.colSpan = COLUMNS.length + 1;
-  cell.textContent = "No apartments to compare yet. Add one with the form below.";
+  cell.textContent = "No apartments to compare yet. Press ☆ Save on a map pin, or add one with the form below.";
   row.append(cell);
   return row;
 }

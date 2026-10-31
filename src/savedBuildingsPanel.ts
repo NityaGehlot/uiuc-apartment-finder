@@ -2,13 +2,17 @@ import type { Unsubscribe } from "firebase/firestore";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
 import { friendlyError, listLoadError } from "./accounts.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
-import { type SavedBuilding, savedBuildingViews, type SavedBuildingView } from "./savedBuildings.ts";
-import { saveBuilding, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
+import type { CampusClass } from "./myClasses.ts";
+import { type SavedBuilding, savedBuildingViews, type SavedBuildingView, type SavedSort, sortSavedViews } from "./savedBuildings.ts";
+import { restoreSavedBuilding, saveBuilding, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
+import { showUndoToast } from "./undoToast.ts";
 
 export interface SavedBuildingsPanel {
   /** Tells the panel which buildings are on the map, for links and "Show on map". */
   setBuildings(buildings: BuildingWithDetails[]): void;
   isSaved(buildingId: string): boolean;
+  /** Called whenever the saved list changes, so the Compare table can update. */
+  onChange(listener: (buildings: BuildingWithDetails[]) => void): void;
   /** Saves or un-saves a building; asks the person to sign in first when they aren't. */
   toggleSave(building: BuildingWithDetails): Promise<boolean>;
 }
@@ -16,14 +20,18 @@ export interface SavedBuildingsPanel {
 interface PanelOptions {
   showOnMap: (buildingId: string) => void;
   askToSignIn: (message: string) => void;
+  /** The person's classes, for sorting by walking time. */
+  classes: () => CampusClass[];
 }
 
 /** The "Saved apartments" section: a live list of the signed-in person's saved buildings. */
-export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOptions): SavedBuildingsPanel {
+export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: PanelOptions): SavedBuildingsPanel {
   const section = document.querySelector<HTMLElement>("#saved-section")!;
   const status = document.querySelector<HTMLElement>("#saved-status")!;
   const signInButton = document.querySelector<HTMLButtonElement>("#saved-sign-in")!;
   const list = document.querySelector<HTMLUListElement>("#saved-list")!;
+  const sortControl = document.querySelector<HTMLElement>("#saved-sort-control")!;
+  const sortSelect = document.querySelector<HTMLSelectElement>("#saved-sort")!;
 
   let buildingsById = new Map<string, BuildingWithDetails>();
   let saved: SavedBuilding[] = [];
@@ -31,8 +39,10 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
   let signedIn = false;
   /** False until the first saved list arrives after signing in, so "none saved yet" isn't shown too early. */
   let loaded = false;
+  const listeners: ((buildings: BuildingWithDetails[]) => void)[] = [];
 
   signInButton.addEventListener("click", () => askToSignIn("Sign in to save apartments and see them here."));
+  sortSelect.addEventListener("change", render);
 
   watchAccount((state) => {
     stopWatching?.();
@@ -64,8 +74,13 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
   });
 
   function render(): void {
+    const savedOnMap = savedBuildingViews(saved, buildingsById).flatMap((entry) => (entry.building ? [entry.building] : []));
+    for (const listener of listeners) {
+      listener(savedOnMap);
+    }
     list.replaceChildren();
     signInButton.hidden = signedIn;
+    sortControl.hidden = !signedIn || saved.length < 2;
     if (!signedIn) {
       setStatus("Sign in to save apartments and see them here, on any device.", "info");
       return;
@@ -78,7 +93,8 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
       return;
     }
     setStatus(`${saved.length} saved apartment${saved.length === 1 ? "" : "s"}.`, "info");
-    list.append(...savedBuildingViews(saved, buildingsById).map(buildCard));
+    const views = savedBuildingViews(saved, buildingsById);
+    list.append(...sortSavedViews(views, sortSelect.value as SavedSort, classes()).map(buildCard));
   }
 
   function buildCard(entry: SavedBuildingView): HTMLLIElement {
@@ -116,16 +132,22 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
     remove.type = "button";
     remove.className = "remove-button";
     remove.textContent = "Remove";
-    remove.addEventListener("click", () => void removeSaved(entry.buildingId, remove));
+    remove.addEventListener("click", () => void removeSaved(entry, remove));
     buttons.append(remove);
     card.append(buttons);
     return card;
   }
 
-  async function removeSaved(buildingId: string, button: HTMLButtonElement): Promise<void> {
+  /** Removes a saved building, offering Undo in case it was an accident. */
+  async function removeAndOfferUndo(uid: string, entry: SavedBuilding): Promise<void> {
+    await unsaveBuilding(uid, entry.buildingId);
+    showUndoToast(`Removed ${entry.name}.`, () => restoreSavedBuilding(uid, entry));
+  }
+
+  async function removeSaved(entry: SavedBuilding, button: HTMLButtonElement): Promise<void> {
     button.disabled = true;
     try {
-      await unsaveBuilding(currentUserId()!, buildingId);
+      await removeAndOfferUndo(currentUserId()!, entry);
     } catch (error) {
       button.disabled = false;
       setStatus(`Couldn't remove it: ${friendlyError(error)}`, "error");
@@ -142,16 +164,20 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn }: PanelOption
       buildingsById = new Map(buildings.map((building) => [building.id, building]));
       render();
     },
+    onChange(listener) {
+      listeners.push(listener);
+    },
     isSaved: (buildingId) => saved.some((entry) => entry.buildingId === buildingId),
     async toggleSave(building) {
       const uid = currentUserId();
-      const wasSaved = saved.some((entry) => entry.buildingId === building.id);
+      const savedEntry = saved.find((entry) => entry.buildingId === building.id);
+      const wasSaved = savedEntry !== undefined;
       if (!uid || !signedIn) {
         askToSignIn("Sign in to save apartments. They'll be here whenever you sign in.");
         return false;
       }
       try {
-        await (wasSaved ? unsaveBuilding(uid, building.id) : saveBuilding(uid, building));
+        await (savedEntry ? removeAndOfferUndo(uid, savedEntry) : saveBuilding(uid, building));
         section.classList.add("saved-section--updated");
         setTimeout(() => section.classList.remove("saved-section--updated"), 1200);
         return !wasSaved;

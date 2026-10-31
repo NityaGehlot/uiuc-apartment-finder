@@ -129,6 +129,16 @@
         <h2 id="saved-heading">Saved apartments</h2>
         <p id="saved-status" class="hint" role="status">Checking your account…</p>
         <button type="button" id="saved-sign-in" class="secondary-button" hidden>Sign in to save apartments</button>
+        <label id="saved-sort-control" class="sort-control" hidden>
+          Sort by
+          <select id="saved-sort">
+            <option value="added">Order added</option>
+            <option value="newest">Newest first</option>
+            <option value="name">Name</option>
+            <option value="rent">Rent: lowest first</option>
+            <option value="walk">Walk to my classes: shortest first</option>
+          </select>
+        </label>
         <ul id="saved-list" class="saved-list"></ul>
       </section>
 
@@ -151,11 +161,18 @@
 
       <section aria-labelledby="compare-heading">
         <h2 id="compare-heading">Compare</h2>
-        <p id="listings-status" class="hint" role="status">Add the apartments you're considering below to compare them side by side.</p>
+        <p id="listings-status" class="hint" role="status">Apartments you save on the map, and any you add below, appear here side by side.</p>
         <p class="hint">
-          Click a column name to sort, or a row to find it on the map. Walking times are estimates from straight-line
+          Use Sort by or click a column name to reorder, or click a row to find it on the map. Walking times are estimates from straight-line
           distance; check the listing for exact details.
         </p>
+        <label class="sort-control">
+          Sort by
+          <select id="compare-sort">
+            <option value="added">Order added</option>
+            <option value="newest">Newest first</option>
+          </select>
+        </label>
         <div class="table-scroll">
           <table id="comparison-table"></table>
         </div>
@@ -182,6 +199,8 @@
         </form>
       </section>
     </main>
+
+    <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden></div>
 
     <footer class="page-footer">
       Always confirm rent and details with the landlord.

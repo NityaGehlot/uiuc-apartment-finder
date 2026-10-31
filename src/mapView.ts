@@ -6,7 +6,6 @@ import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
 /** What the buttons in a building's popup do. */
 export interface BuildingActions {
-  onAddToComparison: (building: BuildingWithDetails) => void;
   isSaved: (buildingId: string) => boolean;
   /** Saves or un-saves; resolves to whether it's saved afterward (unchanged if the person isn't signed in). */
   onToggleSave: (building: BuildingWithDetails) => Promise<boolean>;

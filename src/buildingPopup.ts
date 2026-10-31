@@ -7,7 +7,7 @@ import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasse
 /**
  * The popup for an apartment building: the important facts shown right on the map, a card that
  * opens the building's own website when clicked, its floor plans when a landlord page lists them,
- * a Save button, and a button to add it to the comparison table.
+ * and a Save button, which also adds it to the comparison table.
  */
 export function buildBuildingPopup(building: BuildingWithDetails, actions: BuildingActions): HTMLElement {
   const popup = document.createElement("div");
@@ -62,15 +62,9 @@ export function buildBuildingPopup(building: BuildingWithDetails, actions: Build
     }
   });
 
-  const addButton = document.createElement("button");
-  addButton.type = "button";
-  addButton.className = "building-popup__add";
-  addButton.textContent = "Add to my comparison";
-  addButton.addEventListener("click", () => actions.onAddToComparison(building));
-
   const buttons = document.createElement("div");
   buttons.className = "building-popup__buttons";
-  buttons.append(saveButton, addButton);
+  buttons.append(saveButton);
   popup.append(card);
   if (building.listing) {
     popup.append(buildFloorPlans(building.listing));
