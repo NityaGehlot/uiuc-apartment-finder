@@ -3,6 +3,7 @@ import {
   deleteUser,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -79,6 +80,11 @@ export async function signUp(input: SignUpInput): Promise<void> {
 
 export async function signIn(email: string, password: string): Promise<void> {
   await signInWithEmailAndPassword(auth, email.trim(), password);
+}
+
+/** Emails a link to Firebase's page for choosing a new password. */
+export async function sendPasswordReset(email: string): Promise<void> {
+  await sendPasswordResetEmail(auth, email.trim());
 }
 
 /** Opens Google's sign-in window. First-time Google users are then asked to choose a username. */

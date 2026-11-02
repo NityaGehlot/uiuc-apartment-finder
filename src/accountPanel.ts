@@ -2,12 +2,14 @@ import { friendlyError, validateProfile, validateSignUp } from "./accounts.ts";
 import {
   type AccountState,
   completeProfile,
+  sendPasswordReset,
   signIn,
   signInWithGoogle,
   signOutOfAccount,
   signUp,
   watchAccount,
 } from "./accountService.ts";
+import { addShowPasswordButtons, setUpPasswordReset } from "./passwordHelp.ts";
 
 /**
  * The person icon in the header and the dialog it opens. Signed out: Google, or email sign-in and
@@ -71,6 +73,9 @@ export function setUpAccountPanel(): AccountPanel {
       googleButton.disabled = false;
     }
   });
+
+  addShowPasswordButtons(dialog);
+  setUpPasswordReset(signInForm, document.querySelector<HTMLButtonElement>("#forgot-password-button")!, sendPasswordReset);
 
   handleSubmit(signInForm, "Signing in…", async (fields) => {
     await signIn(fields.get("email"), fields.get("password"));

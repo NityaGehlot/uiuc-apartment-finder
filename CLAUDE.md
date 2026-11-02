@@ -54,6 +54,7 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
 - **Standing corrections:**
   - Nitya will say what done looks like before asking for a change (added 2026-10-13).
   - Whenever we have finished something properly, the way we wanted it and the way we talked about it, update Nitya's Google Doc (CS 124 Project Ideas, https://docs.google.com/document/d/1oQm3pnG_l11d_8jBqX4WNBVKd7xd8x76rmNuCosCNm8/edit, Apartment Finder list) and let them know. Green is done, yellow is partly done, red is not started; never delete an item, and use sub-points for notes (added 2026-10-31).
+  - In Nitya's words: "Moving forward whenever I add a feature, I will make sure that in the prompt I ask Claude to run all the possible test cases to make sure this feature works. Then I will test it to make sure that the feature works as I intended it to." So for every feature, write the tests first (red-green), run all of them, show the results, then ask Nitya to try it (added 2026-11-02).
 
 ## Working Together
 

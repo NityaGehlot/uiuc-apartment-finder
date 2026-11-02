@@ -61,6 +61,7 @@ export function validateProfile(nameInput: string, username: string): string | n
 const FRIENDLY_ERRORS: Record<string, string> = {
   "auth/email-already-in-use": "An account with that email already exists. Try signing in instead.",
   "auth/invalid-email": "Enter a valid email address.",
+  "auth/missing-email": "Enter your email address.",
   "auth/weak-password": `Passwords need at least ${MIN_PASSWORD_LENGTH} characters.`,
   "auth/invalid-credential": "That email and password don't match an account. Check them and try again.",
   "auth/wrong-password": "That email and password don't match an account. Check them and try again.",
