@@ -71,43 +71,87 @@ h2 {
   color: var(--error);
 }
 
-.legend-dot {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
+/* The map key: one row per kind of pin, every dot the same size and drawn like a pin, with its white ring. */
+.map-key {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.map-key__row {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.map-key__row:nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+
+.map-key__row:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.map-key__dot {
+  grid-row: span 2;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  margin: 0 4px 0 0;
-  vertical-align: middle;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
 }
 
-.legend-item {
-  display: inline-block;
-  white-space: nowrap;
-  margin-right: 12px;
-}
-
-.legend-dot.building {
+.map-key__dot[data-kind="building"] {
   background: var(--listing-blue);
-  width: 10px;
-  height: 10px;
 }
 
-.legend-dot.address {
+.map-key__dot[data-kind="address"] {
   background: #6b8fe8;
-  width: 8px;
-  height: 8px;
+}
+
+.map-key__dot[data-kind="manual"] {
+  background: var(--manual-orange);
+}
+
+.map-key__dot[data-kind="nearby"] {
+  background: var(--illini-orange);
+}
+
+.map-key__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.map-key__note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 600px) {
+  .map-key {
+    grid-template-columns: 1fr;
+  }
+
+  .map-key__row:nth-child(odd) {
+    border-right: none;
+  }
+
+  .map-key__row:nth-last-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 #buildings-status[data-kind="error"] {
   color: var(--error);
-}
-
-.legend-dot.nearby {
-  background: var(--illini-orange);
-}
-
-.legend-dot.manual {
-  background: var(--manual-orange);
 }
 
 .map-header {

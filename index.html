@@ -109,12 +109,28 @@
             <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
           </div>
         </div>
-        <p class="hint">
-          <span class="legend-item"><span class="legend-dot building"></span> Apartment buildings</span>
-          <span class="legend-item"><span class="legend-dot address"></span> Buildings known by address (zoom in)</span>
-          <span class="legend-item"><span class="legend-dot manual"></span> Apartments you've added</span>
-          <span class="legend-item"><span class="legend-dot nearby"></span> Nearby places, when an apartment is open</span>
-        </p>
+        <ul id="map-key" class="map-key" aria-label="Map key">
+          <li class="map-key__row">
+            <span class="map-key__dot" data-kind="building"></span>
+            <span class="map-key__name">Apartment buildings</span>
+            <span class="map-key__note">Named buildings, always shown</span>
+          </li>
+          <li class="map-key__row">
+            <span class="map-key__dot" data-kind="address"></span>
+            <span class="map-key__name">Buildings by address</span>
+            <span class="map-key__note">No name on file; appear as you zoom in</span>
+          </li>
+          <li class="map-key__row">
+            <span class="map-key__dot" data-kind="manual"></span>
+            <span class="map-key__name">Apartments you've added</span>
+            <span class="map-key__note">From the "Add an apartment" form</span>
+          </li>
+          <li class="map-key__row">
+            <span class="map-key__dot" data-kind="nearby"></span>
+            <span class="map-key__name">Nearby places</span>
+            <span class="map-key__note">Closest bus, grocery and more, when an apartment is open</span>
+          </li>
+        </ul>
         <p id="buildings-status" class="hint" role="status">Loading apartment buildings…</p>
         <div id="rent-overlay-control" class="rent-overlay" hidden>
           <label class="inline">
