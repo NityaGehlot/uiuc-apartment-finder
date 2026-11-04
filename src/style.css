@@ -3,6 +3,7 @@
   --illini-orange: #e84a27;
   --listing-blue: #1d4ed8;
   --manual-orange: #c2410c;
+  --leased-gray: #9aa5b1;
   --text: #1f2933;
   --muted: #52606d;
   --border: #d9dee5;
@@ -91,14 +92,18 @@ h2 {
   align-items: center;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
+  /* Tucks the bottom row's line under the key's own border, however many rows there are. */
+  margin-bottom: -1px;
 }
 
 .map-key__row:nth-child(odd) {
   border-right: 1px solid var(--border);
 }
 
-.map-key__row:nth-last-child(-n + 2) {
-  border-bottom: none;
+/* An odd row out at the end spans both columns instead of leaving an empty cell. */
+.map-key__row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  border-right: none;
 }
 
 .map-key__dot {
@@ -116,6 +121,10 @@ h2 {
 
 .map-key__dot[data-kind="address"] {
   background: #6b8fe8;
+}
+
+.map-key__dot[data-kind="leased"] {
+  background: var(--leased-gray);
 }
 
 .map-key__dot[data-kind="manual"] {
@@ -143,10 +152,6 @@ h2 {
 
   .map-key__row:nth-child(odd) {
     border-right: none;
-  }
-
-  .map-key__row:nth-last-child(2) {
-    border-bottom: 1px solid var(--border);
   }
 }
 
@@ -502,6 +507,11 @@ button[type="submit"]:disabled {
   display: block;
 }
 
+/* Fully leased buildings stay clickable but fade back, so open ones stand out. */
+.apartment-pin--leased {
+  background: var(--leased-gray);
+}
+
 .apartment-pin--nearby {
   width: 10px;
   height: 10px;
@@ -528,6 +538,17 @@ button[type="submit"]:disabled {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.building-details__availability {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--success);
+}
+
+.building-details__availability[data-status="leased"] {
+  color: var(--muted);
 }
 
 .building-details__facts {

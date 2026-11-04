@@ -1,6 +1,7 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import { formatRentPerPerson } from "./format.ts";
+import { isFullyLeased } from "./listings.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
@@ -44,11 +45,17 @@ export function buildApartmentPin(apartment: Apartment): HTMLElement {
   return buildPin(className, `${apartment.title}: ${formatRentPerPerson(apartment)}`);
 }
 
-/** A smaller blue pin for an apartment building. Hover shows its name and price, if known. */
+/** A smaller blue pin for an apartment building, gray when it's fully leased. Hover shows its name and price, if known. */
 export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
   const price = formatRentRange(building.details);
-  const className = building.addressOnly ? "apartment-pin apartment-pin--building apartment-pin--address" : "apartment-pin apartment-pin--building";
-  return buildPin(className, price ? `${building.name}: ${price}` : building.name);
+  const leased = isFullyLeased(building.listing);
+  const className = [
+    "apartment-pin apartment-pin--building",
+    ...(building.addressOnly ? ["apartment-pin--address"] : []),
+    ...(leased ? ["apartment-pin--leased"] : []),
+  ].join(" ");
+  const label = price ? `${building.name}: ${price}` : building.name;
+  return buildPin(className, leased ? `${label} (fully leased)` : label);
 }
 
 /** A small dot for a nearby place. Hover shows what it is. */

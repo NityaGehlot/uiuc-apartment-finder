@@ -1,7 +1,7 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from "./buildingPhoto.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
-import { type BuildingListing, formatLayout, formatPerBed, formatSquareFeet, rentPerBedRange } from "./listings.ts";
+import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasses.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
@@ -38,6 +38,14 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   rent.className = "apartment-details__rent";
   rent.textContent = startingRent(building) ?? "Price not added yet";
   summary.append(title, rent);
+  const leaseStatus = describeLeaseStatus(building.listing);
+  if (leaseStatus) {
+    const availability = document.createElement("div");
+    availability.className = "building-details__availability";
+    availability.dataset.status = isFullyLeased(building.listing) ? "leased" : "open";
+    availability.textContent = leaseStatus;
+    summary.append(availability);
+  }
 
   const facts = document.createElement("ul");
   facts.className = "building-details__facts";
@@ -184,11 +192,6 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
   return section;
 }
 
-/** "2026-10-24" -> "Oct 24, 2026" (read as a calendar date, so time zones can't shift the day). */
-function formatCheckedOn(isoDate: string): string {
-  const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-}
 
 /** "Avg walk to your classes: 11 min", then each class's walk, e.g. "CS 124 · Siebel Center…: 12 min". */
 function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {

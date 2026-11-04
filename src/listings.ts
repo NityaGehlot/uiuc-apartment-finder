@@ -86,6 +86,39 @@ export function isLeased(plan: FloorPlan): boolean {
   return /\bleased\b/i.test(plan.available ?? "");
 }
 
+/** True when the landlord's page lists the building's layouts and every one of them says Leased. */
+export function isFullyLeased(listing: BuildingListing | undefined): boolean {
+  const plans = listing?.floorPlans ?? [];
+  return plans.length > 0 && plans.every(isLeased);
+}
+
+/**
+ * "Fully leased", "2 of 3 layouts still available", or "All 3 layouts still available", with the day
+ * the landlord's page was read; null when the page didn't say whether anything is leased.
+ */
+export function describeLeaseStatus(listing: BuildingListing | undefined): string | null {
+  const plans = listing?.floorPlans ?? [];
+  if (!listing || !plans.some((plan) => plan.available !== null)) {
+    return null;
+  }
+  const openCount = plans.filter((plan) => !isLeased(plan)).length;
+  let status: string;
+  if (openCount === 0) {
+    status = "Fully leased";
+  } else if (openCount < plans.length) {
+    status = `${openCount} of ${plans.length} layouts still available`;
+  } else {
+    status = plans.length === 1 ? "Still available" : `All ${plans.length} layouts still available`;
+  }
+  return `${status} · checked ${formatCheckedOn(listing.checkedOn, { withYear: false })}`;
+}
+
+/** "2026-10-24" -> "Oct 24, 2026", or "Oct 24" (read as a calendar date, so time zones can't shift the day). */
+export function formatCheckedOn(isoDate: string, { withYear = true } = {}): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(withYear ? { year: "numeric" } : {}) });
+}
+
 /**
  * The cheapest and priciest per-bed rent across a building's floor plans, or null when none has a
  * price. Leased plans are left out when any are still open, so "From $…" is a price you could get.
