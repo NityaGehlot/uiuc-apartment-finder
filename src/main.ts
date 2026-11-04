@@ -16,6 +16,7 @@ import { applyBuildingPhotos, type BuildingPhoto } from "./buildingPhoto.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
 import { isStackedLayout, setUpDetailsPanel } from "./detailsPanel.ts";
 import { applyListings, type BuildingListing } from "./listings.ts";
+import { setUpMapFilter } from "./mapFilter.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
@@ -205,6 +206,7 @@ async function loadNearbyPlaces(): Promise<void> {
   detailsPanel.refresh();
 }
 
+setUpMapFilter();
 showAll();
 void loadApartmentBuildings();
 void loadNearbyPlaces();

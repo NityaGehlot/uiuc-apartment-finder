@@ -111,31 +111,45 @@
         </div>
         <ul id="map-key" class="map-key" aria-label="Map key">
           <li class="map-key__row">
-            <span class="map-key__dot" data-kind="building"></span>
-            <span class="map-key__name">Apartment buildings</span>
-            <span class="map-key__note">Named buildings, always shown</span>
+            <button type="button" class="map-key__toggle" data-kind="building" aria-pressed="true">
+              <span class="map-key__dot" data-kind="building"></span>
+              <span class="map-key__name">Apartment buildings</span>
+              <span class="map-key__note">Named buildings near campus</span>
+            </button>
           </li>
           <li class="map-key__row">
-            <span class="map-key__dot" data-kind="address"></span>
-            <span class="map-key__name">Buildings by address</span>
-            <span class="map-key__note">No name on file; appear as you zoom in</span>
+            <button type="button" class="map-key__toggle" data-kind="address" aria-pressed="true">
+              <span class="map-key__dot" data-kind="address"></span>
+              <span class="map-key__name">Buildings by address</span>
+              <span class="map-key__note">No name on file; appear as you zoom in</span>
+            </button>
           </li>
           <li class="map-key__row">
-            <span class="map-key__dot" data-kind="leased"></span>
-            <span class="map-key__name">Fully leased</span>
-            <span class="map-key__note">Every layout says Leased on the landlord's site</span>
+            <button type="button" class="map-key__toggle" data-kind="leased" aria-pressed="true">
+              <span class="map-key__dot" data-kind="leased"></span>
+              <span class="map-key__name">Fully leased</span>
+              <span class="map-key__note">Every layout says Leased on the landlord's site</span>
+            </button>
           </li>
           <li class="map-key__row">
-            <span class="map-key__dot" data-kind="manual"></span>
-            <span class="map-key__name">Apartments you've added</span>
-            <span class="map-key__note">From the "Add an apartment" form</span>
+            <button type="button" class="map-key__toggle" data-kind="manual" aria-pressed="true">
+              <span class="map-key__dot" data-kind="manual"></span>
+              <span class="map-key__name">Apartments you've added</span>
+              <span class="map-key__note">From the "Add an apartment" form</span>
+            </button>
           </li>
           <li class="map-key__row">
-            <span class="map-key__dot" data-kind="nearby"></span>
-            <span class="map-key__name">Nearby places</span>
-            <span class="map-key__note">Closest bus, grocery and more, when an apartment is open</span>
+            <button type="button" class="map-key__toggle" data-kind="nearby" aria-pressed="true">
+              <span class="map-key__dot" data-kind="nearby"></span>
+              <span class="map-key__name">Nearby places</span>
+              <span class="map-key__note">Closest bus, grocery and more, when an apartment is open</span>
+            </button>
           </li>
         </ul>
+        <p class="map-key__hint">
+          Click a row to hide or show those pins.
+          <button type="button" id="map-key-show-all" class="link-button" hidden>Show all</button>
+        </p>
         <p id="buildings-status" class="hint" role="status">Loading apartment buildings…</p>
         <div id="rent-overlay-control" class="rent-overlay" hidden>
           <label class="inline">

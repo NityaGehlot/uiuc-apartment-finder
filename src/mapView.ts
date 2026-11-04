@@ -13,7 +13,7 @@ export type MapSelection =
 
 /** What every map in the app can do, so the rest of the app doesn't care which map is showing. */
 export interface ApartmentMapView {
-  /** The user's own apartments (orange pins). */
+  /** The user's own apartments (purple pins). */
   showApartments(apartments: Apartment[]): void;
   /** Apartment buildings from OpenStreetMap (blue pins). */
   showBuildings(buildings: BuildingWithDetails[]): void;

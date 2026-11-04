@@ -2,7 +2,8 @@
   --illini-blue: #13294b;
   --illini-orange: #e84a27;
   --listing-blue: #1d4ed8;
-  --manual-orange: #c2410c;
+  --orange-dark: #c2410c;
+  --added-purple: #7e22ce;
   --leased-gray: #9aa5b1;
   --text: #1f2933;
   --muted: #52606d;
@@ -86,11 +87,6 @@ h2 {
 }
 
 .map-key__row {
-  display: grid;
-  grid-template-columns: 16px 1fr;
-  column-gap: 10px;
-  align-items: center;
-  padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   /* Tucks the bottom row's line under the key's own border, however many rows there are. */
   margin-bottom: -1px;
@@ -106,33 +102,95 @@ h2 {
   border-right: none;
 }
 
+/* Each row is a switch: clicking it hides or shows that kind of pin (src/mapFilter.ts). */
+.map-key__toggle {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.map-key__toggle:hover {
+  background: var(--background);
+}
+
+.map-key__toggle:focus-visible {
+  outline: 2px solid var(--illini-orange);
+  outline-offset: -2px;
+}
+
+/* A hidden kind: hollow dot, faded and crossed-out name. */
+.map-key__toggle[aria-pressed="false"] .map-key__name,
+.map-key__toggle[aria-pressed="false"] .map-key__note {
+  opacity: 0.5;
+}
+
+.map-key__toggle[aria-pressed="false"] .map-key__name {
+  text-decoration: line-through;
+}
+
+.map-key__toggle[aria-pressed="false"] .map-key__dot {
+  background: transparent;
+  border-color: currentColor;
+  box-shadow: none;
+}
+
 .map-key__dot {
   grid-row: span 2;
   width: 14px;
   height: 14px;
   border-radius: 50%;
+  background: currentColor;
   border: 2px solid white;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
 }
 
 .map-key__dot[data-kind="building"] {
-  background: var(--listing-blue);
+  color: var(--listing-blue);
 }
 
 .map-key__dot[data-kind="address"] {
-  background: #6b8fe8;
+  color: #6b8fe8;
 }
 
 .map-key__dot[data-kind="leased"] {
-  background: var(--leased-gray);
+  color: var(--leased-gray);
 }
 
 .map-key__dot[data-kind="manual"] {
-  background: var(--manual-orange);
+  color: var(--added-purple);
 }
 
 .map-key__dot[data-kind="nearby"] {
-  background: var(--illini-orange);
+  color: var(--illini-orange);
+}
+
+.map-key__hint {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.map-key__hint .link-button {
+  margin-left: 6px;
+}
+
+/* Pins whose kind is switched off in the key. The open apartment's own pin always stays. */
+#map-section.hide-pins-building .apartment-pin--building:not(.apartment-pin--address, .apartment-pin--leased, .apartment-pin--selected),
+#map-section.hide-pins-address .apartment-pin--address:not(.apartment-pin--leased, .apartment-pin--selected),
+#map-section.hide-pins-leased .apartment-pin--leased:not(.apartment-pin--selected),
+#map-section.hide-pins-manual .apartment-pin--manual:not(.apartment-pin--selected),
+#map-section.hide-pins-nearby .apartment-pin--nearby:not(.apartment-pin--selected) {
+  display: none;
 }
 
 .map-key__name {
@@ -531,7 +589,7 @@ button[type="submit"]:disabled {
 .apartment-pin--manual {
   /* The user's own apartments always sit above the building pins, which load afterward. */
   z-index: 1;
-  background: var(--manual-orange);
+  background: var(--added-purple);
 }
 
 .building-details {
@@ -901,7 +959,7 @@ button[type="submit"]:disabled {
 
 .building-details__website:hover,
 .building-details__website:focus-visible {
-  background: var(--manual-orange);
+  background: var(--orange-dark);
 }
 
 .building-details__save {

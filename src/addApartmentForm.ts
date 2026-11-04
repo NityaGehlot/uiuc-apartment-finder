@@ -117,7 +117,7 @@ export function setUpAddApartmentForm(form: HTMLFormElement, onAdded: (apartment
       }
       onAdded({ ...result.details, id: `manual-${Date.now()}`, ...location });
       form.reset();
-      showStatus(status, `Added "${result.details.title}". It's the orange pin on the map.`, "success");
+      showStatus(status, `Added "${result.details.title}". It's the purple pin on the map.`, "success");
     } catch {
       showStatus(status, "Couldn't reach the address lookup service. Check your internet connection and try again.", "error");
     } finally {
