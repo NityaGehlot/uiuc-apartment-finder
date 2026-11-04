@@ -27,7 +27,7 @@ const showAll = () => document.querySelector<HTMLButtonElement>("#map-key-show-a
 describe("filtering the map with its key", () => {
   it("makes every row of the key a switch that starts on", () => {
     setUpMapFilter(storage);
-    for (const kind of ["building", "address", "leased", "manual", "nearby"]) {
+    for (const kind of ["building", "address", "leased", "no-price", "manual", "nearby"]) {
       expect(toggle(kind).getAttribute("aria-pressed")).toBe("true");
     }
     expect(showAll().hidden).toBe(true);

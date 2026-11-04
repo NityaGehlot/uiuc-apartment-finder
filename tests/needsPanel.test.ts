@@ -1,0 +1,129 @@
+// @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
+import type { ApartmentNeeds, NeedsResult } from "../src/apartmentNeeds.ts";
+import { setUpNeedsPanel } from "../src/needsPanel.ts";
+
+class MemoryStorage {
+  private values = new Map<string, string>();
+  getItem(key: string): string | null {
+    return this.values.get(key) ?? null;
+  }
+  setItem(key: string, value: string): void {
+    this.values.set(key, value);
+  }
+}
+
+let storage: MemoryStorage;
+beforeEach(() => {
+  document.documentElement.innerHTML = readFileSync("index.html", "utf8");
+  storage = new MemoryStorage();
+});
+
+const form = () => document.querySelector<HTMLFormElement>("#needs-form")!;
+const field = <T extends HTMLElement>(name: string) => form().elements.namedItem(name) as unknown as T;
+const noPriceKeyRow = () => document.querySelector<HTMLElement>('#map-key .map-key__dot[data-kind="no-price"]')!.closest("li")!;
+
+function choose(name: string, value: string): void {
+  const input = field<HTMLInputElement | HTMLSelectElement>(name);
+  input.value = value;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function building(name: string): BuildingWithDetails {
+  return { id: name.toLowerCase(), name, addressOnly: false, address: "", latitude: 40.11, longitude: -88.23, website: null, landlord: null, floors: null, details: {} };
+}
+
+function result(names: string[], noPriceCount = 0): NeedsResult {
+  return {
+    fits: new Map(),
+    matches: names.map((name, index) => ({ building: building(name), walkMinutes: 3 + index, rentPerBed: { min: 900 + index * 10, max: null } })),
+    noPriceCount,
+  };
+}
+
+describe("the needs box", () => {
+  it("tells the app what was chosen as soon as an answer changes", () => {
+    const onChange = vi.fn<(needs: ApartmentNeeds) => void>();
+    setUpNeedsPanel({ storage, onChange, onPick: () => {} });
+    choose("rentRange", "800-1000");
+    choose("bedrooms", "2");
+    expect(onChange).toHaveBeenLastCalledWith({ minRentPerBed: 800, maxRentPerBed: 1000, bedrooms: 2, maxWalkMinutes: null, walkTo: "quad", hideFullyLeased: true });
+    choose("rentRange", "1500-");
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ minRentPerBed: 1500, maxRentPerBed: null }));
+  });
+
+  it("offers price ranges to choose from instead of a number to type", () => {
+    setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    const labels = [...field<HTMLSelectElement>("rentRange").options].map((option) => option.textContent);
+    expect(labels).toEqual(["Any", "Under $600", "$600 – $800", "$800 – $1,000", "$1,000 – $1,200", "$1,200 – $1,500", "$1,500 and up"]);
+  });
+
+  it("remembers the answers after a reload, and Clear empties them", () => {
+    setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    choose("maxWalkMinutes", "15");
+    choose("rentRange", "600-800");
+
+    document.documentElement.innerHTML = readFileSync("index.html", "utf8");
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("15");
+    expect(panel.needs().maxWalkMinutes).toBe(15);
+    expect(field<HTMLSelectElement>("rentRange").value).toBe("600-800");
+
+    document.querySelector<HTMLButtonElement>("#needs-clear")!.click();
+    expect(panel.needs().maxWalkMinutes).toBeNull();
+    expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("");
+  });
+
+  it("drops a saved price that isn't one of the ranges, instead of filtering by a price the box doesn't show", () => {
+    storage.setItem("apartmentNeeds", JSON.stringify({ maxRentPerBed: 1000, bedrooms: 2 }));
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    expect(field<HTMLSelectElement>("rentRange").value).toBe("");
+    expect(panel.needs()).toEqual(expect.objectContaining({ minRentPerBed: null, maxRentPerBed: null, bedrooms: 2 }));
+  });
+
+  it("only offers walking to your classes once you've added some", () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    const classesOption = () => field<HTMLSelectElement>("walkTo").querySelector<HTMLOptionElement>('option[value="classes"]')!;
+    expect(classesOption().disabled).toBe(true);
+    panel.setClassesAvailable(true);
+    expect(classesOption().disabled).toBe(false);
+  });
+});
+
+describe("the needs results", () => {
+  it("shows the count and the best matches, and opens one when it's clicked", () => {
+    const onPick = vi.fn();
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick });
+    panel.showResults(result(["Close", "Far"], 3));
+    expect(document.querySelector("#needs-count")!.textContent).toBe("2 apartments match · 3 more have no price listed");
+    const items = [...document.querySelectorAll<HTMLButtonElement>("#needs-matches button")];
+    expect(items.map((item) => item.querySelector(".needs-match__name")!.textContent)).toEqual(["Close", "Far"]);
+    expect(items[0].textContent).toMatch(/\$900\/bed/);
+    expect(items[0].textContent).toMatch(/3 min/);
+    panel.showResults({ fits: new Map(), matches: [{ building: building("Spread"), walkMinutes: 9, rentPerBed: { min: 725, max: 800 } }], noPriceCount: 0 });
+    expect(document.querySelector("#needs-matches button")!.textContent).toMatch(/\$725–\$800\/bed/);
+    items[1].click();
+    expect(onPick).toHaveBeenCalledWith("far");
+  });
+
+  it("shows five at first, and more on request", () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    panel.showResults(result(["A", "B", "C", "D", "E", "F", "G"]));
+    expect(document.querySelectorAll("#needs-matches li")).toHaveLength(5);
+    document.querySelector<HTMLButtonElement>("#needs-more")!.click();
+    expect(document.querySelectorAll("#needs-matches li")).toHaveLength(7);
+    expect(document.querySelector<HTMLButtonElement>("#needs-more")!.hidden).toBe(true);
+  });
+
+  it("explains the no-price pin color in the key only while needs are chosen", () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    expect(noPriceKeyRow().hidden).toBe(true);
+    panel.showResults(result(["Close"], 3));
+    expect(noPriceKeyRow().hidden).toBe(false);
+    panel.showResults(null);
+    expect(noPriceKeyRow().hidden).toBe(true);
+    expect(document.querySelector<HTMLElement>("#needs-results")!.hidden).toBe(true);
+  });
+});

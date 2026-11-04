@@ -1,5 +1,6 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
+import type { NeedsFit } from "./apartmentNeeds.ts";
 import type { ApartmentMapView, MapSelection } from "./mapView.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
@@ -36,6 +37,7 @@ export class MapSwitcher {
   private selection: MapSelection | null = null;
   private nearbyPlaces: NearbyPlace[] = [];
   private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
+  private needsFits: Map<string, NeedsFit> | null = null;
 
   constructor(private readonly elements: MapElements) {
     elements.flatButton.addEventListener("click", () => this.switchTo("flat"));
@@ -52,6 +54,11 @@ export class MapSwitcher {
   showBuildings(buildings: BuildingWithDetails[]): void {
     this.buildings = buildings;
     this.maps[this.current]?.showBuildings(buildings);
+  }
+
+  markNeeds(fits: Map<string, NeedsFit> | null): void {
+    this.needsFits = fits;
+    this.maps[this.current]?.markNeeds(fits);
   }
 
   showNearbyPlaces(places: NearbyPlace[]): void {
@@ -91,6 +98,7 @@ export class MapSwitcher {
     map.onShown();
     map.showNeighborhoodRents(this.neighborhoodRents);
     map.showBuildings(this.buildings);
+    map.markNeeds(this.needsFits);
     map.showApartments(this.apartments);
     map.highlight(this.selection);
     map.showNearbyPlaces(this.nearbyPlaces);

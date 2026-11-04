@@ -2,7 +2,7 @@
  * The map key doubles as a filter: clicking a row hides that kind of pin, on both the flat and 3D
  * maps, by adding a class like "hide-pins-leased" to the map section that the stylesheet acts on.
  */
-export const PIN_KINDS = ["building", "address", "leased", "manual", "nearby"] as const;
+export const PIN_KINDS = ["building", "address", "leased", "no-price", "manual", "nearby"] as const;
 export type PinKind = (typeof PIN_KINDS)[number];
 
 const STORAGE_KEY = "hiddenMapPins";

@@ -4,6 +4,7 @@
   --listing-blue: #1d4ed8;
   --orange-dark: #c2410c;
   --added-purple: #7e22ce;
+  --no-price-teal: #0d9488;
   --leased-gray: #9aa5b1;
   --text: #1f2933;
   --muted: #52606d;
@@ -92,12 +93,13 @@ h2 {
   margin-bottom: -1px;
 }
 
-.map-key__row:nth-child(odd) {
+/* Rows are counted among the visible ones only, since the "No price listed" row comes and goes. */
+.map-key__row:nth-child(odd of :not([hidden])) {
   border-right: 1px solid var(--border);
 }
 
 /* An odd row out at the end spans both columns instead of leaving an empty cell. */
-.map-key__row:last-child:nth-child(odd) {
+.map-key__row:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) {
   grid-column: 1 / -1;
   border-right: none;
 }
@@ -166,6 +168,10 @@ h2 {
   color: var(--leased-gray);
 }
 
+.map-key__dot[data-kind="no-price"] {
+  color: var(--no-price-teal);
+}
+
 .map-key__dot[data-kind="manual"] {
   color: var(--added-purple);
 }
@@ -185,8 +191,9 @@ h2 {
 }
 
 /* Pins whose kind is switched off in the key. The open apartment's own pin always stays. */
-#map-section.hide-pins-building .apartment-pin--building:not(.apartment-pin--address, .apartment-pin--leased, .apartment-pin--selected),
-#map-section.hide-pins-address .apartment-pin--address:not(.apartment-pin--leased, .apartment-pin--selected),
+#map-section.hide-pins-building .apartment-pin--building:not(.apartment-pin--address, .apartment-pin--leased, .apartment-pin--no-price, .apartment-pin--selected),
+#map-section.hide-pins-address .apartment-pin--address:not(.apartment-pin--leased, .apartment-pin--no-price, .apartment-pin--selected),
+#map-section.hide-pins-no-price .apartment-pin--no-price:not(.apartment-pin--selected),
 #map-section.hide-pins-leased .apartment-pin--leased:not(.apartment-pin--selected),
 #map-section.hide-pins-manual .apartment-pin--manual:not(.apartment-pin--selected),
 #map-section.hide-pins-nearby .apartment-pin--nearby:not(.apartment-pin--selected) {
@@ -208,7 +215,7 @@ h2 {
     grid-template-columns: 1fr;
   }
 
-  .map-key__row:nth-child(odd) {
+  .map-key__row:nth-child(odd of :not([hidden])) {
     border-right: none;
   }
 }
@@ -568,6 +575,16 @@ button[type="submit"]:disabled {
 /* Fully leased buildings stay clickable but fade back, so open ones stand out. */
 .apartment-pin--leased {
   background: var(--leased-gray);
+}
+
+/* While needs are chosen: buildings with no price info get their own color, and ones that don't fit fade back. */
+.apartment-pin--no-price {
+  background: var(--no-price-teal);
+}
+
+/* A filter, not opacity: MapLibre sets each marker's opacity itself as the map moves, which would undo it. */
+.apartment-pin--needs-miss:not(.apartment-pin--selected) {
+  filter: opacity(0.2);
 }
 
 .apartment-pin--nearby {
@@ -1217,4 +1234,115 @@ button[type="submit"]:disabled {
   align-items: center;
   gap: 4px;
   font-weight: 400;
+}
+
+/* The "What are you looking for?" box above the map (src/needsPanel.ts). */
+.needs {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.needs__heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.needs__fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.needs__fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.needs__fields input,
+.needs__fields select {
+  width: 100%;
+  font: inherit;
+  font-weight: normal;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+
+.needs__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.needs__results {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.needs__count {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--illini-blue);
+}
+
+.needs__matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.needs-match {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.needs-match:hover,
+.needs-match:focus-visible {
+  border-color: var(--listing-blue);
+}
+
+.needs-match__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.needs-match__facts {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.needs__results #needs-more {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .needs__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

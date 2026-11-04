@@ -109,6 +109,58 @@
             <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
           </div>
         </div>
+        <form id="needs-form" class="needs" aria-labelledby="needs-heading" novalidate>
+          <h3 id="needs-heading" class="needs__heading">What are you looking for?</h3>
+          <div class="needs__fields">
+            <label>Rent per bed
+              <select name="rentRange">
+                <option value="">Any</option>
+                <option value="-600">Under $600</option>
+                <option value="600-800">$600 – $800</option>
+                <option value="800-1000">$800 – $1,000</option>
+                <option value="1000-1200">$1,000 – $1,200</option>
+                <option value="1200-1500">$1,200 – $1,500</option>
+                <option value="1500-">$1,500 and up</option>
+              </select>
+            </label>
+            <label>Bedrooms
+              <select name="bedrooms">
+                <option value="">Any</option>
+                <option value="0">Studio</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 or more</option>
+              </select>
+            </label>
+            <label>Max walk
+              <select name="maxWalkMinutes">
+                <option value="">Any</option>
+                <option value="5">5 min</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="30">30 min</option>
+              </select>
+            </label>
+            <label>Walk to
+              <select name="walkTo">
+                <option value="quad">Main Quad</option>
+                <option value="classes" disabled>My classes (average)</option>
+              </select>
+            </label>
+          </div>
+          <div class="needs__footer">
+            <label class="inline"><input type="checkbox" name="hideFullyLeased" checked /> Hide fully leased</label>
+            <button type="button" id="needs-clear" class="link-button">Clear</button>
+          </div>
+          <div id="needs-results" class="needs__results" hidden>
+            <p id="needs-count" class="needs__count" role="status" aria-live="polite"></p>
+            <ol id="needs-matches" class="needs__matches" aria-label="Best matches, closest walk first"></ol>
+            <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
+          </div>
+        </form>
         <ul id="map-key" class="map-key" aria-label="Map key">
           <li class="map-key__row">
             <button type="button" class="map-key__toggle" data-kind="building" aria-pressed="true">
@@ -129,6 +181,13 @@
               <span class="map-key__dot" data-kind="leased"></span>
               <span class="map-key__name">Fully leased</span>
               <span class="map-key__note">Every layout says Leased on the landlord's site</span>
+            </button>
+          </li>
+          <li class="map-key__row" hidden>
+            <button type="button" class="map-key__toggle" data-kind="no-price" aria-pressed="true">
+              <span class="map-key__dot" data-kind="no-price"></span>
+              <span class="map-key__name">No price listed</span>
+              <span class="map-key__note">Can't tell if it fits your budget or bedrooms yet</span>
             </button>
           </li>
           <li class="map-key__row">

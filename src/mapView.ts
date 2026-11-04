@@ -1,5 +1,6 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
+import type { NeedsFit } from "./apartmentNeeds.ts";
 import { formatRentPerPerson } from "./format.ts";
 import { isFullyLeased } from "./listings.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
@@ -25,6 +26,8 @@ export interface ApartmentMapView {
   focusApartment(apartmentId: string): void;
   /** Moves to one apartment building and selects it, e.g. from search or the saved list. */
   focusBuilding(buildingId: string): void;
+  /** Fades buildings that don't fit the person's needs and colors those with no price, or clears that when given null. */
+  markNeeds(fits: Map<string, NeedsFit> | null): void;
   /** Highlights the pin for what's selected, or none when given null. */
   highlight(selection: MapSelection | null): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
@@ -56,6 +59,12 @@ export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
   ].join(" ");
   const label = price ? `${building.name}: ${price}` : building.name;
   return buildPin(className, leased ? `${label} (fully leased)` : label);
+}
+
+/** Shows how a building's pin fits the person's needs: faded when it doesn't, its own color when its price is unknown. */
+export function markPinFit(pin: HTMLElement, fit: NeedsFit | undefined): void {
+  pin.classList.toggle("apartment-pin--needs-miss", fit === "miss");
+  pin.classList.toggle("apartment-pin--no-price", fit === "noPrice");
 }
 
 /** A small dot for a nearby place. Hover shows what it is. */

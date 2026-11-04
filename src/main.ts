@@ -11,6 +11,7 @@ import {
   type LinkCheckResult,
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
+import { findMatches, hasNeeds } from "./apartmentNeeds.ts";
 import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
 import { applyBuildingPhotos, type BuildingPhoto } from "./buildingPhoto.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
@@ -21,6 +22,7 @@ import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
+import { setUpNeedsPanel } from "./needsPanel.ts";
 import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
@@ -92,10 +94,35 @@ const apartmentSearchBox = setUpApartmentSearchBox((building) => {
   revealMap();
 });
 const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
+const needsPanel = setUpNeedsPanel({
+  onChange: () => applyNeeds(),
+  onPick: (buildingId) => {
+    apartmentMap.focusBuilding(buildingId);
+    revealMap();
+  },
+});
 myClassesPanel.onChange((classes) => {
   comparisonTable.showClasses(classes);
   detailsPanel.refresh();
+  needsPanel.setClassesAvailable(classes.length > 0);
+  applyNeeds();
 });
+
+/** Every apartment building on the map, once loaded, for matching against the person's needs. */
+let allBuildings: BuildingWithDetails[] = [];
+
+/** Fades pins that don't fit what the person is looking for and lists the best matches; clears both when nothing is chosen. */
+function applyNeeds(): void {
+  const needs = needsPanel.needs();
+  if (!hasNeeds(needs) || allBuildings.length === 0) {
+    apartmentMap.markNeeds(null);
+    needsPanel.showResults(null);
+    return;
+  }
+  const result = findMatches(allBuildings, needs, myClassesPanel.classes());
+  apartmentMap.markNeeds(result.fits);
+  needsPanel.showResults(result);
+}
 
 let manualApartments = loadSavedApartments();
 let nearbyPlaces: NearbyPlace[] = [];
@@ -155,6 +182,8 @@ async function loadApartmentBuildings(): Promise<void> {
     savedBuildingsPanel.setBuildings(buildingsWithDetails);
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails);
+    allBuildings = buildingsWithDetails;
+    applyNeeds();
     buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
     buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";

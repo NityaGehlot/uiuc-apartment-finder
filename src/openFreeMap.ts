@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
+import type { NeedsFit } from "./apartmentNeeds.ts";
 import { formatDollars } from "./format.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
@@ -11,6 +12,7 @@ import {
   type MapSelection,
   buildApartmentPin,
   buildBuildingPin,
+  markPinFit,
   buildMainQuadLabel,
   buildNearbyPin,
 } from "./mapView.ts";
@@ -60,6 +62,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private buildingPins: maplibregl.Marker[] = [];
   private nearbyPins: maplibregl.Marker[] = [];
   private buildingsById = new Map<string, BuildingWithDetails>();
+  private needsFits: Map<string, NeedsFit> | null = null;
   private readonly pinElements = new Map<string, HTMLElement>();
   private highlightedKey: string | null = null;
   private readonly styleLoaded: Promise<void>;
@@ -142,6 +145,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       return new maplibregl.Marker({ element }).setLngLat([building.longitude, building.latitude]).addTo(this.map);
     });
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
+    this.markNeeds(this.needsFits);
+  }
+
+  markNeeds(fits: Map<string, NeedsFit> | null): void {
+    this.needsFits = fits;
+    for (const building of this.buildingsById.values()) {
+      const pin = this.pinElements.get(buildingKey(building));
+      if (pin) {
+        markPinFit(pin, fits?.get(building.id));
+      }
+    }
   }
 
   showNearbyPlaces(places: NearbyPlace[]): void {
