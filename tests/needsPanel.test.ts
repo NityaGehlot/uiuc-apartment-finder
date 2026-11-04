@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
-import type { ApartmentNeeds, NeedsResult } from "../src/apartmentNeeds.ts";
+import { type ApartmentNeeds, type NeedsResult, NO_NEEDS, priceRangeLabel } from "../src/apartmentNeeds.ts";
 import { setUpNeedsPanel } from "../src/needsPanel.ts";
 
 class MemoryStorage {
@@ -47,29 +47,52 @@ describe("the needs box", () => {
   it("tells the app what was chosen as soon as an answer changes", () => {
     const onChange = vi.fn<(needs: ApartmentNeeds) => void>();
     setUpNeedsPanel({ storage, onChange, onPick: () => {} });
-    choose("rentRange", "800-1000");
+    choose("rentRange", "800-900");
     choose("bedrooms", "2");
-    expect(onChange).toHaveBeenLastCalledWith({ minRentPerBed: 800, maxRentPerBed: 1000, bedrooms: 2, maxWalkMinutes: null, walkTo: "quad", hideFullyLeased: true });
-    choose("rentRange", "1500-");
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ minRentPerBed: 1500, maxRentPerBed: null }));
+    expect(onChange).toHaveBeenLastCalledWith({ minRentPerBed: 800, maxRentPerBed: 900, bedrooms: 2, maxWalkMinutes: null, walkTo: "quad", hideFullyLeased: true });
+    choose("rentRange", "1600-");
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ minRentPerBed: 1600, maxRentPerBed: null }));
   });
 
-  it("offers price ranges to choose from instead of a number to type", () => {
+  it("offers $100 price ranges to choose from instead of a number to type", () => {
     setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
     const labels = [...field<HTMLSelectElement>("rentRange").options].map((option) => option.textContent);
-    expect(labels).toEqual(["Any", "Under $600", "$600 – $800", "$800 – $1,000", "$1,000 – $1,200", "$1,200 – $1,500", "$1,500 and up"]);
+    expect(labels).toEqual([
+      "Any",
+      "Under $500",
+      "$500 – $600",
+      "$600 – $700",
+      "$700 – $800",
+      "$800 – $900",
+      "$900 – $1,000",
+      "$1,000 – $1,100",
+      "$1,100 – $1,200",
+      "$1,200 – $1,300",
+      "$1,300 – $1,400",
+      "$1,400 – $1,500",
+      "$1,500 – $1,600",
+      "$1,600 and up",
+    ]);
+  });
+
+  it("labels each range the same way the app describes it elsewhere", () => {
+    setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    for (const option of [...field<HTMLSelectElement>("rentRange").options].slice(1)) {
+      const [low, high] = option.value.split("-").map((part) => (part === "" ? null : Number(part)));
+      expect(priceRangeLabel({ ...NO_NEEDS, minRentPerBed: low, maxRentPerBed: high })).toBe(option.textContent);
+    }
   });
 
   it("remembers the answers after a reload, and Clear empties them", () => {
     setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
     choose("maxWalkMinutes", "15");
-    choose("rentRange", "600-800");
+    choose("rentRange", "600-700");
 
     document.documentElement.innerHTML = readFileSync("index.html", "utf8");
     const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
     expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("15");
     expect(panel.needs().maxWalkMinutes).toBe(15);
-    expect(field<HTMLSelectElement>("rentRange").value).toBe("600-800");
+    expect(field<HTMLSelectElement>("rentRange").value).toBe("600-700");
 
     document.querySelector<HTMLButtonElement>("#needs-clear")!.click();
     expect(panel.needs().maxWalkMinutes).toBeNull();

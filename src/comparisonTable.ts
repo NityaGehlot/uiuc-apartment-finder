@@ -1,7 +1,10 @@
 import { type Apartment, MANUAL_SOURCE, rentPerPerson } from "./apartment.ts";
+import type { BuildingWithDetails } from "./apartmentBuilding.ts";
+import { type ApartmentNeeds, hasNeeds, NO_NEEDS } from "./apartmentNeeds.ts";
 import { estimatedWalkingMinutes, MAIN_QUAD, metersToMiles, straightLineMeters } from "./distance.ts";
 import { formatBedrooms, formatDollars } from "./format.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
+import { bestFitId, checkNeeds, type ComparedPlace, describeSetAside, rankByFit, setAsideNeeds } from "./needsFit.ts";
 
 interface Column {
   label: string;
@@ -40,11 +43,16 @@ const COLUMNS: Column[] = [
 export interface TableActions {
   onSelect: (apartmentId: string) => void;
   onRemove: (apartmentId: string) => void;
+  /** The map building behind a saved row, so its floor plans can be checked against the person's needs. */
+  buildingFor: (buildingId: string) => BuildingWithDetails | undefined;
 }
 
-/** How the table is ordered: the order things were added, newest first, or by a column. */
+/** How the table is ordered: the order things were added, newest first, best fit for the person's needs, or by a column. */
 const ADDED = "added";
 const NEWEST = "newest";
+const BEST_FIT = "fit";
+
+const CHECK_MARKS = { yes: "✓", no: "✗", unknown: "?" } as const;
 
 /**
  * A table comparing apartments side by side, in the order they were added. A Sort by menu or a click
@@ -53,6 +61,7 @@ const NEWEST = "newest";
 export class ComparisonTable {
   private apartments: Apartment[] = [];
   private classes: CampusClass[] = [];
+  private needs: ApartmentNeeds = NO_NEEDS;
   private sortChoice = ADDED;
   private sortAscending = true;
 
@@ -61,7 +70,12 @@ export class ComparisonTable {
     private readonly sortSelect: HTMLSelectElement,
     private readonly actions: TableActions,
   ) {
-    COLUMNS.forEach((column, index) => sortSelect.add(new Option(column.label, String(index))));
+    COLUMNS.forEach((column, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = column.label;
+      sortSelect.add(option);
+    });
     sortSelect.addEventListener("change", () => {
       this.sortChoice = sortSelect.value;
       this.sortAscending = true;
@@ -80,6 +94,16 @@ export class ComparisonTable {
     this.render();
   }
 
+  /** Updates the "Fits your needs" column and the best-fit badge when the person's needs change. */
+  showNeeds(needs: ApartmentNeeds): void {
+    this.needs = needs;
+    this.render();
+  }
+
+  private place(apartment: Apartment): ComparedPlace {
+    return { apartment, building: apartment.savedBuildingId ? this.actions.buildingFor(apartment.savedBuildingId) : undefined };
+  }
+
   private sortBy(columnIndex: number): void {
     const choice = String(columnIndex);
     this.sortAscending = choice === this.sortChoice ? !this.sortAscending : true;
@@ -94,6 +118,9 @@ export class ComparisonTable {
     }
     if (this.sortChoice === NEWEST) {
       return [...this.apartments].reverse();
+    }
+    if (this.sortChoice === BEST_FIT) {
+      return rankByFit(this.apartments.map((apartment) => this.place(apartment)), this.needs, this.classes).map((place) => place.apartment);
     }
     const { sortValue } = COLUMNS[Number(this.sortChoice)];
     const direction = this.sortAscending ? 1 : -1;
@@ -119,12 +146,18 @@ export class ComparisonTable {
       button.addEventListener("click", () => this.sortBy(index));
       header.append(button);
       headerRow.append(header);
+      if (index === 0) {
+        headerRow.append(this.buildFitHeader());
+      }
     });
     headerRow.append(document.createElement("th"));
 
     const body = document.createElement("tbody");
+    const places = this.apartments.map((apartment) => this.place(apartment));
+    const bestId = bestFitId(places, this.needs, this.classes);
+    this.showSetAsideNote(describeSetAside(setAsideNeeds(places, this.needs, this.classes), this.needs));
     for (const apartment of this.sortedApartments()) {
-      body.append(this.buildRow(apartment));
+      body.append(this.buildRow(apartment, apartment.id === bestId));
     }
     if (this.apartments.length === 0) {
       body.append(buildEmptyRow());
@@ -135,15 +168,79 @@ export class ComparisonTable {
     this.table.replaceChildren(head, body);
   }
 
-  private buildRow(apartment: Apartment): HTMLTableRowElement {
+  /** Says which choices "Best for you" set aside because none of the saved apartments meets them. */
+  private showSetAsideNote(message: string | null): void {
+    const note = document.querySelector<HTMLElement>("#compare-fit-note");
+    if (note) {
+      note.textContent = message ?? "";
+      note.hidden = message === null;
+    }
+  }
+
+  /** "Fits your needs" sorts best fit first, like choosing Best fit in the Sort by menu. */
+  private buildFitHeader(): HTMLTableCellElement {
+    const header = document.createElement("th");
+    header.scope = "col";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Fits your needs" + (this.sortChoice === BEST_FIT ? " ▲" : "");
+    button.addEventListener("click", () => {
+      this.sortChoice = BEST_FIT;
+      this.sortSelect.value = BEST_FIT;
+      this.render();
+    });
+    header.append(button);
+    return header;
+  }
+
+  private buildFitCell(apartment: Apartment): HTMLTableCellElement {
+    const cell = document.createElement("td");
+    cell.className = "fit-cell";
+    if (!hasNeeds(this.needs)) {
+      const prompt = document.createElement("button");
+      prompt.type = "button";
+      prompt.className = "link-button";
+      prompt.textContent = "Choose what you're looking for above the map";
+      prompt.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const needsForm = document.querySelector<HTMLElement>("#needs-form");
+        needsForm?.scrollIntoView({ behavior: "smooth", block: "center" });
+        needsForm?.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
+      });
+      cell.append(prompt);
+      return cell;
+    }
+    const list = document.createElement("ul");
+    list.className = "fit-checks";
+    for (const check of checkNeeds(this.place(apartment), this.needs, this.classes)) {
+      const item = document.createElement("li");
+      item.dataset.result = check.result;
+      item.textContent = `${CHECK_MARKS[check.result]} ${check.text}`;
+      list.append(item);
+    }
+    cell.append(list);
+    return cell;
+  }
+
+  private buildRow(apartment: Apartment, isBestFit: boolean): HTMLTableRowElement {
     const row = document.createElement("tr");
     row.title = "Show on map";
+    row.classList.toggle("best-fit-row", isBestFit);
     row.addEventListener("click", () => this.actions.onSelect(apartment.id));
-    for (const column of COLUMNS) {
+    COLUMNS.forEach((column, index) => {
       const cell = document.createElement("td");
       cell.textContent = column.render(apartment, this.classes);
       row.append(cell);
-    }
+      if (index === 0) {
+        if (isBestFit) {
+          const badge = document.createElement("span");
+          badge.className = "best-fit-badge";
+          badge.textContent = "Best for you";
+          cell.append(badge);
+        }
+        row.append(this.buildFitCell(apartment));
+      }
+    });
 
     const actionCell = document.createElement("td");
     if (apartment.listingUrl) {
@@ -175,7 +272,7 @@ function buildEmptyRow(): HTMLTableRowElement {
   const row = document.createElement("tr");
   row.className = "empty-row";
   const cell = document.createElement("td");
-  cell.colSpan = COLUMNS.length + 1;
+  cell.colSpan = COLUMNS.length + 2; // The columns, "Fits your needs", and the buttons.
   cell.textContent = "No apartments to compare yet. Press ☆ Save on a map pin, or add one with the form below.";
   row.append(cell);
   return row;

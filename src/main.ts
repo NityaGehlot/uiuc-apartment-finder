@@ -78,6 +78,7 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
     saveApartments(manualApartments);
     showAll();
   },
+  buildingFor: (buildingId) => comparedBuildings.find((building) => building.id === buildingId),
 });
 
 const accountPanel = setUpAccountPanel();
@@ -95,12 +96,16 @@ const apartmentSearchBox = setUpApartmentSearchBox((building) => {
 });
 const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
 const needsPanel = setUpNeedsPanel({
-  onChange: () => applyNeeds(),
+  onChange: (needs) => {
+    comparisonTable.showNeeds(needs);
+    applyNeeds();
+  },
   onPick: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
     revealMap();
   },
 });
+comparisonTable.showNeeds(needsPanel.needs());
 myClassesPanel.onChange((classes) => {
   comparisonTable.showClasses(classes);
   detailsPanel.refresh();

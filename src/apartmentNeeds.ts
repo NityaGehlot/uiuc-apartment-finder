@@ -1,5 +1,5 @@
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
-import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
+import { estimatedWalkingMinutes, type LatLng, MAIN_QUAD } from "./distance.ts";
 import { type FloorPlan, isFullyLeased, isLeased } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 
@@ -35,7 +35,7 @@ export interface NeedsResult {
   noPriceCount: number;
 }
 
-function hasPriceRange(needs: ApartmentNeeds): boolean {
+export function hasPriceRange(needs: ApartmentNeeds): boolean {
   return needs.minRentPerBed !== null || needs.maxRentPerBed !== null;
 }
 
@@ -45,22 +45,28 @@ export function hasNeeds(needs: ApartmentNeeds): boolean {
 }
 
 /** Whether prices from `low` to `high` reach into the chosen range, e.g. $780–$850 is in "$800 – $1,000". */
-function inPriceRange(low: number, high: number, needs: ApartmentNeeds): boolean {
+export function inPriceRange(low: number, high: number, needs: ApartmentNeeds): boolean {
   return (needs.maxRentPerBed === null || low < needs.maxRentPerBed) && (needs.minRentPerBed === null || high >= needs.minRentPerBed);
 }
 
-function walkMinutes(building: BuildingWithDetails, needs: ApartmentNeeds, classes: CampusClass[]): number {
-  return (needs.walkTo === "classes" ? averageWalkMinutes(building, classes) : null) ?? estimatedWalkingMinutes(building, MAIN_QUAD);
+/** The walk the person asked about: on average to their classes, or to the Main Quad. */
+export function walkMinutes(place: LatLng, needs: ApartmentNeeds, classes: CampusClass[]): number {
+  return (needs.walkTo === "classes" ? averageWalkMinutes(place, classes) : null) ?? estimatedWalkingMinutes(place, MAIN_QUAD);
 }
 
-function hasBedrooms(plan: FloorPlan, bedrooms: number | null): boolean {
+/** Whether a count of bedrooms is the one asked for; 5 means five or more. */
+export function bedroomsMatch(count: number | null, bedrooms: number | null): boolean {
   if (bedrooms === null) {
     return true;
   }
-  return plan.bedrooms !== null && (bedrooms >= 5 ? plan.bedrooms >= 5 : plan.bedrooms === bedrooms);
+  return count !== null && (bedrooms >= 5 ? count >= 5 : count === bedrooms);
 }
 
-function withinBudget(plan: FloorPlan, needs: ApartmentNeeds): boolean {
+export function hasBedrooms(plan: FloorPlan, bedrooms: number | null): boolean {
+  return bedroomsMatch(plan.bedrooms, bedrooms);
+}
+
+export function withinBudget(plan: FloorPlan, needs: ApartmentNeeds): boolean {
   if (!hasPriceRange(needs)) {
     return true;
   }
@@ -68,7 +74,7 @@ function withinBudget(plan: FloorPlan, needs: ApartmentNeeds): boolean {
 }
 
 /** The layouts that could be rented: leased ones are left out when the person asked to hide them. */
-function rentablePlans(building: BuildingWithDetails, needs: ApartmentNeeds): FloorPlan[] {
+export function rentablePlans(building: BuildingWithDetails, needs: ApartmentNeeds): FloorPlan[] {
   const plans = building.listing?.floorPlans ?? [];
   return needs.hideFullyLeased ? plans.filter((plan) => !isLeased(plan)) : plans;
 }
@@ -167,4 +173,17 @@ export function parseNeeds(saved: string | null): ApartmentNeeds {
     // Unreadable saved answers just mean starting fresh.
   }
   return NO_NEEDS;
+}
+
+/** How a chosen price range reads in the app, e.g. "$800 – $1,000", "Under $600", or "$1,500 and up". */
+export function priceRangeLabel(needs: ApartmentNeeds): string {
+  const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+  const { minRentPerBed: min, maxRentPerBed: max } = needs;
+  if (min === null && max !== null) {
+    return `Under ${dollars(max)}`;
+  }
+  if (min !== null && max === null) {
+    return `${dollars(min)} and up`;
+  }
+  return min !== null && max !== null ? `${dollars(min)} – ${dollars(max)}` : "Any";
 }

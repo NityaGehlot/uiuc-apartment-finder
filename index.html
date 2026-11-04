@@ -115,12 +115,19 @@
             <label>Rent per bed
               <select name="rentRange">
                 <option value="">Any</option>
-                <option value="-600">Under $600</option>
-                <option value="600-800">$600 – $800</option>
-                <option value="800-1000">$800 – $1,000</option>
-                <option value="1000-1200">$1,000 – $1,200</option>
-                <option value="1200-1500">$1,200 – $1,500</option>
-                <option value="1500-">$1,500 and up</option>
+                <option value="-500">Under $500</option>
+                <option value="500-600">$500 – $600</option>
+                <option value="600-700">$600 – $700</option>
+                <option value="700-800">$700 – $800</option>
+                <option value="800-900">$800 – $900</option>
+                <option value="900-1000">$900 – $1,000</option>
+                <option value="1000-1100">$1,000 – $1,100</option>
+                <option value="1100-1200">$1,100 – $1,200</option>
+                <option value="1200-1300">$1,200 – $1,300</option>
+                <option value="1300-1400">$1,300 – $1,400</option>
+                <option value="1400-1500">$1,400 – $1,500</option>
+                <option value="1500-1600">$1,500 – $1,600</option>
+                <option value="1600-">$1,600 and up</option>
               </select>
             </label>
             <label>Bedrooms
@@ -275,8 +282,10 @@
           <select id="compare-sort">
             <option value="added">Order added</option>
             <option value="newest">Newest first</option>
+            <option value="fit">Best fit for your needs</option>
           </select>
         </label>
+        <p id="compare-fit-note" class="compare-fit-note" role="status" hidden></p>
         <div class="table-scroll">
           <table id="comparison-table"></table>
         </div>
