@@ -1652,3 +1652,124 @@ button[type="submit"]:disabled {
   border-color: var(--illini-orange);
   color: var(--illini-orange);
 }
+
+/* An apartment's reviews in the side panel (src/reviewsSection.ts). */
+.reviews h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+
+.reviews__summary {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--illini-orange);
+}
+
+.reviews__status {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.reviews__list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.review--mine {
+  border-color: var(--illini-orange);
+}
+
+.review__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.review__author {
+  font-weight: 700;
+}
+
+.review__stars {
+  color: var(--illini-orange);
+  letter-spacing: 1px;
+}
+
+.review__date {
+  color: var(--muted);
+}
+
+.review__text {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  white-space: pre-line;
+}
+
+.reviews__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reviews__stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.reviews__stars legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.reviews__stars label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.reviews__form textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.reviews__buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.reviews__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.reviews__links a,
+.reviews__links a:visited {
+  color: var(--listing-blue);
+}

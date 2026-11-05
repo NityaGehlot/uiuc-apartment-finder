@@ -8,6 +8,7 @@ import { buildNearbySection } from "./nearbySection.ts";
 import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
 import type { TravelPlanner } from "./classTravel.ts";
 import { buildClassTravel } from "./classTravelSection.ts";
+import { buildReviewsSection, type ReviewsServices } from "./reviewsSection.ts";
 
 /** What the buttons in a building's details do. */
 export interface BuildingActions {
@@ -22,6 +23,8 @@ export interface BuildingActions {
   markPlaces: (places: NearbyPlace[]) => void;
   /** Times and routes to the person's classes by every way of travel; left out in tests that don't need it. */
   travel?: TravelPlanner;
+  /** Reading and writing reviews; left out in tests that don't need it. */
+  reviews?: ReviewsServices;
 }
 
 /**
@@ -98,6 +101,9 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   details.append(summary, buttons, buildStreetViewLink(streetViewUrl(building)));
   if (classes.length && actions.travel) {
     details.append(buildClassTravel(building, classes, actions.travel));
+  }
+  if (actions.reviews) {
+    details.append(buildReviewsSection(building, actions.reviews));
   }
   if (actions.nearbyPlaces().length) {
     details.append(buildNearbySection(building, actions.nearbyPlaces(), actions.markPlaces));

@@ -1,5 +1,8 @@
 import "./style.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
+import { currentUserId, watchAccount } from "./accountService.ts";
+import type { ReviewsServices } from "./reviewsSection.ts";
+import { deleteReview, saveReview, watchReviews } from "./reviewsService.ts";
 import { setUpAddApartmentForm } from "./addApartmentForm.ts";
 import {
   type ApartmentBuilding,
@@ -59,6 +62,23 @@ const apartmentMap = new MapSwitcher({
   coveredWidth: () => detailsPanel.coveredWidth(),
   travel,
 });
+/** Who's signed in, for writing reviews under their username; null when signed out. */
+let reviewer: { uid: string; username: string } | null = null;
+const reviews: ReviewsServices = {
+  account: () => reviewer,
+  watch: (buildingId, onChange, onError) =>
+    watchReviews(buildingId, onChange, (error) =>
+      onError(
+        error.code === "permission-denied"
+          ? "Reviews are blocked by the database's security rules. Publish the latest firestore.rules in the Firebase console."
+          : "Couldn't load reviews. Check your connection and reload the page.",
+      ),
+    ),
+  save: (buildingId, review) => saveReview(reviewer!.uid, reviewer!.username, buildingId, review),
+  remove: (buildingId) => deleteReview(reviewer!.uid, buildingId),
+  askToSignIn: (reason) => accountPanel.open(reason),
+};
+
 const detailsPanel = setUpDetailsPanel(
   {
     isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
@@ -67,6 +87,7 @@ const detailsPanel = setUpDetailsPanel(
     nearbyPlaces: () => nearbyPlaces,
     markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
     travel,
+    reviews,
   },
   (selection) => apartmentMap.setSelection(selection),
 );
@@ -102,6 +123,12 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
 });
 
 const accountPanel = setUpAccountPanel();
+watchAccount((state) => {
+  // Signing in or out changes whether the open apartment's Reviews show a form or a sign-in button.
+  const uid = currentUserId();
+  reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
+  detailsPanel.refresh();
+});
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);

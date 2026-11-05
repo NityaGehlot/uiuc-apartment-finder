@@ -48,6 +48,18 @@ service cloud.firestore {
       }
     }
 
+    // Reviews of apartments: anyone can read them. Only someone signed in can write one, as themselves
+    // with their own username, one per apartment (the id is the building key and their uid), and only
+    // they can change or delete it.
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if validReview(reviewId);
+      allow update: if validReview(reviewId)
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
     // One document per taken username (lowercase), so two people can't share one.
     // Anyone may check whether a username exists; only its owner can claim it, and only once.
     match /usernames/{username} {
@@ -60,6 +72,20 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username.lower() == username;
 
       allow update, delete: if false;
+    }
+
+    function validReview(reviewId) {
+      let data = request.resource.data;
+      return request.auth != null
+        && data.keys().hasOnly(['buildingId', 'buildingKey', 'uid', 'username', 'rating', 'text', 'createdAt', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && data.buildingId is string && data.buildingId.size() > 0 && data.buildingId.size() <= 300
+        && data.buildingKey is string && data.buildingKey.size() <= 1000
+        && reviewId == data.buildingKey + '__' + request.auth.uid
+        && data.username == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.text is string && data.text.size() >= 10 && data.text.size() <= 1000
+        && data.createdAt is number && data.updatedAt is number;
     }
 
     function validName(name) {
