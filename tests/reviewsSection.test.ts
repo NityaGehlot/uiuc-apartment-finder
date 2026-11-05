@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Review } from "../src/reviews.ts";
 import { buildReviewsSection, type ReviewsServices } from "../src/reviewsSection.ts";
 
-const building = { id: "gregory place west|701", name: "Gregory Place West", address: "701 South Gregory Street, Urbana" };
+const building = { id: "gregory place west|701", name: "Gregory Place West", address: "701 South Gregory Street, Urbana", addressOnly: false, landlord: "JSM Living" };
 const theirs: Review = {
   buildingId: building.id,
   buildingKey: "k",
@@ -80,7 +80,7 @@ describe("reading reviews", () => {
   it("links to the apartment's reviews on Google Maps and Reddit", () => {
     show(fakeServices(null).services);
     const links = [...section.querySelectorAll<HTMLAnchorElement>(".reviews__links a")];
-    expect(links.map((link) => link.textContent)).toEqual(["See Google reviews ↗", "Search r/UIUC ↗"]);
+    expect(links.map((link) => link.textContent)).toEqual(["See Google reviews ↗", 'Search r/UIUC for "Gregory Place West" ↗', 'Search r/UIUC for "JSM Living" ↗']);
     expect(links[0].href).toContain("google.com/maps/search");
     expect(links[0].target).toBe("_blank");
   });

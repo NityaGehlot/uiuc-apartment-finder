@@ -74,7 +74,28 @@ export function googleReviewsUrl(building: { name: string; address: string }): s
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** A search of r/UIUC for the apartment's name, where students talk about where they've lived. */
-export function redditSearchUrl(building: { name: string }): string {
-  return `https://www.reddit.com/r/UIUC/search/?q=${encodeURIComponent(`"${building.name}"`)}&restrict_sr=1`;
+/** The name students would use: "Arbor Apartments: Walnut" → "Arbor Apartments" (drops a part after ":", " - ", or "("). */
+function everydayName(name: string): string {
+  return name.split(/:| - |\(/)[0].trim();
+}
+
+/** "509 E Stoughton St" → "509 E Stoughton": street words like "St" rarely appear in posts. */
+function streetWithoutSuffix(address: string): string {
+  return address.replace(/\s+(st|street|ave|avenue|dr|drive|rd|road|blvd|ct|court|pl|place|ln|lane)\.?$/i, "").trim();
+}
+
+/**
+ * Searches of r/UIUC, where students talk about where they've lived: the building's everyday name, and
+ * its landlord, where most threads are. A building known only by its address searches just the
+ * landlord, since nobody posts about an address. Unquoted, so near matches count.
+ */
+export function redditSearches(building: { name: string; addressOnly: boolean; landlord: string | null }): { label: string; url: string }[] {
+  const terms = building.addressOnly && building.landlord ? [building.landlord] : [building.addressOnly ? streetWithoutSuffix(building.name) : everydayName(building.name)];
+  if (!building.addressOnly && building.landlord && building.landlord.toLowerCase() !== terms[0].toLowerCase()) {
+    terms.push(building.landlord);
+  }
+  return terms.map((term) => ({
+    label: `Search r/UIUC for "${term}" ↗`,
+    url: `https://www.reddit.com/r/UIUC/search/?q=${encodeURIComponent(term)}`,
+  }));
 }

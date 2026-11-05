@@ -3,7 +3,7 @@ import {
   formatReviewDate,
   googleReviewsUrl,
   MAX_REVIEW_LENGTH,
-  redditSearchUrl,
+  redditSearches,
   type Review,
   sortReviews,
   starsText,
@@ -25,7 +25,10 @@ export interface ReviewsServices {
  * An apartment's reviews in its side panel: the average and every review with its writer's username,
  * a form to write one (signed in only, one per apartment, editable), and links to Google and Reddit.
  */
-export function buildReviewsSection(building: { id: string; name: string; address: string }, services: ReviewsServices): HTMLElement {
+export function buildReviewsSection(
+  building: { id: string; name: string; address: string; addressOnly: boolean; landlord: string | null },
+  services: ReviewsServices,
+): HTMLElement {
   const section = document.createElement("section");
   section.className = "reviews";
   const heading = document.createElement("h4");
@@ -228,13 +231,10 @@ function buildSignInButton(services: ReviewsServices): HTMLButtonElement {
   return button;
 }
 
-function buildOutsideLinks(building: { name: string; address: string }): HTMLElement {
+function buildOutsideLinks(building: { name: string; address: string; addressOnly: boolean; landlord: string | null }): HTMLElement {
   const links = document.createElement("p");
   links.className = "reviews__links";
-  for (const [label, url] of [
-    ["See Google reviews ↗", googleReviewsUrl(building)],
-    ["Search r/UIUC ↗", redditSearchUrl(building)],
-  ]) {
+  for (const { label, url } of [{ label: "See Google reviews ↗", url: googleReviewsUrl(building) }, ...redditSearches(building)]) {
     const link = document.createElement("a");
     link.href = url;
     link.target = "_blank";
