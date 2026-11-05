@@ -27,6 +27,10 @@ import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
+import { setUpWalkColors, walkMinutesByBuilding } from "./walkColors.ts";
+import { MAIN_QUAD } from "./distance.ts";
+import { createWalkTimesLoader } from "./walkTimesData.ts";
+import { loadSavedWalkTimes, onWalkTimesChange } from "./walkTimes.ts";
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
@@ -94,7 +98,16 @@ const apartmentSearchBox = setUpApartmentSearchBox((building) => {
   apartmentMap.focusBuilding(building.id);
   revealMap();
 });
-const myClassesPanel = setUpMyClassesPanel({ askToSignIn: (reason) => accountPanel.open(reason) });
+const myClassesPanel = setUpMyClassesPanel({
+  askToSignIn: (reason) => accountPanel.open(reason),
+  onViewOnMap: (classId) => {
+    apartmentMap.focusClass(classId);
+    revealMap();
+  },
+});
+/** Every apartment building on the map, once loaded, for matching against the person's needs. */
+let allBuildings: BuildingWithDetails[] = [];
+const walkColors = setUpWalkColors({ onChange: () => applyWalkColors() });
 const needsPanel = setUpNeedsPanel({
   onChange: (needs) => {
     comparisonTable.showNeeds(needs);
@@ -110,11 +123,49 @@ myClassesPanel.onChange((classes) => {
   comparisonTable.showClasses(classes);
   detailsPanel.refresh();
   needsPanel.setClassesAvailable(classes.length > 0);
-  applyNeeds();
+  walkColors.setClassesAvailable(classes.length > 0);
+  apartmentMap.showClasses(classes);
+  loadWalksToClasses();
+  document.querySelector('#map-key .map-key__dot[data-kind="class"]')!.closest("li")!.hidden = classes.length === 0;
+  applyWalkColors();
 });
 
-/** Every apartment building on the map, once loaded, for matching against the person's needs. */
-let allBuildings: BuildingWithDetails[] = [];
+/** Walks along streets worked out ahead of time; only the Main Quad's and the person's classes' are loaded. */
+const walkTimes = createWalkTimesLoader((fileName) => loadDataFile(fileName));
+
+function loadWalksToClasses(): void {
+  if (allBuildings.length > 0) {
+    for (const campusClass of myClassesPanel.classes()) {
+      void walkTimes.load(campusClass.buildingName, campusClass, allBuildings);
+    }
+  }
+}
+
+// Walks measured on an earlier visit, then a redraw whenever new ones arrive (batched into one frame).
+try {
+  loadSavedWalkTimes(localStorage);
+} catch {
+  // The browser blocked saved settings; walks are asked for again.
+}
+let redrawQueued = false;
+onWalkTimesChange(() => {
+  if (redrawQueued) {
+    return;
+  }
+  redrawQueued = true;
+  requestAnimationFrame(() => {
+    redrawQueued = false;
+    showAll();
+    detailsPanel.refresh();
+    applyWalkColors();
+  });
+});
+
+/** Colors pins by their average walk to the person's classes while that switch is on. */
+function applyWalkColors(): void {
+  apartmentMap.markWalkColors(walkColors.isOn() ? walkMinutesByBuilding(allBuildings, myClassesPanel.classes()) : null);
+  applyNeeds();
+}
 
 /** Fades pins that don't fit what the person is looking for and lists the best matches; clears both when nothing is chosen. */
 function applyNeeds(): void {
@@ -127,6 +178,10 @@ function applyNeeds(): void {
   const result = findMatches(allBuildings, needs, myClassesPanel.classes());
   apartmentMap.markNeeds(result.fits);
   needsPanel.showResults(result);
+  if (walkColors.isOn()) {
+    // Walk colors replace the teal "no price listed" pins, so the key shouldn't explain teal.
+    document.querySelector('#map-key .map-key__dot[data-kind="no-price"]')!.closest("li")!.hidden = true;
+  }
 }
 
 let manualApartments = loadSavedApartments();
@@ -188,7 +243,9 @@ async function loadApartmentBuildings(): Promise<void> {
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails);
     allBuildings = buildingsWithDetails;
-    applyNeeds();
+    void walkTimes.load("Main Quad", MAIN_QUAD, buildingsWithDetails);
+    loadWalksToClasses();
+    applyWalkColors();
     buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
   } catch {
     buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";

@@ -1,8 +1,9 @@
 import type { Unsubscribe } from "firebase/firestore";
 import { friendlyError, listLoadError } from "./accounts.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
-import { type CampusBuilding, type CampusClass, classBuildings, findBuilding, MAX_CLASS_NAME_LENGTH, validateClass } from "./myClasses.ts";
+import { type CampusBuilding, type CampusClass, classBuildings, findBuilding, MAX_CLASS_NAME_LENGTH, suggestBuildings, validateClass } from "./myClasses.ts";
 import { addClass, removeClass, updateClass, watchClasses } from "./myClassesService.ts";
+import { attachSuggestions } from "./suggestionList.ts";
 
 export interface MyClassesPanel {
   /** Gives the panel the campus buildings to choose from. */
@@ -17,12 +18,18 @@ export interface MyClassesPanel {
  * The "My classes" section: add a class and the building it meets in, then edit or remove it.
  * Classes are saved in the person's account, so they need to be signed in.
  */
-export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: string) => void }): MyClassesPanel {
+export function setUpMyClassesPanel({
+  askToSignIn,
+  onViewOnMap,
+}: {
+  askToSignIn: (message: string) => void;
+  /** Shows a class's building on the map. */
+  onViewOnMap: (classId: string) => void;
+}): MyClassesPanel {
   const status = document.querySelector<HTMLElement>("#classes-status")!;
   const signInButton = document.querySelector<HTMLButtonElement>("#classes-sign-in")!;
   const form = document.querySelector<HTMLFormElement>("#add-class-form")!;
   const formStatus = form.querySelector<HTMLElement>(".form-status")!;
-  const buildingOptions = document.querySelector<HTMLDataListElement>("#class-building-options")!;
   const list = document.querySelector<HTMLUListElement>("#classes-list")!;
 
   let buildings: CampusBuilding[] = [];
@@ -34,6 +41,16 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
   /** The class being edited, if any, so a live update doesn't wipe out what the person is typing. */
   let editingId: string | null = null;
   const listeners: ((classes: CampusClass[]) => void)[] = [];
+
+  /** Building suggestions under a box, from the campus buildings, with abbreviations like CIF. */
+  const suggestBuildingsFor = (input: HTMLInputElement) =>
+    attachSuggestions(
+      input,
+      (typed) =>
+        suggestBuildings(typed, buildings).map(({ building, abbreviation }) => ({ value: building.name, label: building.name, detail: abbreviation })),
+      { emptyMessage: "No matching building. Check the spelling or try its full name." },
+    );
+  suggestBuildingsFor(form.elements.namedItem("building") as HTMLInputElement);
 
   signInButton.addEventListener("click", () => askToSignIn("Sign in to add your classes. They're saved in your account."));
 
@@ -113,7 +130,7 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
     setStatus(
       classes.length === 0
         ? "No classes yet. Add one below to see walking times from each apartment."
-        : `${classes.length} class${classes.length === 1 ? "" : "es"}. Click an apartment on the map to see your walking times.`,
+        : `${classes.length} class${classes.length === 1 ? "" : "es"}, shown in pink on the map. Click an apartment to see dotted walking lines to them.`,
       "info",
     );
     list.replaceChildren(...classes.map(buildCard));
@@ -130,6 +147,11 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
 
     const buttons = document.createElement("div");
     buttons.className = "saved-card__buttons";
+    const view = document.createElement("button");
+    view.type = "button";
+    view.className = "secondary-button";
+    view.textContent = "View on map";
+    view.addEventListener("click", () => onViewOnMap(campusClass.id));
     const edit = document.createElement("button");
     edit.type = "button";
     edit.className = "secondary-button";
@@ -151,7 +173,7 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
         setStatus(`Couldn't remove it: ${friendlyError(error)}`, "error");
       }
     });
-    buttons.append(edit, remove);
+    buttons.append(view, edit, remove);
     card.append(title, details, buttons);
     return card;
   }
@@ -165,8 +187,6 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
     const name = labeledInput("Class", "name", campusClass.name);
     name.input.maxLength = MAX_CLASS_NAME_LENGTH;
     const building = labeledInput("Building", "building", campusClass.buildingName);
-    building.input.setAttribute("list", buildingOptions.id);
-    building.input.autocomplete = "off";
 
     const buttons = document.createElement("div");
     buttons.className = "saved-card__buttons";
@@ -183,6 +203,7 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
     editStatus.className = "form-status";
     editStatus.setAttribute("role", "status");
     editForm.append(name.label, building.label, buttons, editStatus);
+    suggestBuildingsFor(building.input);
 
     editForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -226,13 +247,6 @@ export function setUpMyClassesPanel({ askToSignIn }: { askToSignIn: (message: st
   return {
     setBuildings(campusBuildings) {
       buildings = classBuildings(campusBuildings);
-      buildingOptions.replaceChildren(
-        ...buildings.map((building) => {
-          const option = document.createElement("option");
-          option.value = building.name;
-          return option;
-        }),
-      );
     },
     classes: () => classes,
     onChange(listener) {

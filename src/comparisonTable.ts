@@ -1,9 +1,10 @@
 import { type Apartment, MANUAL_SOURCE, rentPerPerson } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import { type ApartmentNeeds, hasNeeds, NO_NEEDS } from "./apartmentNeeds.ts";
-import { estimatedWalkingMinutes, MAIN_QUAD, metersToMiles, straightLineMeters } from "./distance.ts";
+import { MAIN_QUAD, metersToMiles, straightLineMeters } from "./distance.ts";
 import { formatBedrooms, formatDollars } from "./format.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
+import { formatAverageWalk, formatWalk, walkInfo, walkingMinutes } from "./walkTimes.ts";
 import { bestFitId, checkNeeds, type ComparedPlace, describeSetAside, rankByFit, setAsideNeeds } from "./needsFit.ts";
 
 interface Column {
@@ -27,13 +28,17 @@ const COLUMNS: Column[] = [
   { label: "Sq ft", sortValue: (a) => a.squareFeet, render: (a) => a.labels?.squareFeet ?? (a.squareFeet === null ? "—" : a.squareFeet.toLocaleString()) },
   {
     label: "Walk to Quad",
-    sortValue: (a) => estimatedWalkingMinutes(a, MAIN_QUAD),
-    render: (a) => `${estimatedWalkingMinutes(a, MAIN_QUAD)} min (${metersToMiles(straightLineMeters(a, MAIN_QUAD)).toFixed(1)} mi)`,
+    sortValue: (a) => walkingMinutes(a, MAIN_QUAD),
+    render: (a) => {
+      const walk = walkInfo(a, MAIN_QUAD);
+      // The route's own length when it's known; the straight-line distance alongside an estimate.
+      return `${formatWalk(a, MAIN_QUAD)} (${metersToMiles(walk.meters ?? straightLineMeters(a, MAIN_QUAD)).toFixed(1)} mi)`;
+    },
   },
   {
     label: "Avg walk to classes",
     sortValue: (a, classes) => averageWalkMinutes(a, classes),
-    render: (a, classes) => (classes.length ? `${averageWalkMinutes(a, classes)} min` : "Add classes"),
+    render: (a, classes) => formatAverageWalk(a, classes) ?? "Add classes",
   },
   { label: "Available", sortValue: (a) => a.available, render: (a) => a.available || "—" },
   { label: "Pets", sortValue: (a) => a.petPolicy, render: (a) => a.petPolicy || "—" },

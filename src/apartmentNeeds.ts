@@ -1,7 +1,8 @@
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
-import { estimatedWalkingMinutes, type LatLng, MAIN_QUAD } from "./distance.ts";
+import { type LatLng, MAIN_QUAD } from "./distance.ts";
 import { type FloorPlan, isFullyLeased, isLeased } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
+import { walkingMinutes } from "./walkTimes.ts";
 
 /** What someone is looking for, from the "What are you looking for?" box. Null means "any". */
 export interface ApartmentNeeds {
@@ -51,7 +52,7 @@ export function inPriceRange(low: number, high: number, needs: ApartmentNeeds): 
 
 /** The walk the person asked about: on average to their classes, or to the Main Quad. */
 export function walkMinutes(place: LatLng, needs: ApartmentNeeds, classes: CampusClass[]): number {
-  return (needs.walkTo === "classes" ? averageWalkMinutes(place, classes) : null) ?? estimatedWalkingMinutes(place, MAIN_QUAD);
+  return (needs.walkTo === "classes" ? averageWalkMinutes(place, classes) : null) ?? walkingMinutes(place, MAIN_QUAD);
 }
 
 /** Whether a count of bedrooms is the one asked for; 5 means five or more. */

@@ -1,6 +1,7 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
+import type { CampusClass } from "./myClasses.ts";
 import type { ApartmentMapView, MapSelection } from "./mapView.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
@@ -38,6 +39,8 @@ export class MapSwitcher {
   private nearbyPlaces: NearbyPlace[] = [];
   private neighborhoodRents: NeighborhoodRentFeature[] | null = null;
   private needsFits: Map<string, NeedsFit> | null = null;
+  private walkMinutes: Map<string, number> | null = null;
+  private classes: CampusClass[] = [];
 
   constructor(private readonly elements: MapElements) {
     elements.flatButton.addEventListener("click", () => this.switchTo("flat"));
@@ -59,6 +62,20 @@ export class MapSwitcher {
   markNeeds(fits: Map<string, NeedsFit> | null): void {
     this.needsFits = fits;
     this.maps[this.current]?.markNeeds(fits);
+  }
+
+  showClasses(classes: CampusClass[]): void {
+    this.classes = classes;
+    this.maps[this.current]?.showClasses(classes);
+  }
+
+  focusClass(classId: string): void {
+    this.maps[this.current]?.focusClass(classId);
+  }
+
+  markWalkColors(minutes: Map<string, number> | null): void {
+    this.walkMinutes = minutes;
+    this.maps[this.current]?.markWalkColors(minutes);
   }
 
   showNearbyPlaces(places: NearbyPlace[]): void {
@@ -99,6 +116,8 @@ export class MapSwitcher {
     map.showNeighborhoodRents(this.neighborhoodRents);
     map.showBuildings(this.buildings);
     map.markNeeds(this.needsFits);
+    map.markWalkColors(this.walkMinutes);
+    map.showClasses(this.classes);
     map.showApartments(this.apartments);
     map.highlight(this.selection);
     map.showNearbyPlaces(this.nearbyPlaces);

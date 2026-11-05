@@ -5,6 +5,13 @@
   --orange-dark: #c2410c;
   --added-purple: #7e22ce;
   --no-price-teal: #0d9488;
+  /* The person's classes on the map; no other pin uses it (also CLASS_COLOR in openFreeMap.ts). */
+  --class-pink: #db2777;
+  /* Google Maps' traffic colors, used for walk-to-class pins (src/walkColors.ts). */
+  --walk-green: #63d668;
+  --walk-orange: #ff974d;
+  --walk-red: #f23c32;
+  --walk-darkred: #811f1f;
   --leased-gray: #9aa5b1;
   --text: #1f2933;
   --muted: #52606d;
@@ -104,8 +111,9 @@ h2 {
   border-right: none;
 }
 
-/* Each row is a switch: clicking it hides or shows that kind of pin (src/mapFilter.ts). */
-.map-key__toggle {
+/* Each row is a switch: clicking it hides or shows that kind of pin (src/mapFilter.ts). Walk-color rows just explain. */
+.map-key__toggle,
+.map-key__item {
   width: 100%;
   height: 100%;
   display: grid;
@@ -168,6 +176,31 @@ h2 {
   color: var(--leased-gray);
 }
 
+.map-key__item {
+  cursor: default;
+}
+
+.map-key__dot[data-kind="walk-green"] {
+  color: var(--walk-green);
+}
+
+.map-key__dot[data-kind="walk-orange"] {
+  color: var(--walk-orange);
+}
+
+.map-key__dot[data-kind="walk-red"] {
+  color: var(--walk-red);
+}
+
+.map-key__dot[data-kind="walk-darkred"] {
+  color: var(--walk-darkred);
+}
+
+.map-key__dot[data-kind="class"] {
+  color: var(--class-pink);
+  border-radius: 3px;
+}
+
 .map-key__dot[data-kind="no-price"] {
   color: var(--no-price-teal);
 }
@@ -196,6 +229,7 @@ h2 {
 #map-section.hide-pins-no-price .apartment-pin--no-price:not(.apartment-pin--selected),
 #map-section.hide-pins-leased .apartment-pin--leased:not(.apartment-pin--selected),
 #map-section.hide-pins-manual .apartment-pin--manual:not(.apartment-pin--selected),
+#map-section.hide-pins-class .class-marker,
 #map-section.hide-pins-nearby .apartment-pin--nearby:not(.apartment-pin--selected) {
   display: none;
 }
@@ -583,6 +617,23 @@ button[type="submit"]:disabled {
 }
 
 /* A filter, not opacity: MapLibre sets each marker's opacity itself as the map moves, which would undo it. */
+/* Walk-to-class colors win over blue and teal, but fully leased pins stay gray. */
+.apartment-pin--building[data-walk="green"]:not(.apartment-pin--leased) {
+  background: var(--walk-green);
+}
+
+.apartment-pin--building[data-walk="orange"]:not(.apartment-pin--leased) {
+  background: var(--walk-orange);
+}
+
+.apartment-pin--building[data-walk="red"]:not(.apartment-pin--leased) {
+  background: var(--walk-red);
+}
+
+.apartment-pin--building[data-walk="darkred"]:not(.apartment-pin--leased) {
+  background: var(--walk-darkred);
+}
+
 .apartment-pin--needs-miss:not(.apartment-pin--selected) {
   filter: opacity(0.2);
 }
@@ -1399,4 +1450,123 @@ button[type="submit"]:disabled {
   border-left: 3px solid var(--illini-orange);
   background: #fff7ed;
   font-size: 0.9rem;
+}
+
+.walk-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.walk-colors .hint {
+  margin: 0;
+  font-weight: normal;
+}
+
+/* The "My classes" link keeps one color, before and after it's clicked. */
+.walk-colors .hint a,
+.walk-colors .hint a:visited,
+.walk-colors .hint a:active {
+  color: var(--listing-blue);
+}
+
+.walk-colors label:has(input:disabled) {
+  color: var(--muted);
+}
+
+/* Google Maps-style suggestions under a text box (src/suggestionList.ts). */
+.suggestions-anchor {
+  position: relative;
+  display: block;
+}
+
+.suggestions-anchor > input {
+  width: 100%;
+}
+
+.suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 260px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.15);
+  font-weight: normal;
+}
+
+.suggestions__option {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.suggestions__option:hover,
+.suggestions__option[aria-selected="true"] {
+  background: var(--background);
+}
+
+.suggestions__label {
+  color: var(--text);
+}
+
+.suggestions__detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.suggestions__empty {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* A pink tag for each building the person has classes in, pointing down at the building (src/classMarkers.ts). */
+.class-marker {
+  position: relative;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--class-pink);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  margin-bottom: 7px;
+}
+
+.class-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--class-pink);
+  border-bottom: 0;
+}
+
+/* "View on map" pulses the class's marker so it's easy to spot. */
+.class-marker--found {
+  animation: class-marker-found 0.6s ease-in-out 3;
+}
+
+@keyframes class-marker-found {
+  50% {
+    box-shadow: 0 0 0 8px rgb(219 39 119 / 0.35);
+  }
 }

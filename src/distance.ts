@@ -12,7 +12,7 @@ export const MAIN_QUAD: LatLng = { latitude: 40.1075, longitude: -88.2272 };
 const EARTH_RADIUS_METERS = 6_371_000;
 const METERS_PER_MILE = 1609.34;
 /** An average walking pace of about 3 mph. */
-const WALKING_METERS_PER_MINUTE = 80;
+export const WALKING_METERS_PER_MINUTE = 80;
 /** Streets add distance compared to a straight line; 1.3 is a common rule of thumb for city grids. */
 const STREET_DETOUR_FACTOR = 1.3;
 

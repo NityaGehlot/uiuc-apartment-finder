@@ -1,10 +1,11 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from "./buildingPhoto.ts";
-import { estimatedWalkingMinutes, MAIN_QUAD } from "./distance.ts";
+import { MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
-import { averageWalkMinutes, type CampusClass, walksToClasses } from "./myClasses.ts";
+import type { CampusClass } from "./myClasses.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
+import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
 
 /** What the buttons in a building's details do. */
 export interface BuildingActions {
@@ -199,12 +200,12 @@ function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]):
   walks.className = "building-details__walks";
   const average = document.createElement("li");
   const averageText = document.createElement("strong");
-  averageText.textContent = `Avg walk to your classes: ${averageWalkMinutes(building, classes)} min`;
+  averageText.textContent = `Avg walk to your classes: ${formatAverageWalk(building, classes)}`;
   average.append(averageText);
   walks.append(average);
-  for (const { campusClass, minutes } of walksToClasses(building, classes)) {
+  for (const campusClass of [...classes].sort((a, b) => a.addedAt - b.addedAt)) {
     const item = document.createElement("li");
-    item.textContent = `${campusClass.name} · ${campusClass.buildingName}: ${minutes} min`;
+    item.textContent = `${campusClass.name} · ${campusClass.buildingName}: ${formatWalk(building, campusClass)}`;
     walks.append(item);
   }
   return walks;
@@ -221,7 +222,7 @@ export function buildingFacts(building: BuildingWithDetails, hasClasses = false)
     building.address || null,
     details.bedrooms ?? null,
     [building.landlord === building.name ? null : building.landlord, floors].filter(Boolean).join(" · ") || null,
-    hasClasses ? null : `About ${estimatedWalkingMinutes(building, MAIN_QUAD)} min walk to the Main Quad`,
+    hasClasses ? null : `${formatWalk(building, MAIN_QUAD)} walk to the Main Quad`,
     details.furnished ? `Furnished: ${details.furnished}` : null,
     details.utilities ? `Utilities: ${details.utilities}` : null,
     details.pets ? `Pets: ${details.pets}` : null,

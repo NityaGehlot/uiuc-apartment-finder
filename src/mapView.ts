@@ -1,8 +1,10 @@
 import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
+import type { CampusClass } from "./myClasses.ts";
 import { formatRentPerPerson } from "./format.ts";
 import { isFullyLeased } from "./listings.ts";
+import { walkBand } from "./walkColors.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
@@ -28,6 +30,12 @@ export interface ApartmentMapView {
   focusBuilding(buildingId: string): void;
   /** Fades buildings that don't fit the person's needs and colors those with no price, or clears that when given null. */
   markNeeds(fits: Map<string, NeedsFit> | null): void;
+  /** Colors building pins by their average walk to the person's classes (minutes by building id), or clears that when given null. */
+  markWalkColors(minutes: Map<string, number> | null): void;
+  /** Marks the buildings the person has classes in, and draws walking lines to them from the open apartment. */
+  showClasses(classes: CampusClass[]): void;
+  /** Moves to the building one of the person's classes meets in, e.g. from "View on map" in My classes. */
+  focusClass(classId: string): void;
   /** Highlights the pin for what's selected, or none when given null. */
   highlight(selection: MapSelection | null): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
@@ -65,6 +73,21 @@ export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
 export function markPinFit(pin: HTMLElement, fit: NeedsFit | undefined): void {
   pin.classList.toggle("apartment-pin--needs-miss", fit === "miss");
   pin.classList.toggle("apartment-pin--no-price", fit === "noPrice");
+}
+
+/** Colors a building's pin by its average walk to the person's classes and says the walk on hover; undefined clears it. */
+export function markPinWalk(pin: HTMLElement, minutes: number | undefined): void {
+  const baseLabel = pin.dataset.baseLabel ?? pin.title;
+  pin.dataset.baseLabel = baseLabel;
+  let label = baseLabel;
+  if (minutes === undefined) {
+    delete pin.dataset.walk;
+  } else {
+    pin.dataset.walk = walkBand(minutes);
+    label = `${baseLabel} · ${minutes} min avg walk to your classes`;
+  }
+  pin.title = label;
+  pin.setAttribute("aria-label", label);
 }
 
 /** A small dot for a nearby place. Hover shows what it is. */

@@ -168,7 +168,39 @@
             <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
           </div>
         </form>
+        <div class="walk-colors">
+          <label class="inline"><input type="checkbox" id="walk-colors-toggle" disabled /> Color pins by walk to my classes</label>
+          <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes-section">My classes</a>.</p>
+        </div>
         <ul id="map-key" class="map-key" aria-label="Map key">
+          <li class="map-key__row" hidden>
+            <div class="map-key__item">
+              <span class="map-key__dot" data-kind="walk-green"></span>
+              <span class="map-key__name">10 min or less</span>
+              <span class="map-key__note">Average walk to your classes</span>
+            </div>
+          </li>
+          <li class="map-key__row" hidden>
+            <div class="map-key__item">
+              <span class="map-key__dot" data-kind="walk-orange"></span>
+              <span class="map-key__name">11–15 min</span>
+              <span class="map-key__note">Average walk to your classes</span>
+            </div>
+          </li>
+          <li class="map-key__row" hidden>
+            <div class="map-key__item">
+              <span class="map-key__dot" data-kind="walk-red"></span>
+              <span class="map-key__name">16–25 min</span>
+              <span class="map-key__note">Average walk to your classes</span>
+            </div>
+          </li>
+          <li class="map-key__row" hidden>
+            <div class="map-key__item">
+              <span class="map-key__dot" data-kind="walk-darkred"></span>
+              <span class="map-key__name">More than 25 min</span>
+              <span class="map-key__note">Probably a bus ride</span>
+            </div>
+          </li>
           <li class="map-key__row">
             <button type="button" class="map-key__toggle" data-kind="building" aria-pressed="true">
               <span class="map-key__dot" data-kind="building"></span>
@@ -195,6 +227,13 @@
               <span class="map-key__dot" data-kind="no-price"></span>
               <span class="map-key__name">No price listed</span>
               <span class="map-key__note">Can't tell if it fits your budget or bedrooms yet</span>
+            </button>
+          </li>
+          <li class="map-key__row" hidden>
+            <button type="button" class="map-key__toggle" data-kind="class" aria-pressed="true">
+              <span class="map-key__dot" data-kind="class"></span>
+              <span class="map-key__name">Your classes</span>
+              <span class="map-key__note">Click an apartment to see dotted walking lines to them</span>
             </button>
           </li>
           <li class="map-key__row">
@@ -261,9 +300,8 @@
         <form id="add-class-form" class="class-form" novalidate hidden>
           <label>Class <input name="name" maxlength="40" placeholder="e.g. CS 124" required /></label>
           <label>Building
-            <input name="building" list="class-building-options" autocomplete="off" placeholder="Start typing, e.g. Siebel" required />
+            <input name="building" autocomplete="off" placeholder="Start typing, e.g. Siebel or CIF" required />
           </label>
-          <datalist id="class-building-options"></datalist>
           <button type="submit">Add class</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>

@@ -18,6 +18,9 @@ export interface OverpassElement {
   /** For an outline such as a building. */
   center?: { lat: number; lon: number };
   tags?: Partial<Record<string, string>>;
+  /** For a line (with "out geom"): its points' ids, and their positions in the same order. */
+  nodes?: number[];
+  geometry?: { lat: number; lon: number }[];
 }
 
 export interface OverpassResponse {

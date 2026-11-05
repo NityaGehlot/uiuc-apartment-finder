@@ -5,6 +5,10 @@ import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
+import { buildClassMarker, classSpots, walkLines } from "./classMarkers.ts";
+import { routeBetween } from "./walkFetcher.ts";
+import type { LatLng } from "./distance.ts";
+import type { CampusClass } from "./myClasses.ts";
 import { formatDollars } from "./format.ts";
 import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
@@ -13,6 +17,7 @@ import {
   buildApartmentPin,
   buildBuildingPin,
   markPinFit,
+  markPinWalk,
   buildMainQuadLabel,
   buildNearbyPin,
 } from "./mapView.ts";
@@ -20,6 +25,11 @@ import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { NO_DATA_SHADE, type NeighborhoodRentFeature, RENT_SHADES } from "./rentBenchmarks.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
+
+/** The map source for dotted walking lines to the person's classes. */
+const WALK_LINES_SOURCE = "walk-lines";
+/** Class markers and their walking lines share one color that no other pin uses (also in style.css). */
+const CLASS_COLOR = "#db2777";
 
 /** OpenFreeMap's "Liberty" style: free, no API key, drawn as vector graphics so zooming stays sharp. */
 const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
@@ -63,6 +73,13 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private nearbyPins: maplibregl.Marker[] = [];
   private buildingsById = new Map<string, BuildingWithDetails>();
   private needsFits: Map<string, NeedsFit> | null = null;
+  private walkMinutes: Map<string, number> | null = null;
+  private classes: CampusClass[] = [];
+  private classMarkers: maplibregl.Marker[] = [];
+  /** The open apartment, which walking lines to the person's classes start from. */
+  private walkLinesFrom: LatLng | null = null;
+  /** Street routes already fetched, by "apartment|class building", so reopening an apartment is instant. */
+  private readonly routePaths = new Map<string, [number, number][]>();
   private readonly pinElements = new Map<string, HTMLElement>();
   private highlightedKey: string | null = null;
   private readonly styleLoaded: Promise<void>;
@@ -91,7 +108,13 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.map.touchZoomRotate.disableRotation();
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     // Bottom left, because the details panel covers the right side and the credit must stay visible.
-    this.map.addControl(new maplibregl.AttributionControl(), "bottom-left");
+    this.map.addControl(
+      new maplibregl.AttributionControl({
+        customAttribution:
+          'Walking routes <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a>',
+      }),
+      "bottom-left",
+    );
     new maplibregl.Marker({ element: buildMainQuadLabel(), anchor: "center" })
       .setLngLat([MAIN_QUAD.longitude, MAIN_QUAD.latitude])
       .addTo(this.map);
@@ -146,6 +169,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     });
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
     this.markNeeds(this.needsFits);
+    this.markWalkColors(this.walkMinutes);
+  }
+
+  markWalkColors(minutes: Map<string, number> | null): void {
+    this.walkMinutes = minutes;
+    for (const building of this.buildingsById.values()) {
+      const pin = this.pinElements.get(buildingKey(building));
+      if (pin) {
+        markPinWalk(pin, minutes?.get(building.id));
+      }
+    }
   }
 
   markNeeds(fits: Map<string, NeedsFit> | null): void {
@@ -250,6 +284,93 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.pinElements.get(this.highlightedKey ?? "")?.classList.remove("apartment-pin--selected");
     this.highlightedKey = selection && selectionKey(selection);
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
+    const place = selection?.kind === "building" ? selection.building : selection?.kind === "apartment" ? selection.apartment : null;
+    // Opening a nearby place keeps the lines from the apartment it was opened from.
+    if (selection?.kind !== "place") {
+      this.walkLinesFrom = place;
+      void this.drawWalkLines();
+      void this.fetchRoutesFrom(place);
+    }
+  }
+
+  showClasses(classes: CampusClass[]): void {
+    this.classes = classes;
+    for (const marker of this.classMarkers) {
+      marker.remove();
+    }
+    this.classMarkers = classSpots(classes).map((spot) => {
+      const element = buildClassMarker(spot);
+      element.dataset.classIds = spot.classes.map((campusClass) => campusClass.id).join(" ");
+      return new maplibregl.Marker({ element, anchor: "bottom" }).setLngLat([spot.longitude, spot.latitude]).addTo(this.map);
+    });
+    void this.drawWalkLines();
+    void this.fetchRoutesFrom(this.walkLinesFrom);
+  }
+
+  /** Asks for the street route to each class building from the open apartment, redrawing as each arrives. */
+  private async fetchRoutesFrom(from: LatLng | null): Promise<void> {
+    for (const spot of from ? classSpots(this.classes) : []) {
+      const key = routePathKey(from!, spot.buildingName);
+      if (this.routePaths.has(key)) {
+        continue;
+      }
+      const path = await routeBetween(from!, spot);
+      if (path) {
+        this.routePaths.set(key, path);
+      }
+      if (this.walkLinesFrom !== from) {
+        return; // The person opened something else; the new apartment fetches its own routes.
+      }
+      void this.drawWalkLines();
+    }
+  }
+
+  focusClass(classId: string): void {
+    const marker = this.classMarkers.find((candidate) => candidate.getElement().dataset.classIds?.split(" ").includes(classId));
+    if (!marker) {
+      return;
+    }
+    const { lng, lat } = marker.getLngLat();
+    this.flyTo({ latitude: lat, longitude: lng });
+    const element = marker.getElement();
+    element.classList.remove("class-marker--found");
+    void element.offsetWidth; // Restarts the pulse when the same class is found twice in a row.
+    element.classList.add("class-marker--found");
+  }
+
+  /** Dotted lines from the open apartment to each class building, labeled with the walk, like Google Maps' walking routes. */
+  private async drawWalkLines(): Promise<void> {
+    await this.styleLoaded;
+    const from = this.walkLinesFrom;
+    const routes = new Map(
+      classSpots(this.classes).flatMap((spot) => {
+        const path = from && this.routePaths.get(routePathKey(from, spot.buildingName));
+        return path ? [[spot.buildingName, path] as const] : [];
+      }),
+    );
+    const data = walkLines(from ?? { latitude: 0, longitude: 0 }, from ? this.classes : [], routes);
+    const source = this.map.getSource(WALK_LINES_SOURCE) as maplibregl.GeoJSONSource | undefined;
+    if (source) {
+      source.setData(data);
+      return;
+    }
+    this.map.addSource(WALK_LINES_SOURCE, { type: "geojson", data });
+    this.map.addLayer({
+      id: `${WALK_LINES_SOURCE}-line`,
+      type: "line",
+      source: WALK_LINES_SOURCE,
+      filter: ["==", ["geometry-type"], "LineString"],
+      layout: { "line-cap": "round" },
+      paint: { "line-color": CLASS_COLOR, "line-width": 3, "line-dasharray": [0.1, 2] },
+    });
+    this.map.addLayer({
+      id: `${WALK_LINES_SOURCE}-label`,
+      type: "symbol",
+      source: WALK_LINES_SOURCE,
+      filter: ["==", ["geometry-type"], "Point"],
+      layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"], "text-size": 13, "text-allow-overlap": true },
+      paint: { "text-color": CLASS_COLOR, "text-halo-color": "#ffffff", "text-halo-width": 2 },
+    });
   }
 
   onShown(): void {
@@ -327,6 +448,10 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       this.map.panBy([pinX - clearEdge, 0], { duration: 300 });
     }
   }
+}
+
+function routePathKey(from: LatLng, buildingName: string): string {
+  return `${from.latitude},${from.longitude}|${buildingName}`;
 }
 
 function selectionKey(selection: MapSelection): string {

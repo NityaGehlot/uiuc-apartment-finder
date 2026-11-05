@@ -25,6 +25,7 @@ npm run match-landlords  # find each building's page on its landlord's site (pub
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
 npm run fetch-places     # download nearby places (groceries, restaurants, bus stops) from OpenStreetMap into public/data/nearby-places.json
 npm run fetch-photos     # find a street-level photo of each building from Mapillary (needs a free token, below)
+npm run build-walk-times # work out walks along sidewalks and streets from every apartment to the Main Quad and each campus building, into public/data/walk-times/
 npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)
 ```
 
@@ -33,6 +34,8 @@ npm run fetch-listings   # read floor plans and prices from landlords' pages wit
 Sign-in and profiles use Firebase (free Spark plan, no credit card). The project's web config is in `src/firebaseConfig.ts`; it isn't secret, because Firebase protects data with security rules. If you change `firestore.rules`, paste it into the Firebase console (Firestore Database → Rules → Publish). Sign-in methods turned on in the console: Email/Password and Google. When the app is published at a new address, add that address under Authentication → Settings → Authorized domains, or Google sign-in won't work there.
 
 ## Building photos (Mapillary, free token, no card)
+
+`npm run build-walk-times` downloads Champaign-Urbana's outdoor sidewalks, paths, and streets from OpenStreetMap once and finds the shortest walk from each apartment building to the Main Quad and to every campus building where classes meet (about a minute). Run it again after the apartment or campus building lists change. The app loads only the files it needs. The dotted route drawn when someone opens an apartment comes from OpenStreetMap walking directions by FOSSGIS (routing.openstreetmap.de), one request per class building, a second apart, as their rules require; it must stay light use, so never ask it for many walks at once.
 
 `npm run fetch-photos` picks a recent street-level photo aimed at each building and saves its ID to `public/data/building-photos.json`. It needs `MAPILLARY_TOKEN` in `.env` (mapillary.com/dashboard/developers, read access only). The app also reads that token when it's built, to load each photo, so it reaches visitors' browsers; that's expected for this public, read-only token. To hide a bad photo, add `"hidePhoto": true` to the building in `building-details.json`.
 
