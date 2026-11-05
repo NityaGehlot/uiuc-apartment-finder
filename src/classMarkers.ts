@@ -59,19 +59,21 @@ function halfwayAlong(path: Position[]): Position {
 }
 
 /**
- * Dotted lines from an apartment to each building the person has classes in, with the walk halfway
- * along each: along the streets ("20 min · 1.0 mi") once that building's route is in `routes`, and a
- * straight line marked "≈" while it's still loading or if the directions service is down.
+ * Dotted lines along the streets from an apartment to each building the person has classes in, with the
+ * walk halfway along each ("20 min · 1.0 mi"). A building only gets a line once its route is in `routes`;
+ * there's no straight-line stand-in while it loads (Nitya's choice), and the side panel still has the times.
  */
 export function walkLines(
   from: LatLng,
   classes: CampusClass[],
   routes: Map<string, Position[]>,
 ): { type: "FeatureCollection"; features: WalkLineFeature[] } {
-  const start: Position = [from.longitude, from.latitude];
   const features = classSpots(classes).flatMap((spot): WalkLineFeature[] => {
+    const path = routes.get(spot.buildingName);
+    if (!path) {
+      return [];
+    }
     const walk = walkInfo(from, spot);
-    const path = routes.get(spot.buildingName) ?? [start, [spot.longitude, spot.latitude]];
     const label = walk.meters === null || walk.estimate ? `≈ ${walk.minutes} min` : `${walk.minutes} min · ${metersToMiles(walk.meters).toFixed(1)} mi`;
     return [
       { type: "Feature", geometry: { type: "LineString", coordinates: path }, properties: { minutes: walk.minutes } },

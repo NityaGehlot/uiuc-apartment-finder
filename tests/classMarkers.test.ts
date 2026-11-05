@@ -34,15 +34,19 @@ describe("walkLines", () => {
   const labelsOf = (data: ReturnType<typeof walkLines>) =>
     data.features.filter((feature) => feature.geometry.type === "Point").map((feature) => (feature.properties as { label: string }).label);
 
-  it("draws one line from the apartment to each class building, straight and marked ≈ until the route arrives", () => {
-    const data = walkLines(MAIN_QUAD, [cs124, cs128, math], new Map());
-    const lines = data.features.filter((feature) => feature.geometry.type === "LineString");
-    expect(lines).toHaveLength(2);
-    expect(lines[0].geometry.coordinates).toEqual([
+  it("draws nothing for a class building until its route along the streets has arrived", () => {
+    expect(walkLines(MAIN_QUAD, [cs124, cs128, math], new Map()).features).toEqual([]);
+  });
+
+  it("draws only the buildings whose routes have arrived", () => {
+    const path: [number, number][] = [
       [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
-      [siebel.longitude, siebel.latitude],
-    ]);
-    expect(labelsOf(data).every((label) => /^≈ \d+ min$/.test(label))).toBe(true);
+      [math.longitude, math.latitude],
+    ];
+    const data = walkLines(MAIN_QUAD, [cs124, math], new Map([[math.buildingName, path]]));
+    const lines = data.features.filter((feature) => feature.geometry.type === "LineString");
+    expect(lines).toHaveLength(1);
+    expect(lines[0].geometry.coordinates).toEqual(path);
   });
 
   it("follows the streets once the route is known, labeled with minutes and miles like Google Maps", () => {
@@ -58,7 +62,11 @@ describe("walkLines", () => {
   });
 
   it("puts each label halfway along its line", () => {
-    const { features } = walkLines(MAIN_QUAD, [math], new Map());
+    const path: [number, number][] = [
+      [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
+      [math.longitude, math.latitude],
+    ];
+    const { features } = walkLines(MAIN_QUAD, [math], new Map([[math.buildingName, path]]));
     const label = features.find((feature) => feature.geometry.type === "Point")!;
     expect(label.geometry.coordinates).toEqual([(MAIN_QUAD.longitude + math.longitude) / 2, (MAIN_QUAD.latitude + math.latitude) / 2]);
   });
