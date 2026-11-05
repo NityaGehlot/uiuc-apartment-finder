@@ -1,6 +1,7 @@
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
+import type { TravelPlanner } from "./classTravel.ts";
 import type { CampusClass } from "./myClasses.ts";
 import type { ApartmentMapView, MapSelection } from "./mapView.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
@@ -24,6 +25,8 @@ interface MapElements {
   onSelect: (selection: MapSelection) => void;
   /** How much of the map the details panel covers, in pixels from its right edge. */
   coveredWidth: () => number;
+  /** Routes to the person's classes by every way of travel, drawn by whichever map is showing. */
+  travel: TravelPlanner;
 }
 
 /**
@@ -128,6 +131,7 @@ export class MapSwitcher {
     const map = new OpenFreeMapApartmentMap(container, {
       threeD: choice === "threeD",
       coveredWidth: this.elements.coveredWidth,
+      travel: this.elements.travel,
       onSelect: (selection) => {
         this.selection = selection;
         this.elements.onSelect(selection);

@@ -6,6 +6,8 @@ import type { CampusClass } from "./myClasses.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
 import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
+import type { TravelPlanner } from "./classTravel.ts";
+import { buildClassTravel } from "./classTravelSection.ts";
 
 /** What the buttons in a building's details do. */
 export interface BuildingActions {
@@ -18,6 +20,8 @@ export interface BuildingActions {
   nearbyPlaces: () => NearbyPlace[];
   /** Marks places on the map around the apartment that's open. */
   markPlaces: (places: NearbyPlace[]) => void;
+  /** Times and routes to the person's classes by every way of travel; left out in tests that don't need it. */
+  travel?: TravelPlanner;
 }
 
 /**
@@ -92,6 +96,9 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
     details.append(buildPhoto(building.photo, building.name));
   }
   details.append(summary, buttons, buildStreetViewLink(streetViewUrl(building)));
+  if (classes.length && actions.travel) {
+    details.append(buildClassTravel(building, classes, actions.travel));
+  }
   if (actions.nearbyPlaces().length) {
     details.append(buildNearbySection(building, actions.nearbyPlaces(), actions.markPlaces));
   }
@@ -194,21 +201,14 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
 }
 
 
-/** "Avg walk to your classes: 11 min", then each class's walk, e.g. "CS 124 · Siebel Center…: 12 min". */
+/** "Avg walk to your classes: 11 min"; each class's walk, bike, drive, and bus times are in Getting to your classes. */
 function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
-  const walks = document.createElement("ul");
-  walks.className = "building-details__walks";
-  const average = document.createElement("li");
+  const average = document.createElement("p");
+  average.className = "building-details__walks";
   const averageText = document.createElement("strong");
   averageText.textContent = `Avg walk to your classes: ${formatAverageWalk(building, classes)}`;
   average.append(averageText);
-  walks.append(average);
-  for (const campusClass of [...classes].sort((a, b) => a.addedAt - b.addedAt)) {
-    const item = document.createElement("li");
-    item.textContent = `${campusClass.name} · ${campusClass.buildingName}: ${formatWalk(building, campusClass)}`;
-    walks.append(item);
-  }
-  return walks;
+  return average;
 }
 
 /**

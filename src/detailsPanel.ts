@@ -56,7 +56,7 @@ export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (
       actions.markPlaces([]);
     } else if (selection.kind === "place") {
       if (apartment) {
-        content.replaceChildren(buildPlaceDetails(selection.place, origin(apartment), backToApartment));
+        content.replaceChildren(buildPlaceDetails(selection.place, origin(apartment), backToApartment, actions.travel));
       }
     } else if (selection.kind === "building") {
       content.replaceChildren(buildBuildingDetails(selection.building, actions));

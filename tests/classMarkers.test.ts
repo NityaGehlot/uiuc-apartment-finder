@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from "vitest";
-import { buildClassMarker, classSpots, walkLines } from "../src/classMarkers.ts";
+import { describe, expect, it } from "vitest";
+import { buildClassMarker, buildRouteLabel, classSpots, placeRoute, travelLines } from "../src/classMarkers.ts";
+import type { TravelMode } from "../src/classTravel.ts";
 import { MAIN_QUAD } from "../src/distance.ts";
 import type { CampusClass } from "../src/myClasses.ts";
-import { forgetWalkTimes, rememberWalks } from "../src/walkTimes.ts";
 
 const siebel = { buildingName: "Siebel Center for Computer Science", latitude: 40.1138, longitude: -88.2249 };
 const cs124: CampusClass = { id: "a", name: "CS 124", ...siebel, addedAt: 1 };
@@ -29,49 +29,71 @@ describe("buildClassMarker", () => {
   });
 });
 
-describe("walkLines", () => {
-  beforeEach(() => forgetWalkTimes());
-  const labelsOf = (data: ReturnType<typeof walkLines>) =>
+describe("travelLines", () => {
+  const path: [number, number][] = [
+    [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
+    [MAIN_QUAD.longitude, siebel.latitude],
+    [siebel.longitude, siebel.latitude],
+  ];
+  /** A stand-in planner that only knows a bike trip to Siebel. */
+  const planner = {
+    trip: (mode: TravelMode, _from: unknown, to: { latitude: number }) =>
+      mode === "bike" && to.latitude === siebel.latitude ? { minutes: 6, meters: 1609, path } : undefined,
+  };
+  const labelsOf = (data: ReturnType<typeof travelLines>) =>
     data.features.filter((feature) => feature.geometry.type === "Point").map((feature) => (feature.properties as { label: string }).label);
 
-  it("draws nothing for a class building until its route along the streets has arrived", () => {
-    expect(walkLines(MAIN_QUAD, [cs124, cs128, math], new Map()).features).toEqual([]);
-  });
-
-  it("draws only the buildings whose routes have arrived", () => {
-    const path: [number, number][] = [
-      [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
-      [math.longitude, math.latitude],
-    ];
-    const data = walkLines(MAIN_QUAD, [cs124, math], new Map([[math.buildingName, path]]));
+  it("draws the chosen mode's route along the streets, labeled with minutes and miles", () => {
+    const data = travelLines(MAIN_QUAD, [cs124, math], planner, "bike");
     const lines = data.features.filter((feature) => feature.geometry.type === "LineString");
     expect(lines).toHaveLength(1);
     expect(lines[0].geometry.coordinates).toEqual(path);
+    expect(lines[0].properties).toEqual({ mode: "bike" });
+    expect(labelsOf(data)).toEqual(["6 min · 1.0 mi"]);
   });
 
-  it("follows the streets once the route is known, labeled with minutes and miles like Google Maps", () => {
-    const path: [number, number][] = [
-      [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
-      [MAIN_QUAD.longitude, siebel.latitude],
-      [siebel.longitude, siebel.latitude],
-    ];
-    rememberWalks([{ from: MAIN_QUAD, to: siebel, meters: 1609 }]);
-    const data = walkLines(MAIN_QUAD, [cs124], new Map([[siebel.buildingName, path]]));
-    expect(data.features[0].geometry.coordinates).toEqual(path);
-    expect(labelsOf(data)).toEqual(["20 min · 1.0 mi"]);
+  it("draws nothing for a class until that mode's route has arrived, never a straight line", () => {
+    expect(travelLines(MAIN_QUAD, [cs124, math], planner, "walk").features).toEqual([]);
   });
 
   it("puts each label halfway along its line", () => {
-    const path: [number, number][] = [
+    const straight: [number, number][] = [
       [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
       [math.longitude, math.latitude],
     ];
-    const { features } = walkLines(MAIN_QUAD, [math], new Map([[math.buildingName, path]]));
+    const { features } = travelLines(MAIN_QUAD, [math], { trip: () => ({ minutes: 9, meters: 700, path: straight }) }, "walk");
     const label = features.find((feature) => feature.geometry.type === "Point")!;
     expect(label.geometry.coordinates).toEqual([(MAIN_QUAD.longitude + math.longitude) / 2, (MAIN_QUAD.latitude + math.latitude) / 2]);
   });
 
   it("draws nothing without classes", () => {
-    expect(walkLines(MAIN_QUAD, [], new Map()).features).toEqual([]);
+    expect(travelLines(MAIN_QUAD, [], planner, "bike").features).toEqual([]);
+  });
+});
+
+describe("the route to a nearby place", () => {
+  const coffee = { latitude: 40.1052, longitude: -88.2214 };
+  const path: [number, number][] = [
+    [MAIN_QUAD.longitude, MAIN_QUAD.latitude],
+    [coffee.longitude, coffee.latitude],
+  ];
+
+  it("is the walking route, with its time and distance", () => {
+    const planner = { trip: () => ({ minutes: 5, meters: 402, path }) };
+    const route = placeRoute(MAIN_QUAD, coffee, planner);
+    expect(route).toEqual({ path, label: "5 min · 0.2 mi", at: [(path[0][0] + path[1][0]) / 2, (path[0][1] + path[1][1]) / 2] });
+  });
+
+  it("is nothing until the route has arrived", () => {
+    expect(placeRoute(MAIN_QUAD, coffee, { trip: () => undefined })).toBeNull();
+  });
+});
+
+describe("route labels", () => {
+  it("are tags that sit above every pin, pink for classes and orange for nearby places", () => {
+    const classLabel = buildRouteLabel("16 min · 0.8 mi", "class");
+    expect(classLabel.className).toBe("route-label route-label--class");
+    expect(classLabel.textContent).toBe("16 min · 0.8 mi");
+    expect(buildRouteLabel("5 min · 0.2 mi", "place").className).toBe("route-label route-label--place");
   });
 });

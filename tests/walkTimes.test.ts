@@ -5,23 +5,12 @@ import { fetchRoute, ROUTING_URL } from "../src/walkingRoutes.ts";
 import {
   forgetWalkTimes,
   formatWalk,
-  loadSavedWalkTimes,
   onWalkTimesChange,
   rememberWalks,
   walkInfo,
   walkingMinutes,
 } from "../src/walkTimes.ts";
 import { fitOf, NO_NEEDS } from "../src/apartmentNeeds.ts";
-
-class MemoryStorage {
-  values = new Map<string, string>();
-  getItem(key: string): string | null {
-    return this.values.get(key) ?? null;
-  }
-  setItem(key: string, value: string): void {
-    this.values.set(key, value);
-  }
-}
 
 const apartment = { latitude: 40.106107, longitude: -88.233016 };
 const siebel = { latitude: 40.1138, longitude: -88.2249 };
@@ -57,30 +46,32 @@ describe("walking times along streets", () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it("saves walks in the browser, so they aren't asked for again after a reload", () => {
-    const storage = new MemoryStorage();
-    rememberWalks([{ from: apartment, to: siebel, meters: 1635 }], storage);
-    forgetWalkTimes();
-    expect(walkInfo(apartment, siebel).estimate).toBe(true);
-    loadSavedWalkTimes(storage);
-    expect(walkingMinutes(apartment, siebel)).toBe(20);
-  });
 });
 
-describe("the walking directions service", () => {
+describe("the directions service", () => {
   const ok = (body: object) => vi.fn(async (_url: string) => new Response(JSON.stringify(body), { status: 200 }));
+  const answer = { code: "Ok", routes: [{ distance: 1635, duration: 330, geometry: { coordinates: [[-88.233, 40.106], [-88.2249, 40.1138]] } }] };
 
-  it("asks for a walking route (longitude first) and returns its path and distance", async () => {
-    const fetchFn = ok({ code: "Ok", routes: [{ distance: 1635, geometry: { coordinates: [[-88.233, 40.106], [-88.2249, 40.1138]] } }] });
-    const route = await fetchRoute(apartment, siebel, fetchFn);
-    expect(fetchFn.mock.calls[0][0]).toBe(`${ROUTING_URL}/route/v1/foot/-88.233016,40.106107;-88.2249,40.1138?overview=full&geometries=geojson`);
-    expect(route).toEqual({ meters: 1635, path: [[-88.233, 40.106], [-88.2249, 40.1138]] });
+  it("asks for a walking route (longitude first) and returns its path, length, and time", async () => {
+    const fetchFn = ok(answer);
+    const route = await fetchRoute("foot", apartment, siebel, fetchFn);
+    expect(fetchFn.mock.calls[0][0]).toBe(`${ROUTING_URL}/routed-foot/route/v1/foot/-88.233016,40.106107;-88.2249,40.1138?overview=full&geometries=geojson`);
+    expect(route).toEqual({ meters: 1635, seconds: 330, path: [[-88.233, 40.106], [-88.2249, 40.1138]] });
+  });
+
+  it("asks the bike and car versions of the service for biking and driving", async () => {
+    const bike = ok(answer);
+    await fetchRoute("bike", apartment, siebel, bike);
+    expect(bike.mock.calls[0][0]).toContain(`${ROUTING_URL}/routed-bike/route/v1/bike/`);
+    const car = ok(answer);
+    await fetchRoute("car", apartment, siebel, car);
+    expect(car.mock.calls[0][0]).toContain(`${ROUTING_URL}/routed-car/route/v1/driving/`);
   });
 
   it("gives up quietly when the service can't find a route or is down", async () => {
-    expect(await fetchRoute(apartment, siebel, ok({ code: "NoRoute" }))).toBeNull();
-    expect(await fetchRoute(apartment, siebel, vi.fn(async () => new Response("", { status: 503 })))).toBeNull();
-    expect(await fetchRoute(apartment, siebel, vi.fn(async () => Promise.reject(new Error("offline"))))).toBeNull();
+    expect(await fetchRoute("foot", apartment, siebel, ok({ code: "NoRoute" }))).toBeNull();
+    expect(await fetchRoute("foot", apartment, siebel, vi.fn(async () => new Response("", { status: 503 })))).toBeNull();
+    expect(await fetchRoute("foot", apartment, siebel, vi.fn(async () => Promise.reject(new Error("offline"))))).toBeNull();
   });
 });
 

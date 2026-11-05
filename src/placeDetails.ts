@@ -1,6 +1,7 @@
 import { isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { buildStreetViewLink } from "./buildingDetails.ts";
-import { estimatedWalkingMinutes, type LatLng } from "./distance.ts";
+import type { TravelPlanner } from "./classTravel.ts";
+import { estimatedWalkingMinutes, type LatLng, metersToMiles } from "./distance.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 
 /** Where someone came from when they opened a place, so it can say how far away it is. */
@@ -18,7 +19,7 @@ export function placeLink(place: NearbyPlace): { url: string; label: string } {
 }
 
 /** Details for the side panel about a nearby place, with a way back to the apartment. */
-export function buildPlaceDetails(place: NearbyPlace, origin: PlaceOrigin, onBack: () => void): HTMLElement {
+export function buildPlaceDetails(place: NearbyPlace, origin: PlaceOrigin, onBack: () => void, travel?: TravelPlanner): HTMLElement {
   const details = document.createElement("div");
   details.className = "building-details";
 
@@ -37,14 +38,27 @@ export function buildPlaceDetails(place: NearbyPlace, origin: PlaceOrigin, onBac
   kind.textContent = categoryLabel(place.category);
   const facts = document.createElement("ul");
   facts.className = "building-details__facts";
-  const lines = [
-    place.address,
-    `About ${estimatedWalkingMinutes(origin, place)} min walk from ${origin.name}`,
-    place.hours && `Hours: ${place.hours}`,
-    place.phone && `Phone: ${place.phone}`,
-  ];
+  const walk = document.createElement("li");
+  // The estimate until the walking route arrives, then the route's own time, so it matches the map.
+  const showWalk = () => {
+    const trip = travel?.trip("walk", origin, place);
+    walk.textContent = trip
+      ? `${trip.minutes} min walk from ${origin.name}${trip.meters === null ? "" : ` · ${metersToMiles(trip.meters).toFixed(1)} mi`}`
+      : `About ${estimatedWalkingMinutes(origin, place)} min walk from ${origin.name}`;
+  };
+  showWalk();
+  const stop = travel?.onChange(() => {
+    if (!details.isConnected) {
+      stop?.();
+      return;
+    }
+    showWalk();
+  });
+  const lines = [place.address, walk, place.hours && `Hours: ${place.hours}`, place.phone && `Phone: ${place.phone}`];
   for (const line of lines) {
-    if (line) {
+    if (line instanceof HTMLElement) {
+      facts.append(line);
+    } else if (line) {
       const item = document.createElement("li");
       item.textContent = line;
       facts.append(item);

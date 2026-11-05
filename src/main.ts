@@ -28,13 +28,27 @@ import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
 import { type NeighborhoodRentFeature, NO_DATA_SHADE, RENT_SHADES } from "./rentBenchmarks.ts";
 import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
 import { setUpWalkColors, walkMinutesByBuilding } from "./walkColors.ts";
-import { MAIN_QUAD } from "./distance.ts";
+import { MAIN_QUAD, WALKING_METERS_PER_MINUTE } from "./distance.ts";
 import { createWalkTimesLoader } from "./walkTimesData.ts";
-import { loadSavedWalkTimes, onWalkTimesChange } from "./walkTimes.ts";
+import { onWalkTimesChange, walkInfo } from "./walkTimes.ts";
+import { createTravelPlanner } from "./classTravel.ts";
+import { fetchRoute } from "./walkingRoutes.ts";
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
 const addApartmentForm = document.querySelector<HTMLFormElement>("#add-apartment-form")!;
+
+/** Walking, biking, and driving routes to the person's classes, for the apartment that's open. */
+const travel = createTravelPlanner({
+  route: (profile, from, to) => fetchRoute(profile, from, to),
+  busTrip: null,
+  walkMinutes: (from, to, routeMeters) => {
+    // The app's own walk along streets when it has one, so the panel and map agree with everything else.
+    const walk = walkInfo(from, to);
+    return walk.estimate ? Math.round(routeMeters / WALKING_METERS_PER_MINUTE) : walk.minutes;
+  },
+  pause: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+});
 
 const apartmentMap = new MapSwitcher({
   flatContainer: document.querySelector<HTMLElement>("#flat-map")!,
@@ -43,6 +57,7 @@ const apartmentMap = new MapSwitcher({
   threeDButton: document.querySelector<HTMLButtonElement>("#three-d-map-button")!,
   onSelect: (selection) => detailsPanel.show(selection),
   coveredWidth: () => detailsPanel.coveredWidth(),
+  travel,
 });
 const detailsPanel = setUpDetailsPanel(
   {
@@ -51,6 +66,7 @@ const detailsPanel = setUpDetailsPanel(
     myClasses: () => myClassesPanel.classes(),
     nearbyPlaces: () => nearbyPlaces,
     markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
+    travel,
   },
   (selection) => apartmentMap.setSelection(selection),
 );
@@ -141,12 +157,7 @@ function loadWalksToClasses(): void {
   }
 }
 
-// Walks measured on an earlier visit, then a redraw whenever new ones arrive (batched into one frame).
-try {
-  loadSavedWalkTimes(localStorage);
-} catch {
-  // The browser blocked saved settings; walks are asked for again.
-}
+// A redraw whenever new walking times arrive (batched into one frame).
 let redrawQueued = false;
 onWalkTimesChange(() => {
   if (redrawQueued) {

@@ -1570,3 +1570,85 @@ button[type="submit"]:disabled {
     box-shadow: 0 0 0 8px rgb(219 39 119 / 0.35);
   }
 }
+
+/* "Getting to your classes" in the side panel: every way of travel at once (src/classTravelSection.ts). */
+.class-travel h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.class-travel__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.class-travel__mode {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.class-travel__mode[aria-pressed="true"] {
+  background: var(--class-pink);
+  border-color: var(--class-pink);
+  color: white;
+  font-weight: 600;
+}
+
+.class-travel__mode:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.class-travel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.class-travel__class {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.class-travel__times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.class-travel__time[title] {
+  cursor: help;
+}
+
+/* A route's time and distance, as a tag that sits above every pin so it's always readable (src/classMarkers.ts). */
+.route-label {
+  z-index: 10;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: white;
+  border: 2px solid var(--class-pink);
+  color: var(--class-pink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+.route-label--place {
+  border-color: var(--illini-orange);
+  color: var(--illini-orange);
+}

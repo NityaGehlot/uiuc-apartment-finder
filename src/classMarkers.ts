@@ -1,6 +1,6 @@
 import { type LatLng, metersToMiles } from "./distance.ts";
 import type { CampusClass } from "./myClasses.ts";
-import { walkInfo } from "./walkTimes.ts";
+import type { TravelMode, TravelPlanner } from "./classTravel.ts";
 
 /** One building the person has classes in, and those classes (oldest first), shown as one marker. */
 export interface ClassSpot extends LatLng {
@@ -39,8 +39,8 @@ export function buildClassMarker(spot: ClassSpot): HTMLElement {
 }
 
 type Position = [number, number];
-type WalkLineFeature =
-  | { type: "Feature"; geometry: { type: "LineString"; coordinates: Position[] }; properties: { minutes: number } }
+type TravelLineFeature =
+  | { type: "Feature"; geometry: { type: "LineString"; coordinates: Position[] }; properties: { mode: TravelMode } }
   | { type: "Feature"; geometry: { type: "Point"; coordinates: Position }; properties: { label: string } };
 
 /** The point halfway along a path, by distance, where its walking time is written. */
@@ -59,26 +59,48 @@ function halfwayAlong(path: Position[]): Position {
 }
 
 /**
- * Dotted lines along the streets from an apartment to each building the person has classes in, with the
- * walk halfway along each ("20 min · 1.0 mi"). A building only gets a line once its route is in `routes`;
- * there's no straight-line stand-in while it loads (Nitya's choice), and the side panel still has the times.
+ * The routes for one way of travel (walking, biking, driving) from an apartment to each building the
+ * person has classes in, with the time and distance halfway along each ("6 min · 1.0 mi"). A building only
+ * gets a line once that mode's route has arrived; there's never a straight-line stand-in (Nitya's choice).
  */
-export function walkLines(
+export function travelLines(
   from: LatLng,
   classes: CampusClass[],
-  routes: Map<string, Position[]>,
-): { type: "FeatureCollection"; features: WalkLineFeature[] } {
-  const features = classSpots(classes).flatMap((spot): WalkLineFeature[] => {
-    const path = routes.get(spot.buildingName);
-    if (!path) {
+  planner: Pick<TravelPlanner, "trip">,
+  mode: TravelMode,
+): { type: "FeatureCollection"; features: TravelLineFeature[] } {
+  const features = classSpots(classes).flatMap((spot): TravelLineFeature[] => {
+    const trip = planner.trip(mode, from, spot);
+    if (!trip) {
       return [];
     }
-    const walk = walkInfo(from, spot);
-    const label = walk.meters === null || walk.estimate ? `≈ ${walk.minutes} min` : `${walk.minutes} min · ${metersToMiles(walk.meters).toFixed(1)} mi`;
+    const label = trip.meters === null ? `${trip.minutes} min` : `${trip.minutes} min · ${metersToMiles(trip.meters).toFixed(1)} mi`;
     return [
-      { type: "Feature", geometry: { type: "LineString", coordinates: path }, properties: { minutes: walk.minutes } },
-      { type: "Feature", geometry: { type: "Point", coordinates: halfwayAlong(path) }, properties: { label } },
+      { type: "Feature", geometry: { type: "LineString", coordinates: trip.path }, properties: { mode } },
+      { type: "Feature", geometry: { type: "Point", coordinates: halfwayAlong(trip.path) }, properties: { label } },
     ];
   });
   return { type: "FeatureCollection", features };
 }
+
+/** The walking route from an apartment to a nearby place someone clicked, its "5 min · 0.2 mi", and where that goes; null until it arrives. */
+export function placeRoute(from: LatLng, place: LatLng, planner: Pick<TravelPlanner, "trip">): { path: Position[]; label: string; at: Position } | null {
+  const trip = planner.trip("walk", from, place);
+  if (!trip) {
+    return null;
+  }
+  const label = trip.meters === null ? `${trip.minutes} min` : `${trip.minutes} min · ${metersToMiles(trip.meters).toFixed(1)} mi`;
+  return { path: trip.path, label, at: halfwayAlong(trip.path) };
+}
+
+/**
+ * A route's time and distance as a small tag. It's a page element (like the pins) rather than map text,
+ * so it can sit above every pin and never be hidden: pink for classes, orange for nearby places.
+ */
+export function buildRouteLabel(text: string, kind: "class" | "place"): HTMLElement {
+  const label = document.createElement("div");
+  label.className = `route-label route-label--${kind}`;
+  label.textContent = text;
+  return label;
+}
+

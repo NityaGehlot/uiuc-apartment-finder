@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
 import { buildBuildingDetails, buildingFacts } from "../src/buildingDetails.ts";
+import { createTravelPlanner } from "../src/classTravel.ts";
 import { ComparisonTable } from "../src/comparisonTable.ts";
 import { MAIN_QUAD } from "../src/distance.ts";
 import type { CampusClass } from "../src/myClasses.ts";
@@ -33,13 +34,19 @@ describe("walking times shown in the app", () => {
     expect(buildingFacts(building)).toContain("7 min walk to the Main Quad");
   });
 
-  it("lists each class's walk along streets in the side panel, marking estimates", () => {
+  it("gives the average walk to your classes in the side panel, marking estimates", () => {
     const estimated = buildBuildingDetails(building, noActions).querySelector(".building-details__walks")!.textContent;
-    expect(estimated).toMatch(/CS 124 · Siebel Center for Computer Science: ≈ \d+ min/);
+    expect(estimated).toMatch(/^Avg walk to your classes: ≈ \d+ min$/);
     rememberWalks([{ from: building, to: siebel, meters: 1600 }]);
     const routed = buildBuildingDetails(building, noActions).querySelector(".building-details__walks")!.textContent;
-    expect(routed).toContain("Avg walk to your classes: 20 min");
-    expect(routed).toContain("CS 124 · Siebel Center for Computer Science: 20 min");
+    expect(routed).toBe("Avg walk to your classes: 20 min");
+  });
+
+  it("adds Getting to your classes, with every way of travel, when there's a planner", () => {
+    const travel = createTravelPlanner({ route: async () => null, busTrip: null, walkMinutes: () => 20, pause: async () => {} });
+    const details = buildBuildingDetails(building, { ...noActions, travel });
+    expect(details.querySelector(".class-travel h4")!.textContent).toBe("Getting to your classes");
+    expect(buildBuildingDetails(building, { ...noActions, travel, myClasses: () => [] }).querySelector(".class-travel")).toBeNull();
   });
 
   it("uses street walks in Compare, with the route's own distance", () => {

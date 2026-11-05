@@ -5,8 +5,8 @@ import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
-import { buildClassMarker, classSpots, walkLines } from "./classMarkers.ts";
-import { routeBetween } from "./walkFetcher.ts";
+import { buildClassMarker, buildRouteLabel, classSpots, placeRoute, travelLines } from "./classMarkers.ts";
+import type { TravelMode, TravelPlanner } from "./classTravel.ts";
 import type { LatLng } from "./distance.ts";
 import type { CampusClass } from "./myClasses.ts";
 import { formatDollars } from "./format.ts";
@@ -26,10 +26,13 @@ import { NO_DATA_SHADE, type NeighborhoodRentFeature, RENT_SHADES } from "./rent
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
 
-/** The map source for dotted walking lines to the person's classes. */
-const WALK_LINES_SOURCE = "walk-lines";
+/** The map source for routes to the person's classes. */
+const TRAVEL_LINES_SOURCE = "travel-lines";
 /** Class markers and their walking lines share one color that no other pin uses (also in style.css). */
 const CLASS_COLOR = "#db2777";
+/** The walk to a nearby place, in the nearby places' Illini orange (also in style.css). */
+const PLACE_COLOR = "#e84a27";
+const PLACE_ROUTE_SOURCE = "place-route";
 
 /** OpenFreeMap's "Liberty" style: free, no API key, drawn as vector graphics so zooming stays sharp. */
 const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
@@ -62,6 +65,8 @@ export interface OpenFreeMapOptions {
   onSelect: (selection: MapSelection) => void;
   /** How much of the map the details panel covers, in pixels from its right edge. */
   coveredWidth: () => number;
+  /** Routes to the person's classes by every way of travel; the map draws the chosen mode's. */
+  travel: TravelPlanner;
 }
 
 /** A free map (MapLibre + OpenFreeMap) of Champaign-Urbana, flat or 3D, with apartment pins and building names. */
@@ -76,10 +81,12 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private walkMinutes: Map<string, number> | null = null;
   private classes: CampusClass[] = [];
   private classMarkers: maplibregl.Marker[] = [];
-  /** The open apartment, which walking lines to the person's classes start from. */
-  private walkLinesFrom: LatLng | null = null;
-  /** Street routes already fetched, by "apartment|class building", so reopening an apartment is instant. */
-  private readonly routePaths = new Map<string, [number, number][]>();
+  /** The open apartment, which routes to the person's classes start from. */
+  private travelFrom: LatLng | null = null;
+  /** The nearby place someone opened from that apartment, which gets its own walking route. */
+  private placeTo: LatLng | null = null;
+  /** Time-and-distance tags for the routes, kept above every pin. */
+  private routeLabels: maplibregl.Marker[] = [];
   private readonly pinElements = new Map<string, HTMLElement>();
   private highlightedKey: string | null = null;
   private readonly styleLoaded: Promise<void>;
@@ -120,6 +127,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       .addTo(this.map);
 
     this.styleLoaded = new Promise((resolve) => this.map.once("load", () => resolve()));
+    options.travel.onChange(() => void this.drawTravelLines());
     this.map.on("load", () => void this.addBuildingNames());
     const updateAddressBuildings = () =>
       container.classList.toggle("show-address-buildings", this.map.getZoom() >= ADDRESS_BUILDINGS_MIN_ZOOM);
@@ -285,12 +293,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.highlightedKey = selection && selectionKey(selection);
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
     const place = selection?.kind === "building" ? selection.building : selection?.kind === "apartment" ? selection.apartment : null;
-    // Opening a nearby place keeps the lines from the apartment it was opened from.
-    if (selection?.kind !== "place") {
-      this.walkLinesFrom = place;
-      void this.drawWalkLines();
-      void this.fetchRoutesFrom(place);
+    // Opening a nearby place keeps the routes from the apartment it was opened from, and adds the walk to the place.
+    if (selection?.kind === "place") {
+      this.placeTo = selection.place;
+      if (this.travelFrom) {
+        void this.options.travel.planPlace(this.travelFrom, selection.place);
+      }
+    } else {
+      this.travelFrom = place;
+      this.placeTo = null;
     }
+    void this.drawTravelLines();
   }
 
   showClasses(classes: CampusClass[]): void {
@@ -303,26 +316,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       element.dataset.classIds = spot.classes.map((campusClass) => campusClass.id).join(" ");
       return new maplibregl.Marker({ element, anchor: "bottom" }).setLngLat([spot.longitude, spot.latitude]).addTo(this.map);
     });
-    void this.drawWalkLines();
-    void this.fetchRoutesFrom(this.walkLinesFrom);
-  }
-
-  /** Asks for the street route to each class building from the open apartment, redrawing as each arrives. */
-  private async fetchRoutesFrom(from: LatLng | null): Promise<void> {
-    for (const spot of from ? classSpots(this.classes) : []) {
-      const key = routePathKey(from!, spot.buildingName);
-      if (this.routePaths.has(key)) {
-        continue;
-      }
-      const path = await routeBetween(from!, spot);
-      if (path) {
-        this.routePaths.set(key, path);
-      }
-      if (this.walkLinesFrom !== from) {
-        return; // The person opened something else; the new apartment fetches its own routes.
-      }
-      void this.drawWalkLines();
-    }
+    void this.drawTravelLines();
   }
 
   focusClass(classId: string): void {
@@ -338,39 +332,68 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     element.classList.add("class-marker--found");
   }
 
-  /** Dotted lines from the open apartment to each class building, labeled with the walk, like Google Maps' walking routes. */
-  private async drawWalkLines(): Promise<void> {
+  /**
+   * The chosen way of travel's routes from the open apartment to each class building, labeled with time
+   * and distance like Google Maps: walking dotted, biking dashed, driving solid.
+   */
+  private async drawTravelLines(): Promise<void> {
     await this.styleLoaded;
-    const from = this.walkLinesFrom;
-    const routes = new Map(
-      classSpots(this.classes).flatMap((spot) => {
-        const path = from && this.routePaths.get(routePathKey(from, spot.buildingName));
-        return path ? [[spot.buildingName, path] as const] : [];
-      }),
-    );
-    const data = walkLines(from ?? { latitude: 0, longitude: 0 }, from ? this.classes : [], routes);
-    const source = this.map.getSource(WALK_LINES_SOURCE) as maplibregl.GeoJSONSource | undefined;
+    const from = this.travelFrom;
+    const data = travelLines(from ?? { latitude: 0, longitude: 0 }, from ? this.classes : [], this.options.travel, this.options.travel.mode());
+    const toPlace = from && this.placeTo ? placeRoute(from, this.placeTo, this.options.travel) : null;
+    this.showRouteLabels([
+      ...data.features.flatMap((feature) =>
+        feature.geometry.type === "Point" ? [{ at: feature.geometry.coordinates, text: (feature.properties as { label: string }).label, kind: "class" as const }] : [],
+      ),
+      ...(toPlace ? [{ at: toPlace.at, text: toPlace.label, kind: "place" as const }] : []),
+    ]);
+    const placeData = {
+      type: "FeatureCollection" as const,
+      features: toPlace ? [{ type: "Feature" as const, geometry: { type: "LineString" as const, coordinates: toPlace.path }, properties: {} }] : [],
+    };
+    const source = this.map.getSource(TRAVEL_LINES_SOURCE) as maplibregl.GeoJSONSource | undefined;
     if (source) {
       source.setData(data);
+      (this.map.getSource(PLACE_ROUTE_SOURCE) as maplibregl.GeoJSONSource).setData(placeData);
       return;
     }
-    this.map.addSource(WALK_LINES_SOURCE, { type: "geojson", data });
+    this.map.addSource(TRAVEL_LINES_SOURCE, { type: "geojson", data });
+    // Dash patterns can't vary by feature in MapLibre, so each way of travel gets its own layer.
+    const lineStyles: [TravelMode, number[] | null][] = [
+      ["walk", [0.1, 2]],
+      ["bike", [2, 1.5]],
+      ["drive", null],
+      ["bus", null],
+    ];
+    for (const [mode, dashes] of lineStyles) {
+      this.map.addLayer({
+        id: `${TRAVEL_LINES_SOURCE}-${mode}`,
+        type: "line",
+        source: TRAVEL_LINES_SOURCE,
+        filter: ["==", ["get", "mode"], mode],
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": CLASS_COLOR, "line-width": mode === "walk" ? 3 : 4, ...(dashes ? { "line-dasharray": dashes } : {}) },
+      });
+    }
+    // The walk to a nearby place: dotted like a walk, in the nearby places' orange.
+    this.map.addSource(PLACE_ROUTE_SOURCE, { type: "geojson", data: placeData });
     this.map.addLayer({
-      id: `${WALK_LINES_SOURCE}-line`,
+      id: PLACE_ROUTE_SOURCE,
       type: "line",
-      source: WALK_LINES_SOURCE,
-      filter: ["==", ["geometry-type"], "LineString"],
-      layout: { "line-cap": "round" },
-      paint: { "line-color": CLASS_COLOR, "line-width": 3, "line-dasharray": [0.1, 2] },
+      source: PLACE_ROUTE_SOURCE,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": PLACE_COLOR, "line-width": 3, "line-dasharray": [0.1, 2] },
     });
-    this.map.addLayer({
-      id: `${WALK_LINES_SOURCE}-label`,
-      type: "symbol",
-      source: WALK_LINES_SOURCE,
-      filter: ["==", ["geometry-type"], "Point"],
-      layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"], "text-size": 13, "text-allow-overlap": true },
-      paint: { "text-color": CLASS_COLOR, "text-halo-color": "#ffffff", "text-halo-width": 2 },
-    });
+  }
+
+  /** Replaces the routes' time-and-distance tags; as page elements they sit above every pin, unlike map text. */
+  private showRouteLabels(labels: { at: [number, number]; text: string; kind: "class" | "place" }[]): void {
+    for (const label of this.routeLabels) {
+      label.remove();
+    }
+    this.routeLabels = labels.map(({ at, text, kind }) =>
+      new maplibregl.Marker({ element: buildRouteLabel(text, kind), anchor: "center" }).setLngLat(at).addTo(this.map),
+    );
   }
 
   onShown(): void {
@@ -448,10 +471,6 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       this.map.panBy([pinX - clearEdge, 0], { duration: 300 });
     }
   }
-}
-
-function routePathKey(from: LatLng, buildingName: string): string {
-  return `${from.latitude},${from.longitude}|${buildingName}`;
 }
 
 function selectionKey(selection: MapSelection): string {

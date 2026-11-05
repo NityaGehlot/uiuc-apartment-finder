@@ -7,11 +7,6 @@ import type { MeasuredWalk } from "./walkingRoutes.ts";
  * to a class reads from here, so the whole app agrees.
  */
 
-const STORAGE_KEY = "walkingRoutes";
-
-/** The part of the browser's saved settings this uses, so tests can hand it a stand-in. */
-type SettingsStorage = Pick<Storage, "getItem" | "setItem">;
-
 /** Meters along streets, by "from|to" with coordinates rounded to about a meter. */
 const measured = new Map<string, number>();
 const listeners: (() => void)[] = [];
@@ -55,37 +50,16 @@ export function formatAverageWalk(place: LatLng, destinations: LatLng[]): string
   return `${walks.some((walk) => walk.estimate) ? "≈ " : ""}${average} min`;
 }
 
-/** Records walks the service measured, saves them when given somewhere to, and tells the app to redraw. */
-export function rememberWalks(walks: MeasuredWalk[], storage?: SettingsStorage): void {
+/** Records walks along streets (from public/data/walk-times) and tells the app to redraw. */
+export function rememberWalks(walks: MeasuredWalk[]): void {
   if (walks.length === 0) {
     return;
   }
   for (const walk of walks) {
     measured.set(walkKey(walk.from, walk.to), Math.round(walk.meters));
   }
-  if (storage) {
-    try {
-      storage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(measured)));
-    } catch {
-      // Not saving is fine; the walks are asked for again next visit.
-    }
-  }
   for (const listener of listeners) {
     listener();
-  }
-}
-
-/** Brings back walks saved on an earlier visit, ignoring anything unreadable. */
-export function loadSavedWalkTimes(storage: SettingsStorage): void {
-  try {
-    const saved = JSON.parse(storage.getItem(STORAGE_KEY) ?? "{}") as Record<string, unknown>;
-    for (const [key, meters] of Object.entries(saved)) {
-      if (typeof meters === "number" && Number.isFinite(meters) && meters >= 0 && key.includes("|")) {
-        measured.set(key, meters);
-      }
-    }
-  } catch {
-    // Nothing usable saved; walks are asked for again.
   }
 }
 
