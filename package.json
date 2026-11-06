@@ -17,7 +17,8 @@
     "schedule-listings": "tsx scripts/scheduleListings.ts",
     "fetch-photos": "tsx scripts/fetchBuildingPhotos.ts",
     "fetch-places": "tsx scripts/fetchNearbyPlaces.ts",
-    "build-walk-times": "tsx scripts/buildWalkTimes.ts"
+    "build-walk-times": "tsx scripts/buildWalkTimes.ts",
+    "fetch-courses": "tsx scripts/fetchCourses.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

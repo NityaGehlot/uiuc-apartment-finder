@@ -1,8 +1,19 @@
 import type { Unsubscribe } from "firebase/firestore";
 import { friendlyError, listLoadError } from "./accounts.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
-import { type CampusBuilding, type CampusClass, classBuildings, findBuilding, MAX_CLASS_NAME_LENGTH, suggestBuildings, validateClass } from "./myClasses.ts";
-import { addClass, removeClass, updateClass, watchClasses } from "./myClassesService.ts";
+import { setUpClassFinder } from "./classFinder.ts";
+import type { CourseCatalog } from "./courseCatalog.ts";
+import {
+  type CampusBuilding,
+  type CampusClass,
+  classBuildings,
+  classDetails,
+  findBuilding,
+  MAX_CLASS_NAME_LENGTH,
+  suggestBuildings,
+  validateClass,
+} from "./myClasses.ts";
+import { addClass, addPickedClasses, removeClass, updateClass, watchClasses } from "./myClassesService.ts";
 import { attachSuggestions } from "./suggestionList.ts";
 
 export interface MyClassesPanel {
@@ -21,16 +32,25 @@ export interface MyClassesPanel {
 export function setUpMyClassesPanel({
   askToSignIn,
   onViewOnMap,
+  catalog,
 }: {
   askToSignIn: (message: string) => void;
   /** Shows a class's building on the map. */
   onViewOnMap: (classId: string) => void;
+  /** UIUC's courses and sections, for finding a class by course or CRN. */
+  catalog: CourseCatalog;
 }): MyClassesPanel {
   const status = document.querySelector<HTMLElement>("#classes-status")!;
   const signInButton = document.querySelector<HTMLButtonElement>("#classes-sign-in")!;
   const form = document.querySelector<HTMLFormElement>("#add-class-form")!;
   const formStatus = form.querySelector<HTMLElement>(".form-status")!;
   const list = document.querySelector<HTMLUListElement>("#classes-list")!;
+  const finder = document.querySelector<HTMLElement>("#class-finder")!;
+  setUpClassFinder(finder, {
+    catalog,
+    classes: () => classes,
+    addClasses: (picked) => addPickedClasses(currentUserId()!, picked),
+  });
 
   let buildings: CampusBuilding[] = [];
   let classes: CampusClass[] = [];
@@ -67,6 +87,7 @@ export function setUpMyClassesPanel({
     }
     signInButton.hidden = true;
     form.hidden = false;
+    finder.hidden = false;
     list.replaceChildren();
     setStatus("Loading your classes…", "info");
     stopWatching = watchClasses(
@@ -119,6 +140,7 @@ export function setUpMyClassesPanel({
   function render(): void {
     signInButton.hidden = signedIn;
     form.hidden = !signedIn;
+    finder.hidden = !signedIn;
     if (!signedIn) {
       list.replaceChildren();
       setStatus("Sign in to add your classes and see how far each apartment is from them.", "info");
@@ -143,7 +165,7 @@ export function setUpMyClassesPanel({
     title.textContent = campusClass.name;
     const details = document.createElement("span");
     details.className = "saved-card__details";
-    details.textContent = campusClass.buildingName;
+    details.textContent = classDetails(campusClass);
 
     const buttons = document.createElement("div");
     buttons.className = "saved-card__buttons";

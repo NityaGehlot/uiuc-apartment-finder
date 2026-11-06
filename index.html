@@ -297,7 +297,9 @@
         <p id="classes-status" class="hint" role="status">Checking your account…</p>
         <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
         <ul id="classes-list" class="saved-list"></ul>
+        <div id="class-finder" hidden></div>
         <form id="add-class-form" class="class-form" novalidate hidden>
+          <p class="class-form__heading">Not listed? Add a class by building</p>
           <label>Class <input name="name" maxlength="40" placeholder="e.g. CS 124" required /></label>
           <label>Building
             <input name="building" autocomplete="off" placeholder="Start typing, e.g. Siebel or CIF" required />
@@ -305,7 +307,7 @@
           <button type="submit">Add class</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="hint">Walking times are estimates from distance (about 3 mph, allowing for streets).</p>
+        <p class="hint">Class times and buildings come from UIUC's Course Explorer. Walking times follow sidewalks and streets at about 3 mph.</p>
       </section>
 
       <section aria-labelledby="compare-heading">

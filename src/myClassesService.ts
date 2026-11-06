@@ -1,4 +1,5 @@
-import { addDoc, collection, deleteDoc, doc, type FirestoreError, onSnapshot, type Unsubscribe, updateDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, type FirestoreError, onSnapshot, type Unsubscribe, updateDoc, writeBatch } from "firebase/firestore";
+import type { NewClass } from "./courseCatalog.ts";
 import { database } from "./firebaseConfig.ts";
 import type { CampusBuilding, CampusClass } from "./myClasses.ts";
 
@@ -7,12 +8,23 @@ function classesCollection(uid: string) {
   return collection(database, "users", uid, "classes");
 }
 
-function classFields(name: string, building: CampusBuilding) {
+function classFields(name: string, building: Pick<CampusBuilding, "name" | "latitude" | "longitude">) {
   return { name: name.trim(), buildingName: building.name, latitude: building.latitude, longitude: building.longitude };
 }
 
 export async function addClass(uid: string, name: string, building: CampusBuilding): Promise<void> {
   await addDoc(classesCollection(uid), { ...classFields(name, building), addedAt: Date.now() });
+}
+
+/** Adds classes picked from Course Explorer (with their days, times, and rooms) in one step. */
+export async function addPickedClasses(uid: string, classes: NewClass[]): Promise<void> {
+  const batch = writeBatch(database);
+  const now = Date.now();
+  classes.forEach((picked, index) => {
+    // A moment apart, so they keep the order they were picked in.
+    batch.set(doc(classesCollection(uid)), { ...classFields(picked.name, picked.building), schedule: picked.schedule, addedAt: now + index });
+  });
+  await batch.commit();
 }
 
 /** Changes a class's name or building (it keeps its place in the list). */

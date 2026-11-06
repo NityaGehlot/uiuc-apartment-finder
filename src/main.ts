@@ -35,6 +35,7 @@ import { MAIN_QUAD, WALKING_METERS_PER_MINUTE } from "./distance.ts";
 import { createWalkTimesLoader } from "./walkTimesData.ts";
 import { onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
+import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
@@ -142,6 +143,7 @@ const apartmentSearchBox = setUpApartmentSearchBox((building) => {
   revealMap();
 });
 const myClassesPanel = setUpMyClassesPanel({
+  catalog: createCourseCatalog((fileName) => loadDataFile(fileName)),
   askToSignIn: (reason) => accountPanel.open(reason),
   onViewOnMap: (classId) => {
     apartmentMap.focusClass(classId);

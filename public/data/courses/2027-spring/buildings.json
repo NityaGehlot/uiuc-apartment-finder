@@ -1,0 +1,484 @@
+{
+  "buildings": {
+    "1010 W Nevada": null,
+    "1203 1/2 W Nevada": null,
+    "1205 W Nevada": null,
+    "1205 W Oregon": null,
+    "1207 W Oregon": null,
+    "200 S Wacker": null,
+    "805 W Pennsylvania": null,
+    "901 W Oregon": null,
+    "907 1/2 W Nevada": null,
+    "ACES Lib, Info & Alum Ctr": {
+      "name": "Funk Library",
+      "latitude": 40.102836,
+      "longitude": -88.225133
+    },
+    "Activities & Recreation Center": {
+      "name": "Activities and Recreation Center",
+      "latitude": 40.100781,
+      "longitude": -88.236049
+    },
+    "Agricultural Bioprocess Lab": {
+      "name": "Agricultural Bioprocess Laboratory",
+      "latitude": 40.101159,
+      "longitude": -88.225559
+    },
+    "Agricultural Engr Sciences Bld": {
+      "name": "Agricultural Engineering Sciences",
+      "latitude": 40.101638,
+      "longitude": -88.226344
+    },
+    "Allen Residence Hall": {
+      "name": "Allen Hall",
+      "latitude": 40.104127,
+      "longitude": -88.220772
+    },
+    "Animal Sciences Laboratory": {
+      "name": "Animal Sciences Laboratory",
+      "latitude": 40.103825,
+      "longitude": -88.225142
+    },
+    "Architecture Annex": null,
+    "Architecture Building": {
+      "name": "Architecture Building",
+      "latitude": 40.103359,
+      "longitude": -88.229085
+    },
+    "Armory": {
+      "name": "Armory",
+      "latitude": 40.104762,
+      "longitude": -88.231952
+    },
+    "Art and Design Building": {
+      "name": "Art and Design Building",
+      "latitude": 40.102017,
+      "longitude": -88.231923
+    },
+    "Art-East Annex, Studio 2": {
+      "name": "Art Annex Studio 2",
+      "latitude": 40.102067,
+      "longitude": -88.224824
+    },
+    "Astronomy Building": {
+      "name": "Astronomy Building",
+      "latitude": 40.110924,
+      "longitude": -88.220878
+    },
+    "Beckman Institute": {
+      "name": "Beckman Institute",
+      "latitude": 40.1157,
+      "longitude": -88.22753
+    },
+    "Bevier Hall": {
+      "name": "Bevier Hall",
+      "latitude": 40.104791,
+      "longitude": -88.224418
+    },
+    "Burrill Hall": {
+      "name": "Burrill Hall",
+      "latitude": 40.109294,
+      "longitude": -88.22488
+    },
+    "Business Instructional Fac": {
+      "name": "Business Instructional Facility",
+      "latitude": 40.103583,
+      "longitude": -88.230955
+    },
+    "Campbell Hall": {
+      "name": "Campbell Hall",
+      "latitude": 40.11502,
+      "longitude": -88.22354
+    },
+    "Campus Instructional Facility": {
+      "name": "Campus Instructional Facility",
+      "latitude": 40.112463,
+      "longitude": -88.228277
+    },
+    "Campus Recreation Center East": {
+      "name": "Campus Recreation Center East",
+      "latitude": 40.104776,
+      "longitude": -88.221967
+    },
+    "Carle Foundation Hospital": {
+      "name": "Carle Foundation Hospital South Clinic",
+      "latitude": 40.115969,
+      "longitude": -88.21467
+    },
+    "Ceramics Building": {
+      "name": "Ceramics Building",
+      "latitude": 40.111701,
+      "longitude": -88.224259
+    },
+    "Ceramics Kiln House": {
+      "name": "Ceramics Kiln House",
+      "latitude": 40.111626,
+      "longitude": -88.224697
+    },
+    "Chemical and Life Sci Lab": {
+      "name": "Chemical & Life Sciences Building A",
+      "latitude": 40.107531,
+      "longitude": -88.224257
+    },
+    "Chemistry Annex": {
+      "name": "Chemistry Annex",
+      "latitude": 40.107811,
+      "longitude": -88.226076
+    },
+    "Chicago IL": null,
+    "Child Development Laboratory": {
+      "name": "Child Development Building",
+      "latitude": 40.105621,
+      "longitude": -88.22193
+    },
+    "Children's Research Center": {
+      "name": "Children's Research Center",
+      "latitude": 40.086605,
+      "longitude": -88.240875
+    },
+    "Christie Clinic": {
+      "name": "Christie Clinic",
+      "latitude": 40.115599,
+      "longitude": -88.243955
+    },
+    "Christopher Hall": {
+      "name": "Doris Kelly Christopher Hall",
+      "latitude": 40.106291,
+      "longitude": -88.219647
+    },
+    "Civil & Envir Eng Bldg": null,
+    "Coordinated Science Lab": {
+      "name": "Coordinated Science Laboratory",
+      "latitude": 40.114932,
+      "longitude": -88.226756
+    },
+    "Dance Studio": {
+      "name": "Dance Studio",
+      "latitude": 40.105677,
+      "longitude": -88.219943
+    },
+    "Danville IL": null,
+    "Davenport Hall": {
+      "name": "Davenport Hall",
+      "latitude": 40.107215,
+      "longitude": -88.226201
+    },
+    "David Kinley Hall": {
+      "name": "David Kinley Hall",
+      "latitude": 40.103612,
+      "longitude": -88.228405
+    },
+    "Digital Computer Laboratory": {
+      "name": "Digital Computer Laboratory",
+      "latitude": 40.113154,
+      "longitude": -88.226455
+    },
+    "Early Child Development Lab": {
+      "name": "Early Child Development Laboratory",
+      "latitude": 40.105586,
+      "longitude": -88.220742
+    },
+    "Education Building": {
+      "name": "Education Building",
+      "latitude": 40.102077,
+      "longitude": -88.229639
+    },
+    "Electrical & Computer Eng Bldg": {
+      "name": "Electrical and Computer Engineering Building",
+      "latitude": 40.114933,
+      "longitude": -88.228242
+    },
+    "Engineering Hall": {
+      "name": "Engineering Hall",
+      "latitude": 40.110907,
+      "longitude": -88.22698
+    },
+    "Engineering Sciences Building": {
+      "name": "Engineering Sciences Building",
+      "latitude": 40.112444,
+      "longitude": -88.223086
+    },
+    "English Building": {
+      "name": "English Building",
+      "latitude": 40.107559,
+      "longitude": -88.228156
+    },
+    "Everitt Laboratory": {
+      "name": "Everitt Laboratory",
+      "latitude": 40.11091,
+      "longitude": -88.228257
+    },
+    "FAR Meeting Space": null,
+    "Flagg Hall": {
+      "name": "Flagg Hall",
+      "latitude": 40.102779,
+      "longitude": -88.233953
+    },
+    "Foellinger Auditorium": {
+      "name": "Foellinger Auditorium",
+      "latitude": 40.105951,
+      "longitude": -88.227217
+    },
+    "Freer Hall": {
+      "name": "Louise Freer Hall",
+      "latitude": 40.104833,
+      "longitude": -88.22273
+    },
+    "Grainger Engineering Library": {
+      "name": "Grainger Engineering Library",
+      "latitude": 40.112443,
+      "longitude": -88.226861
+    },
+    "Gregory Hall": {
+      "name": "Gregory Hall",
+      "latitude": 40.105686,
+      "longitude": -88.228105
+    },
+    "Harding Band Building": {
+      "name": "Harding Band Building",
+      "latitude": 40.104769,
+      "longitude": -88.23075
+    },
+    "Henry Administration Bldg": {
+      "name": "Henry Administration Building",
+      "latitude": 40.10838,
+      "longitude": -88.228237
+    },
+    "Huff Hall": {
+      "name": "Huff Hall",
+      "latitude": 40.103568,
+      "longitude": -88.232762
+    },
+    "Ice Arena": {
+      "name": "Ice Arena",
+      "latitude": 40.105867,
+      "longitude": -88.232537
+    },
+    "Illini Center": null,
+    "Illini Union": {
+      "name": "Illini Union",
+      "latitude": 40.109401,
+      "longitude": -88.227255
+    },
+    "Illinois Street Residence Lng": null,
+    "Inst Gov & Public Affairs Bldg": {
+      "name": "Institute of Government and Public Affairs",
+      "latitude": 40.105647,
+      "longitude": -88.221299
+    },
+    "Inst Labor &  Industrial Rel": null,
+    "Irwin Doctoral Hall": {
+      "name": "Irwin Doctoral Study Hall",
+      "latitude": 40.103987,
+      "longitude": -88.229491
+    },
+    "Japan House": {
+      "name": "Japan House",
+      "latitude": 40.092796,
+      "longitude": -88.217943
+    },
+    "Krannert Art Museum": null,
+    "Krannert Center for Perf Arts": {
+      "name": "Krannert Center for the Performing Arts",
+      "latitude": 40.108021,
+      "longitude": -88.222746
+    },
+    "Law Building": {
+      "name": "University of Illinois College of Law",
+      "latitude": 40.101008,
+      "longitude": -88.231603
+    },
+    "Library": {
+      "name": "Main Library",
+      "latitude": 40.104719,
+      "longitude": -88.22899
+    },
+    "Lincoln Avenue Residence Hall": {
+      "name": "Lincoln Avenue Residence Halls",
+      "latitude": 40.104139,
+      "longitude": -88.219953
+    },
+    "Lincoln Hall": {
+      "name": "Lincoln Hall",
+      "latitude": 40.106613,
+      "longitude": -88.228181
+    },
+    "Literatures, Cultures, & Ling": {
+      "name": "Literatures, Cultures & Linguistics Building",
+      "latitude": 40.10628,
+      "longitude": -88.226174
+    },
+    "Loomis Laboratory": {
+      "name": "Loomis Laboratory of Physics",
+      "latitude": 40.111106,
+      "longitude": -88.223232
+    },
+    "Materials Science & Eng Bld": {
+      "name": "Materials Science & Engineering Building",
+      "latitude": 40.110928,
+      "longitude": -88.226103
+    },
+    "Meat Science Laboratory": {
+      "name": "Meat Science Lab",
+      "latitude": 40.09944,
+      "longitude": -88.223103
+    },
+    "Mechanical Engineering Lab": {
+      "name": "Mechanical Engineering Lab",
+      "latitude": 40.111797,
+      "longitude": -88.226156
+    },
+    "Medical Sciences Building": {
+      "name": "Medical Sciences Building",
+      "latitude": 40.108563,
+      "longitude": -88.225172
+    },
+    "Micro & Nanotechnology Lab": {
+      "name": "Holonyak Micro and Nanotechnology Laboratory",
+      "latitude": 40.113955,
+      "longitude": -88.228051
+    },
+    "Mumford Hall": {
+      "name": "Mumford Hall",
+      "latitude": 40.103629,
+      "longitude": -88.225957
+    },
+    "Music Building": {
+      "name": "Music Building",
+      "latitude": 40.106385,
+      "longitude": -88.223272
+    },
+    "National Soybean Res Ctr": {
+      "name": "National Soybean Research Center",
+      "latitude": 40.101083,
+      "longitude": -88.222577
+    },
+    "Natural History Building": {
+      "name": "Natural History Building",
+      "latitude": 40.109492,
+      "longitude": -88.22603
+    },
+    "Newmark Civil Engineering Bldg": {
+      "name": "Newmark Civil Engineering Laboratory",
+      "latitude": 40.113998,
+      "longitude": -88.226544
+    },
+    "Noble Hall": {
+      "name": "Noble Hall",
+      "latitude": 40.102322,
+      "longitude": -88.234194
+    },
+    "Noyes Laboratory": {
+      "name": "Noyes Laboratory",
+      "latitude": 40.108435,
+      "longitude": -88.226091
+    },
+    "OSF Heart of Mary": null,
+    "Pennsylvania Lounge Bld - PAR": null,
+    "Plant Sciences Laboratory": null,
+    "Psychology Building": {
+      "name": "Psychology Building",
+      "latitude": 40.107477,
+      "longitude": -88.229956
+    },
+    "Richmond Studio": null,
+    "Roger Adams Laboratory": {
+      "name": "Roger Adams Laboratory",
+      "latitude": 40.107472,
+      "longitude": -88.224805
+    },
+    "Sch of Info Sciences Bldg": {
+      "name": "Graduate School of Library and Information Science",
+      "latitude": 40.107655,
+      "longitude": -88.231506
+    },
+    "Sidney Lu Mech Engr Bldg": {
+      "name": "Sidney Lu Mechanical Engineering Building",
+      "latitude": 40.111006,
+      "longitude": -88.22473
+    },
+    "Siebel Center for Comp Sci": {
+      "name": "Siebel Center for Computer Science",
+      "latitude": 40.114031,
+      "longitude": -88.224818
+    },
+    "Siebel Center for Design": {
+      "name": "Siebel Center for Design",
+      "latitude": 40.102736,
+      "longitude": -88.23248
+    },
+    "Smith Memorial Hall": {
+      "name": "Smith Memorial Hall",
+      "latitude": 40.105714,
+      "longitude": -88.226112
+    },
+    "South Farms": null,
+    "Speech & Hearing Science Bldg": {
+      "name": "Speech and Hearing Science Building",
+      "latitude": 40.107647,
+      "longitude": -88.230735
+    },
+    "Spurlock Museum": {
+      "name": "Spurlock Museum",
+      "latitude": 40.107626,
+      "longitude": -88.220786
+    },
+    "Stock Pavilion": {
+      "name": "Stock Pavilion",
+      "latitude": 40.101023,
+      "longitude": -88.227191
+    },
+    "Storefront Studio": null,
+    "Student Dining & Res Program": {
+      "name": "Student Dining and Residential Programs (SDRP)",
+      "latitude": 40.103623,
+      "longitude": -88.235214
+    },
+    "Talbot Laboratory": {
+      "name": "Talbot Laboratory",
+      "latitude": 40.111843,
+      "longitude": -88.228277
+    },
+    "Temple Hoyne Buell Hall": {
+      "name": "Temple Hoyne Buell Hall",
+      "latitude": 40.102082,
+      "longitude": -88.22811
+    },
+    "Transportation Building": {
+      "name": "Transportation Building",
+      "latitude": 40.111704,
+      "longitude": -88.225197
+    },
+    "Turner Hall": {
+      "name": "Turner Hall",
+      "latitude": 40.102962,
+      "longitude": -88.224233
+    },
+    "Vet Med Basic Sciences Bldg": {
+      "name": "Veterinary Medicine Basic Sciences Building",
+      "latitude": 40.092964,
+      "longitude": -88.22095
+    },
+    "Veterinary Teaching Hospital": null,
+    "Wassaja Hall": {
+      "name": "Wassaja Hall",
+      "latitude": 40.103488,
+      "longitude": -88.237958
+    },
+    "Weston Hall": {
+      "name": "Weston Hall",
+      "latitude": 40.102995,
+      "longitude": -88.235307
+    },
+    "Wohlers Hall": {
+      "name": "Wohlers Hall",
+      "latitude": 40.103603,
+      "longitude": -88.22974
+    },
+    "Wymer Hall": {
+      "name": "Steven S. Wymer Hall",
+      "latitude": 40.103535,
+      "longitude": -88.231833
+    }
+  }
+}

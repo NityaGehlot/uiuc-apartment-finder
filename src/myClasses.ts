@@ -1,3 +1,4 @@
+import { type ClassSchedule, describeSchedule } from "./courseCatalog.ts";
 import type { LatLng } from "./distance.ts";
 import { walkingMinutes } from "./walkTimes.ts";
 
@@ -11,6 +12,8 @@ export interface CampusClass {
   latitude: number;
   longitude: number;
   addedAt: number;
+  /** Days, times, section, and room when the class was picked from Course Explorer; absent when typed in. */
+  schedule?: ClassSchedule;
 }
 
 /** A named building on the map (public/data/campus-buildings.json). */
@@ -156,4 +159,18 @@ export function averageWalkMinutes(place: LatLng, classes: CampusClass[]): numbe
   }
   const total = classes.reduce((sum, campusClass) => sum + walkingMinutes(place, campusClass), 0);
   return Math.round(total / classes.length);
+}
+
+/** What a class card says under its name: "Calculus II · EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory 144", or the building. */
+export function classDetails(campusClass: CampusClass): string {
+  const schedule = campusClass.schedule;
+  if (!schedule) {
+    return campusClass.buildingName;
+  }
+  return [
+    schedule.title,
+    `${schedule.section} ${schedule.type}`,
+    describeSchedule(schedule),
+    [campusClass.buildingName, schedule.room].filter(Boolean).join(" "),
+  ].join(" · ");
 }

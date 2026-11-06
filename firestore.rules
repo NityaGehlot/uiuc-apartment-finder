@@ -88,13 +88,28 @@ service cloud.firestore {
         && data.createdAt is number && data.updatedAt is number;
     }
 
+    function validSchedule(schedule) {
+      return schedule is map
+        && schedule.keys().hasOnly(['title', 'section', 'crn', 'type', 'days', 'start', 'end', 'room', 'semester'])
+        && schedule.title is string && schedule.title.size() <= 200
+        && schedule.section is string && schedule.section.size() <= 10
+        && schedule.crn is string && schedule.crn.size() <= 10
+        && schedule.type is string && schedule.type.size() <= 60
+        && schedule.days is string && schedule.days.size() <= 7
+        && (schedule.start == null || (schedule.start is string && schedule.start.size() <= 5))
+        && (schedule.end == null || (schedule.end is string && schedule.end.size() <= 5))
+        && (schedule.room == null || (schedule.room is string && schedule.room.size() <= 20))
+        && schedule.semester is string && schedule.semester.size() <= 30;
+    }
+
     function validName(name) {
       return name is string && name.size() > 0 && name.size() <= 50;
     }
 
-    // A class: a short name and a building in Champaign-Urbana.
+    // A class: a short name and a building in Champaign-Urbana, and its schedule when picked from Course Explorer.
     function validClass(data) {
-      return data.keys().hasOnly(['name', 'buildingName', 'latitude', 'longitude', 'addedAt'])
+      return data.keys().hasOnly(['name', 'buildingName', 'latitude', 'longitude', 'addedAt', 'schedule'])
+        && (!('schedule' in data) || validSchedule(data.schedule))
         && data.name is string && data.name.size() > 0 && data.name.size() <= 40
         && data.buildingName is string && data.buildingName.size() > 0 && data.buildingName.size() <= 200
         && data.latitude is number && data.latitude > 40.03 && data.latitude < 40.2

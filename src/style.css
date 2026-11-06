@@ -455,7 +455,8 @@ input:not([type="radio"]) {
   border-radius: 6px;
 }
 
-button[type="submit"] {
+button[type="submit"],
+.class-finder__add {
   font: inherit;
   font-weight: 600;
   background: var(--illini-orange);
@@ -467,7 +468,8 @@ button[type="submit"] {
   align-self: end;
 }
 
-button[type="submit"]:disabled {
+button[type="submit"]:disabled,
+.class-finder__add:disabled {
   opacity: 0.6;
   cursor: wait;
 }
@@ -1772,4 +1774,139 @@ button[type="submit"]:disabled {
 .reviews__links a,
 .reviews__links a:visited {
   color: var(--listing-blue);
+}
+
+/* "Find your class" in My classes: search Course Explorer or paste a Self-Service schedule (src/classFinder.ts). */
+.class-finder {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.class-finder__semester,
+.class-finder__search label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.class-finder__semester select {
+  max-width: 220px;
+  font: inherit;
+  font-weight: normal;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.class-finder__search {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.class-finder__search label {
+  flex: 1;
+}
+
+.class-finder__paste-area summary {
+  cursor: pointer;
+  color: var(--listing-blue);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.class-finder__paste {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.class-finder__steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.class-finder__steps a {
+  color: var(--listing-blue);
+}
+
+.class-finder__paste textarea {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.class-finder__paste button {
+  align-self: flex-start;
+}
+
+.class-finder__status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.class-finder__status:empty {
+  display: none;
+}
+
+.class-finder__results fieldset {
+  border: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.class-finder__course {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.class-finder__results {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.class-finder__results:empty {
+  display: none;
+}
+
+.class-finder__choice {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  font-weight: normal;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.class-finder__choice:has(input:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+.class-finder__add {
+  align-self: flex-start;
+}
+
+.class-form__heading {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: 100%;
 }

@@ -1,0 +1,759 @@
+{
+  "fetchedAt": "2026-11-06T20:41:10.095Z",
+  "source": "UIUC Course Explorer public API",
+  "semester": "Spring 2027",
+  "subjects": [
+    {
+      "id": "AAS",
+      "name": "Asian American Studies"
+    },
+    {
+      "id": "ABE",
+      "name": "Agricultural and Biological Engineering"
+    },
+    {
+      "id": "ACCY",
+      "name": "Accountancy"
+    },
+    {
+      "id": "ACE",
+      "name": "Agricultural and Consumer Economics"
+    },
+    {
+      "id": "ACES",
+      "name": "Agricultural, Consumer and Environmental Sciences"
+    },
+    {
+      "id": "ADV",
+      "name": "Advertising"
+    },
+    {
+      "id": "AE",
+      "name": "Aerospace Engineering"
+    },
+    {
+      "id": "AFAS",
+      "name": "Air Force Aerospace Studies"
+    },
+    {
+      "id": "AFRO",
+      "name": "African American Studies"
+    },
+    {
+      "id": "AFST",
+      "name": "African Studies"
+    },
+    {
+      "id": "AGCM",
+      "name": "Agricultural Communications"
+    },
+    {
+      "id": "AGED",
+      "name": "Agricultural Education"
+    },
+    {
+      "id": "AHS",
+      "name": "Applied Health Sciences Courses"
+    },
+    {
+      "id": "AIS",
+      "name": "American Indian Studies"
+    },
+    {
+      "id": "ALEC",
+      "name": "Agricultural Leadership, Education, and Communications Program"
+    },
+    {
+      "id": "ANSC",
+      "name": "Animal Sciences"
+    },
+    {
+      "id": "ANTH",
+      "name": "Anthropology"
+    },
+    {
+      "id": "ARAB",
+      "name": "Arabic"
+    },
+    {
+      "id": "ARCH",
+      "name": "Architecture"
+    },
+    {
+      "id": "ART",
+      "name": "Art"
+    },
+    {
+      "id": "ARTD",
+      "name": "Art--Design"
+    },
+    {
+      "id": "ARTE",
+      "name": "Art--Education"
+    },
+    {
+      "id": "ARTF",
+      "name": "Art--Foundation"
+    },
+    {
+      "id": "ARTH",
+      "name": "Art--History"
+    },
+    {
+      "id": "ARTJ",
+      "name": "Japanese Arts and Aesthetics"
+    },
+    {
+      "id": "ARTS",
+      "name": "Art--Studio"
+    },
+    {
+      "id": "ASRM",
+      "name": "Actuarial Science and Risk Management"
+    },
+    {
+      "id": "ASST",
+      "name": "Asian Studies"
+    },
+    {
+      "id": "ASTR",
+      "name": "Astronomy"
+    },
+    {
+      "id": "ATMS",
+      "name": "Atmospheric Sciences"
+    },
+    {
+      "id": "BADM",
+      "name": "Business Administration"
+    },
+    {
+      "id": "BASQ",
+      "name": "Basque"
+    },
+    {
+      "id": "BCOG",
+      "name": "Brain and Cognitive Science"
+    },
+    {
+      "id": "BCS",
+      "name": "Bosnian-Croatian-Serbian"
+    },
+    {
+      "id": "BDI",
+      "name": "Business Data and Innovation"
+    },
+    {
+      "id": "BIOC",
+      "name": "Biochemistry"
+    },
+    {
+      "id": "BIOE",
+      "name": "Bioengineering"
+    },
+    {
+      "id": "BIOP",
+      "name": "Biophysics"
+    },
+    {
+      "id": "BSE",
+      "name": "Biomedical Sciences and Engineering"
+    },
+    {
+      "id": "BTW",
+      "name": "Business and Technical Writing"
+    },
+    {
+      "id": "BULG",
+      "name": "Bulgarian"
+    },
+    {
+      "id": "BUS",
+      "name": "Business"
+    },
+    {
+      "id": "CB",
+      "name": "Comparative Biosciences"
+    },
+    {
+      "id": "CDB",
+      "name": "Cell and Developmental Biology"
+    },
+    {
+      "id": "CEE",
+      "name": "Civil and Environmental Engineering"
+    },
+    {
+      "id": "CGGE",
+      "name": "Study of Global Gender Equity"
+    },
+    {
+      "id": "CHBE",
+      "name": "Chemical and Biomolecular Engineering"
+    },
+    {
+      "id": "CHEM",
+      "name": "Chemistry"
+    },
+    {
+      "id": "CHIN",
+      "name": "Chinese"
+    },
+    {
+      "id": "CHP",
+      "name": "Campus Honors Program Courses"
+    },
+    {
+      "id": "CI",
+      "name": "Curriculum and Instruction"
+    },
+    {
+      "id": "CIC",
+      "name": "Committee on Inst Cooperation"
+    },
+    {
+      "id": "CLCV",
+      "name": "Classical Civilization"
+    },
+    {
+      "id": "CLE",
+      "name": "Clinical Sciences and Engineering"
+    },
+    {
+      "id": "CMN",
+      "name": "Communication"
+    },
+    {
+      "id": "CPSC",
+      "name": "Crop Sciences"
+    },
+    {
+      "id": "CS",
+      "name": "Computer Science"
+    },
+    {
+      "id": "CSE",
+      "name": "Computational Science and Engineering"
+    },
+    {
+      "id": "CW",
+      "name": "Creative Writing"
+    },
+    {
+      "id": "CWL",
+      "name": "Comparative and World Literature"
+    },
+    {
+      "id": "DANC",
+      "name": "Dance"
+    },
+    {
+      "id": "DTX",
+      "name": "Human-Centered Design and Design Thinking"
+    },
+    {
+      "id": "EALC",
+      "name": "East Asian Language and Culture"
+    },
+    {
+      "id": "ECE",
+      "name": "Electrical and Computer Engineering"
+    },
+    {
+      "id": "ECON",
+      "name": "Economics"
+    },
+    {
+      "id": "EDPR",
+      "name": "Educational Practice"
+    },
+    {
+      "id": "EDUC",
+      "name": "Education"
+    },
+    {
+      "id": "EIL",
+      "name": "English as an International Language"
+    },
+    {
+      "id": "ENG",
+      "name": "Engineering"
+    },
+    {
+      "id": "ENGL",
+      "name": "English"
+    },
+    {
+      "id": "ENSU",
+      "name": "Environmental Sustainability"
+    },
+    {
+      "id": "ENT",
+      "name": "Entomology"
+    },
+    {
+      "id": "ENVS",
+      "name": "Environmental Studies"
+    },
+    {
+      "id": "EPOL",
+      "name": "Education Policy, Organization and Leadership"
+    },
+    {
+      "id": "EPSY",
+      "name": "Educational Psychology"
+    },
+    {
+      "id": "ERAM",
+      "name": "Education Research & Methods"
+    },
+    {
+      "id": "ES",
+      "name": "Energy Systems"
+    },
+    {
+      "id": "ESE",
+      "name": "Earth, Society, and Environment"
+    },
+    {
+      "id": "ESL",
+      "name": "English as a Second Language"
+    },
+    {
+      "id": "ETMA",
+      "name": "Engineering Technology and Management for Agricultural Systems"
+    },
+    {
+      "id": "EURO",
+      "name": "European Union Studies"
+    },
+    {
+      "id": "EXP",
+      "name": "Exploratory Studies"
+    },
+    {
+      "id": "FAA",
+      "name": "Fine and Applied Arts"
+    },
+    {
+      "id": "FIN",
+      "name": "Finance"
+    },
+    {
+      "id": "FR",
+      "name": "French"
+    },
+    {
+      "id": "FSHN",
+      "name": "Food Science and Human Nutrition"
+    },
+    {
+      "id": "GC",
+      "name": "Graduate College"
+    },
+    {
+      "id": "GEOL",
+      "name": "Geology"
+    },
+    {
+      "id": "GER",
+      "name": "German"
+    },
+    {
+      "id": "GGIS",
+      "name": "Geography & Geographic Information Science"
+    },
+    {
+      "id": "GLBL",
+      "name": "Global Studies"
+    },
+    {
+      "id": "GMC",
+      "name": "Germanic"
+    },
+    {
+      "id": "GRK",
+      "name": "Greek"
+    },
+    {
+      "id": "GRKM",
+      "name": "Modern Greek"
+    },
+    {
+      "id": "GSD",
+      "name": "Game Studies and Design"
+    },
+    {
+      "id": "GWS",
+      "name": "Gender and Women's Studies"
+    },
+    {
+      "id": "HBSE",
+      "name": "Healthcare, Biomedical Science and Engineering"
+    },
+    {
+      "id": "HDFS",
+      "name": "Human Development and Family Studies"
+    },
+    {
+      "id": "HEBR",
+      "name": "Hebrew, Modern and Classical"
+    },
+    {
+      "id": "HIST",
+      "name": "History"
+    },
+    {
+      "id": "HK",
+      "name": "Health and Kinesiology"
+    },
+    {
+      "id": "HNDI",
+      "name": "Hindi"
+    },
+    {
+      "id": "HORT",
+      "name": "Horticulture"
+    },
+    {
+      "id": "HT",
+      "name": "Health Technology"
+    },
+    {
+      "id": "HUM",
+      "name": "Humanities Courses"
+    },
+    {
+      "id": "IB",
+      "name": "Integrative Biology"
+    },
+    {
+      "id": "IE",
+      "name": "Industrial Engineering"
+    },
+    {
+      "id": "INFO",
+      "name": "Informatics"
+    },
+    {
+      "id": "IS",
+      "name": "Information Sciences"
+    },
+    {
+      "id": "ITAL",
+      "name": "Italian"
+    },
+    {
+      "id": "JAPN",
+      "name": "Japanese"
+    },
+    {
+      "id": "JOUR",
+      "name": "Journalism"
+    },
+    {
+      "id": "JS",
+      "name": "Jewish Studies"
+    },
+    {
+      "id": "KOR",
+      "name": "Korean"
+    },
+    {
+      "id": "LA",
+      "name": "Landscape Architecture"
+    },
+    {
+      "id": "LAS",
+      "name": "Liberal Arts and Sciences"
+    },
+    {
+      "id": "LAST",
+      "name": "Latin American and Caribbean Studies"
+    },
+    {
+      "id": "LAT",
+      "name": "Latin"
+    },
+    {
+      "id": "LAW",
+      "name": "Law"
+    },
+    {
+      "id": "LCTL",
+      "name": "Less Commonly Taught Languages"
+    },
+    {
+      "id": "LEAD",
+      "name": "Organizational and Community Leadership"
+    },
+    {
+      "id": "LER",
+      "name": "Labor and Employment Relations"
+    },
+    {
+      "id": "LING",
+      "name": "Linguistics"
+    },
+    {
+      "id": "LLS",
+      "name": "Latina/Latino Studies"
+    },
+    {
+      "id": "MACS",
+      "name": "Media and Cinema Studies"
+    },
+    {
+      "id": "MATH",
+      "name": "Mathematics"
+    },
+    {
+      "id": "MBA",
+      "name": "Regular MBA Program Administration"
+    },
+    {
+      "id": "MCB",
+      "name": "Molecular and Cell Biology"
+    },
+    {
+      "id": "MDIA",
+      "name": "Media"
+    },
+    {
+      "id": "MDVL",
+      "name": "Medieval Studies"
+    },
+    {
+      "id": "ME",
+      "name": "Mechanical Engineering"
+    },
+    {
+      "id": "MICR",
+      "name": "Microbiology"
+    },
+    {
+      "id": "MILS",
+      "name": "Military Science"
+    },
+    {
+      "id": "MIP",
+      "name": "Molecular and Integrative Physiology"
+    },
+    {
+      "id": "MSE",
+      "name": "Materials Science and Engineering"
+    },
+    {
+      "id": "MUS",
+      "name": "Music"
+    },
+    {
+      "id": "MUSC",
+      "name": "Music Lessons and Ensembles"
+    },
+    {
+      "id": "MUSE",
+      "name": "Museum Studies"
+    },
+    {
+      "id": "NE",
+      "name": "Neural Engineering"
+    },
+    {
+      "id": "NEUR",
+      "name": "Neuroscience"
+    },
+    {
+      "id": "NPRE",
+      "name": "Nuclear, Plasma, and Radiological Engineering"
+    },
+    {
+      "id": "NRES",
+      "name": "Natural Resources and Environmental Sciences"
+    },
+    {
+      "id": "NS",
+      "name": "Naval Science"
+    },
+    {
+      "id": "NUTR",
+      "name": "Nutritional Sciences"
+    },
+    {
+      "id": "PATH",
+      "name": "Pathobiology"
+    },
+    {
+      "id": "PERS",
+      "name": "Persian"
+    },
+    {
+      "id": "PHIL",
+      "name": "Philosophy"
+    },
+    {
+      "id": "PHYS",
+      "name": "Physics"
+    },
+    {
+      "id": "PLPA",
+      "name": "Plant Pathology"
+    },
+    {
+      "id": "POL",
+      "name": "Polish"
+    },
+    {
+      "id": "PORT",
+      "name": "Portuguese"
+    },
+    {
+      "id": "PS",
+      "name": "Political Science"
+    },
+    {
+      "id": "PSM",
+      "name": "Professional Science Master's Program"
+    },
+    {
+      "id": "PSYC",
+      "name": "Psychology"
+    },
+    {
+      "id": "QUEC",
+      "name": "Quechua"
+    },
+    {
+      "id": "REES",
+      "name": "Russian, East European and Eurasian Studies"
+    },
+    {
+      "id": "REL",
+      "name": "Religion"
+    },
+    {
+      "id": "RHET",
+      "name": "Rhetoric and Composition"
+    },
+    {
+      "id": "RMLG",
+      "name": "Romance Linguistics"
+    },
+    {
+      "id": "RST",
+      "name": "Recreation, Sport, and Tourism"
+    },
+    {
+      "id": "RUSS",
+      "name": "Russian"
+    },
+    {
+      "id": "SAME",
+      "name": "South Asian and Middle Eastern Studies"
+    },
+    {
+      "id": "SBC",
+      "name": "Strategic Brand Communication"
+    },
+    {
+      "id": "SCAN",
+      "name": "Scandinavian"
+    },
+    {
+      "id": "SE",
+      "name": "Systems Engineering and Design"
+    },
+    {
+      "id": "SHS",
+      "name": "Speech and Hearing Science"
+    },
+    {
+      "id": "SLAV",
+      "name": "Slavic"
+    },
+    {
+      "id": "SLCL",
+      "name": "Literatures, Cultures, and Linguistics"
+    },
+    {
+      "id": "SOC",
+      "name": "Sociology"
+    },
+    {
+      "id": "SOCW",
+      "name": "Social Work"
+    },
+    {
+      "id": "SPAN",
+      "name": "Spanish"
+    },
+    {
+      "id": "SPED",
+      "name": "Special Education"
+    },
+    {
+      "id": "STAT",
+      "name": "Statistics"
+    },
+    {
+      "id": "SWAH",
+      "name": "Swahili"
+    },
+    {
+      "id": "TAM",
+      "name": "Theoretical and Applied Mechanics"
+    },
+    {
+      "id": "TE",
+      "name": "Technology Entrepreneurship"
+    },
+    {
+      "id": "THEA",
+      "name": "Theatre"
+    },
+    {
+      "id": "TMGT",
+      "name": "Technology and Management Courses"
+    },
+    {
+      "id": "TRST",
+      "name": "Translation Studies"
+    },
+    {
+      "id": "TURK",
+      "name": "Turkish"
+    },
+    {
+      "id": "UKR",
+      "name": "Ukrainian"
+    },
+    {
+      "id": "UP",
+      "name": "Urban and Regional Planning"
+    },
+    {
+      "id": "VCM",
+      "name": "Veterinary Clinical Medicine"
+    },
+    {
+      "id": "VM",
+      "name": "Veterinary Medicine Courses"
+    },
+    {
+      "id": "WLOF",
+      "name": "Wolof"
+    },
+    {
+      "id": "WLTE",
+      "name": "World Language Teacher Education"
+    },
+    {
+      "id": "WRIT",
+      "name": "Writing Studies"
+    },
+    {
+      "id": "YDSH",
+      "name": "Yiddish"
+    }
+  ]
+}
