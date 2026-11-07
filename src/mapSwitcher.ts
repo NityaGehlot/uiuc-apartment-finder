@@ -3,7 +3,7 @@ import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
 import type { TravelPlanner } from "./classTravel.ts";
 import type { CampusClass } from "./myClasses.ts";
-import type { ApartmentMapView, MapSelection } from "./mapView.ts";
+import type { ApartmentMapView, MapSelection, SearchedPlace } from "./mapView.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 import { OpenFreeMapApartmentMap } from "./openFreeMap.ts";
@@ -44,6 +44,8 @@ export class MapSwitcher {
   private needsFits: Map<string, NeedsFit> | null = null;
   private walkMinutes: Map<string, number> | null = null;
   private classes: CampusClass[] = [];
+  private savedIds = new Set<string>();
+  private searchedPlace: SearchedPlace | null = null;
 
   constructor(private readonly elements: MapElements) {
     elements.flatButton.addEventListener("click", () => this.switchTo("flat"));
@@ -70,6 +72,25 @@ export class MapSwitcher {
   showClasses(classes: CampusClass[]): void {
     this.classes = classes;
     this.maps[this.current]?.showClasses(classes);
+  }
+
+  markSaved(buildingIds: Set<string>): void {
+    this.savedIds = buildingIds;
+    this.maps[this.current]?.markSaved(buildingIds);
+  }
+
+  showSearchedPlace(place: SearchedPlace | null): void {
+    this.searchedPlace = place;
+    this.maps[this.current]?.showSearchedPlace(place);
+  }
+
+  showAllClasses(): void {
+    this.maps[this.current]?.showAllClasses();
+  }
+
+  /** Fits the map to its box after the layout around it changed, e.g. a screen switch. */
+  resize(): void {
+    this.maps[this.current]?.onShown();
   }
 
   focusClass(classId: string): void {
@@ -120,10 +141,12 @@ export class MapSwitcher {
     map.showBuildings(this.buildings);
     map.markNeeds(this.needsFits);
     map.markWalkColors(this.walkMinutes);
+    map.markSaved(this.savedIds);
     map.showClasses(this.classes);
     map.showApartments(this.apartments);
     map.highlight(this.selection);
     map.showNearbyPlaces(this.nearbyPlaces);
+    map.showSearchedPlace(this.searchedPlace);
   }
 
   private createMap(choice: MapChoice): ApartmentMapView {

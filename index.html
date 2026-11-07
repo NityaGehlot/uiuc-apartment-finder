@@ -20,6 +20,10 @@
         <span id="account-button-label" class="account-button__label">Sign in</span>
       </button>
     </header>
+    <nav class="screen-tabs" aria-label="Screens">
+      <a href="#apartments" data-screen-tab="apartments">Apartments</a>
+      <a href="#classes" data-screen-tab="classes">My classes</a>
+    </nav>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
       <div class="account-dialog__header">
@@ -84,22 +88,6 @@
     </dialog>
 
     <main>
-      <section id="apartment-search" class="apartment-search" aria-labelledby="apartment-search-label">
-        <label id="apartment-search-label" for="apartment-search-input">Find an apartment</label>
-        <input
-          id="apartment-search-input"
-          type="search"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded="false"
-          aria-controls="apartment-search-results"
-          autocomplete="off"
-          placeholder="Loading apartments…"
-          disabled
-        />
-        <ul id="apartment-search-results" class="apartment-search__results" role="listbox" aria-label="Matching apartments" hidden></ul>
-        <p id="apartment-search-message" class="hint" role="status" hidden></p>
-      </section>
 
       <section id="map-section" aria-labelledby="map-heading">
         <div class="map-header">
@@ -109,7 +97,7 @@
             <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
           </div>
         </div>
-        <form id="needs-form" class="needs" aria-labelledby="needs-heading" novalidate>
+        <form id="needs-form" class="needs" data-screens="apartments" aria-labelledby="needs-heading" novalidate>
           <h3 id="needs-heading" class="needs__heading">What are you looking for?</h3>
           <div class="needs__fields">
             <label>Rent per bed
@@ -168,61 +156,61 @@
             <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
           </div>
         </form>
-        <div class="walk-colors">
+        <div class="walk-colors" data-screens="apartments">
           <label class="inline"><input type="checkbox" id="walk-colors-toggle" disabled /> Color pins by walk to my classes</label>
-          <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes-section">My classes</a>.</p>
+          <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes">My classes</a>.</p>
         </div>
         <ul id="map-key" class="map-key" aria-label="Map key">
-          <li class="map-key__row" hidden>
+          <li class="map-key__row" data-screens="apartments" hidden>
             <div class="map-key__item">
               <span class="map-key__dot" data-kind="walk-green"></span>
               <span class="map-key__name">10 min or less</span>
               <span class="map-key__note">Average walk to your classes</span>
             </div>
           </li>
-          <li class="map-key__row" hidden>
+          <li class="map-key__row" data-screens="apartments" hidden>
             <div class="map-key__item">
               <span class="map-key__dot" data-kind="walk-orange"></span>
               <span class="map-key__name">11–15 min</span>
               <span class="map-key__note">Average walk to your classes</span>
             </div>
           </li>
-          <li class="map-key__row" hidden>
+          <li class="map-key__row" data-screens="apartments" hidden>
             <div class="map-key__item">
               <span class="map-key__dot" data-kind="walk-red"></span>
               <span class="map-key__name">16–25 min</span>
               <span class="map-key__note">Average walk to your classes</span>
             </div>
           </li>
-          <li class="map-key__row" hidden>
+          <li class="map-key__row" data-screens="apartments" hidden>
             <div class="map-key__item">
               <span class="map-key__dot" data-kind="walk-darkred"></span>
               <span class="map-key__name">More than 25 min</span>
               <span class="map-key__note">Probably a bus ride</span>
             </div>
           </li>
-          <li class="map-key__row">
+          <li class="map-key__row" data-screens="apartments">
             <button type="button" class="map-key__toggle" data-kind="building" aria-pressed="true">
               <span class="map-key__dot" data-kind="building"></span>
               <span class="map-key__name">Apartment buildings</span>
               <span class="map-key__note">Named buildings near campus</span>
             </button>
           </li>
-          <li class="map-key__row">
+          <li class="map-key__row" data-screens="apartments">
             <button type="button" class="map-key__toggle" data-kind="address" aria-pressed="true">
               <span class="map-key__dot" data-kind="address"></span>
               <span class="map-key__name">Buildings by address</span>
               <span class="map-key__note">No name on file; appear as you zoom in</span>
             </button>
           </li>
-          <li class="map-key__row">
+          <li class="map-key__row" data-screens="apartments">
             <button type="button" class="map-key__toggle" data-kind="leased" aria-pressed="true">
               <span class="map-key__dot" data-kind="leased"></span>
               <span class="map-key__name">Fully leased</span>
               <span class="map-key__note">Every layout says Leased on the landlord's site</span>
             </button>
           </li>
-          <li class="map-key__row" hidden>
+          <li class="map-key__row" data-screens="apartments" hidden>
             <button type="button" class="map-key__toggle" data-kind="no-price" aria-pressed="true">
               <span class="map-key__dot" data-kind="no-price"></span>
               <span class="map-key__name">No price listed</span>
@@ -236,14 +224,21 @@
               <span class="map-key__note">Click an apartment to see dotted walking lines to them</span>
             </button>
           </li>
-          <li class="map-key__row">
+          <li class="map-key__row" data-screens="classes">
+            <div class="map-key__item">
+              <span class="map-key__dot" data-kind="saved"></span>
+              <span class="map-key__name">Your saved apartments</span>
+              <span class="map-key__note">Click one to see the walk to each class</span>
+            </div>
+          </li>
+          <li class="map-key__row" data-screens="apartments">
             <button type="button" class="map-key__toggle" data-kind="manual" aria-pressed="true">
               <span class="map-key__dot" data-kind="manual"></span>
               <span class="map-key__name">Apartments you've added</span>
               <span class="map-key__note">From the "Add an apartment" form</span>
             </button>
           </li>
-          <li class="map-key__row">
+          <li class="map-key__row" data-screens="apartments">
             <button type="button" class="map-key__toggle" data-kind="nearby" aria-pressed="true">
               <span class="map-key__dot" data-kind="nearby"></span>
               <span class="map-key__name">Nearby places</span>
@@ -251,12 +246,12 @@
             </button>
           </li>
         </ul>
-        <p class="map-key__hint">
+        <p class="map-key__hint" data-screens="apartments">
           Click a row to hide or show those pins.
           <button type="button" id="map-key-show-all" class="link-button" hidden>Show all</button>
         </p>
-        <p id="buildings-status" class="hint" role="status">Loading apartment buildings…</p>
-        <div id="rent-overlay-control" class="rent-overlay" hidden>
+        <p id="buildings-status" class="hint" role="status" data-screens="apartments">Loading apartment buildings…</p>
+        <div id="rent-overlay-control" class="rent-overlay" data-screens="apartments" hidden>
           <label class="inline">
             <input type="checkbox" id="rent-overlay-toggle" /> Shade neighborhoods by median rent
           </label>
@@ -265,6 +260,22 @@
         </div>
         <div class="map-layout">
           <div>
+            <div id="apartment-search" class="apartment-search" role="search">
+              <label id="apartment-search-label" for="apartment-search-input" class="visually-hidden">Search the map</label>
+              <input
+                id="apartment-search-input"
+                type="search"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="apartment-search-results"
+                autocomplete="off"
+                placeholder="Loading apartments…"
+                disabled
+              />
+              <ul id="apartment-search-results" class="apartment-search__results" role="listbox" aria-label="Matching apartments" hidden></ul>
+              <p id="apartment-search-message" class="hint" role="status" hidden></p>
+            </div>
             <div id="flat-map" class="map" role="region" aria-label="Map of apartments"></div>
             <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
           </div>
@@ -275,7 +286,7 @@
         </div>
       </section>
 
-      <section id="saved-section" aria-labelledby="saved-heading">
+      <section id="saved-section" aria-labelledby="saved-heading" data-screens="apartments">
         <h2 id="saved-heading">Saved apartments</h2>
         <p id="saved-status" class="hint" role="status">Checking your account…</p>
         <button type="button" id="saved-sign-in" class="secondary-button" hidden>Sign in to save apartments</button>
@@ -292,25 +303,33 @@
         <ul id="saved-list" class="saved-list"></ul>
       </section>
 
-      <section id="classes-section" aria-labelledby="classes-heading">
+      <section id="classes-section" aria-labelledby="classes-heading" data-screens="classes">
         <h2 id="classes-heading">My classes</h2>
-        <p id="classes-status" class="hint" role="status">Checking your account…</p>
-        <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
+        <div class="classes-intro">
+          <p id="classes-status" class="hint" role="status">Checking your account…</p>
+          <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
+        </div>
         <ul id="classes-list" class="saved-list"></ul>
-        <div id="class-finder" hidden></div>
-        <form id="add-class-form" class="class-form" novalidate hidden>
-          <p class="class-form__heading">Not listed? Add a class by building</p>
-          <label>Class <input name="name" maxlength="40" placeholder="e.g. CS 124" required /></label>
-          <label>Building
-            <input name="building" autocomplete="off" placeholder="Start typing, e.g. Siebel or CIF" required />
-          </label>
-          <button type="submit">Add class</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-        <p class="hint">Class times and buildings come from UIUC's Course Explorer. Walking times follow sidewalks and streets at about 3 mph.</p>
       </section>
 
-      <section aria-labelledby="compare-heading">
+      <section id="add-classes-section" aria-labelledby="add-classes-heading" data-screens="classes">
+        <h2 id="add-classes-heading">Add classes</h2>
+        <div id="class-finder" hidden></div>
+        <details class="add-by-building">
+          <summary>Not listed? Add a class by building</summary>
+          <form id="add-class-form" class="class-form" novalidate hidden>
+            <label>Class <input name="name" maxlength="40" placeholder="e.g. CS 124" required /></label>
+            <label>Building
+              <input name="building" autocomplete="off" placeholder="Start typing, e.g. Siebel or CIF" required />
+            </label>
+            <button type="submit">Add class</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+        <p class="hint add-classes__source">Times and buildings from UIUC's Course Explorer. Walks follow streets at about 3 mph.</p>
+      </section>
+
+      <section id="compare-section" aria-labelledby="compare-heading" data-screens="apartments">
         <h2 id="compare-heading">Compare</h2>
         <p id="listings-status" class="hint" role="status">Apartments you save on the map, and any you add below, appear here side by side.</p>
         <p class="hint">
@@ -331,7 +350,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="add-heading">
+      <section id="add-section" aria-labelledby="add-heading" data-screens="apartments">
         <h2 id="add-heading">Add an apartment</h2>
         <p class="hint">Considering a place that isn't listed? Add it here. It's saved in this browser only.</p>
         <form id="add-apartment-form" novalidate>

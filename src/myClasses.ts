@@ -161,16 +161,19 @@ export function averageWalkMinutes(place: LatLng, classes: CampusClass[]): numbe
   return Math.round(total / classes.length);
 }
 
-/** What a class card says under its name: "Calculus II · EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory 144", or the building. */
-export function classDetails(campusClass: CampusClass): string {
+/** A class card's line under its name: "EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory 144", or the building. */
+export function classMeeting(campusClass: CampusClass): string {
   const schedule = campusClass.schedule;
   if (!schedule) {
     return campusClass.buildingName;
   }
-  return [
-    schedule.title,
-    `${schedule.section} ${schedule.type}`,
-    describeSchedule(schedule),
-    [campusClass.buildingName, schedule.room].filter(Boolean).join(" "),
-  ].join(" · ");
+  return [`${schedule.section} ${schedule.type}`, describeSchedule(schedule), [campusClass.buildingName, schedule.room].filter(Boolean).join(" ")].join(" · ");
+}
+
+/** The short line above the class list: how many, or how to start. */
+export function classesStatus(count: number): string {
+  if (count === 0) {
+    return "No classes yet. Add one above to see walking times from each apartment.";
+  }
+  return `${count} class${count === 1 ? "" : "es"} · pink on the map`;
 }

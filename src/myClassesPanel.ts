@@ -7,7 +7,8 @@ import {
   type CampusBuilding,
   type CampusClass,
   classBuildings,
-  classDetails,
+  classesStatus,
+  classMeeting,
   findBuilding,
   MAX_CLASS_NAME_LENGTH,
   suggestBuildings,
@@ -149,30 +150,35 @@ export function setUpMyClassesPanel({
     if (!loaded || editingId) {
       return; // Still loading, or the person is mid-edit; the list catches up when they finish.
     }
-    setStatus(
-      classes.length === 0
-        ? "No classes yet. Add one below to see walking times from each apartment."
-        : `${classes.length} class${classes.length === 1 ? "" : "es"}, shown in pink on the map. Click an apartment to see dotted walking lines to them.`,
-      "info",
-    );
+    setStatus(classesStatus(classes.length), "info");
     list.replaceChildren(...classes.map(buildCard));
   }
 
   function buildCard(campusClass: CampusClass): HTMLLIElement {
     const card = document.createElement("li");
     card.className = "saved-card";
+    // "MATH 231 · Calculus II" on the first line, the section, times, and room under it.
     const title = document.createElement("strong");
     title.textContent = campusClass.name;
+    if (campusClass.schedule) {
+      const course = document.createElement("span");
+      course.className = "saved-card__course";
+      course.textContent = ` · ${campusClass.schedule.title}`;
+      title.append(course);
+    }
     const details = document.createElement("span");
     details.className = "saved-card__details";
-    details.textContent = classDetails(campusClass);
+    details.textContent = classMeeting(campusClass);
 
     const buttons = document.createElement("div");
     buttons.className = "saved-card__buttons";
     const view = document.createElement("button");
     view.type = "button";
     view.className = "secondary-button";
-    view.textContent = "View on map";
+    // Short, so the card's buttons share a line with the class name.
+    view.textContent = "Map";
+    view.title = "View on the map";
+    view.setAttribute("aria-label", `View ${campusClass.name} on the map`);
     view.addEventListener("click", () => onViewOnMap(campusClass.id));
     const edit = document.createElement("button");
     edit.type = "button";

@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
 import { MAIN_QUAD } from "../src/distance.ts";
-import { buildBuildingPin, markPinWalk } from "../src/mapView.ts";
+import { buildBuildingPin, markPinSaved, markPinWalk } from "../src/mapView.ts";
 import type { CampusClass } from "../src/myClasses.ts";
+import { currentScreen, setUpScreens } from "../src/screens.ts";
 import { setUpWalkColors, walkBand, walkMinutesByBuilding } from "../src/walkColors.ts";
 
 class MemoryStorage {
@@ -66,6 +67,16 @@ describe("a building pin colored by walk", () => {
     markPinWalk(pin, undefined);
     expect(pin.dataset.walk).toBeUndefined();
     expect(pin.title).toBe("Gregory Place West");
+  });
+});
+
+describe("a saved apartment's pin", () => {
+  it("is marked saved, so the My classes map can show just the saved ones, and unmarked when unsaved", () => {
+    const pin = buildBuildingPin(building("Gregory Place West", 4));
+    markPinSaved(pin, true);
+    expect(pin.classList.contains("apartment-pin--saved")).toBe(true);
+    markPinSaved(pin, false);
+    expect(pin.classList.contains("apartment-pin--saved")).toBe(false);
   });
 });
 
@@ -147,36 +158,30 @@ describe("the 'My classes' link in the hint", () => {
     document.documentElement.innerHTML = readFileSync("index.html", "utf8");
   });
 
-  it("scrolls so My classes sits a fifth of the way down the screen, not at the very top", () => {
+  it("opens the My classes screen", () => {
+    setUpScreens();
     setUpWalkColors({ storage: new MemoryStorage(), onChange: () => {} });
-    const section = document.querySelector<HTMLElement>("#classes-section")!;
-    section.getBoundingClientRect = () => ({ top: 1500 }) as DOMRect;
-    Object.defineProperty(window, "innerHeight", { value: 800, configurable: true });
-    Object.defineProperty(window, "scrollY", { value: 200, configurable: true });
-    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-
     const link = document.querySelector<HTMLAnchorElement>("#walk-colors-hint a")!;
     const click = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(click);
 
     expect(click.defaultPrevented).toBe(true);
-    expect(scrollTo).toHaveBeenCalledWith({ top: 1500 + 200 - 160, behavior: "smooth" });
+    expect(currentScreen()).toBe("classes");
   });
 
   it("puts the cursor where you'd act next: the sign-in button when signed out", () => {
     setUpWalkColors({ storage: new MemoryStorage(), onChange: () => {} });
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     document.querySelector<HTMLButtonElement>("#classes-sign-in")!.hidden = false;
     document.querySelector<HTMLAnchorElement>("#walk-colors-hint a")!.click();
     expect(document.activeElement).toBe(document.querySelector("#classes-sign-in"));
   });
 
-  it("…or the class name box when signed in", () => {
+  it("…or the course box when signed in", () => {
     setUpWalkColors({ storage: new MemoryStorage(), onChange: () => {} });
-    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    document.querySelector<HTMLFormElement>("#add-class-form")!.hidden = false;
+    document.querySelector<HTMLElement>("#class-finder")!.innerHTML = '<input name="course" />';
+    document.querySelector<HTMLElement>("#class-finder")!.hidden = false;
     document.querySelector<HTMLAnchorElement>("#walk-colors-hint a")!.click();
-    expect(document.activeElement).toBe(document.querySelector('#add-class-form input[name="name"]'));
+    expect(document.activeElement).toBe(document.querySelector('#class-finder input[name="course"]'));
   });
 });
 

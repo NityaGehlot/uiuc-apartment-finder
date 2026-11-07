@@ -44,7 +44,7 @@ Sign-in and profiles use Firebase (free Spark plan, no credit card). The project
 
 ## My classes
 
-Signed-in students can add their classes (a name and the campus building it meets in, from `public/data/campus-buildings.json`). Classes are saved in their account in Firestore; building popups and the Compare table then show estimated walking times to each class and the average. This needs the `classes` rules in `firestore.rules` published in the Firebase console.
+The app has two screens, Apartments and My classes (`#classes`), switched by tabs (`src/screens.ts`). On My classes, signed-in students find their classes from Course Explorer by course, CRN, or a pasted Self-Service schedule, or add one by campus building (from `public/data/campus-buildings.json`). Classes are saved in their account in Firestore; the apartment panel, Compare table, and needs box then show walking times to each class and the average. This needs the `classes` rules in `firestore.rules` published in the Firebase console.
 
 ## Neighborhood rent data (free key, no credit card)
 

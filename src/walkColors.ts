@@ -1,3 +1,4 @@
+import { showScreen } from "./screens.ts";
 import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 
@@ -103,20 +104,13 @@ export function setUpWalkColors(options: { storage?: SettingsStorage; onChange: 
   };
 }
 
-/** How far down the screen a section's heading lands when the app takes you to it, so the section fills the view. */
-const SECTION_TOP_FRACTION = 0.2;
-
-/**
- * Brings My classes into view with its heading a fifth of the way down the screen (not at the very top,
- * where the next section would fill the middle), and puts the cursor where you'd act next.
- */
+/** Opens the My classes screen and puts the cursor where you'd act next: Sign in, or the course box. */
 function showMyClasses(): void {
-  const section = document.querySelector<HTMLElement>("#classes-section")!;
-  const top = section.getBoundingClientRect().top + window.scrollY - window.innerHeight * SECTION_TOP_FRACTION;
-  window.scrollTo({ top, behavior: "smooth" });
+  showScreen("classes");
+  window.scrollTo({ top: 0 });
   const nextStep = [
     document.querySelector<HTMLElement>("#classes-sign-in"),
-    document.querySelector<HTMLElement>('#add-class-form input[name="name"]'),
+    document.querySelector<HTMLElement>('#class-finder input[name="course"]'),
   ].find((element) => element && !element.hidden && !element.closest("[hidden]"));
   nextStep?.focus({ preventScroll: true });
 }

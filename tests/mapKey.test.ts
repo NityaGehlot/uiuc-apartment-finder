@@ -12,7 +12,7 @@ describe("the map key", () => {
   it("is a labeled table-like key with one row for each kind of pin on the map", () => {
     expect(document.querySelector("#map-key")?.getAttribute("aria-label")).toBe("Map key");
     const kinds = rows().map((row) => row.querySelector<HTMLElement>(".map-key__dot")?.dataset.kind);
-    expect(kinds).toEqual(["walk-green", "walk-orange", "walk-red", "walk-darkred", "building", "address", "leased", "no-price", "class", "manual", "nearby"]);
+    expect(kinds).toEqual(["walk-green", "walk-orange", "walk-red", "walk-darkred", "building", "address", "leased", "no-price", "class", "saved", "manual", "nearby"]);
   });
 
   it("gives every row a dot, a name, and a note saying when you'll see it", () => {

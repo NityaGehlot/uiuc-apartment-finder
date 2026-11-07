@@ -1,0 +1,112 @@
+// @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { currentScreen, onScreenChange, screenFromHash, setUpScreens, showScreen } from "../src/screens.ts";
+
+beforeEach(() => {
+  document.documentElement.innerHTML = readFileSync("index.html", "utf8");
+  history.replaceState(null, "", "/");
+});
+
+const tab = (screen: string) => document.querySelector<HTMLAnchorElement>(`[data-screen-tab="${screen}"]`)!;
+/** Shown on the current screen: not switched off for it (and not hidden for some other reason). */
+const shown = (selector: string) => !document.querySelector(selector)!.closest(".off-screen");
+
+describe("screenFromHash", () => {
+  it("opens My classes from #classes and Apartments from anything else", () => {
+    expect(screenFromHash("#classes")).toBe("classes");
+    expect(screenFromHash("#apartments")).toBe("apartments");
+    expect(screenFromHash("")).toBe("apartments");
+    expect(screenFromHash("#something-else")).toBe("apartments");
+  });
+});
+
+describe("the two screens", () => {
+  it("opens on Apartments, with that tab marked as the current page", () => {
+    setUpScreens();
+    expect(currentScreen()).toBe("apartments");
+    expect(document.body.dataset.screen).toBe("apartments");
+    expect(tab("apartments").getAttribute("aria-current")).toBe("page");
+    expect(tab("classes").hasAttribute("aria-current")).toBe(false);
+  });
+
+  it("opens straight to My classes from a #classes link", () => {
+    history.replaceState(null, "", "/#classes");
+    setUpScreens();
+    expect(currentScreen()).toBe("classes");
+    expect(tab("classes").getAttribute("aria-current")).toBe("page");
+  });
+
+  it("shows the apartment parts on Apartments, with the map and its class tags, but not My classes", () => {
+    setUpScreens();
+    for (const selector of ["#apartment-search", "#map-section", "#needs-form", ".walk-colors", "#saved-section", "#compare-section", "#add-section"]) {
+      expect(shown(selector), selector).toBe(true);
+    }
+    expect(shown("#classes-section")).toBe(false);
+    expect(shown('#map-key [data-kind="class"]')).toBe(true);
+    expect(shown('#map-key [data-kind="saved"]')).toBe(false);
+  });
+
+  it("shows My classes beside the map (with its search box) on My classes, without the needs box, saved list, Compare, or Add", () => {
+    setUpScreens();
+    tab("classes").click();
+    expect(currentScreen()).toBe("classes");
+    expect(location.hash).toBe("#classes");
+    for (const selector of ["#classes-section", "#map-section", "#apartment-search"]) {
+      expect(shown(selector), selector).toBe(true);
+    }
+    for (const selector of ["#needs-form", ".walk-colors", "#rent-overlay-control", "#buildings-status", "#saved-section", "#compare-section", "#add-section"]) {
+      expect(shown(selector), selector).toBe(false);
+    }
+  });
+
+  it("puts adding classes in its own section after the map and your class list", () => {
+    setUpScreens();
+    showScreen("classes");
+    const addSection = document.querySelector<HTMLElement>("#add-classes-section")!;
+    expect(shown("#add-classes-section")).toBe(true);
+    expect(addSection.querySelector("#class-finder")).not.toBeNull();
+    expect(addSection.querySelector("#add-class-form")).not.toBeNull();
+    expect(document.querySelector("#classes-section #class-finder, #classes-section #add-class-form")).toBeNull();
+    const order = [...document.querySelectorAll("main > section")].map((section) => section.id).filter((id) => ["map-section", "classes-section", "add-classes-section"].includes(id));
+    expect(order).toEqual(["map-section", "classes-section", "add-classes-section"]);
+    showScreen("apartments");
+    expect(shown("#add-classes-section")).toBe(false);
+  });
+
+  it("keeps Add classes short: the course search is always there, and adding by building opens when you need it", () => {
+    const addSection = document.querySelector<HTMLElement>("#add-classes-section")!;
+    const byBuilding = addSection.querySelector<HTMLDetailsElement>("details.add-by-building")!;
+    expect(byBuilding.open).toBe(false);
+    expect(byBuilding.querySelector("summary")!.textContent).toBe("Not listed? Add a class by building");
+    expect(byBuilding.querySelector("#add-class-form")).not.toBeNull();
+    expect(addSection.firstElementChild!.id).toBe("add-classes-heading");
+    expect(addSection.children[1].id).toBe("class-finder");
+  });
+
+  it("keeps only the class and saved-apartment rows in the map key on My classes", () => {
+    setUpScreens();
+    showScreen("classes");
+    const keyRows = [...document.querySelectorAll<HTMLElement>("#map-key > li")].filter((row) => !row.classList.contains("off-screen"));
+    expect(keyRows.map((row) => row.querySelector<HTMLElement>("[data-kind]")!.dataset.kind)).toEqual(["class", "saved"]);
+  });
+
+  it("goes back to Apartments with the browser's Back button", () => {
+    setUpScreens();
+    showScreen("classes");
+    history.replaceState(null, "", "/#apartments");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(currentScreen()).toBe("apartments");
+    expect(shown("#classes-section")).toBe(false);
+  });
+
+  it("tells the map when the screen changes, so it can resize and show the right pins", () => {
+    setUpScreens();
+    const listener = vi.fn();
+    onScreenChange(listener);
+    showScreen("classes");
+    showScreen("classes");
+    showScreen("apartments");
+    expect(listener.mock.calls).toEqual([["classes"], ["apartments"]]);
+  });
+});

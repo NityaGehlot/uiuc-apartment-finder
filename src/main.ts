@@ -37,6 +37,9 @@ import { onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
+import { currentScreen, onScreenChange, setUpScreens } from "./screens.ts";
+
+setUpScreens();
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
@@ -138,16 +141,21 @@ const savedBuildingsPanel = setUpSavedBuildingsPanel({
   askToSignIn: (reason) => accountPanel.open(reason),
   classes: () => myClassesPanel.classes(),
 });
-const apartmentSearchBox = setUpApartmentSearchBox((building) => {
-  apartmentMap.focusBuilding(building.id);
-  revealMap();
+// The search box sits on the map, so a pick only needs to move the map.
+const apartmentSearchBox = setUpApartmentSearchBox({
+  onPickApartment: (building) => {
+    apartmentMap.showSearchedPlace(null);
+    apartmentMap.focusBuilding(building.id);
+  },
+  onPickCampus: (building) => apartmentMap.showSearchedPlace(building),
 });
 const myClassesPanel = setUpMyClassesPanel({
   catalog: createCourseCatalog((fileName) => loadDataFile(fileName)),
   askToSignIn: (reason) => accountPanel.open(reason),
   onViewOnMap: (classId) => {
     apartmentMap.focusClass(classId);
-    revealMap();
+    // On My classes the map sits beside the list; on a phone it's above it, so bring it into view.
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
   },
 });
 /** Every apartment building on the map, once loaded, for matching against the person's needs. */
@@ -164,6 +172,18 @@ const needsPanel = setUpNeedsPanel({
   },
 });
 comparisonTable.showNeeds(needsPanel.needs());
+/** Whether the map has zoomed to the classes since My classes opened, so it does once they've loaded. */
+let classesFitted = false;
+onScreenChange((screen) => {
+  // A campus building found on My classes isn't something to look for on Apartments.
+  apartmentMap.showSearchedPlace(null);
+  // The map's box changes size between screens.
+  apartmentMap.resize();
+  classesFitted = screen === "classes" && myClassesPanel.classes().length > 0;
+  if (classesFitted) {
+    apartmentMap.showAllClasses();
+  }
+});
 myClassesPanel.onChange((classes) => {
   comparisonTable.showClasses(classes);
   detailsPanel.refresh();
@@ -173,6 +193,10 @@ myClassesPanel.onChange((classes) => {
   loadWalksToClasses();
   document.querySelector('#map-key .map-key__dot[data-kind="class"]')!.closest("li")!.hidden = classes.length === 0;
   applyWalkColors();
+  if (currentScreen() === "classes" && !classesFitted && classes.length > 0) {
+    classesFitted = true;
+    apartmentMap.showAllClasses();
+  }
 });
 
 /** Walks along streets worked out ahead of time; only the Main Quad's and the person's classes' are loaded. */
@@ -230,6 +254,7 @@ let nearbyPlaces: NearbyPlace[] = [];
 let comparedBuildings: BuildingWithDetails[] = [];
 savedBuildingsPanel.onChange((buildings) => {
   comparedBuildings = buildings;
+  apartmentMap.markSaved(new Set(buildings.map((building) => building.id)));
   showAll();
   detailsPanel.refresh();
 });
@@ -324,6 +349,7 @@ async function loadClassBuildings(): Promise<void> {
   try {
     const { buildings } = await loadDataFile<{ buildings: CampusBuilding[] }>("campus-buildings.json");
     myClassesPanel.setBuildings(buildings);
+    apartmentSearchBox.setCampusBuildings(buildings);
   } catch {
     const formStatus = document.querySelector<HTMLElement>("#add-class-form .form-status")!;
     formStatus.textContent = "Couldn't load the list of campus buildings. Reload the page to try again.";

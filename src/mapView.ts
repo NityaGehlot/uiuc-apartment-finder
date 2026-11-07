@@ -8,6 +8,13 @@ import { walkBand } from "./walkColors.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
 
+/** A place found with the search box, marked on the map with its name. */
+export interface SearchedPlace {
+  name: string;
+  latitude: number;
+  longitude: number;
+}
+
 /** The pin someone chose on the map. */
 export type MapSelection =
   | { kind: "building"; building: BuildingWithDetails }
@@ -32,9 +39,15 @@ export interface ApartmentMapView {
   markNeeds(fits: Map<string, NeedsFit> | null): void;
   /** Colors building pins by their average walk to the person's classes (minutes by building id), or clears that when given null. */
   markWalkColors(minutes: Map<string, number> | null): void;
+  /** Marks the buildings the person saved (the My classes screen shows only those). */
+  markSaved(buildingIds: Set<string>): void;
+  /** Marks a place found with the search box (a campus building) and moves to it, or clears the mark when given null. */
+  showSearchedPlace(place: SearchedPlace | null): void;
+  /** Zooms to show all of the person's classes, e.g. when the My classes screen opens. */
+  showAllClasses(): void;
   /** Marks the buildings the person has classes in, and draws walking lines to them from the open apartment. */
   showClasses(classes: CampusClass[]): void;
-  /** Moves to the building one of the person's classes meets in, e.g. from "View on map" in My classes. */
+  /** Moves to the building one of the person's classes meets in, e.g. from a class card's Map button in My classes. */
   focusClass(classId: string): void;
   /** Highlights the pin for what's selected, or none when given null. */
   highlight(selection: MapSelection | null): void;
@@ -75,6 +88,11 @@ export function markPinFit(pin: HTMLElement, fit: NeedsFit | undefined): void {
   pin.classList.toggle("apartment-pin--no-price", fit === "noPrice");
 }
 
+/** Marks a building's pin as one the person saved, so the My classes map can show just those. */
+export function markPinSaved(pin: HTMLElement, saved: boolean): void {
+  pin.classList.toggle("apartment-pin--saved", saved);
+}
+
 /** Colors a building's pin by its average walk to the person's classes and says the walk on hover; undefined clears it. */
 export function markPinWalk(pin: HTMLElement, minutes: number | undefined): void {
   const baseLabel = pin.dataset.baseLabel ?? pin.title;
@@ -88,6 +106,19 @@ export function markPinWalk(pin: HTMLElement, minutes: number | undefined): void
   }
   pin.title = label;
   pin.setAttribute("aria-label", label);
+}
+
+/** A labeled pin for a place found with the search box, like Google Maps' red pin. */
+export function buildSearchedPlaceMarker(place: SearchedPlace): HTMLElement {
+  const marker = document.createElement("div");
+  marker.className = "searched-place";
+  const dot = document.createElement("span");
+  dot.className = "searched-place__dot";
+  const label = document.createElement("span");
+  label.className = "searched-place__label";
+  label.textContent = place.name;
+  marker.append(dot, label);
+  return marker;
 }
 
 /** A small dot for a nearby place. Hover shows what it is. */

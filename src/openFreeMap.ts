@@ -14,9 +14,12 @@ import { CHAMPAIGN_URBANA_BOUNDS, MAIN_QUAD } from "./distance.ts";
 import {
   type ApartmentMapView,
   type MapSelection,
+  type SearchedPlace,
   buildApartmentPin,
   buildBuildingPin,
   markPinFit,
+  buildSearchedPlaceMarker,
+  markPinSaved,
   markPinWalk,
   buildMainQuadLabel,
   buildNearbyPin,
@@ -79,6 +82,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private buildingsById = new Map<string, BuildingWithDetails>();
   private needsFits: Map<string, NeedsFit> | null = null;
   private walkMinutes: Map<string, number> | null = null;
+  private savedIds = new Set<string>();
+  private searchedMarker: maplibregl.Marker | null = null;
   private classes: CampusClass[] = [];
   private classMarkers: maplibregl.Marker[] = [];
   /** The open apartment, which routes to the person's classes start from. */
@@ -113,7 +118,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     });
     this.map.setStyle(MAP_STYLE_URL, { transformStyle: (_previous, style) => cleanUpStyle(style, options.threeD) });
     this.map.touchZoomRotate.disableRotation();
-    this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    // Bottom right, like Google Maps, leaving the top left for the search box.
+    this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     // Bottom left, because the details panel covers the right side and the credit must stay visible.
     this.map.addControl(
       new maplibregl.AttributionControl({
@@ -178,6 +184,39 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.pinElements.get(this.highlightedKey ?? "")?.classList.add("apartment-pin--selected");
     this.markNeeds(this.needsFits);
     this.markWalkColors(this.walkMinutes);
+    this.markSaved(this.savedIds);
+  }
+
+  markSaved(buildingIds: Set<string>): void {
+    this.savedIds = buildingIds;
+    for (const building of this.buildingsById.values()) {
+      const pin = this.pinElements.get(buildingKey(building));
+      if (pin) {
+        markPinSaved(pin, buildingIds.has(building.id));
+      }
+    }
+  }
+
+  showSearchedPlace(place: SearchedPlace | null): void {
+    this.searchedMarker?.remove();
+    this.searchedMarker = null;
+    if (place) {
+      this.searchedMarker = new maplibregl.Marker({ element: buildSearchedPlaceMarker(place), anchor: "bottom" })
+        .setLngLat([place.longitude, place.latitude])
+        .addTo(this.map);
+      this.flyTo(place);
+    }
+  }
+
+  showAllClasses(): void {
+    if (this.classMarkers.length === 0) {
+      return;
+    }
+    const bounds = new maplibregl.LngLatBounds();
+    for (const marker of this.classMarkers) {
+      bounds.extend(marker.getLngLat());
+    }
+    this.map.fitBounds(bounds, { padding: 80, maxZoom: 16, duration: 800 });
   }
 
   markWalkColors(minutes: Map<string, number> | null): void {
