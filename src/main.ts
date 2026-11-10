@@ -38,6 +38,10 @@ import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
 import { currentScreen, onScreenChange, setUpScreens } from "./screens.ts";
+import { setUpRoommatesPanel } from "./roommatesPanel.ts";
+import { database } from "./firebaseConfig.ts";
+import { createRoommatesService } from "./roommatesService.ts";
+import { accountNeedsStore } from "./needsService.ts";
 
 setUpScreens();
 
@@ -133,6 +137,13 @@ watchAccount((state) => {
   reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
   detailsPanel.refresh();
 });
+setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
+  services: createRoommatesService(database),
+  watchAccount,
+  currentUserId,
+  askToSignIn: (reason) => accountPanel.open(reason),
+  pageAddress: () => `${location.origin}${location.pathname}`,
+});
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
@@ -172,6 +183,11 @@ const needsPanel = setUpNeedsPanel({
   },
 });
 comparisonTable.showNeeds(needsPanel.needs());
+// Signed in, the needs box loads and saves the person's answers in their account, so they come back next time.
+watchAccount((state) => {
+  const uid = currentUserId();
+  void needsPanel.useAccount(state.status === "signed-in" && uid ? accountNeedsStore(database, uid) : null);
+});
 /** Whether the map has zoomed to the classes since My classes opened, so it does once they've loaded. */
 let classesFitted = false;
 onScreenChange((screen) => {

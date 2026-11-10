@@ -1,0 +1,227 @@
+/**
+ * The app's real database code against the real firestore.rules, in Firebase's local emulator (a copy
+ * of Firestore on this computer, with made-up accounts; nothing touches the real project). Run with
+ * `npm run test:firebase`, which starts the emulator first.
+ */
+import { deleteApp, type FirebaseApp, initializeApp } from "firebase/app";
+import {
+  arrayUnion,
+  collection,
+  connectFirestoreEmulator,
+  doc,
+  type Firestore,
+  getDoc,
+  getDocs,
+  getFirestore,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  where,
+  writeBatch,
+} from "firebase/firestore";
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { NO_NEEDS } from "../../src/apartmentNeeds.ts";
+import { accountNeedsStore } from "../../src/needsService.ts";
+import type { Me, RoommateGroup } from "../../src/roommates.ts";
+import { createRoommatesService } from "../../src/roommatesService.ts";
+
+const PROJECT = "demo-apartment-finder";
+const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080").split(":");
+
+const nitya: Me = { uid: "u1", username: "Nitya" };
+const alex: Me = { uid: "u2", username: "alex" };
+const sam: Me = { uid: "u3", username: "sam" };
+
+const apps: FirebaseApp[] = [];
+
+/** A browser signed in as this person (or signed out), talking to the emulator. */
+function databaseFor(person: Me | null): Firestore {
+  const app = initializeApp({ projectId: PROJECT, apiKey: "emulator" }, `app-${apps.length}`);
+  apps.push(app);
+  const database = getFirestore(app);
+  connectFirestoreEmulator(database, host, Number(port), person ? { mockUserToken: { sub: person.uid, user_id: person.uid } } : undefined);
+  return database;
+}
+
+/** Makes an account's profile and username, the way signing up does (one batch, as the rules require). */
+async function signUp(person: Me): Promise<Firestore> {
+  const database = databaseFor(person);
+  const batch = writeBatch(database);
+  batch.set(doc(database, "users", person.uid), { name: person.username, username: person.username, createdAt: serverTimestamp() });
+  batch.set(doc(database, "usernames", person.username.toLowerCase()), { uid: person.uid });
+  await batch.commit();
+  return database;
+}
+
+/** The rules must refuse this. */
+async function denied(attempt: Promise<unknown>): Promise<void> {
+  await expect(attempt).rejects.toMatchObject({ code: "permission-denied" });
+}
+
+async function groupOf(database: Firestore, person: Me): Promise<RoommateGroup | null> {
+  const snapshot = await getDocs(query(collection(database, "groups"), where("memberUids", "array-contains", person.uid)));
+  const first = snapshot.docs[0];
+  return first ? ({ ...(first.data() as Omit<RoommateGroup, "id">), id: first.id } as RoommateGroup) : null;
+}
+
+let asNitya: Firestore;
+let asAlex: Firestore;
+let asSam: Firestore;
+
+beforeEach(async () => {
+  // Start every test with an empty database.
+  await fetch(`http://${host}:${port}/emulator/v1/projects/${PROJECT}/databases/(default)/documents`, { method: "DELETE" });
+  [asNitya, asAlex, asSam] = await Promise.all([signUp(nitya), signUp(alex), signUp(sam)]);
+});
+
+afterAll(async () => {
+  await Promise.all(apps.map((app) => deleteApp(app)));
+});
+
+describe("needs saved in your account", () => {
+  const needs = { ...NO_NEEDS, minRentPerBed: 800, maxRentPerBed: 900, bedrooms: 2, maxWalkMinutes: 10 };
+
+  it("come back in a different browser that has nothing saved", async () => {
+    await accountNeedsStore(asNitya, nitya.uid).save(needs);
+    const anotherBrowser = databaseFor(nitya);
+    expect(await accountNeedsStore(anotherBrowser, nitya.uid).load()).toEqual(needs);
+  });
+
+  it("are empty for someone who hasn't saved any", async () => {
+    expect(await accountNeedsStore(asAlex, alex.uid).load()).toBeNull();
+  });
+
+  it("can't be read or changed by anyone else, or while signed out", async () => {
+    await accountNeedsStore(asNitya, nitya.uid).save(needs);
+    await denied(accountNeedsStore(asAlex, nitya.uid).load());
+    await denied(accountNeedsStore(asAlex, nitya.uid).save(NO_NEEDS));
+    await denied(accountNeedsStore(databaseFor(null), nitya.uid).load());
+  });
+
+  it("refuse values that aren't needs", async () => {
+    const needsDoc = doc(asNitya, "users", nitya.uid, "settings", "needs");
+    await denied(setDoc(needsDoc, { ...needs, bedrooms: "two", updatedAt: 1 }));
+    await denied(setDoc(needsDoc, { ...needs, walkTo: "anywhere", updatedAt: 1 }));
+    await denied(setDoc(needsDoc, { ...needs, secret: "x", updatedAt: 1 }));
+  });
+});
+
+describe("roommate groups, with the app's own code", () => {
+  const nityaApp = () => createRoommatesService(asNitya);
+  const alexApp = () => createRoommatesService(asAlex);
+  const samApp = () => createRoommatesService(asSam);
+
+  async function testHouse(): Promise<RoommateGroup> {
+    await nityaApp().createGroup(nitya, "Test house");
+    return (await groupOf(asNitya, nitya))!;
+  }
+
+  it("make a group with you as its owner", async () => {
+    const group = await testHouse();
+    expect(group).toMatchObject({ name: "Test house", ownerUid: nitya.uid, memberUids: [nitya.uid], members: { u1: "Nitya" }, invited: {} });
+  });
+
+  it("invite by username, and accepting puts the roommate in the group", async () => {
+    const group = await testHouse();
+    expect(await nityaApp().sendInvite(group, nitya, "ALEX")).toBe("sent");
+    expect(await nityaApp().sendInvite(group, nitya, "nobody")).toBe("no-such-user");
+
+    const inbox = await getDocs(collection(asAlex, "users", alex.uid, "invites"));
+    expect(inbox.docs.map((invite) => invite.data())).toEqual([{ groupName: "Test house", fromUsername: "Nitya", sentAt: expect.any(Number) }]);
+
+    await alexApp().joinGroup((await alexApp().getGroup(group.id))!, alex);
+    expect(await groupOf(asNitya, nitya)).toMatchObject({ memberUids: [nitya.uid, alex.uid], members: { u1: "Nitya", u2: "alex" }, invited: {} });
+    expect((await getDocs(collection(asAlex, "users", alex.uid, "invites"))).size).toBe(0);
+  });
+
+  it("let a roommate decline, and a member cancel, an invite", async () => {
+    const group = await testHouse();
+    await nityaApp().sendInvite(group, nitya, "alex");
+    await nityaApp().sendInvite(group, nitya, "sam");
+    const [alexInvite] = (await getDocs(collection(asAlex, "users", alex.uid, "invites"))).docs;
+    await alexApp().declineInvite(alex.uid, { ...(alexInvite.data() as { groupName: string; fromUsername: string; sentAt: number }), groupId: alexInvite.id });
+    await nityaApp().cancelInvite((await groupOf(asNitya, nitya))!, sam.uid);
+    expect((await groupOf(asNitya, nitya))!.invited).toEqual({});
+    expect((await getDocs(collection(asSam, "users", sam.uid, "invites"))).size).toBe(0);
+  });
+
+  it("let anyone signed in join with the invite link", async () => {
+    const group = await testHouse();
+    await samApp().joinGroup((await samApp().getGroup(group.id))!, sam);
+    expect((await groupOf(asNitya, nitya))!.memberUids).toEqual([nitya.uid, sam.uid]);
+  });
+
+  it("hand the group to someone else when its owner leaves, and delete it when the last person leaves", async () => {
+    const group = await testHouse();
+    await alexApp().joinGroup(group, alex);
+    await nityaApp().leaveGroup((await groupOf(asNitya, nitya))!, nitya.uid);
+    expect(await groupOf(asAlex, alex)).toMatchObject({ ownerUid: alex.uid, memberUids: [alex.uid], members: { u2: "alex" } });
+
+    await alexApp().leaveGroup((await groupOf(asAlex, alex))!, alex.uid);
+    expect(await alexApp().getGroup(group.id)).toBeNull();
+  });
+
+  it("let only the owner remove someone else", async () => {
+    const group = await testHouse();
+    await alexApp().joinGroup(group, alex);
+    await samApp().joinGroup((await samApp().getGroup(group.id))!, sam);
+    await denied(alexApp().leaveGroup((await groupOf(asAlex, alex))!, sam.uid));
+    await nityaApp().leaveGroup((await groupOf(asNitya, nitya))!, sam.uid);
+    expect((await groupOf(asNitya, nitya))!.memberUids).toEqual([nitya.uid, alex.uid]);
+  });
+});
+
+describe("roommate groups refuse anything else", () => {
+  async function testHouse(): Promise<RoommateGroup> {
+    await createRoommatesService(asNitya).createGroup(nitya, "Test house");
+    return (await groupOf(asNitya, nitya))!;
+  }
+
+  it("can't be made with someone else as owner, or under a fake username", async () => {
+    const fields = { name: "Fake", memberUids: [alex.uid], members: { u2: "alex" }, invited: {}, createdAt: 1 };
+    await denied(setDoc(doc(asNitya, "groups", "fake1"), { ...fields, ownerUid: alex.uid }));
+    await denied(setDoc(doc(asNitya, "groups", "fake2"), { ...fields, ownerUid: nitya.uid, memberUids: [nitya.uid], members: { u1: "SomeoneElse" } }));
+  });
+
+  it("can't be joined under someone else's name, or for someone else", async () => {
+    const group = await testHouse();
+    const groupDoc = doc(asAlex, "groups", group.id);
+    await denied(updateDoc(groupDoc, { memberUids: arrayUnion(alex.uid), [`members.${alex.uid}`]: "Nitya" }));
+    await denied(updateDoc(groupDoc, { memberUids: arrayUnion(sam.uid), [`members.${sam.uid}`]: "sam" }));
+  });
+
+  it("can't be renamed or have its owner changed by a member", async () => {
+    const group = await testHouse();
+    await createRoommatesService(asAlex).joinGroup(group, alex);
+    await denied(updateDoc(doc(asAlex, "groups", group.id), { name: "Alex's place" }));
+    await denied(updateDoc(doc(asAlex, "groups", group.id), { ownerUid: alex.uid }));
+  });
+
+  it("can't be listed by people outside them", async () => {
+    await testHouse();
+    await denied(getDocs(collection(asSam, "groups")));
+    expect((await getDocs(query(collection(asSam, "groups"), where("memberUids", "array-contains", sam.uid)))).size).toBe(0);
+  });
+
+  it("only let members send invites, with the group's real name and their own username", async () => {
+    const group = await testHouse();
+    const toAlex = doc(asSam, "users", alex.uid, "invites", group.id);
+    await denied(setDoc(toAlex, { groupName: "Test house", fromUsername: "sam", sentAt: 1 }));
+    await denied(setDoc(doc(asNitya, "users", alex.uid, "invites", group.id), { groupName: "Free pizza", fromUsername: "Nitya", sentAt: 1 }));
+    await denied(setDoc(doc(asNitya, "users", alex.uid, "invites", group.id), { groupName: "Test house", fromUsername: "alex", sentAt: 1 }));
+  });
+
+  it("keep each person's invites private", async () => {
+    const group = await testHouse();
+    await createRoommatesService(asNitya).sendInvite(group, nitya, "alex");
+    await denied(getDocs(collection(asSam, "users", alex.uid, "invites")));
+    await denied(getDoc(doc(asSam, "users", alex.uid, "invites", group.id)));
+  });
+
+  it("stay the same when a member joins again (the link opened twice)", async () => {
+    const group = await testHouse();
+    await createRoommatesService(asNitya).joinGroup(group, nitya);
+    expect(await groupOf(asNitya, nitya)).toMatchObject({ memberUids: [nitya.uid], members: { u1: "Nitya" } });
+  });
+});

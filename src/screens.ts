@@ -1,13 +1,18 @@
 /**
- * The app's two screens: Apartments (search, map, needs, saved, Compare, Add) and My classes (finding
- * and adding classes, beside the same map showing just your classes and saved apartments). Each part
- * of the page says which screens it's on with data-screens="apartments classes"; parts without it are
- * on both. The address ends in #classes on My classes, so Back and shared links open the right screen.
+ * The app's screens: Apartments (search, map, needs, saved, Compare, Add), My classes (finding and
+ * adding classes, beside the same map showing just your classes and saved apartments), and Roommates
+ * (a group's shared shortlist). Each part of the page says which screens it's on with
+ * data-screens="apartments classes"; parts without it are on every screen. The address ends in
+ * #classes or #roommates, so Back and shared links open the right screen.
  */
-export type Screen = "apartments" | "classes";
+export type Screen = "apartments" | "classes" | "roommates";
 
 export function screenFromHash(hash: string): Screen {
-  return hash === "#classes" ? "classes" : "apartments";
+  if (hash === "#classes") {
+    return "classes";
+  }
+  // "#roommates", or an invite link: "#roommates/join/{group id}".
+  return hash === "#roommates" || hash.startsWith("#roommates/") ? "roommates" : "apartments";
 }
 
 let screen: Screen = "apartments";

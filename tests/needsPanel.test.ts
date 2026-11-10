@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
 import { type ApartmentNeeds, type NeedsResult, NO_NEEDS, priceRangeLabel } from "../src/apartmentNeeds.ts";
-import { setUpNeedsPanel } from "../src/needsPanel.ts";
+import { type NeedsStore, setUpNeedsPanel } from "../src/needsPanel.ts";
 
 class MemoryStorage {
   private values = new Map<string, string>();
@@ -148,5 +148,89 @@ describe("the needs results", () => {
     panel.showResults(null);
     expect(noPriceKeyRow().hidden).toBe(true);
     expect(document.querySelector<HTMLElement>("#needs-results")!.hidden).toBe(true);
+  });
+});
+
+/** A stand-in for the needs saved in someone's account. */
+class AccountStore implements NeedsStore {
+  constructor(public saved: ApartmentNeeds | null = null) {}
+  async load() {
+    return this.saved;
+  }
+  async save(needs: ApartmentNeeds) {
+    this.saved = needs;
+  }
+}
+
+const savedNote = () => document.querySelector<HTMLElement>("#needs-saved")!;
+const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+describe("needs saved in your account", () => {
+  it("brings back the needs saved in your account when you sign in", async () => {
+    const onChange = vi.fn<(needs: ApartmentNeeds) => void>();
+    const panel = setUpNeedsPanel({ storage, onChange, onPick: () => {} });
+    await panel.useAccount(new AccountStore({ ...NO_NEEDS, bedrooms: 2, maxWalkMinutes: 10 }));
+    expect(field<HTMLSelectElement>("bedrooms").value).toBe("2");
+    expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("10");
+    expect(panel.needs()).toEqual({ ...NO_NEEDS, bedrooms: 2, maxWalkMinutes: 10 });
+    expect(onChange).toHaveBeenLastCalledWith({ ...NO_NEEDS, bedrooms: 2, maxWalkMinutes: 10 });
+  });
+
+  it("saves each change to your account while you're signed in", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    const account = new AccountStore();
+    await panel.useAccount(account);
+    choose("bedrooms", "3");
+    await settle();
+    expect(account.saved).toEqual({ ...NO_NEEDS, bedrooms: 3 });
+  });
+
+  it("keeps what you picked before signing in when your account has nothing saved yet", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    choose("bedrooms", "2");
+    const account = new AccountStore();
+    await panel.useAccount(account);
+    expect(account.saved).toEqual({ ...NO_NEEDS, bedrooms: 2 });
+    expect(field<HTMLSelectElement>("bedrooms").value).toBe("2");
+  });
+
+  it("says when your needs were last saved to your account", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 10, 15, 42));
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    await panel.useAccount(new AccountStore());
+    choose("bedrooms", "3");
+    await settle();
+    expect(savedNote().textContent).toBe("Saved to your account at 3:42 PM");
+    vi.useRealTimers();
+  });
+
+  it("says plainly when saving to your account fails, and that this browser still has them", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    const account = new AccountStore();
+    account.save = () => Promise.reject(new Error("offline"));
+    await panel.useAccount(account);
+    choose("bedrooms", "3");
+    await settle();
+    expect(savedNote().textContent).toBe("Couldn't save to your account. Your choices are kept in this browser for now.");
+  });
+
+  it("says nothing about an account while you're signed out", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    await panel.useAccount(new AccountStore());
+    await panel.useAccount(null);
+    choose("bedrooms", "3");
+    await settle();
+    expect(savedNote().textContent).toBe("");
+  });
+
+  it("stops saving to the account after you sign out", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    const account = new AccountStore({ ...NO_NEEDS, bedrooms: 2 });
+    await panel.useAccount(account);
+    await panel.useAccount(null);
+    choose("bedrooms", "4");
+    await settle();
+    expect(account.saved).toEqual({ ...NO_NEEDS, bedrooms: 2 });
   });
 });

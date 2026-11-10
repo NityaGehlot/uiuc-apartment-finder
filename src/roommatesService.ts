@@ -1,0 +1,121 @@
+import {
+  addDoc,
+  arrayRemove,
+  arrayUnion,
+  collection,
+  deleteDoc,
+  deleteField,
+  doc,
+  type Firestore,
+  getDoc,
+  onSnapshot,
+  query,
+  where,
+  writeBatch,
+} from "firebase/firestore";
+import { usernameKey } from "./accounts.ts";
+import type { GroupInvite, RoommateGroup, RoommatesServices } from "./roommates.ts";
+
+/**
+ * Roommate groups in Firestore: groups/{id} holds the name, members, and who's invited; an invite
+ * waits in the invited person's users/{uid}/invites/{group id}. firestore.rules allows only these
+ * changes, made by the right people. The app passes its Firebase database; the emulator tests pass a
+ * local one.
+ */
+function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
+  return {   ...data, id, invited: data.invited ?? {} };
+  }
+
+  export function createRoommatesService(database: Firestore): RoommatesServices {
+    const groups = collection(database, "groups");
+    const inviteDoc = (uid: string, groupId: string) => doc(database, "users", uid, "invites", groupId);
+
+    return {
+    watchMyGroup(uid, onChange, onError) {
+      // One group per person, so the first is the only one.
+      return onSnapshot(
+        query(groups, where("memberUids", "array-contains", uid)),
+        (snapshot) => {
+          const first = snapshot.docs[0];
+          onChange(first ? toGroup(first.id, first.data() as Omit<RoommateGroup, "id">) : null);
+        },
+        onError,
+      );
+    },
+
+    watchMyInvites(uid, onChange, onError) {
+      return onSnapshot(
+        collection(database, "users", uid, "invites"),
+        (snapshot) => onChange(snapshot.docs.map((invite) => ({ ...(invite.data() as Omit<GroupInvite, "groupId">), groupId: invite.id }))),
+        onError,
+      );
+    },
+
+    async getGroup(groupId) {
+      const snapshot = await getDoc(doc(groups, groupId));
+      return snapshot.exists() ? toGroup(snapshot.id, snapshot.data() as Omit<RoommateGroup, "id">) : null;
+    },
+
+    async createGroup(me, name) {
+      await addDoc(groups, { name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: Date.now() });
+    },
+
+    async joinGroup(group, me) {
+      const batch = writeBatch(database);
+      batch.update(doc(groups, group.id), {
+        memberUids: arrayUnion(me.uid),
+        [`members.${me.uid}`]: me.username,
+        [`invited.${me.uid}`]: deleteField(),
+      });
+      batch.delete(inviteDoc(me.uid, group.id));
+      await batch.commit();
+    },
+
+    async leaveGroup(group, uid) {
+      const others = group.memberUids.filter((member) => member !== uid);
+      if (others.length === 0) {
+        await deleteDoc(doc(groups, group.id));
+        return;
+      }
+      await writeBatch(database)
+        .update(doc(groups, group.id), {
+          memberUids: arrayRemove(uid),
+          [`members.${uid}`]: deleteField(),
+          // The owner leaving hands the group to whoever has been in it longest.
+          ownerUid: group.ownerUid === uid ? others[0] : group.ownerUid,
+        })
+        .commit();
+    },
+
+    async sendInvite(group, me, username) {
+      const found = await getDoc(doc(database, "usernames", usernameKey(username)));
+      if (!found.exists()) {
+        return "no-such-user";
+      }
+      const uid = (found.data() as { uid: string }).uid;
+      const batch = writeBatch(database);
+      batch.set(inviteDoc(uid, group.id), { groupName: group.name, fromUsername: me.username, sentAt: Date.now() });
+      batch.update(doc(groups, group.id), { [`invited.${uid}`]: username.trim() });
+      await batch.commit();
+      return "sent";
+    },
+
+    async cancelInvite(group, uid) {
+      const batch = writeBatch(database);
+      batch.delete(inviteDoc(uid, group.id));
+      batch.update(doc(groups, group.id), { [`invited.${uid}`]: deleteField() });
+      await batch.commit();
+    },
+
+    async declineInvite(uid, invite) {
+      await deleteDoc(inviteDoc(uid, invite.groupId));
+      try {
+        await writeBatch(database)
+          .update(doc(groups, invite.groupId), { [`invited.${uid}`]: deleteField() })
+          .commit();
+      } catch {
+        // The group may be gone; the invite itself is already removed, which is what matters.
+      }
+    },
+  };
+}

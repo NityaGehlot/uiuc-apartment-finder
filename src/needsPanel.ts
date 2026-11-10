@@ -7,6 +7,12 @@ const MATCHES_SHOWN_AT_FIRST = 5;
 /** The part of the browser's saved settings the box uses, so tests can hand it a stand-in. */
 type SettingsStorage = Pick<Storage, "getItem" | "setItem">;
 
+/** Where a signed-in person's needs are kept, so they come back on any device (src/needsService.ts). */
+export interface NeedsStore {
+  load(): Promise<ApartmentNeeds | null>;
+  save(needs: ApartmentNeeds): Promise<void>;
+}
+
 export interface NeedsPanelOptions {
   storage?: SettingsStorage;
   onChange: (needs: ApartmentNeeds) => void;
@@ -20,6 +26,11 @@ export interface NeedsPanel {
   showResults(result: NeedsResult | null): void;
   /** "My classes" can only be chosen once the person has added classes. */
   setClassesAvailable(available: boolean): void;
+  /**
+   * Signing in: loads the needs saved in the account (or saves what's chosen now, if it has none) and
+   * saves every change there. Null on signing out: changes stay in this browser only.
+   */
+  useAccount(store: NeedsStore | null): Promise<void>;
 }
 
 /** The "What are you looking for?" box above the map, with its list of best matches. */
@@ -38,6 +49,7 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
   const count = document.querySelector<HTMLElement>("#needs-count")!;
   const matchList = document.querySelector<HTMLOListElement>("#needs-matches")!;
   const moreButton = document.querySelector<HTMLButtonElement>("#needs-more")!;
+  const savedNote = document.querySelector<HTMLElement>("#needs-saved")!;
   const noPriceKeyRow = document.querySelector('#map-key .map-key__dot[data-kind="no-price"]')!.closest<HTMLElement>("li")!;
 
   let current = NO_NEEDS;
@@ -46,6 +58,7 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
   } catch {
     // The browser blocked saved settings; start fresh.
   }
+  let account: NeedsStore | null = null;
   let lastResult: NeedsResult | null = null;
   let shownCount = MATCHES_SHOWN_AT_FIRST;
 
@@ -71,6 +84,29 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     };
   };
 
+  /** Saves to the account, if signed in, and says so under the box, so a failed save never goes unnoticed. */
+  const saveToAccount = (needs: ApartmentNeeds) => {
+    const store = account;
+    if (!store) {
+      return;
+    }
+    store.save(needs).then(
+      () => {
+        if (account === store) {
+          savedNote.dataset.kind = "info";
+          savedNote.textContent = `Saved to your account at ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+        }
+      },
+      () => {
+        // The answers are still in this browser; the next change tries the account again.
+        if (account === store) {
+          savedNote.dataset.kind = "error";
+          savedNote.textContent = "Couldn't save to your account. Your choices are kept in this browser for now.";
+        }
+      },
+    );
+  };
+
   const update = (needs: ApartmentNeeds) => {
     current = needs;
     shownCount = MATCHES_SHOWN_AT_FIRST;
@@ -79,7 +115,18 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     } catch {
       // Not remembering the answers is fine; they still apply until the page reloads.
     }
+    saveToAccount(needs);
     options.onChange(needs);
+  };
+
+  /** Shows needs from elsewhere (the account) in the box, dropping a price that isn't one of the ranges offered. */
+  const apply = (needs: ApartmentNeeds) => {
+    fill(needs);
+    if (fields.rentRange.value !== rentRangeValue(needs)) {
+      // A saved price that isn't one of the ranges offered (e.g. from an older version) becomes "Any", matching the box.
+      return { ...needs, minRentPerBed: null, maxRentPerBed: null };
+    }
+    return needs;
   };
 
   form.addEventListener("change", () => update(read()));
@@ -100,11 +147,7 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     moreButton.hidden = result.matches.length <= shownCount;
   }
 
-  fill(current);
-  if (fields.rentRange.value !== rentRangeValue(current)) {
-    // A saved price that isn't one of the ranges offered (e.g. from an older version) becomes "Any", matching the box.
-    current = { ...current, minRentPerBed: null, maxRentPerBed: null };
-  }
+  current = apply(current);
 
   return {
     needs: () => current,
@@ -125,6 +168,27 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
         fields.walkTo.value = "quad";
         current = { ...current, walkTo: "quad" };
         options.onChange(current);
+      }
+    },
+    async useAccount(store) {
+      account = store;
+      savedNote.textContent = "";
+      if (!store) {
+        return;
+      }
+      let saved: ApartmentNeeds | null = null;
+      try {
+        saved = await store.load();
+      } catch {
+        return; // Couldn't reach the account; the box keeps this browser's answers.
+      }
+      if (account !== store) {
+        return; // Signed out or switched accounts meanwhile.
+      }
+      if (saved) {
+        update(apply(saved));
+      } else {
+        saveToAccount(current);
       }
     },
   };

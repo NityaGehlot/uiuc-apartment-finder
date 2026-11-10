@@ -14,3 +14,6 @@ xcuserdata/
 DerivedData/
 __pycache__/
 .venv/
+
+# Firebase emulator logs (npm run test:firebase)
+*-debug.log

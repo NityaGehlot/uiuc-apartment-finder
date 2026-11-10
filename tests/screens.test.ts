@@ -19,6 +19,11 @@ describe("screenFromHash", () => {
     expect(screenFromHash("")).toBe("apartments");
     expect(screenFromHash("#something-else")).toBe("apartments");
   });
+
+  it("opens Roommates from #roommates and from an invite link", () => {
+    expect(screenFromHash("#roommates")).toBe("roommates");
+    expect(screenFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("roommates");
+  });
 });
 
 describe("the two screens", () => {
@@ -89,6 +94,21 @@ describe("the two screens", () => {
     showScreen("classes");
     const keyRows = [...document.querySelectorAll<HTMLElement>("#map-key > li")].filter((row) => !row.classList.contains("off-screen"));
     expect(keyRows.map((row) => row.querySelector<HTMLElement>("[data-kind]")!.dataset.kind)).toEqual(["class", "saved"]);
+  });
+
+  it("shows the roommate group beside the map on Roommates, and nothing about classes or the needs box", () => {
+    setUpScreens();
+    tab("roommates").click();
+    expect(currentScreen()).toBe("roommates");
+    expect(location.hash).toBe("#roommates");
+    for (const selector of ["#roommates-section", "#map-section", "#apartment-search"]) {
+      expect(shown(selector), selector).toBe(true);
+    }
+    for (const selector of ["#classes-section", "#add-classes-section", "#needs-form", "#saved-section", "#compare-section", "#add-section", "#map-key"]) {
+      expect(shown(selector), selector).toBe(false);
+    }
+    showScreen("apartments");
+    expect(shown("#roommates-section")).toBe(false);
   });
 
   it("goes back to Apartments with the browser's Back button", () => {

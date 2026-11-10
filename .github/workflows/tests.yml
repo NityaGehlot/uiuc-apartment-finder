@@ -1,0 +1,47 @@
+# Runs every check after each push, on GitHub's computers: the typecheck, the unit tests, the build,
+# and the Firebase rules tests in the local emulator (made-up accounts; nothing touches the real
+# project). GitHub shows a check mark or an X beside each commit, and emails Nitya when one fails.
+# Suggested by Nitya's partner (2026-11-10); see "Validation plan" in PLAN.md.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push makes an older run of the same branch pointless.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # The Firestore emulator runs on Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # The emulator downloads itself on first use; keep it between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npm test
+      - name: Build the site
+        run: npm run build
+      - name: Firebase rules tests (local emulator)
+        run: npm run test:firebase

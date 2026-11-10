@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:firebase": "firebase emulators:exec --only firestore --project demo-apartment-finder \"vitest run --config vitest.emulator.config.ts\"",
     "fetch-buildings": "tsx scripts/fetchCampusBuildings.ts",
     "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts",
     "fetch-rents": "tsx scripts/fetchRentBenchmarks.ts",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
+    "firebase-tools": "^13.35.1",
     "happy-dom": "^21.0.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

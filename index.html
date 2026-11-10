@@ -23,6 +23,7 @@
     <nav class="screen-tabs" aria-label="Screens">
       <a href="#apartments" data-screen-tab="apartments">Apartments</a>
       <a href="#classes" data-screen-tab="classes">My classes</a>
+      <a href="#roommates" data-screen-tab="roommates">Roommates <span class="tab-badge" aria-label="invites waiting" hidden></span></a>
     </nav>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
@@ -148,6 +149,7 @@
           </div>
           <div class="needs__footer">
             <label class="inline"><input type="checkbox" name="hideFullyLeased" checked /> Hide fully leased</label>
+            <span id="needs-saved" class="needs__saved" role="status" aria-live="polite"></span>
             <button type="button" id="needs-clear" class="link-button">Clear</button>
           </div>
           <div id="needs-results" class="needs__results" hidden>
@@ -160,7 +162,7 @@
           <label class="inline"><input type="checkbox" id="walk-colors-toggle" disabled /> Color pins by walk to my classes</label>
           <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes">My classes</a>.</p>
         </div>
-        <ul id="map-key" class="map-key" aria-label="Map key">
+        <ul id="map-key" class="map-key" aria-label="Map key" data-screens="apartments classes">
           <li class="map-key__row" data-screens="apartments" hidden>
             <div class="map-key__item">
               <span class="map-key__dot" data-kind="walk-green"></span>
@@ -310,6 +312,11 @@
           <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
         </div>
         <ul id="classes-list" class="saved-list"></ul>
+      </section>
+
+      <section id="roommates-section" aria-labelledby="roommates-heading" data-screens="roommates">
+        <h2 id="roommates-heading">Roommates</h2>
+        <div id="roommates-panel"></div>
       </section>
 
       <section id="add-classes-section" aria-labelledby="add-classes-heading" data-screens="classes">
