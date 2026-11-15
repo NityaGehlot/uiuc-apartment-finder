@@ -134,6 +134,10 @@ body[data-screen="classes"] #class-finder {
     height: max(560px, calc(100vh - 210px));
     padding-top: 16px;
     padding-bottom: 16px;
+    /* Use the whole window, with the same small margin on each side: the extra width goes to the map. */
+    max-width: none;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   body:is([data-screen="classes"], [data-screen="roommates"]) main > section {
