@@ -207,9 +207,13 @@ function startsUpTo(event: CalendarEvent, lastDate: string): string[] {
   return starts;
 }
 
-/** What happens in the week starting on a Monday: timed events by day (split at midnight), and all-day ones. */
-export function eventsInWeek(events: CalendarEvent[], monday: string): Week {
-  const sunday = addDays(monday, 6);
+/** What happens in the week starting on a date: timed events by day (split at midnight), and all-day ones. */
+export function eventsInWeek(events: CalendarEvent[], firstDay: string): Week {
+  return eventsBetween(events, firstDay, addDays(firstDay, 6));
+}
+
+/** What happens from one date to another (both included), e.g. a month for the month view. */
+export function eventsBetween(events: CalendarEvent[], monday: string, sunday: string): Week {
   // A meeting changed on its own replaces its usual one.
   const replaced = new Set(events.filter((event) => event.replaces).map((event) => `${event.uid}|${event.replaces}`));
   const week: Week = { timed: [], allDay: [] };

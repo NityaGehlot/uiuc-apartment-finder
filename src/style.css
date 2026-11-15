@@ -2488,11 +2488,39 @@ body[data-screen="roommates"] #roommates-section h2 {
   grid-template-rows: auto calc(var(--hours) * var(--hour-height));
 }
 
+/* Google Calendar-style day headers: the weekday small, the date large, today circled. */
 .week__day-name {
-  padding: 4px 0 6px;
-  font-weight: 600;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 8px;
   border-bottom: 1px solid var(--border);
+}
+
+.week__weekday {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.week__date {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+
+.week__day-name.is-today .week__weekday {
+  color: var(--illini-orange);
+}
+
+.week__day-name.is-today .week__date {
+  color: white;
+  background: var(--illini-orange);
 }
 
 .week__hours {
@@ -2535,8 +2563,7 @@ body[data-screen="roommates"] #roommates-section h2 {
   line-height: 1.25;
   text-align: left;
   color: white;
-  /* The same pink as the class tags on the map. */
-  background: var(--class-pink);
+  /* Each course's color is set on the block itself. */
   cursor: pointer;
 }
 
@@ -2574,43 +2601,159 @@ body[data-screen="roommates"] #roommates-section h2 {
   }
 }
 
-/* Importing a Google Calendar into "Your week", and stepping through its weeks. */
-.week__toolbar {
+/*
+ * "Your week" laid out like Google Calendar: a side column with the little month calendar and the
+ * Google Calendar box, and the main view with Today, arrows, the title, and Week | Month.
+ */
+#week-calendar.cal {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.cal__side {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.week__nav {
+.cal__mini-header {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+  margin-bottom: 4px;
 }
 
-.week__nav[hidden] {
-  display: none;
-}
-
-.week__range {
-  min-width: 170px;
+.cal__mini-title {
+  flex: 1;
   font-weight: 600;
-  text-align: center;
+  font-size: 0.95rem;
 }
 
-.week__import {
+.cal__icon {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--text, inherit);
+  background: none;
   cursor: pointer;
 }
 
-.week__import-help,
-.week__status {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
+.cal__icon:hover {
+  background: var(--background);
 }
 
-.week__status:empty {
+.cal__mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+  text-align: center;
+}
+
+.cal__mini-weekday {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 2px 0;
+}
+
+.cal__mini-day {
+  justify-self: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 0.78rem;
+  background: none;
+  cursor: pointer;
+}
+
+.cal__mini-day:hover {
+  background: var(--background);
+}
+
+.cal__mini-day.is-other-month {
+  color: var(--muted);
+}
+
+.cal__mini-day.is-selected {
+  background: #e8eefc;
+}
+
+.cal__mini-day.is-today {
+  color: white;
+  font-weight: 700;
+  background: var(--illini-orange);
+}
+
+.cal__source {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.cal__source h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.cal__source-status,
+.cal__source-help {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.cal__source-status:empty {
   display: none;
+}
+
+.cal__import {
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cal__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.cal__title {
+  flex: 1;
+  margin: 0 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.cal__views {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cal__view {
+  padding: 6px 14px;
+  border: none;
+  font: inherit;
+  font-size: 0.85rem;
+  background: none;
+  cursor: pointer;
+}
+
+.cal__view[aria-pressed="true"] {
+  color: white;
+  background: var(--illini-blue);
 }
 
 .week__all-day {
@@ -2621,8 +2764,100 @@ body[data-screen="roommates"] #roommates-section h2 {
   background: var(--background);
 }
 
-/* Events that aren't one of your classes: the app's blue, so classes stay pink. */
+/* Today's column, lightly shaded. */
+.week__column.is-today {
+  background-color: #fff7f0;
+}
+
+/* Events that aren't one of the person's classes: same look, but clicking does nothing. */
 .week__block--event {
-  background: var(--listing-blue);
   cursor: default;
+}
+
+/* Month view: each day with its first few events as colored chips. */
+.cal__month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.cal__month-weekday {
+  padding: 6px 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal__month-day {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 104px;
+  padding: 4px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal__month-day.is-other-month {
+  background: var(--background);
+}
+
+.cal__month-date {
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 0.8rem;
+  background: none;
+  cursor: pointer;
+}
+
+.cal__month-date:hover {
+  background: var(--background);
+}
+
+.cal__month-date.is-today {
+  color: white;
+  font-weight: 700;
+  background: var(--illini-orange);
+}
+
+.cal__chip {
+  overflow: hidden;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: white;
+  background: var(--chip-color);
+}
+
+.cal__more {
+  padding-left: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* On a phone the little calendar and Google Calendar box go above the week. */
+@media (max-width: 800px) {
+  #week-calendar.cal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cal__month-day {
+    min-height: 64px;
+  }
+
+  .cal__chip {
+    font-size: 0.65rem;
+  }
 }
