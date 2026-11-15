@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
 import type { GroupInvite, Me, RoommateGroup, RoommatesServices, ShortlistItem } from "../src/roommates.ts";
-import { setUpRoommatesPanel } from "../src/roommatesPanel.ts";
+import { type ShortlistAccess, setUpRoommatesPanel } from "../src/roommatesPanel.ts";
 
 /**
  * Group ids are unique across tests: panels from earlier tests still listen for invite links, and
@@ -26,7 +26,9 @@ class FakeCloud implements RoommatesServices {
       watcher.onChange([...this.groups.values()].find((group) => group.memberUids.includes(watcher.uid)) ?? null);
     }
     for (const watcher of this.shortlistWatchers) {
-      watcher.onChange([...(this.shortlists.get(watcher.groupId)?.values() ?? [])].map((item) => ({ ...item, votes: { ...item.votes } })));
+      watcher.onChange(
+        [...(this.shortlists.get(watcher.groupId)?.values() ?? [])].filter((item) => item.removedAt === undefined).map((item) => ({ ...item, votes: { ...item.votes } })),
+      );
     }
     for (const watcher of this.inviteWatchers) {
       watcher.onChange([...(this.invites.get(watcher.uid)?.values() ?? [])]);
@@ -71,8 +73,28 @@ class FakeCloud implements RoommatesServices {
     this.notify();
   }
 
-  async removeFromShortlist(group: RoommateGroup, buildingId: string) {
-    this.shortlists.get(group.id)?.delete(buildingId);
+  private removals = 0;
+
+  async removeFromShortlist(group: RoommateGroup, buildingId: string, uid: string) {
+    const item = this.shortlists.get(group.id)!.get(buildingId)!;
+    item.removedBy = uid;
+    item.removedAt = ++this.removals;
+    this.notify();
+    return item.removedAt;
+  }
+
+  async undoRemove(group: RoommateGroup, buildingId: string) {
+    const item = this.shortlists.get(group.id)!.get(buildingId)!;
+    delete item.removedBy;
+    delete item.removedAt;
+    this.notify();
+  }
+
+  async finishRemoving(group: RoommateGroup, buildingId: string, removedAt: number) {
+    const list = this.shortlists.get(group.id);
+    if (list?.get(buildingId)?.removedAt === removedAt) {
+      list.delete(buildingId);
+    }
     this.notify();
   }
 
@@ -150,6 +172,7 @@ let accountListeners: ((state: AccountState) => void)[];
 let signedInUid: string | null;
 let shortlistIds: string[] = [];
 let shownOnMap: string[] = [];
+let shortlistAccess: ShortlistAccess;
 let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
 
 function signIn(person: Me): Promise<void> {
@@ -204,7 +227,7 @@ beforeEach(() => {
   askToSignIn = vi.fn<(reason: string) => void>();
   // happy-dom has no confirm dialog; each test says how the person answers.
   window.confirm = () => true;
-  setUpRoommatesPanel(panel(), {
+  shortlistAccess = setUpRoommatesPanel(panel(), {
     services: cloud,
     watchAccount: (listener) => accountListeners.push(listener),
     currentUserId: () => signedInUid,
@@ -496,5 +519,75 @@ describe("the shared shortlist", () => {
     expect(names()).toEqual(["Seven07"]);
     await signIn(people.nitya);
     expect(row("Seven07").querySelector(".shortlist__remove")).not.toBeNull();
+  });
+
+  const undoBar = () => panel().querySelector<HTMLElement>(".shortlist__undo")!;
+  const stored = (groupId: string, buildingId: string) => cloud.shortlists.get(groupId)?.get(buildingId);
+
+  it("offers Undo after removing, which brings the apartment back with its votes", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.alex, hub);
+    await settle();
+    await clickIn("Hub on Campus", ".shortlist__up");
+    await clickIn("Hub on Campus", ".shortlist__remove");
+    expect(names()).toEqual([]);
+    expect(shortlistIds).toEqual([]);
+    expect(undoBar().hidden).toBe(false);
+    expect(undoBar().textContent).toContain("Removed Hub on Campus.");
+    await click("Undo");
+    expect(names()).toEqual(["Hub on Campus"]);
+    expect(row("Hub on Campus").querySelector(".shortlist__score")!.textContent).toBe("+1");
+    expect(row("Hub on Campus").querySelector(".shortlist__added")!.textContent).toBe("Added by alex");
+    expect(shortlistIds).toEqual(["hub"]);
+    expect(undoBar().hidden).toBe(true);
+  });
+
+  it("keeps Undo for 15 seconds, then removes the apartment for good", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.alex, hub);
+    await settle();
+    vi.useFakeTimers();
+    try {
+      row("Hub on Campus").querySelector<HTMLButtonElement>(".shortlist__remove")!.click();
+      await vi.advanceTimersByTimeAsync(14_000);
+      expect(undoBar().hidden).toBe(false);
+      expect(stored(group.id, "hub")).toBeDefined();
+      await vi.advanceTimersByTimeAsync(1_500);
+      expect(undoBar().hidden).toBe(true);
+      expect(stored(group.id, "hub")).toBeUndefined();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("removes the first apartment for good when you remove a second, and offers Undo for the second", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.alex, hub);
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await signIn(people.nitya);
+    await clickIn("Hub on Campus", ".shortlist__remove");
+    await clickIn("Seven07", ".shortlist__remove");
+    expect(stored(group.id, "hub")).toBeUndefined();
+    expect(undoBar().textContent).toContain("Removed Seven07.");
+    await click("Undo");
+    expect(names()).toEqual(["Seven07"]);
+  });
+
+  it("keeps an apartment you add back from the map before Undo runs out", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.alex, hub);
+    await settle();
+    vi.useFakeTimers();
+    try {
+      row("Hub on Campus").querySelector<HTMLButtonElement>(".shortlist__remove")!.click();
+      await vi.advanceTimersByTimeAsync(0);
+      await shortlistAccess.add(hub);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(undoBar().hidden).toBe(true);
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect(names()).toEqual(["Hub on Campus"]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

@@ -10,6 +10,7 @@ import {
   getDoc,
   onSnapshot,
   query,
+  runTransaction,
   setDoc,
   updateDoc,
   where,
@@ -122,7 +123,12 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
     },
 
     watchShortlist(groupId, onChange, onError) {
-      return onSnapshot(shortlist(groupId), (snapshot) => onChange(snapshot.docs.map((item) => item.data() as ShortlistItem)), onError);
+      return onSnapshot(
+        shortlist(groupId),
+        // Apartments with an Undo still open are hidden from everyone.
+        (snapshot) => onChange(snapshot.docs.map((item) => item.data() as ShortlistItem).filter((item) => item.removedAt === undefined)),
+        onError,
+      );
     },
 
     async addToShortlist(group, me, apartment) {
@@ -142,8 +148,25 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
       await updateDoc(doc(shortlist(group.id), shortlistDocId(buildingId)), { [`votes.${uid}`]: vote === 0 ? deleteField() : vote });
     },
 
-    async removeFromShortlist(group, buildingId) {
-      await deleteDoc(doc(shortlist(group.id), shortlistDocId(buildingId)));
+    async removeFromShortlist(group, buildingId, uid) {
+      const removedAt = Date.now();
+      await updateDoc(doc(shortlist(group.id), shortlistDocId(buildingId)), { removedBy: uid, removedAt });
+      return removedAt;
+    },
+
+    async undoRemove(group, buildingId) {
+      await updateDoc(doc(shortlist(group.id), shortlistDocId(buildingId)), { removedBy: deleteField(), removedAt: deleteField() });
+    },
+
+    async finishRemoving(group, buildingId, removedAt) {
+      const item = doc(shortlist(group.id), shortlistDocId(buildingId));
+      // Only if it's still hidden from this removal: someone may have added it back in the meantime.
+      await runTransaction(database, async (transaction) => {
+        const latest = await transaction.get(item);
+        if (latest.exists() && (latest.data() as ShortlistItem).removedAt === removedAt) {
+          transaction.delete(item);
+        }
+      });
     },
   };
 }

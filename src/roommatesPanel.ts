@@ -19,6 +19,8 @@ import {
 
 /** How long the Copy link button shows "Copied ✓". */
 const COPIED_MS = 1500;
+/** How long Undo stays after removing an apartment from the shortlist. */
+const UNDO_MS = 15_000;
 
 export interface RoommatesPanelOptions {
   services: RoommatesServices;
@@ -78,6 +80,10 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         <h3 id="shortlist-heading" class="shortlist__heading">Shortlist</h3>
         <p class="shortlist__empty hint">No apartments yet. Open one on the map and click Add to group shortlist.</p>
         <ol class="shortlist__list"></ol>
+        <div class="shortlist__undo" role="status" hidden>
+          <span class="shortlist__undo-text"></span>
+          <button type="button" class="secondary-button shortlist__undo-button">Undo</button>
+        </div>
       </section>
       <button type="button" class="remove-button roommates__leave">Leave group</button>
     </div>`;
@@ -113,6 +119,46 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   let shortlistFor: { groupId: string; stop: () => void } | null = null;
   const shortlistBox = root.querySelector<HTMLElement>(".shortlist__list")!;
   const shortlistEmpty = root.querySelector<HTMLElement>(".shortlist__empty")!;
+  const undoBar = root.querySelector<HTMLElement>(".shortlist__undo")!;
+  /** The apartment just removed, hidden but kept until Undo runs out. */
+  let pendingRemoval: { group: RoommateGroup; buildingId: string; removedAt: number; timer: ReturnType<typeof setTimeout> } | null = null;
+
+  /** Forgets the open Undo (and hides it), returning what it was for. */
+  function takePendingRemoval(): typeof pendingRemoval {
+    const pending = pendingRemoval;
+    if (pending) {
+      clearTimeout(pending.timer);
+      pendingRemoval = null;
+      undoBar.hidden = true;
+    }
+    return pending;
+  }
+
+  /** Deletes the hidden apartment for good: Undo ran out, or something else ended it. */
+  function finishPendingRemoval(): void {
+    const pending = takePendingRemoval();
+    if (pending) {
+      void attempt(() => services.finishRemoving(pending.group, pending.buildingId, pending.removedAt));
+    }
+  }
+
+  async function removeWithUndo(group: RoommateGroup, item: ShortlistItem, uid: string): Promise<void> {
+    // One Undo at a time: removing another apartment makes the last removal final.
+    finishPendingRemoval();
+    const removedAt = await services.removeFromShortlist(group, item.buildingId, uid);
+    pendingRemoval = { group, buildingId: item.buildingId, removedAt, timer: setTimeout(finishPendingRemoval, UNDO_MS) };
+    undoBar.querySelector(".shortlist__undo-text")!.textContent = `Removed ${item.name}.`;
+    undoBar.hidden = false;
+  }
+
+  undoBar.querySelector(".shortlist__undo-button")!.addEventListener("click", () => {
+    const pending = takePendingRemoval();
+    if (pending) {
+      void attempt(() => services.undoRemove(pending.group, pending.buildingId));
+    }
+  });
+  // Best effort when the page closes; if it doesn't get through, the apartment simply stays hidden.
+  window.addEventListener("pagehide", finishPendingRemoval);
 
   const setStatus = (message: string, kind: "info" | "error" = "info") => {
     status.textContent = message;
@@ -146,6 +192,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     if (shortlistFor?.groupId === groupId) {
       return;
     }
+    finishPendingRemoval();
     shortlistFor?.stop();
     shortlistFor = null;
     shortlist = [];
@@ -216,7 +263,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
           remove.type = "button";
           remove.className = "remove-button shortlist__remove";
           remove.textContent = "Remove";
-          remove.addEventListener("click", () => attempt(() => services.removeFromShortlist(current, item.buildingId)));
+          remove.addEventListener("click", () => attempt(() => removeWithUndo(current, item, self.uid)));
           buttons.append(remove);
         }
         const heading = document.createElement("div");
@@ -495,12 +542,17 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     },
     async add(apartment) {
       if (me && group) {
+        // Adding it back replaces the hidden one, so its Undo has nothing left to do.
+        if (pendingRemoval?.buildingId === apartment.id) {
+          takePendingRemoval();
+        }
         await services.addToShortlist(group, me, apartment);
       }
     },
   };
 
   options.watchAccount((state) => {
+    finishPendingRemoval();
     for (const stop of stopWatching) {
       stop();
     }

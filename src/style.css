@@ -2899,6 +2899,26 @@ body[data-screen="roommates"] #roommates-section h2 {
   list-style: none;
 }
 
+/* Shown for 15 seconds after removing an apartment, like Gmail's "Undo" bar. */
+.shortlist__undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: white;
+  background: var(--illini-blue);
+}
+
+.shortlist__undo[hidden] {
+  display: none;
+}
+
+.shortlist__undo-button {
+  white-space: nowrap;
+}
+
 .shortlist__item {
   display: flex;
   flex-direction: column;

@@ -8,6 +8,7 @@ import {
   arrayUnion,
   collection,
   connectFirestoreEmulator,
+  deleteDoc,
   doc,
   type Firestore,
   getDoc,
@@ -262,16 +263,49 @@ describe("a group's shared shortlist", () => {
     await denied(createRoommatesService(asAlex).addToShortlist(group, { uid: alex.uid, username: "Nitya" }, { id: "hub", name: "Hub", address: "" }));
   });
 
+  const hub = { id: "hub", name: "Hub", address: "" };
+  /** What the app shows, straight from the database: the shortlist without apartments someone just removed. */
+  const shown = async (database: Firestore, groupId: string) => (await items(database, groupId)).filter((item) => !("removedAt" in item)).map((item) => item.name);
+
   it("lets only whoever added an apartment, or the owner, remove it", async () => {
     const group = await testHouseWithAlex();
     await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
-    await createRoommatesService(asAlex).addToShortlist(group, alex, { id: "hub", name: "Hub", address: "" });
-    await denied(createRoommatesService(asAlex).removeFromShortlist(group, "seven07"));
-    await createRoommatesService(asAlex).removeFromShortlist(group, "hub");
+    await createRoommatesService(asAlex).addToShortlist(group, alex, hub);
+    await denied(createRoommatesService(asAlex).removeFromShortlist(group, "seven07", alex.uid));
+    await createRoommatesService(asAlex).removeFromShortlist(group, "hub", alex.uid);
+    expect(await shown(asNitya, group.id)).toEqual(["Seven07"]);
     // The owner can remove one someone else added.
-    await createRoommatesService(asAlex).addToShortlist(group, alex, { id: "hub", name: "Hub", address: "" });
-    await createRoommatesService(asNitya).removeFromShortlist(group, "hub");
-    expect((await items(asNitya, group.id)).map((item) => item.name)).toEqual(["Seven07"]);
+    await createRoommatesService(asAlex).undoRemove(group, "hub");
+    await createRoommatesService(asNitya).removeFromShortlist(group, "hub", nitya.uid);
+    expect(await shown(asAlex, group.id)).toEqual(["Seven07"]);
+    // Nobody can hide one in someone else's name, or delete one they didn't add.
+    await denied(updateDoc(doc(asAlex, "groups", group.id, "shortlist", "seven07"), { removedBy: nitya.uid, removedAt: 1 }));
+    await denied(deleteDoc(doc(asAlex, "groups", group.id, "shortlist", "seven07")));
+  });
+
+  it("brings a removed apartment back exactly as it was, or deletes it for good", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asAlex).addToShortlist(group, alex, hub);
+    await createRoommatesService(asNitya).vote(group, "hub", nitya.uid, 1);
+    await createRoommatesService(asAlex).vote(group, "hub", alex.uid, 1);
+    await createRoommatesService(asAlex).removeFromShortlist(group, "hub", alex.uid);
+    expect(await shown(asNitya, group.id)).toEqual([]);
+    await createRoommatesService(asAlex).undoRemove(group, "hub");
+    expect(await items(asNitya, group.id)).toEqual([{ buildingId: "hub", name: "Hub", address: "", addedBy: alex.uid, addedByUsername: "alex", addedAt: expect.any(Number), votes: { u1: 1, u2: 1 } }]);
+    await denied(createRoommatesService(asSam).undoRemove(group, "hub"));
+    const again = await createRoommatesService(asAlex).removeFromShortlist(group, "hub", alex.uid);
+    await createRoommatesService(asAlex).finishRemoving(group, "hub", again);
+    expect(await items(asNitya, group.id)).toEqual([]);
+  });
+
+  it("starts an apartment fresh when someone adds it back, and the old removal leaves it alone", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
+    await createRoommatesService(asNitya).vote(group, "seven07", nitya.uid, -1);
+    const removedAt = await createRoommatesService(asNitya).removeFromShortlist(group, "seven07", nitya.uid);
+    await createRoommatesService(asAlex).addToShortlist(group, alex, seven07);
+    await createRoommatesService(asNitya).finishRemoving(group, "seven07", removedAt);
+    expect(await items(asNitya, group.id)).toEqual([expect.objectContaining({ addedBy: alex.uid, votes: {} })]);
   });
 });
 

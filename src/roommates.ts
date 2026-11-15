@@ -35,6 +35,9 @@ export interface ShortlistItem {
   addedAt: number;
   /** 1 for 👍 and -1 for 👎, by account id; no entry means no vote. */
   votes: Record<string, 1 | -1>;
+  /** Set while someone's Undo is still open: the apartment is hidden but kept, votes and all. */
+  removedBy?: string;
+  removedAt?: number;
 }
 
 /** The signed-in person, as the group sees them. */
@@ -64,7 +67,12 @@ export interface RoommatesServices {
   addToShortlist(group: RoommateGroup, me: Me, apartment: { id: string; name: string; address: string }): Promise<void>;
   /** Sets someone's vote: 1 (👍), -1 (👎), or 0 to take it back. */
   vote(group: RoommateGroup, buildingId: string, uid: string, vote: 1 | -1 | 0): Promise<void>;
-  removeFromShortlist(group: RoommateGroup, buildingId: string): Promise<void>;
+  /** Hides an apartment from the shortlist, keeping it so Undo can bring it back; returns when it was hidden. */
+  removeFromShortlist(group: RoommateGroup, buildingId: string, uid: string): Promise<number>;
+  /** Brings a hidden apartment back exactly as it was. */
+  undoRemove(group: RoommateGroup, buildingId: string): Promise<void>;
+  /** Deletes a hidden apartment for good, unless it was brought back or added again since that removal. */
+  finishRemoving(group: RoommateGroup, buildingId: string, removedAt: number): Promise<void>;
 }
 
 /** Enough for most apartments, and keeps the shortlist's votes readable. */
