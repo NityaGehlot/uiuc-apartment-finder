@@ -14,7 +14,7 @@ import {
   suggestBuildings,
   validateClass,
 } from "./myClasses.ts";
-import { addClass, addPickedClasses, removeClass, updateClass, watchClasses } from "./myClassesService.ts";
+import { addClass, addClassDates, addPickedClasses, removeClass, updateClass, watchClasses } from "./myClassesService.ts";
 import { attachSuggestions } from "./suggestionList.ts";
 
 export interface MyClassesPanel {
@@ -51,6 +51,7 @@ export function setUpMyClassesPanel({
     catalog,
     classes: () => classes,
     addClasses: (picked) => addPickedClasses(currentUserId()!, picked),
+    addDates: (updates) => addClassDates(currentUserId()!, updates),
   });
 
   let buildings: CampusBuilding[] = [];

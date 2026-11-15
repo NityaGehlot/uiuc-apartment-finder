@@ -15,6 +15,15 @@ export interface ClassFinderServices {
   /** The person's classes now, so sections they already added can't be added twice. */
   classes(): CampusClass[];
   addClasses(classes: NewClass[]): Promise<void>;
+  /** Saves the dates the class runs on classes already added (from a pasted schedule). */
+  addDates(updates: ClassDates[]): Promise<void>;
+}
+
+/** The dates one already-added class runs, from a pasted Self-Service schedule. */
+export interface ClassDates {
+  classId: string;
+  startDate?: string;
+  endDate?: string;
 }
 
 /** A course found by search or paste, with the sections to choose from and which start checked. */
@@ -188,11 +197,33 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
     }
     // Only the sections on the schedule: a course like MATH 231 has dozens, which would bury them.
     show([...courses.values()].map((group) => ({ ...group, course: { ...group.course, sections: group.course.sections.filter((each) => group.checkedCrns.has(each.crn)) } })));
-    setStatus(
-      classCount
-        ? `Found ${classCount} class${classCount === 1 ? "" : "es"} on your schedule. Uncheck any you don't want, then add them.`
-        : "Couldn't find any classes in that. Copy the whole Schedule Details page from Self-Service, including the CRNs.",
-    );
+    if (classCount === 0) {
+      setStatus("Couldn't find any classes in that. Copy the whole Schedule Details page from Self-Service, including the CRNs.");
+      return;
+    }
+    const pastedDates = new Map([...courses.values()].flatMap((group) => [...(group.datesByCrn ?? [])]));
+    const existing = services.classes();
+    const pastedCrns = [...courses.values()].flatMap((group) => [...group.checkedCrns]);
+    const newCount = pastedCrns.filter((crn) => !existing.some((campusClass) => campusClass.schedule?.crn === crn)).length;
+    const found =
+      newCount > 0
+        ? `Found ${newCount} class${newCount === 1 ? "" : "es"} on your schedule. Uncheck any you don't want, then add them.`
+        : "Every class on your schedule is already added.";
+    // Classes added before dates were kept get them now; dates a class already has are left alone.
+    const updates: ClassDates[] = existing.flatMap((campusClass) => {
+      const dates = campusClass.schedule && !campusClass.schedule.startDate && !campusClass.schedule.endDate ? pastedDates.get(campusClass.schedule.crn) : undefined;
+      return dates ? [{ classId: campusClass.id, ...dates }] : [];
+    });
+    if (updates.length === 0) {
+      setStatus(found);
+      return;
+    }
+    try {
+      await services.addDates(updates);
+      setStatus(`${found} Added the dates to ${updates.length} class${updates.length === 1 ? "" : "es"} you already had.`);
+    } catch {
+      setStatus(`${found} Couldn't save the dates to the classes you already had. Check your connection and paste again.`);
+    }
   });
 
   addButton.addEventListener("click", async () => {

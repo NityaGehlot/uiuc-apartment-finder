@@ -116,6 +116,13 @@ describe("classes with their schedule", () => {
     expect((await getDoc(doc(asNitya, "users", nitya.uid, "classes", "c1"))).data()?.schedule.endDate).toBe("2026-12-09");
   });
 
+  it("let dates be added to a class saved before dates were kept", async () => {
+    const classDoc = doc(asNitya, "users", nitya.uid, "classes", "c3");
+    await setDoc(classDoc, { ...fields, schedule });
+    await updateDoc(classDoc, { "schedule.startDate": "2026-08-24", "schedule.endDate": "2026-12-09" });
+    expect((await getDoc(classDoc)).data()?.schedule).toMatchObject({ startDate: "2026-08-24", endDate: "2026-12-09" });
+  });
+
   it("refuse a date that isn't one", async () => {
     await denied(setDoc(doc(asNitya, "users", nitya.uid, "classes", "c2"), { ...fields, schedule: { ...schedule, startDate: "next week" } }));
   });

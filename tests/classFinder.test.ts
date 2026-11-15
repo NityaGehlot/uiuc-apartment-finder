@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { setUpClassFinder } from "../src/classFinder.ts";
+import { type ClassDates, setUpClassFinder } from "../src/classFinder.ts";
 import { type CatalogCourse, createCourseCatalog, type NewClass } from "../src/courseCatalog.ts";
 import type { CampusClass } from "../src/myClasses.ts";
 
@@ -70,6 +70,7 @@ const files: Record<string, unknown> = {
 
 let added: NewClass[];
 let existing: CampusClass[];
+let datesAdded: ClassDates[];
 let root: HTMLElement;
 
 beforeEach(() => {
@@ -77,6 +78,7 @@ beforeEach(() => {
   root = document.querySelector("#finder")!;
   added = [];
   existing = [];
+  datesAdded = [];
   const catalog = createCourseCatalog(async (fileName) => {
     if (!(fileName in files)) {
       throw new Error(`${fileName}: HTTP 404`);
@@ -87,6 +89,7 @@ beforeEach(() => {
     catalog,
     classes: () => existing,
     addClasses: vi.fn(async (classes: NewClass[]) => void added.push(...classes)),
+    addDates: vi.fn(async (updates: ClassDates[]) => void datesAdded.push(...updates)),
   });
 });
 
@@ -220,6 +223,46 @@ describe("pasting your Self-Service schedule", () => {
     root.querySelector<HTMLButtonElement>(".class-finder__add")!.click();
     await vi.waitFor(() => expect(added).toHaveLength(1));
     expect(added[0].schedule).toMatchObject({ section: "EDE", startDate: "2026-08-24", endDate: "2026-12-09" });
+  });
+
+  it("fills in the dates on classes you already have when you paste again", async () => {
+    existing = [
+      {
+        id: "x",
+        name: "MATH 231",
+        buildingName: "Armory",
+        latitude: 40.104,
+        longitude: -88.236,
+        addedAt: 1,
+        schedule: { title: "Calculus II", section: "EDE", crn: "46882", type: "Discussion/Recitation", days: "TR", start: "10:00", end: "10:50", room: "144", semester: "Fall 2026" },
+      },
+    ];
+    root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value =
+      "Calculus II | Mathematics 231 Section EDE | Class Begin: 08/24/2026 | Class End: 12/09/2026\nCRN: 46882";
+    root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();
+    await vi.waitFor(() =>
+      expect(status()).toBe("Every class on your schedule is already added. Added the dates to 1 class you already had."),
+    );
+    expect(datesAdded).toEqual([{ classId: "x", startDate: "2026-08-24", endDate: "2026-12-09" }]);
+  });
+
+  it("doesn't rewrite dates a class already has", async () => {
+    existing = [
+      {
+        id: "x",
+        name: "MATH 231",
+        buildingName: "Armory",
+        latitude: 40.104,
+        longitude: -88.236,
+        addedAt: 1,
+        schedule: { title: "Calculus II", section: "EDE", crn: "46882", type: "Discussion/Recitation", days: "TR", start: "10:00", end: "10:50", room: "144", semester: "Fall 2026", startDate: "2026-08-24", endDate: "2026-12-09" },
+      },
+    ];
+    root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value =
+      "Calculus II | Mathematics 231 Section EDE | Class Begin: 08/24/2026 | Class End: 12/09/2026\nCRN: 46882";
+    root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();
+    await vi.waitFor(() => expect(status()).toBe("Every class on your schedule is already added."));
+    expect(datesAdded).toEqual([]);
   });
 
   it("lists only the sections on your schedule, not every section of the course", async () => {
