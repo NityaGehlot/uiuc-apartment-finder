@@ -11,19 +11,31 @@ import type { CampusClass } from "./myClasses.ts";
 /** The part of the browser's saved settings the calendar uses, so tests can hand it a stand-in. */
 type SettingsStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-/** An imported calendar, kept in this browser only (it has personal events). */
-interface ImportedCalendar {
+/** An imported Google Calendar, saved privately in the person's account. */
+export interface ImportedCalendar {
   fileName: string;
   events: CalendarEvent[];
 }
 
+/** Where a signed-in person's imported calendar is kept (src/calendarService.ts, or a stand-in in tests). */
+export interface CalendarStore {
+  load(): Promise<ImportedCalendar | null>;
+  save(calendar: ImportedCalendar): Promise<void>;
+  remove(): Promise<void>;
+}
+
 export interface WeekCalendarOptions {
+  /** Only to move a calendar imported before it was saved in accounts. */
   storage?: SettingsStorage;
   /** Today's date, "2026-11-16"; a stand-in in tests. */
   today?: () => string;
+  askToSignIn?: (reason: string) => void;
 }
 
-const STORAGE_KEY = "importedCalendar.v1";
+/** Where calendars were kept in the browser before they were saved in accounts (2026-11-15). */
+const OLD_STORAGE_KEY = "importedCalendar.v1";
+/** One-time events that ended longer ago than this are left out, so a big calendar fits in the account. */
+const KEEP_PAST_DAYS = 365;
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 /** The hours shown when a week has nothing in it. */
 const DEFAULT_HOURS = { first: 8, last: 17 };
@@ -92,7 +104,15 @@ const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return made;
 };
 
-export function setUpWeekCalendar(root: HTMLElement, onPick: (classId: string) => void, options: WeekCalendarOptions = {}): { show(classes: CampusClass[]): void } {
+export function setUpWeekCalendar(
+  root: HTMLElement,
+  onPick: (classId: string) => void,
+  options: WeekCalendarOptions = {},
+): {
+  show(classes: CampusClass[]): void;
+  /** Signing in loads the calendar saved in the account; null on signing out hides it. */
+  useAccount(store: CalendarStore | null): Promise<void>;
+} {
   const storage = options.storage ?? localStorage;
   const today = options.today ?? champaignToday;
   root.classList.add("cal");
@@ -110,7 +130,8 @@ export function setUpWeekCalendar(root: HTMLElement, onPick: (classId: string) =
         <h3>Google Calendar</h3>
         <p class="cal__source-status" role="status" aria-live="polite"></p>
         <p class="hint cal__source-help">In Google Calendar, go to Settings → Import & export → Export, open the downloaded .zip, and choose the .ics file inside.</p>
-        <label class="secondary-button cal__import"><span>Import Google Calendar (.ics)</span><input type="file" accept=".ics,text/calendar" hidden /></label>
+        <button type="button" class="secondary-button cal__sign-in">Sign in to import</button>
+        <label class="secondary-button cal__import" hidden><span>Import Google Calendar (.ics)</span><input type="file" accept=".ics,text/calendar" hidden /></label>
         <button type="button" class="link-button cal__remove" hidden>Remove imported calendar</button>
       </div>
     </aside>
@@ -132,11 +153,7 @@ export function setUpWeekCalendar(root: HTMLElement, onPick: (classId: string) =
 
   let classes: CampusClass[] = [];
   let imported: ImportedCalendar | null = null;
-  try {
-    imported = JSON.parse(storage.getItem(STORAGE_KEY) ?? "null") as ImportedCalendar | null;
-  } catch {
-    imported = null; // Unreadable or blocked: show the classes.
-  }
+  let account: CalendarStore | null = null;
   /** The day the view is on; the week or month around it is shown. */
   let selected = today();
   let view: "week" | "month" = "week";
@@ -180,10 +197,12 @@ export function setUpWeekCalendar(root: HTMLElement, onPick: (classId: string) =
 
   function renderSource(): void {
     $(".cal__source-help").hidden = Boolean(imported);
+    $(".cal__sign-in").hidden = Boolean(account);
+    $(".cal__import").hidden = !account;
     $(".cal__remove").hidden = !imported;
     $(".cal__import span").textContent = imported ? "Import again" : "Import Google Calendar (.ics)";
     if (imported) {
-      $(".cal__source-status").textContent = `Showing ${imported.fileName}. It's kept in this browser only.`;
+      $(".cal__source-status").textContent = `Showing ${imported.fileName}, saved privately in your account.`;
     }
   }
 
@@ -337,28 +356,70 @@ export function setUpWeekCalendar(root: HTMLElement, onPick: (classId: string) =
       $(".cal__source-status").textContent = `Couldn't find any events in ${fileName}. In Google Calendar, export your calendar and choose the .ics file inside the download.`;
       return;
     }
-    imported = { fileName, events: parsed };
-    try {
-      storage.setItem(STORAGE_KEY, JSON.stringify(imported));
-    } catch {
-      // Too big or blocked: it still shows until the page reloads.
+    const store = account;
+    if (!store) {
+      return;
     }
+    // Repeating events always stay; one-time events from long ago are left out to keep it small.
+    const cutoff = `${addDays(today(), -KEEP_PAST_DAYS)}T00:00`;
+    imported = { fileName, events: parsed.filter((event) => event.repeat || event.end >= cutoff) };
     render();
+    try {
+      await store.save(imported);
+    } catch {
+      $(".cal__source-status").textContent = `Showing ${fileName}, but couldn't save it to your account. Check your connection and import it again.`;
+    }
   });
   $(".cal__remove").addEventListener("click", () => {
+    const store = account;
     imported = null;
-    try {
-      storage.removeItem(STORAGE_KEY);
-    } catch {
-      // Nothing saved to remove.
-    }
     $(".cal__source-status").textContent = "";
     render();
+    void store?.remove().catch(() => {
+      $(".cal__source-status").textContent = "Couldn't remove it from your account. Check your connection and try again.";
+    });
   });
+  $(".cal__sign-in").addEventListener("click", () =>
+    options.askToSignIn?.("Sign in to import your Google Calendar. It's saved privately in your account, so it's there on any device."),
+  );
+
+  /** A calendar imported before calendars were saved in accounts, removed from the browser once taken. */
+  function takeOldCalendar(): ImportedCalendar | null {
+    try {
+      const old = JSON.parse(storage.getItem(OLD_STORAGE_KEY) ?? "null") as ImportedCalendar | null;
+      storage.removeItem(OLD_STORAGE_KEY);
+      return old;
+    } catch {
+      return null;
+    }
+  }
 
   return {
     show(latest) {
       classes = latest;
+      render();
+    },
+    async useAccount(store) {
+      account = store;
+      imported = null;
+      $(".cal__source-status").textContent = "";
+      if (store) {
+        let saved: ImportedCalendar | null = null;
+        try {
+          saved = await store.load();
+        } catch {
+          $(".cal__source-status").textContent = "Couldn't load your Google Calendar from your account. Reload to try again.";
+        }
+        if (account !== store) {
+          return; // Signed out or switched accounts meanwhile.
+        }
+        const old = takeOldCalendar();
+        if (!saved && old) {
+          saved = old;
+          await store.save(old).catch(() => {});
+        }
+        imported = saved;
+      }
       render();
     },
   };

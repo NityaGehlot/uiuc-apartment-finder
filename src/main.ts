@@ -42,6 +42,7 @@ import { setUpRoommatesPanel } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
 import { createRoommatesService } from "./roommatesService.ts";
 import { setUpWeekCalendar } from "./weekCalendar.ts";
+import { accountCalendarStore } from "./calendarService.ts";
 import { accountNeedsStore } from "./needsService.ts";
 
 setUpScreens();
@@ -202,9 +203,18 @@ onScreenChange((screen) => {
     apartmentMap.showAllClasses();
   }
 });
-const weekCalendar = setUpWeekCalendar(document.querySelector<HTMLElement>("#week-calendar")!, (classId) => {
-  apartmentMap.focusClass(classId);
-  document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+const weekCalendar = setUpWeekCalendar(
+  document.querySelector<HTMLElement>("#week-calendar")!,
+  (classId) => {
+    apartmentMap.focusClass(classId);
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  },
+  { askToSignIn: (reason) => accountPanel.open(reason) },
+);
+// The imported Google Calendar is saved in the account: it shows when signed in, and hides on signing out.
+watchAccount((state) => {
+  const uid = currentUserId();
+  void weekCalendar.useAccount(state.status === "signed-in" && uid ? accountCalendarStore(database, uid) : null);
 });
 weekCalendar.show([]);
 myClassesPanel.onChange((classes) => {

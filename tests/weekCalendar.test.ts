@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { courseColor } from "../src/calendarView.ts";
 import type { CampusClass } from "../src/myClasses.ts";
-import { setUpWeekCalendar } from "../src/weekCalendar.ts";
+import { type CalendarStore, type ImportedCalendar, setUpWeekCalendar } from "../src/weekCalendar.ts";
 
 function picked(id: string, name: string, days: string, start: string | null, end: string | null, type = "Lecture", room: string | null = "144", buildingName = "Armory"): CampusClass {
   return {
@@ -62,14 +62,16 @@ class MemoryStorage {
 let root: HTMLElement;
 let onPick: ReturnType<typeof vi.fn<(classId: string) => void>>;
 let storage: MemoryStorage;
+let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
 /** Today is Wednesday, Sept 30, 2026 in these tests. */
-const setUp = () => setUpWeekCalendar(root, onPick, { storage, today: () => "2026-09-30" });
+const setUp = () => setUpWeekCalendar(root, onPick, { storage, today: () => "2026-09-30", askToSignIn });
 
 beforeEach(() => {
   document.body.innerHTML = `<div id="calendar"></div>`;
   root = document.querySelector("#calendar")!;
   onPick = vi.fn<(classId: string) => void>();
   storage = new MemoryStorage();
+  askToSignIn = vi.fn<(reason: string) => void>();
 });
 
 const title = () => root.querySelector(".cal__title")!.textContent;
@@ -167,36 +169,86 @@ describe("Week and Month", () => {
   });
 });
 
-describe("your Google Calendar", () => {
-  it("sits in its own box beside the calendar, with how to get the file", () => {
-    setUp().show([math]);
+describe("your Google Calendar, saved in your account", () => {
+  /** A stand-in for the calendar saved in someone's account. */
+  class AccountCalendar implements CalendarStore {
+    saved: ImportedCalendar | null = null;
+    async load() {
+      return this.saved;
+    }
+    async save(calendar: ImportedCalendar) {
+      this.saved = calendar;
+    }
+    async remove() {
+      this.saved = null;
+    }
+  }
+
+  const signedIn = async (account = new AccountCalendar()) => {
+    const calendar = setUp();
+    calendar.show([clcv]);
+    await calendar.useAccount(account);
+    return { calendar, account };
+  };
+
+  it("sits in its own box beside the calendar, with how to get the file", async () => {
+    await signedIn();
     const box = root.querySelector(".cal__source")!;
     expect(box.querySelector(".cal__import")!.textContent).toContain("Import Google Calendar");
     expect(box.textContent).toContain("Settings → Import & export → Export");
     expect(box.querySelector<HTMLElement>(".cal__remove")!.hidden).toBe(true);
   });
 
-  it("replaces the class calendar once imported, with all-day events in their own row", async () => {
+  it("asks you to sign in first, since it's saved in your account", () => {
     setUp().show([clcv]);
+    expect(root.querySelector<HTMLElement>(".cal__import")!.hidden).toBe(true);
+    click(".cal__sign-in");
+    expect(askToSignIn).toHaveBeenCalled();
+  });
+
+  it("saves an import to your account and shows it, with all-day events in their own row", async () => {
+    const { account } = await signedIn();
     await importFile(exported);
-    expect(root.querySelector(".cal__source-status")!.textContent).toBe("Showing nitya@gmail.com.ics. It's kept in this browser only.");
+    expect(root.querySelector(".cal__source-status")!.textContent).toBe("Showing nitya@gmail.com.ics, saved privately in your account.");
     expect(root.querySelector(".cal__import")!.textContent).toContain("Import again");
     expect(blockTitles()).toEqual(["MATH 231", "Club meeting", "MATH 231"]);
     expect(root.querySelector(".week__all-day")!.textContent).toContain("Career Fair");
+    expect(account.saved?.fileName).toBe("nitya@gmail.com.ics");
+    expect(storage.values.size).toBe(0);
   });
 
-  it("is still there after a reload, and Remove brings back your classes", async () => {
-    setUp().show([clcv]);
+  it("comes back whenever you sign in, and goes away when you sign out", async () => {
+    const account = new AccountCalendar();
+    await signedIn(account);
     await importFile(exported);
-    setUp().show([clcv]);
-    expect(blockTitles()).toContain("Club meeting");
-    click(".cal__remove");
+
+    const elsewhere = setUp();
+    elsewhere.show([clcv]);
     expect(blockTitles()).toEqual(["CLCV 224", "CLCV 224"]);
+    await elsewhere.useAccount(account);
+    expect(blockTitles()).toContain("Club meeting");
+
+    await elsewhere.useAccount(null);
+    expect(blockTitles()).toEqual(["CLCV 224", "CLCV 224"]);
+  });
+
+  it("Remove deletes it from your account and brings back your classes", async () => {
+    const { account } = await signedIn();
+    await importFile(exported);
+    click(".cal__remove");
+    await vi.waitFor(() => expect(account.saved).toBeNull());
+    expect(blockTitles()).toEqual(["CLCV 224", "CLCV 224"]);
+  });
+
+  it("moves a calendar imported before (kept in this browser) into your account", async () => {
+    storage.setItem("importedCalendar.v1", JSON.stringify({ fileName: "old.ics", events: [] }));
+    const { account } = await signedIn();
+    expect(account.saved?.fileName).toBe("old.ics");
     expect(storage.values.size).toBe(0);
   });
 
   it("says when a file has no events in it", async () => {
-    setUp().show([]);
+    await signedIn();
     await importFile("hello", "notes.txt");
     expect(root.querySelector(".cal__source-status")!.textContent).toBe(
       "Couldn't find any events in notes.txt. In Google Calendar, export your calendar and choose the .ics file inside the download.",

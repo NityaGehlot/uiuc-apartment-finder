@@ -22,6 +22,8 @@ import {
 } from "firebase/firestore";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { NO_NEEDS } from "../../src/apartmentNeeds.ts";
+import { accountCalendarStore } from "../../src/calendarService.ts";
+import type { ImportedCalendar } from "../../src/weekCalendar.ts";
 import { accountNeedsStore } from "../../src/needsService.ts";
 import type { Me, RoommateGroup } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
@@ -104,6 +106,36 @@ describe("needs saved in your account", () => {
     await denied(setDoc(needsDoc, { ...needs, bedrooms: "two", updatedAt: 1 }));
     await denied(setDoc(needsDoc, { ...needs, walkTo: "anywhere", updatedAt: 1 }));
     await denied(setDoc(needsDoc, { ...needs, secret: "x", updatedAt: 1 }));
+  });
+});
+
+describe("your imported Google Calendar", () => {
+  const calendar: ImportedCalendar = {
+    fileName: "nitya.ics",
+    events: [{ uid: "a", title: "CS 124", location: "", start: "2026-09-15T13:00", end: "2026-09-15T13:50", allDay: false, skipped: [], repeat: { freq: "WEEKLY", interval: 1, days: ["TU"] } }],
+  };
+
+  it("comes back in another browser for the same account", async () => {
+    await accountCalendarStore(asNitya, nitya.uid).save(calendar);
+    expect(await accountCalendarStore(databaseFor(nitya), nitya.uid).load()).toMatchObject(calendar);
+  });
+
+  it("can't be read, replaced, or removed by anyone else", async () => {
+    await accountCalendarStore(asNitya, nitya.uid).save(calendar);
+    await denied(accountCalendarStore(asAlex, nitya.uid).load());
+    await denied(accountCalendarStore(asAlex, nitya.uid).save({ fileName: "fake.ics", events: [] }));
+    await denied(accountCalendarStore(asAlex, nitya.uid).remove());
+    await denied(accountCalendarStore(databaseFor(null), nitya.uid).load());
+  });
+
+  it("can be removed by its owner", async () => {
+    await accountCalendarStore(asNitya, nitya.uid).save(calendar);
+    await accountCalendarStore(asNitya, nitya.uid).remove();
+    expect(await accountCalendarStore(asNitya, nitya.uid).load()).toBeNull();
+  });
+
+  it("refuses anything that isn't a calendar", async () => {
+    await denied(setDoc(doc(asNitya, "users", nitya.uid, "settings", "calendar"), { fileName: "x.ics", events: "not a list", importedAt: 1 }));
   });
 });
 
