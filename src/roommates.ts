@@ -54,7 +54,7 @@ export const MAX_GROUP_SIZE = 8;
 export const MAX_GROUP_NAME_LENGTH = 40;
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 /** Firestore's generated ids: 20 letters and numbers. */
-const GROUP_ID_PATTERN = /^[A-Za-z0-9]{20}$/;
+const GROUP_ID_PATTERN = /^([A-Za-z0-9]{20})(?:[^A-Za-z0-9].*)?$/;
 const JOIN_PREFIX = "#roommates/join/";
 
 export function validateGroupName(name: string): string | null {
@@ -101,13 +101,21 @@ export function inviteLink(pageAddress: string, groupId: string): string {
   return `${pageAddress}${JOIN_PREFIX}${groupId}`;
 }
 
-/** The group an invite link is for, or null when the address isn't one. */
+/** Whether the address is an invite link, even a damaged one. */
+export function isInviteLink(hash: string): boolean {
+  return hash.startsWith(JOIN_PREFIX);
+}
+
+/**
+ * The group an invite link is for, or null when the address isn't one or the id is cut off. Chat apps
+ * sometimes add a character to the end of a link (a period, slash, or bracket), so anything after the
+ * 20-character id that isn't a letter or number is ignored.
+ */
 export function groupIdFromHash(hash: string): string | null {
-  if (!hash.startsWith(JOIN_PREFIX)) {
+  if (!isInviteLink(hash)) {
     return null;
   }
-  const id = hash.slice(JOIN_PREFIX.length);
-  return GROUP_ID_PATTERN.test(id) ? id : null;
+  return GROUP_ID_PATTERN.exec(hash.slice(JOIN_PREFIX.length))?.[1] ?? null;
 }
 
 /** The group's members with its owner first, then alphabetically. */

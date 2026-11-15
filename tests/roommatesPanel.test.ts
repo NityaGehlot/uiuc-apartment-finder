@@ -290,6 +290,16 @@ describe("joining with the invite link", () => {
     expect(status()).toBe("Sign in to join your roommates' group.");
   });
 
+  it("says when a link was cut off, instead of showing nothing", async () => {
+    await createTestHouse();
+    await signIn(people.alex);
+    history.replaceState(null, "", "/#roommates/join/AbCdEf");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    await settle();
+    expect(text(".roommates__join-text")).toEqual(["This invite link isn't complete. Ask your roommate to send it again."]);
+    expect(panel().querySelector<HTMLElement>(".roommates__join")!.hidden).toBe(false);
+  });
+
   it("says when you're already in a group, or the link doesn't work", async () => {
     const group = await createTestHouse();
     await signIn(people.alex);

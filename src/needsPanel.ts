@@ -119,14 +119,21 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     options.onChange(needs);
   };
 
-  /** Shows needs from elsewhere (the account) in the box, dropping a price that isn't one of the ranges offered. */
-  const apply = (needs: ApartmentNeeds) => {
+  /**
+   * Shows saved needs in the box. A saved choice the box doesn't offer (from an older version, or edited
+   * by hand) shows as "Any", so it's dropped too: the box never filters by something it can't show.
+   */
+  const apply = (needs: ApartmentNeeds): ApartmentNeeds => {
     fill(needs);
-    if (fields.rentRange.value !== rentRangeValue(needs)) {
-      // A saved price that isn't one of the ranges offered (e.g. from an older version) becomes "Any", matching the box.
-      return { ...needs, minRentPerBed: null, maxRentPerBed: null };
-    }
-    return needs;
+    const shown = (select: HTMLSelectElement, value: number | null) => (value !== null && select.value === String(value) ? value : null);
+    const priceShown = fields.rentRange.value === rentRangeValue(needs);
+    return {
+      ...needs,
+      minRentPerBed: priceShown ? needs.minRentPerBed : null,
+      maxRentPerBed: priceShown ? needs.maxRentPerBed : null,
+      bedrooms: shown(fields.bedrooms, needs.bedrooms),
+      maxWalkMinutes: shown(fields.maxWalkMinutes, needs.maxWalkMinutes),
+    };
   };
 
   form.addEventListener("change", () => update(read()));
@@ -155,6 +162,9 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
       lastResult = result;
       results.hidden = result === null;
       noPriceKeyRow.hidden = result === null || result.noPriceCount === 0;
+      if (result) {
+        noPriceKeyRow.querySelector(".map-key__name")!.textContent = `No price or bedroom info (${result.noPriceCount})`;
+      }
       if (result) {
         count.textContent = describeMatchCount(result.matches.length, result.noPriceCount);
         renderMatches(result);

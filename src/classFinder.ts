@@ -174,9 +174,12 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
         course,
         checkedCrns: new Set<string>(),
       };
-      group.checkedCrns.add(section.crn);
+      if (!group.checkedCrns.has(section.crn)) {
+        // A page pasted twice lists each class twice; count it once.
+        group.checkedCrns.add(section.crn);
+        classCount++;
+      }
       courses.set(key, group);
-      classCount++;
     }
     // Only the sections on the schedule: a course like MATH 231 has dozens, which would bury them.
     show([...courses.values()].map((group) => ({ ...group, course: { ...group.course, sections: group.course.sections.filter((each) => group.checkedCrns.has(each.crn)) } })));

@@ -4,6 +4,7 @@ import {
   type GroupInvite,
   groupIdFromHash,
   inviteLink,
+  isInviteLink,
   inviteProblem,
   type Me,
   type RoommateGroup,
@@ -81,6 +82,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   /** The group an invite link is for, and what's known about it: loading, gone (null), or the group. */
   let joinId: string | null = null;
   let joinGroup: RoommateGroup | null | "loading" = "loading";
+  /** An invite link whose group id is cut off, so there's nothing to look up. */
+  let brokenLink = false;
   let stopWatching: (() => void)[] = [];
 
   const setStatus = (message: string, kind: "info" | "error" = "info") => {
@@ -109,8 +112,13 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   }
 
   function renderJoin(): void {
-    joinBox.hidden = !me || !joinId || joinGroup === "loading";
     joinButton.hidden = true;
+    if (me && brokenLink) {
+      joinBox.hidden = false;
+      joinText.textContent = "This invite link isn't complete. Ask your roommate to send it again.";
+      return;
+    }
+    joinBox.hidden = !me || !joinId || joinGroup === "loading";
     if (joinBox.hidden || joinGroup === "loading") {
       return;
     }
@@ -234,6 +242,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   async function readJoinLink(): Promise<void> {
     joinId = groupIdFromHash(location.hash);
     joinGroup = "loading";
+    brokenLink = !joinId && isInviteLink(location.hash);
     if (!joinId) {
       render();
       return;
@@ -262,6 +271,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
 
   function closeJoin(): void {
     joinId = null;
+    brokenLink = false;
     joinGroup = "loading";
     history.replaceState(null, "", "#roommates");
     render();

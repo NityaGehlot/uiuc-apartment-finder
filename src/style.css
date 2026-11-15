@@ -516,7 +516,7 @@ h2 {
 }
 
 .map-key__hint {
-  margin: -4px 0 12px;
+  margin: 6px 0 12px;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -938,8 +938,9 @@ button[type="submit"]:disabled,
   background: var(--walk-darkred);
 }
 
+/* Apartments that don't fit what someone is looking for leave the map; the open one always stays. */
 .apartment-pin--needs-miss:not(.apartment-pin--selected) {
-  filter: opacity(0.2);
+  display: none;
 }
 
 .apartment-pin--nearby {
@@ -2439,4 +2440,24 @@ body[data-screen="roommates"] #roommates-section h2 {
 
 .needs__saved[data-kind="error"] {
   color: var(--error);
+}
+
+/*
+ * The filter box sits just above the map, and the key is attached under it: the map's bottom corners
+ * square off and the key shares its edge, with no gap. (On Roommates the key is switched off, so the
+ * map keeps its rounded corners.)
+ */
+#needs-form {
+  margin-bottom: 8px;
+}
+
+#map-section:has(#map-key:not(.off-screen)) .map {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+#map-section #map-key {
+  margin: 0;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
 }

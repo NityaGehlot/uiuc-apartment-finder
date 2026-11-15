@@ -116,8 +116,8 @@ describe("the price shown for a match", () => {
 });
 
 describe("describeMatchCount", () => {
-  it("says how many match, and how many have no price listed", () => {
-    expect(describeMatchCount(38, 308)).toBe("38 apartments match · 308 more have no price listed");
+  it("says how many match, and that the ones with no info are hidden but can be shown", () => {
+    expect(describeMatchCount(38, 308)).toBe("38 apartments match · 308 with no price or bedroom info are hidden (show them in the key below the map)");
     expect(describeMatchCount(1, 0)).toBe("1 apartment matches");
     expect(describeMatchCount(0, 0)).toBe("No apartments match. Try a different price range or a longer walk.");
   });

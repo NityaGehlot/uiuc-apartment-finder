@@ -23,3 +23,11 @@ describe("the map key", () => {
     }
   });
 });
+
+describe("where the filter and key sit", () => {
+  it("puts the filter box directly above the map, and the key directly below it", () => {
+    const mapLayout = document.querySelector("#map-section .map-layout")!;
+    expect(mapLayout.previousElementSibling?.id).toBe("needs-form");
+    expect(mapLayout.nextElementSibling?.id).toBe("map-key");
+  });
+});

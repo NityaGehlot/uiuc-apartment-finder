@@ -259,7 +259,7 @@ function applyNeeds(): void {
   apartmentMap.markNeeds(result.fits);
   needsPanel.showResults(result);
   if (walkColors.isOn()) {
-    // Walk colors replace the teal "no price listed" pins, so the key shouldn't explain teal.
+    // Walk colors replace the teal "no price or bedroom info" pins, so the key shouldn't explain teal.
     document.querySelector('#map-key .map-key__dot[data-kind="no-price"]')!.closest("li")!.hidden = true;
   }
 }

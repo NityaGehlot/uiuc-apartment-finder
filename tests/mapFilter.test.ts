@@ -25,12 +25,31 @@ const toggle = (kind: string) => document.querySelector<HTMLButtonElement>(`#map
 const showAll = () => document.querySelector<HTMLButtonElement>("#map-key-show-all")!;
 
 describe("filtering the map with its key", () => {
-  it("makes every row of the key a switch that starts on", () => {
+  it("makes every row of the key a switch that starts on, except apartments with no price or bedroom info", () => {
     setUpMapFilter(storage);
-    for (const kind of ["building", "address", "leased", "no-price", "class", "manual", "nearby"]) {
+    for (const kind of ["building", "address", "leased", "class", "manual", "nearby"]) {
       expect(toggle(kind).getAttribute("aria-pressed")).toBe("true");
     }
+    // While filtering, the map shows only apartments that match; the ones we can't check are one click away.
+    expect(toggle("no-price").getAttribute("aria-pressed")).toBe("false");
+    expect(mapSection().classList.contains("hide-pins-no-price")).toBe(true);
     expect(showAll().hidden).toBe(true);
+  });
+
+  it("shows the apartments with no info when their row is clicked, and remembers that", () => {
+    setUpMapFilter(storage);
+    toggle("no-price").click();
+    expect(mapSection().classList.contains("hide-pins-no-price")).toBe(false);
+    document.documentElement.innerHTML = readFileSync("index.html", "utf8");
+    setUpMapFilter(storage);
+    expect(mapSection().classList.contains("hide-pins-no-price")).toBe(false);
+  });
+
+  it("keeps what an earlier version saved, and hides the no-info apartments too", () => {
+    storage.setItem("hiddenMapPins", '["manual"]');
+    setUpMapFilter(storage);
+    expect(mapSection().classList.contains("hide-pins-manual")).toBe(true);
+    expect(mapSection().classList.contains("hide-pins-no-price")).toBe(true);
   });
 
   it("hides a kind of pin when its row is clicked, and brings it back on the next click", () => {

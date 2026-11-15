@@ -219,6 +219,14 @@ describe("pasting your Self-Service schedule", () => {
     expect(choices().map((choice) => choice.textContent)).toEqual(["EDE · Discussion/Recitation · TR 10:00–10:50 AM · Armory 144"]);
   });
 
+  it("counts a class once when the page was pasted twice", async () => {
+    const page = "Calculus II | Mathematics 231 Section EDE | Class Begin: 08/24/2026\nCRN: 46882\n";
+    root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value = page + page;
+    root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();
+    await vi.waitFor(() => expect(status()).toBe("Found 1 class on your schedule. Uncheck any you don't want, then add them."));
+    expect(choices()).toHaveLength(1);
+  });
+
   it("says when nothing on the page looks like a class", async () => {
     root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value = "hello";
     root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();

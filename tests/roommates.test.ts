@@ -48,6 +48,13 @@ describe("invite links", () => {
     expect(inviteLink("https://example.com/app/", group.id)).toBe("https://example.com/app/#roommates/join/AbCdEfGhIjKlMnOpQrSt");
   });
 
+  it("still reads a link that a chat app added characters to the end of", () => {
+    for (const ending of [".", "/", ")", "?x=1", "!", ","]) {
+      expect(groupIdFromHash(`#roommates/join/AbCdEfGhIjKlMnOpQrSt${ending}`)).toBe("AbCdEfGhIjKlMnOpQrSt");
+    }
+    expect(groupIdFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrStX")).toBeNull();
+  });
+
   it("reads the group back out of the link, and ignores anything else", () => {
     expect(groupIdFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("AbCdEfGhIjKlMnOpQrSt");
     expect(groupIdFromHash("#roommates")).toBeNull();

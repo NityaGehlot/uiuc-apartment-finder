@@ -120,7 +120,7 @@ describe("the needs results", () => {
     const onPick = vi.fn();
     const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick });
     panel.showResults(result(["Close", "Far"], 3));
-    expect(document.querySelector("#needs-count")!.textContent).toBe("2 apartments match · 3 more have no price listed");
+    expect(document.querySelector("#needs-count")!.textContent).toBe("2 apartments match · 3 with no price or bedroom info are hidden (show them in the key below the map)");
     const items = [...document.querySelectorAll<HTMLButtonElement>("#needs-matches button")];
     expect(items.map((item) => item.querySelector(".needs-match__name")!.textContent)).toEqual(["Close", "Far"]);
     expect(items[0].textContent).toMatch(/\$900\/bed/);
@@ -145,6 +145,7 @@ describe("the needs results", () => {
     expect(noPriceKeyRow().hidden).toBe(true);
     panel.showResults(result(["Close"], 3));
     expect(noPriceKeyRow().hidden).toBe(false);
+    expect(noPriceKeyRow().querySelector(".map-key__name")!.textContent).toBe("No price or bedroom info (3)");
     panel.showResults(null);
     expect(noPriceKeyRow().hidden).toBe(true);
     expect(document.querySelector<HTMLElement>("#needs-results")!.hidden).toBe(true);
@@ -164,6 +165,23 @@ class AccountStore implements NeedsStore {
 
 const savedNote = () => document.querySelector<HTMLElement>("#needs-saved")!;
 const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+describe("saved choices the box doesn't offer", () => {
+  it("are dropped, so the box never filters by something it shows as Any", () => {
+    storage.setItem("apartmentNeeds", JSON.stringify({ ...NO_NEEDS, bedrooms: 2.5, maxWalkMinutes: 7 }));
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    expect(field<HTMLSelectElement>("bedrooms").value).toBe("");
+    expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("");
+    expect(panel.needs()).toEqual(NO_NEEDS);
+  });
+
+  it("are dropped when they come from your account too", async () => {
+    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+    await panel.useAccount(new AccountStore({ ...NO_NEEDS, bedrooms: 2.5, maxWalkMinutes: 10 }));
+    expect(panel.needs()).toEqual({ ...NO_NEEDS, maxWalkMinutes: 10 });
+    expect(field<HTMLSelectElement>("maxWalkMinutes").value).toBe("10");
+  });
+});
 
 describe("needs saved in your account", () => {
   it("brings back the needs saved in your account when you sign in", async () => {
