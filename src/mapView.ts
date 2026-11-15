@@ -41,6 +41,8 @@ export interface ApartmentMapView {
   markWalkColors(minutes: Map<string, number> | null): void;
   /** Marks the buildings the person saved (the My classes screen shows only those). */
   markSaved(buildingIds: Set<string>): void;
+  /** Marks the buildings on the roommate group's shortlist (the Roommates screen shows only those). */
+  markShortlisted(buildingIds: Set<string>): void;
   /** Marks a place found with the search box (a campus building) and moves to it, or clears the mark when given null. */
   showSearchedPlace(place: SearchedPlace | null): void;
   /** Zooms to show all of the person's classes, e.g. when the My classes screen opens. */
@@ -88,6 +90,11 @@ export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
 export function markPinFit(pin: HTMLElement, fit: NeedsFit | undefined): void {
   pin.classList.toggle("apartment-pin--needs-miss", fit === "miss");
   pin.classList.toggle("apartment-pin--no-price", fit === "noPrice");
+}
+
+/** Marks a building's pin as on the roommate group's shortlist, so the Roommates map can show just those. */
+export function markPinShortlisted(pin: HTMLElement, shortlisted: boolean): void {
+  pin.classList.toggle("apartment-pin--shortlisted", shortlisted);
 }
 
 /** Marks a building's pin as one the person saved, so the My classes map can show just those. */

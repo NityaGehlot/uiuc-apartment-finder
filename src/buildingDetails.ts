@@ -25,6 +25,12 @@ export interface BuildingActions {
   travel?: TravelPlanner;
   /** Reading and writing reviews; left out in tests that don't need it. */
   reviews?: ReviewsServices;
+  /** The person's roommate group shortlist; left out in tests that don't need it. */
+  shortlist?: {
+    /** null when not in a group. */
+    state(buildingId: string): "can-add" | "added" | null;
+    add(building: BuildingWithDetails): Promise<void>;
+  };
 }
 
 /**
@@ -94,6 +100,33 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   websiteButton.rel = "noopener";
   websiteButton.textContent = link.label;
   buttons.append(websiteButton, saveButton);
+  const shortlistState = actions.shortlist?.state(building.id) ?? null;
+  if (actions.shortlist && shortlistState) {
+    const shortlist = actions.shortlist;
+    const shortlistButton = document.createElement("button");
+    shortlistButton.type = "button";
+    shortlistButton.className = "secondary-button building-details__shortlist";
+    const showAdded = () => {
+      shortlistButton.textContent = "✓ On the group shortlist";
+      shortlistButton.disabled = true;
+    };
+    if (shortlistState === "added") {
+      showAdded();
+    } else {
+      shortlistButton.textContent = "+ Add to group shortlist";
+      shortlistButton.addEventListener("click", async () => {
+        shortlistButton.disabled = true;
+        try {
+          await shortlist.add(building);
+          showAdded();
+        } catch {
+          shortlistButton.disabled = false;
+          shortlistButton.textContent = "Couldn't add it. Try again";
+        }
+      });
+    }
+    buttons.append(shortlistButton);
+  }
   // The buttons go above the floor plans, so a long table can't push them out of sight.
   if (building.photo) {
     details.append(buildPhoto(building.photo, building.name));

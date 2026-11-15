@@ -38,7 +38,7 @@ import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
 import { currentScreen, onScreenChange, setUpScreens } from "./screens.ts";
-import { setUpRoommatesPanel } from "./roommatesPanel.ts";
+import { setUpRoommatesPanel, type ShortlistAccess } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
 import { createRoommatesService } from "./roommatesService.ts";
 import { setUpWeekCalendar } from "./weekCalendar.ts";
@@ -90,6 +90,8 @@ const reviews: ReviewsServices = {
   askToSignIn: (reason) => accountPanel.open(reason),
 };
 
+/** The roommate group's shortlist, set once the Roommates panel is set up below. */
+let shortlistAccess: ShortlistAccess | null = null;
 const detailsPanel = setUpDetailsPanel(
   {
     isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
@@ -99,6 +101,10 @@ const detailsPanel = setUpDetailsPanel(
     markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
     travel,
     reviews,
+    shortlist: {
+      state: (buildingId) => shortlistAccess?.state(buildingId) ?? null,
+      add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
+    },
   },
   (selection) => apartmentMap.setSelection(selection),
 );
@@ -140,12 +146,21 @@ watchAccount((state) => {
   reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
   detailsPanel.refresh();
 });
-setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
+shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
   services: createRoommatesService(database),
   watchAccount,
   currentUserId,
   askToSignIn: (reason) => accountPanel.open(reason),
   pageAddress: () => `${location.origin}${location.pathname}`,
+  onShortlistChange: (buildingIds) => {
+    apartmentMap.markShortlisted(new Set(buildingIds));
+    // The open apartment's "Add to group shortlist" button follows the list.
+    detailsPanel.refresh();
+  },
+  onShowApartment: (buildingId) => {
+    apartmentMap.focusBuilding(buildingId);
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  },
 });
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => {

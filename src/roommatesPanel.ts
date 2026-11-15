@@ -9,9 +9,16 @@ import {
   type Me,
   type RoommateGroup,
   type RoommatesServices,
+  type ShortlistItem,
+  shortlistScore,
   sortedMembers,
+  sortShortlist,
   validateGroupName,
+  voters,
 } from "./roommates.ts";
+
+/** How long the Copy link button shows "Copied ✓". */
+const COPIED_MS = 1500;
 
 export interface RoommatesPanelOptions {
   services: RoommatesServices;
@@ -20,13 +27,24 @@ export interface RoommatesPanelOptions {
   askToSignIn: (reason: string) => void;
   /** The app's address without any #, for invite links. */
   pageAddress: () => string;
+  /** Hears the shortlisted apartments' ids whenever the list changes (for the Roommates map). */
+  onShortlistChange?: (buildingIds: string[]) => void;
+  /** Shows a shortlisted apartment on the map. */
+  onShowApartment?: (buildingId: string) => void;
+}
+
+/** What the rest of the app can ask about the person's group shortlist (the apartment panel's button). */
+export interface ShortlistAccess {
+  /** null when not in a group; otherwise whether this apartment can be added or already is. */
+  state(buildingId: string): "can-add" | "added" | null;
+  add(apartment: { id: string; name: string; address: string }): Promise<void>;
 }
 
 /**
  * The Roommates tab's group: make one, invite roommates by username or with a link, accept or decline
  * invites (counted on the tab), join from a link, and leave or (as its owner) remove someone.
  */
-export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOptions): void {
+export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOptions): ShortlistAccess {
   const { services } = options;
   root.innerHTML = `
     <p class="roommates__status" role="status" aria-live="polite"></p>
@@ -56,6 +74,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         <label>Or send this invite link <input readonly /></label>
         <button type="button" class="secondary-button roommates__copy">Copy link</button>
       </div>
+      <section class="shortlist" aria-labelledby="shortlist-heading">
+        <h3 id="shortlist-heading" class="shortlist__heading">Shortlist</h3>
+        <p class="shortlist__empty hint">No apartments yet. Open one on the map and click Add to group shortlist.</p>
+        <ol class="shortlist__list"></ol>
+      </section>
       <button type="button" class="remove-button roommates__leave">Leave group</button>
     </div>`;
 
@@ -85,6 +108,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   /** An invite link whose group id is cut off, so there's nothing to look up. */
   let brokenLink = false;
   let stopWatching: (() => void)[] = [];
+  let shortlist: ShortlistItem[] = [];
+  /** The group whose shortlist is being watched, and how to stop watching it. */
+  let shortlistFor: { groupId: string; stop: () => void } | null = null;
+  const shortlistBox = root.querySelector<HTMLElement>(".shortlist__list")!;
+  const shortlistEmpty = root.querySelector<HTMLElement>(".shortlist__empty")!;
 
   const setStatus = (message: string, kind: "info" | "error" = "info") => {
     status.textContent = message;
@@ -109,6 +137,95 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     if (me && group) {
       renderGroup(me, group);
     }
+    watchShortlistOf(me && group ? group.id : null);
+    renderShortlist();
+  }
+
+  /** Watches the shortlist of the group the person is in (none when signed out or not in one). */
+  function watchShortlistOf(groupId: string | null): void {
+    if (shortlistFor?.groupId === groupId) {
+      return;
+    }
+    shortlistFor?.stop();
+    shortlistFor = null;
+    shortlist = [];
+    options.onShortlistChange?.([]);
+    if (groupId) {
+      const stop = services.watchShortlist(
+        groupId,
+        (items) => {
+          shortlist = items;
+          options.onShortlistChange?.(items.map((item) => item.buildingId));
+          renderShortlist();
+        },
+        (error) => setStatus(listLoadError((error as { code?: string }).code, "shortlist"), "error"),
+      );
+      shortlistFor = { groupId, stop };
+    }
+  }
+
+  function renderShortlist(): void {
+    shortlistEmpty.hidden = shortlist.length > 0;
+    if (!me || !group) {
+      shortlistBox.replaceChildren();
+      return;
+    }
+    const self = me;
+    const current = group;
+    shortlistBox.replaceChildren(
+      ...sortShortlist(shortlist).map((item) => {
+        const row = document.createElement("li");
+        row.className = "shortlist__item";
+        const name = document.createElement("strong");
+        name.className = "shortlist__name";
+        name.textContent = item.name;
+        const added = document.createElement("span");
+        added.className = "shortlist__added hint";
+        added.textContent = `Added by ${item.addedByUsername}`;
+        const score = shortlistScore(item);
+        const scoreLabel = document.createElement("span");
+        scoreLabel.className = "shortlist__score";
+        scoreLabel.dataset.sign = score > 0 ? "up" : score < 0 ? "down" : "even";
+        scoreLabel.textContent = score > 0 ? `+${score}` : score < 0 ? `−${-score}` : "0";
+        const mine = item.votes[self.uid] ?? 0;
+        const voteButton = (vote: 1 | -1) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `secondary-button ${vote === 1 ? "shortlist__up" : "shortlist__down"}`;
+          button.textContent = vote === 1 ? "👍" : "👎";
+          button.setAttribute("aria-label", `${vote === 1 ? "Thumbs up" : "Thumbs down"} for ${item.name}`);
+          button.setAttribute("aria-pressed", String(mine === vote));
+          // Clicking your own vote again takes it back.
+          button.addEventListener("click", () => attempt(() => services.vote(current, item.buildingId, self.uid, mine === vote ? 0 : vote)));
+          return button;
+        };
+        const who = voters(item, current);
+        const voterLine = document.createElement("span");
+        voterLine.className = "shortlist__voters hint";
+        voterLine.textContent = [who.up.length ? `👍 ${who.up.join(", ")}` : "", who.down.length ? `👎 ${who.down.join(", ")}` : ""].filter(Boolean).join(" · ");
+        const map = document.createElement("button");
+        map.type = "button";
+        map.className = "secondary-button shortlist__map";
+        map.textContent = "Map";
+        map.addEventListener("click", () => options.onShowApartment?.(item.buildingId));
+        const buttons = document.createElement("div");
+        buttons.className = "shortlist__buttons";
+        buttons.append(voteButton(1), voteButton(-1), map);
+        if (item.addedBy === self.uid || current.ownerUid === self.uid) {
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "remove-button shortlist__remove";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", () => attempt(() => services.removeFromShortlist(current, item.buildingId)));
+          buttons.append(remove);
+        }
+        const heading = document.createElement("div");
+        heading.className = "shortlist__heading-row";
+        heading.append(scoreLabel, name);
+        row.append(heading, added, voterLine, buttons);
+        return row;
+      }),
+    );
   }
 
   function renderJoin(): void {
@@ -146,6 +263,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         message.textContent = `${invite.fromUsername} invited you to “${invite.groupName}”`;
         const accept = document.createElement("button");
         accept.type = "button";
+        accept.className = "roommates__accept";
         accept.textContent = "Accept";
         accept.addEventListener("click", () => void acceptInvite(invite));
         const decline = document.createElement("button");
@@ -331,10 +449,19 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     });
   });
 
-  root.querySelector(".roommates__copy")!.addEventListener("click", async () => {
+  const copyButton = root.querySelector<HTMLButtonElement>(".roommates__copy")!;
+  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(linkInput.value);
-      setStatus("Copied the invite link. Send it to your roommates.");
+      // The button itself says it worked: darker, "Copied ✓", for a moment.
+      clearTimeout(copiedTimer);
+      copyButton.classList.add("is-copied");
+      copyButton.textContent = "Copied ✓";
+      copiedTimer = setTimeout(() => {
+        copyButton.classList.remove("is-copied");
+        copyButton.textContent = "Copy link";
+      }, COPIED_MS);
     } catch {
       linkInput.select();
       setStatus("Copy the selected link and send it to your roommates.");
@@ -358,6 +485,20 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   });
 
   window.addEventListener("hashchange", () => void readJoinLink());
+
+  const access: ShortlistAccess = {
+    state(buildingId) {
+      if (!me || !group) {
+        return null;
+      }
+      return shortlist.some((item) => item.buildingId === buildingId) ? "added" : "can-add";
+    },
+    async add(apartment) {
+      if (me && group) {
+        await services.addToShortlist(group, me, apartment);
+      }
+    },
+  };
 
   options.watchAccount((state) => {
     for (const stop of stopWatching) {
@@ -397,6 +538,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     ];
     void readJoinLink();
   });
+  return access;
 }
 
 /** "Nitya", "Nitya and alex", "Nitya, alex, and sam". */

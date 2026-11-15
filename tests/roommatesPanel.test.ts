@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
-import type { GroupInvite, Me, RoommateGroup, RoommatesServices } from "../src/roommates.ts";
+import type { GroupInvite, Me, RoommateGroup, RoommatesServices, ShortlistItem } from "../src/roommates.ts";
 import { setUpRoommatesPanel } from "../src/roommatesPanel.ts";
 
 /**
@@ -17,10 +17,16 @@ class FakeCloud implements RoommatesServices {
   usernames: Record<string, string> = { nitya: "u1", alex: "u2", sam: "u3" };
   private groupWatchers: { uid: string; onChange: (group: RoommateGroup | null) => void }[] = [];
   private inviteWatchers: { uid: string; onChange: (invites: GroupInvite[]) => void }[] = [];
+  /** Each group's shortlist, by group id, then building id. */
+  shortlists = new Map<string, Map<string, ShortlistItem>>();
+  private shortlistWatchers: { groupId: string; onChange: (items: ShortlistItem[]) => void }[] = [];
 
   private notify(): void {
     for (const watcher of this.groupWatchers) {
       watcher.onChange([...this.groups.values()].find((group) => group.memberUids.includes(watcher.uid)) ?? null);
+    }
+    for (const watcher of this.shortlistWatchers) {
+      watcher.onChange([...(this.shortlists.get(watcher.groupId)?.values() ?? [])].map((item) => ({ ...item, votes: { ...item.votes } })));
     }
     for (const watcher of this.inviteWatchers) {
       watcher.onChange([...(this.invites.get(watcher.uid)?.values() ?? [])]);
@@ -39,6 +45,35 @@ class FakeCloud implements RoommatesServices {
     this.inviteWatchers.push(watcher);
     queueMicrotask(() => this.notify());
     return () => (this.inviteWatchers = this.inviteWatchers.filter((each) => each !== watcher));
+  }
+
+  watchShortlist(groupId: string, onChange: (items: ShortlistItem[]) => void) {
+    const watcher = { groupId, onChange };
+    this.shortlistWatchers.push(watcher);
+    queueMicrotask(() => this.notify());
+    return () => (this.shortlistWatchers = this.shortlistWatchers.filter((each) => each !== watcher));
+  }
+
+  async addToShortlist(group: RoommateGroup, me: Me, apartment: { id: string; name: string; address: string }) {
+    const list = this.shortlists.get(group.id) ?? new Map<string, ShortlistItem>();
+    list.set(apartment.id, { buildingId: apartment.id, name: apartment.name, address: apartment.address, addedBy: me.uid, addedByUsername: me.username, addedAt: list.size + 1, votes: {} });
+    this.shortlists.set(group.id, list);
+    this.notify();
+  }
+
+  async vote(group: RoommateGroup, buildingId: string, uid: string, vote: 1 | -1 | 0) {
+    const item = this.shortlists.get(group.id)!.get(buildingId)!;
+    if (vote === 0) {
+      delete item.votes[uid];
+    } else {
+      item.votes[uid] = vote;
+    }
+    this.notify();
+  }
+
+  async removeFromShortlist(group: RoommateGroup, buildingId: string) {
+    this.shortlists.get(group.id)?.delete(buildingId);
+    this.notify();
   }
 
   async getGroup(groupId: string) {
@@ -113,6 +148,8 @@ const people = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", use
 let cloud: FakeCloud;
 let accountListeners: ((state: AccountState) => void)[];
 let signedInUid: string | null;
+let shortlistIds: string[] = [];
+let shownOnMap: string[] = [];
 let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
 
 function signIn(person: Me): Promise<void> {
@@ -173,6 +210,8 @@ beforeEach(() => {
     currentUserId: () => signedInUid,
     askToSignIn,
     pageAddress: () => "https://example.com/app/",
+    onShortlistChange: (ids) => (shortlistIds = ids),
+    onShowApartment: (buildingId) => shownOnMap.push(buildingId),
   });
 });
 
@@ -222,6 +261,28 @@ describe("inviting by username", () => {
     expect(text(".roommates__pending-name")).toEqual([]);
     await signIn(people.alex);
     expect(text(".roommates__invite-card")).toEqual([]);
+  });
+});
+
+describe("copying the invite link", () => {
+  it("confirms on the button itself, darkening it for a moment instead of a message at the top", async () => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn(async () => {}) }, configurable: true });
+    await createTestHouse();
+    const before = status();
+    vi.useFakeTimers();
+    try {
+      button("Copy link")!.click();
+      await vi.advanceTimersByTimeAsync(0);
+      const copyButton = panel().querySelector<HTMLButtonElement>(".roommates__copy")!;
+      expect(copyButton.classList.contains("is-copied")).toBe(true);
+      expect(copyButton.textContent).toBe("Copied ✓");
+      expect(status()).toBe(before);
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(copyButton.classList.contains("is-copied")).toBe(false);
+      expect(copyButton.textContent).toBe("Copy link");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
@@ -353,5 +414,87 @@ describe("leaving and removing", () => {
     await click("Leave group");
     await signIn(people.alex);
     expect(text(".roommates__member")).toEqual(["alex (you) · owner"]);
+  });
+});
+
+describe("the shared shortlist", () => {
+  const seven07 = { id: "seven07", name: "Seven07", address: "707 S 4th St" };
+  const hub = { id: "hub", name: "Hub on Campus", address: "1001 S Wright St" };
+
+  async function groupWithAlex(): Promise<RoommateGroup> {
+    await createTestHouse();
+    await submit(".roommates__invite", "alex");
+    await signIn(people.alex);
+    await click("Accept");
+    return [...cloud.groups.values()][0];
+  }
+
+  const rows = () => [...panel().querySelectorAll(".shortlist__item")];
+  const names = () => rows().map((row) => row.querySelector(".shortlist__name")!.textContent);
+  const row = (name: string) => rows().find((each) => each.querySelector(".shortlist__name")!.textContent === name)!;
+  const clickIn = async (name: string, selector: string) => {
+    row(name).querySelector<HTMLButtonElement>(selector)!.click();
+    await settle();
+  };
+
+  it("says how to add apartments while it's empty", async () => {
+    await groupWithAlex();
+    expect(panel().querySelector(".shortlist__empty")!.textContent).toBe("No apartments yet. Open one on the map and click Add to group shortlist.");
+  });
+
+  it("shows what anyone in the group adds, to everyone", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await cloud.addToShortlist(group, people.alex, hub);
+    await settle();
+    expect(names()).toEqual(["Seven07", "Hub on Campus"]);
+    expect(row("Hub on Campus").querySelector(".shortlist__added")!.textContent).toBe("Added by alex");
+    expect(shortlistIds).toEqual(["seven07", "hub"]);
+  });
+
+  it("counts votes, puts the favorite on top, and shows who voted", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.alex, hub);
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await settle();
+    await clickIn("Seven07", ".shortlist__up");
+    await signIn(people.nitya);
+    await clickIn("Seven07", ".shortlist__up");
+    expect(names()).toEqual(["Seven07", "Hub on Campus"]);
+    expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("+2");
+    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("👍 alex, Nitya");
+    expect(row("Seven07").querySelector(".shortlist__up")!.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("takes back a vote when it's clicked again, and switches it the other way", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await settle();
+    await clickIn("Seven07", ".shortlist__up");
+    await clickIn("Seven07", ".shortlist__up");
+    expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("0");
+    await clickIn("Seven07", ".shortlist__down");
+    expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("−1");
+    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("👎 alex");
+  });
+
+  it("shows an apartment on the map", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await settle();
+    await clickIn("Seven07", ".shortlist__map");
+    expect(shownOnMap).toEqual(["seven07"]);
+  });
+
+  it("lets whoever added an apartment, or the owner, remove it", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await cloud.addToShortlist(group, people.alex, hub);
+    await settle();
+    expect(row("Seven07").querySelector(".shortlist__remove")).toBeNull();
+    await clickIn("Hub on Campus", ".shortlist__remove");
+    expect(names()).toEqual(["Seven07"]);
+    await signIn(people.nitya);
+    expect(row("Seven07").querySelector(".shortlist__remove")).not.toBeNull();
   });
 });

@@ -361,12 +361,15 @@ body[data-screen="classes"] #classes-list .saved-card__buttons button {
   margin-top: 8px;
 }
 
-body:is([data-screen="classes"], [data-screen="roommates"]) .apartment-pin:not(.apartment-pin--saved, .apartment-pin--selected) {
+/* My Classes shows only saved apartments; Roommates only the group's shortlist (and the open one). */
+body[data-screen="classes"] .apartment-pin:not(.apartment-pin--saved, .apartment-pin--selected),
+body[data-screen="roommates"] .apartment-pin:not(.apartment-pin--shortlisted, .apartment-pin--selected) {
   display: none;
 }
 
-/* Saved apartments stay plain blue here, whatever the Apartments screen's filters and colors say. */
+/* Those stay plain blue there, whatever the Apartments screen's filters and colors say. */
 body[data-screen="classes"] .apartment-pin--saved,
+body[data-screen="roommates"] .apartment-pin--shortlisted,
 body:is([data-screen="classes"], [data-screen="roommates"]) .apartment-pin--selected {
   display: block !important;
   background: var(--listing-blue);
@@ -762,7 +765,9 @@ input:not([type="radio"]) {
 }
 
 button[type="submit"],
-.class-finder__add {
+.class-finder__add,
+.roommates__join-button,
+.roommates__accept {
   font: inherit;
   font-weight: 600;
   background: var(--illini-orange);
@@ -2428,7 +2433,12 @@ body[data-screen="roommates"] #roommates-section h2 {
 
 .roommates__buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.roommates__buttons button {
+  white-space: nowrap;
 }
 
 .roommates__leave {
@@ -2860,4 +2870,106 @@ body[data-screen="roommates"] #roommates-section h2 {
   .cal__chip {
     font-size: 0.65rem;
   }
+}
+
+/* The roommate group's shared shortlist: score, name, who added it, who voted, and the buttons. */
+.shortlist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.shortlist__heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.shortlist__empty {
+  margin: 0;
+}
+
+.shortlist__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortlist__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.shortlist__heading-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.shortlist__score {
+  min-width: 26px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+}
+
+.shortlist__score[data-sign="up"] {
+  color: #0b8043;
+}
+
+.shortlist__score[data-sign="down"] {
+  color: var(--error);
+}
+
+.shortlist__added,
+.shortlist__voters {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.shortlist__voters:empty {
+  display: none;
+}
+
+.shortlist__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.shortlist__buttons button {
+  padding: 3px 10px;
+  font-size: 0.85rem;
+}
+
+.shortlist__buttons [aria-pressed="true"] {
+  border-color: var(--illini-orange);
+  background: #fff1e6;
+}
+
+/* Copy link: the button darkens and says "Copied ✓" for a moment, so you know it worked. */
+.roommates__copy {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.1s;
+}
+
+.roommates__copy:active {
+  transform: scale(0.96);
+}
+
+.roommates__copy.is-copied {
+  color: white;
+  background: var(--illini-blue);
+  border-color: var(--illini-blue);
 }

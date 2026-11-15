@@ -225,6 +225,56 @@ describe("roommate groups, with the app's own code", () => {
   });
 });
 
+describe("a group's shared shortlist", () => {
+  const seven07 = { id: "seven07", name: "Seven07", address: "707 S 4th St" };
+
+  async function testHouseWithAlex(): Promise<RoommateGroup> {
+    await createRoommatesService(asNitya).createGroup(nitya, "Test house");
+    const group = (await groupOf(asNitya, nitya))!;
+    await createRoommatesService(asAlex).joinGroup(group, alex);
+    return (await groupOf(asNitya, nitya))!;
+  }
+
+  const items = async (database: Firestore, groupId: string) => (await getDocs(collection(database, "groups", groupId, "shortlist"))).docs.map((item) => item.data());
+
+  it("lets members add apartments and vote, each for themselves", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
+    await createRoommatesService(asNitya).vote(group, "seven07", nitya.uid, 1);
+    await createRoommatesService(asAlex).vote(group, "seven07", alex.uid, -1);
+    await createRoommatesService(asAlex).vote(group, "seven07", alex.uid, 0);
+    expect(await items(asAlex, group.id)).toEqual([expect.objectContaining({ name: "Seven07", addedByUsername: "Nitya", votes: { u1: 1 } })]);
+  });
+
+  it("keeps it private to the group", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
+    await denied(items(asSam, group.id));
+    await denied(createRoommatesService(asSam).addToShortlist(group, sam, { id: "hub", name: "Hub", address: "" }));
+  });
+
+  it("refuses votes for someone else, made-up votes, and adding under someone else's name", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
+    await denied(createRoommatesService(asAlex).vote(group, "seven07", nitya.uid, -1));
+    await denied(updateDoc(doc(asAlex, "groups", group.id, "shortlist", "seven07"), { [`votes.${alex.uid}`]: 5 }));
+    await denied(updateDoc(doc(asAlex, "groups", group.id, "shortlist", "seven07"), { name: "Renamed" }));
+    await denied(createRoommatesService(asAlex).addToShortlist(group, { uid: alex.uid, username: "Nitya" }, { id: "hub", name: "Hub", address: "" }));
+  });
+
+  it("lets only whoever added an apartment, or the owner, remove it", async () => {
+    const group = await testHouseWithAlex();
+    await createRoommatesService(asNitya).addToShortlist(group, nitya, seven07);
+    await createRoommatesService(asAlex).addToShortlist(group, alex, { id: "hub", name: "Hub", address: "" });
+    await denied(createRoommatesService(asAlex).removeFromShortlist(group, "seven07"));
+    await createRoommatesService(asAlex).removeFromShortlist(group, "hub");
+    // The owner can remove one someone else added.
+    await createRoommatesService(asAlex).addToShortlist(group, alex, { id: "hub", name: "Hub", address: "" });
+    await createRoommatesService(asNitya).removeFromShortlist(group, "hub");
+    expect((await items(asNitya, group.id)).map((item) => item.name)).toEqual(["Seven07"]);
+  });
+});
+
 describe("roommate groups refuse anything else", () => {
   async function testHouse(): Promise<RoommateGroup> {
     await createRoommatesService(asNitya).createGroup(nitya, "Test house");

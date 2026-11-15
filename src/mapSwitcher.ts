@@ -45,6 +45,7 @@ export class MapSwitcher {
   private walkMinutes: Map<string, number> | null = null;
   private classes: CampusClass[] = [];
   private savedIds = new Set<string>();
+  private shortlistedIds = new Set<string>();
   private classRoutesShown = true;
   private searchedPlace: SearchedPlace | null = null;
 
@@ -88,6 +89,11 @@ export class MapSwitcher {
   setClassRoutesShown(shown: boolean): void {
     this.classRoutesShown = shown;
     this.maps[this.current]?.setClassRoutesShown(shown);
+  }
+
+  markShortlisted(buildingIds: Set<string>): void {
+    this.shortlistedIds = buildingIds;
+    this.maps[this.current]?.markShortlisted(buildingIds);
   }
 
   showAllClasses(): void {
@@ -148,6 +154,7 @@ export class MapSwitcher {
     map.markNeeds(this.needsFits);
     map.markWalkColors(this.walkMinutes);
     map.markSaved(this.savedIds);
+    map.markShortlisted(this.shortlistedIds);
     map.setClassRoutesShown(this.classRoutesShown);
     map.showClasses(this.classes);
     map.showApartments(this.apartments);

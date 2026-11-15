@@ -117,6 +117,38 @@ service cloud.firestore {
       // The last member leaving removes the group.
       allow delete: if request.auth != null && resource.data.memberUids == [request.auth.uid];
 
+      // The group's shared shortlist: members see it and add apartments under their own name; each
+      // member can only set or take back their own vote (1 or -1); whoever added an apartment, or the
+      // group's owner, can remove it.
+      match /shortlist/{itemId} {
+        function group() {
+          return get(/databases/$(database)/documents/groups/$(groupId)).data;
+        }
+
+        function isMember() {
+          return request.auth != null && request.auth.uid in group().memberUids;
+        }
+
+        allow read: if isMember();
+
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['buildingId', 'name', 'address', 'addedBy', 'addedByUsername', 'addedAt', 'votes'])
+          && request.resource.data.buildingId is string && request.resource.data.buildingId.size() <= 300
+          && request.resource.data.name is string && request.resource.data.name.size() <= 200
+          && request.resource.data.address is string && request.resource.data.address.size() <= 300
+          && request.resource.data.addedBy == request.auth.uid
+          && request.resource.data.addedByUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
+          && request.resource.data.addedAt is number
+          && request.resource.data.votes.size() == 0;
+
+        allow update: if isMember()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+          && request.resource.data.votes.diff(resource.data.votes).affectedKeys().hasOnly([request.auth.uid])
+          && (!(request.auth.uid in request.resource.data.votes) || request.resource.data.votes[request.auth.uid] in [1, -1]);
+
+        allow delete: if isMember() && (resource.data.addedBy == request.auth.uid || group().ownerUid == request.auth.uid);
+      }
+
       function myUsername() {
         return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username;
       }

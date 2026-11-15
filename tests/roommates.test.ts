@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { groupIdFromHash, inviteLink, inviteProblem, MAX_GROUP_SIZE, type RoommateGroup, sortedMembers, validateGroupName } from "../src/roommates.ts";
+import {
+  groupIdFromHash,
+  inviteLink,
+  inviteProblem,
+  MAX_GROUP_SIZE,
+  type RoommateGroup,
+  type ShortlistItem,
+  shortlistDocId,
+  shortlistScore,
+  sortedMembers,
+  sortShortlist,
+  validateGroupName,
+  voters,
+} from "../src/roommates.ts";
 
 const group: RoommateGroup = {
   id: "AbCdEfGhIjKlMnOpQrSt",
@@ -71,5 +84,35 @@ describe("sortedMembers", () => {
       { uid: "u4", username: "alex", isOwner: false },
       { uid: "u2", username: "zoe", isOwner: false },
     ]);
+  });
+});
+
+describe("the shared shortlist", () => {
+  const item = (buildingId: string, votes: ShortlistItem["votes"], addedAt: number): ShortlistItem => ({
+    buildingId,
+    name: buildingId,
+    address: "",
+    addedBy: "u1",
+    addedByUsername: "Nitya",
+    addedAt,
+    votes,
+  });
+
+  it("scores each apartment as thumbs up minus thumbs down", () => {
+    expect(shortlistScore(item("a", { u1: 1, u2: 1, u3: -1 }, 1))).toBe(1);
+    expect(shortlistScore(item("b", {}, 1))).toBe(0);
+  });
+
+  it("puts the group's favorite first, then the ones added earliest", () => {
+    const sorted = sortShortlist([item("late", {}, 3), item("liked", { u1: 1, u2: 1 }, 2), item("early", {}, 1), item("disliked", { u1: -1 }, 0)]);
+    expect(sorted.map((each) => each.buildingId)).toEqual(["liked", "early", "late", "disliked"]);
+  });
+
+  it("names who voted which way, by username", () => {
+    expect(voters(item("a", { u2: 1, u1: 1, u3: -1 }, 1), group)).toEqual({ up: ["alex", "Nitya"], down: ["someone who left"] });
+  });
+
+  it("keeps one entry per apartment, with an id safe for the database", () => {
+    expect(shortlistDocId("osm/way/123")).toBe("osm%2Fway%2F123");
   });
 });

@@ -10,11 +10,13 @@ import {
   getDoc,
   onSnapshot,
   query,
+  setDoc,
+  updateDoc,
   where,
   writeBatch,
 } from "firebase/firestore";
 import { usernameKey } from "./accounts.ts";
-import type { GroupInvite, RoommateGroup, RoommatesServices } from "./roommates.ts";
+import { type GroupInvite, type RoommateGroup, type RoommatesServices, type ShortlistItem, shortlistDocId } from "./roommates.ts";
 
 /**
  * Roommate groups in Firestore: groups/{id} holds the name, members, and who's invited; an invite
@@ -29,6 +31,7 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
   export function createRoommatesService(database: Firestore): RoommatesServices {
     const groups = collection(database, "groups");
     const inviteDoc = (uid: string, groupId: string) => doc(database, "users", uid, "invites", groupId);
+  const shortlist = (groupId: string) => collection(database, "groups", groupId, "shortlist");
 
     return {
     watchMyGroup(uid, onChange, onError) {
@@ -116,6 +119,31 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
       } catch {
         // The group may be gone; the invite itself is already removed, which is what matters.
       }
+    },
+
+    watchShortlist(groupId, onChange, onError) {
+      return onSnapshot(shortlist(groupId), (snapshot) => onChange(snapshot.docs.map((item) => item.data() as ShortlistItem)), onError);
+    },
+
+    async addToShortlist(group, me, apartment) {
+      const item: ShortlistItem = {
+        buildingId: apartment.id,
+        name: apartment.name,
+        address: apartment.address,
+        addedBy: me.uid,
+        addedByUsername: me.username,
+        addedAt: Date.now(),
+        votes: {},
+      };
+      await setDoc(doc(shortlist(group.id), shortlistDocId(apartment.id)), item);
+    },
+
+    async vote(group, buildingId, uid, vote) {
+      await updateDoc(doc(shortlist(group.id), shortlistDocId(buildingId)), { [`votes.${uid}`]: vote === 0 ? deleteField() : vote });
+    },
+
+    async removeFromShortlist(group, buildingId) {
+      await deleteDoc(doc(shortlist(group.id), shortlistDocId(buildingId)));
     },
   };
 }

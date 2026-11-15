@@ -20,6 +20,7 @@ import {
   markPinFit,
   buildSearchedPlaceMarker,
   markPinSaved,
+  markPinShortlisted,
   markPinWalk,
   buildMainQuadLabel,
   buildNearbyPin,
@@ -83,6 +84,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private needsFits: Map<string, NeedsFit> | null = null;
   private walkMinutes: Map<string, number> | null = null;
   private savedIds = new Set<string>();
+  private shortlistedIds = new Set<string>();
   private classRoutesShown = true;
   private searchedMarker: maplibregl.Marker | null = null;
   private classes: CampusClass[] = [];
@@ -186,6 +188,17 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.markNeeds(this.needsFits);
     this.markWalkColors(this.walkMinutes);
     this.markSaved(this.savedIds);
+    this.markShortlisted(this.shortlistedIds);
+  }
+
+  markShortlisted(buildingIds: Set<string>): void {
+    this.shortlistedIds = buildingIds;
+    for (const building of this.buildingsById.values()) {
+      const pin = this.pinElements.get(buildingKey(building));
+      if (pin) {
+        markPinShortlisted(pin, buildingIds.has(building.id));
+      }
+    }
   }
 
   markSaved(buildingIds: Set<string>): void {

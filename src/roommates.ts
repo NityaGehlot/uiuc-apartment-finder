@@ -25,6 +25,18 @@ export interface GroupInvite {
   sentAt: number;
 }
 
+/** An apartment on a group's shared shortlist, with each member's vote. */
+export interface ShortlistItem {
+  buildingId: string;
+  name: string;
+  address: string;
+  addedBy: string;
+  addedByUsername: string;
+  addedAt: number;
+  /** 1 for 👍 and -1 for 👎, by account id; no entry means no vote. */
+  votes: Record<string, 1 | -1>;
+}
+
 /** The signed-in person, as the group sees them. */
 export interface Me {
   uid: string;
@@ -47,6 +59,12 @@ export interface RoommatesServices {
   sendInvite(group: RoommateGroup, me: Me, username: string): Promise<"sent" | "no-such-user">;
   cancelInvite(group: RoommateGroup, uid: string): Promise<void>;
   declineInvite(uid: string, invite: GroupInvite): Promise<void>;
+  /** Keeps a live view of a group's shortlist. */
+  watchShortlist(groupId: string, onChange: (items: ShortlistItem[]) => void, onError: (error: unknown) => void): () => void;
+  addToShortlist(group: RoommateGroup, me: Me, apartment: { id: string; name: string; address: string }): Promise<void>;
+  /** Sets someone's vote: 1 (👍), -1 (👎), or 0 to take it back. */
+  vote(group: RoommateGroup, buildingId: string, uid: string, vote: 1 | -1 | 0): Promise<void>;
+  removeFromShortlist(group: RoommateGroup, buildingId: string): Promise<void>;
 }
 
 /** Enough for most apartments, and keeps the shortlist's votes readable. */
@@ -123,4 +141,29 @@ export function sortedMembers(group: RoommateGroup): { uid: string; username: st
   return group.memberUids
     .map((uid) => ({ uid, username: group.members[uid] ?? "", isOwner: uid === group.ownerUid }))
     .sort((a, b) => Number(b.isOwner) - Number(a.isOwner) || a.username.localeCompare(b.username, "en", { sensitivity: "base" }));
+}
+
+/** 👍 votes minus 👎 votes. */
+export function shortlistScore(item: ShortlistItem): number {
+  return Object.values(item.votes).reduce<number>((sum, vote) => sum + vote, 0);
+}
+
+/** The group's favorite first, then, among equals, the ones added earliest. */
+export function sortShortlist(items: ShortlistItem[]): ShortlistItem[] {
+  return [...items].sort((a, b) => shortlistScore(b) - shortlistScore(a) || a.addedAt - b.addedAt);
+}
+
+/** Who voted 👍 and 👎, by username, alphabetically; someone no longer in the group is "someone who left". */
+export function voters(item: ShortlistItem, group: RoommateGroup): { up: string[]; down: string[] } {
+  const named = (vote: 1 | -1) =>
+    Object.entries(item.votes)
+      .filter(([, each]) => each === vote)
+      .map(([uid]) => group.members[uid] ?? "someone who left")
+      .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+  return { up: named(1), down: named(-1) };
+}
+
+/** One shortlist entry per apartment: its building id made safe for a database id. */
+export function shortlistDocId(buildingId: string): string {
+  return encodeURIComponent(buildingId);
 }
