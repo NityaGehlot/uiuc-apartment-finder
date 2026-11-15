@@ -8,6 +8,15 @@ export interface PastedClass {
   number?: string;
   section?: string;
   crn?: string;
+  /** "2026-08-24", from "Class Begin: 08/24/2026"; a class can run part of the semester. */
+  startDate?: string;
+  endDate?: string;
+}
+
+/** "08/24/2026" → "2026-08-24". */
+function isoDate(slashed: string): string {
+  const [month, day, year] = slashed.split("/");
+  return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
 
 /** The classes on a pasted Self-Service page, each with whatever of its subject, number, section, and CRN was there. */
@@ -25,6 +34,16 @@ export function parseSelfServicePage(text: string, subjects: { id: string; name:
           section: course[3].toUpperCase(),
         });
       }
+    }
+    // "Class Begin: 08/24/2026 | Class End: 12/09/2026", on the class's own line or one after it.
+    const begin = /Class Begin\s*:\s*(\d{1,2}\/\d{1,2}\/\d{4})/i.exec(line);
+    const end = /Class End\s*:\s*(\d{1,2}\/\d{1,2}\/\d{4})/i.exec(line);
+    const latest = found.at(-1);
+    if (latest && begin && !latest.startDate) {
+      latest.startDate = isoDate(begin[1]);
+    }
+    if (latest && end && !latest.endDate) {
+      latest.endDate = isoDate(end[1]);
     }
     const crn = /CRN\s*:?\s*(\d{5})/i.exec(line);
     if (crn) {

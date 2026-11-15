@@ -212,6 +212,16 @@ describe("pasting your Self-Service schedule", () => {
     ]);
   });
 
+  it("adds pasted classes with the dates they begin and end", async () => {
+    root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value =
+      "Calculus II | Mathematics 231 Section EDE | Class Begin: 08/24/2026 | Class End: 12/09/2026\nCRN: 46882";
+    root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();
+    await vi.waitFor(() => expect(status()).toBe("Found 1 class on your schedule. Uncheck any you don't want, then add them."));
+    root.querySelector<HTMLButtonElement>(".class-finder__add")!.click();
+    await vi.waitFor(() => expect(added).toHaveLength(1));
+    expect(added[0].schedule).toMatchObject({ section: "EDE", startDate: "2026-08-24", endDate: "2026-12-09" });
+  });
+
   it("lists only the sections on your schedule, not every section of the course", async () => {
     root.querySelector<HTMLTextAreaElement>('textarea[name="pasted"]')!.value = "Calculus II | Mathematics 231 Section EDE | Class Begin: 08/24/2026\nCRN: 46882";
     root.querySelector<HTMLFormElement>(".class-finder__paste")!.requestSubmit();

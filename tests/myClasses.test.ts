@@ -56,7 +56,28 @@ describe("classMeeting", () => {
       ...base,
       schedule: { title: "Calculus II", section: "EDE", crn: "46882", type: "Discussion/Recitation", days: "TR", start: "10:00", end: "10:50", room: "144", semester: "Fall 2026" },
     };
-    expect(classMeeting(picked)).toBe("EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory 144");
+    expect(classMeeting(picked)).toBe("EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory, Room 144");
+  });
+
+  it("says which room, and names a theater or auditorium instead of a code", () => {
+    const meeting = (room: string | null) =>
+      classMeeting({
+        ...base,
+        buildingName: "Lincoln Hall",
+        schedule: { title: "Greco-Roman Antiquity", section: "AL", crn: "1", type: "Lecture", days: "TR", start: "15:30", end: "16:20", room, semester: "Fall 2026" },
+      });
+    expect(meeting("THEAT")).toBe("AL Lecture · TR 3:30–4:20 PM · Lincoln Hall, Theater");
+    expect(meeting("AUD")).toBe("AL Lecture · TR 3:30–4:20 PM · Lincoln Hall, Auditorium");
+    expect(meeting(null)).toBe("AL Lecture · TR 3:30–4:20 PM · Lincoln Hall");
+  });
+
+  it("adds the dates the class runs, when the pasted schedule gave them", () => {
+    const dated = {
+      ...base,
+      schedule: { title: "Calculus II", section: "EDE", crn: "46882", type: "Lecture", days: "TR", start: "10:00", end: "10:50", room: "144", semester: "Fall 2026", startDate: "2026-08-24", endDate: "2026-12-09" },
+    };
+    expect(classMeeting(dated)).toBe("EDE Lecture · TR 10:00–10:50 AM · Armory, Room 144 · Aug 24 – Dec 9, 2026");
+    expect(classMeeting({ ...dated, schedule: { ...dated.schedule, startDate: "2026-12-14", endDate: "2027-01-15" } })).toContain("Dec 14, 2026 – Jan 15, 2027");
   });
 
   it("shows just the building for a class added by hand", () => {

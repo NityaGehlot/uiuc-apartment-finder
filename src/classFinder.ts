@@ -23,6 +23,8 @@ interface FoundCourse {
   number: string;
   course: CatalogCourse;
   checkedCrns: Set<string>;
+  /** When each pasted section begins and ends, by CRN, as the Self-Service page said. */
+  datesByCrn?: Map<string, { startDate?: string; endDate?: string }>;
 }
 
 /**
@@ -179,6 +181,9 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
         group.checkedCrns.add(section.crn);
         classCount++;
       }
+      if (entry.startDate || entry.endDate) {
+        (group.datesByCrn ??= new Map()).set(section.crn, { startDate: entry.startDate, endDate: entry.endDate });
+      }
       courses.set(key, group);
     }
     // Only the sections on the schedule: a course like MATH 231 has dozens, which would bury them.
@@ -210,6 +215,7 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
         course: group.course,
         section,
         buildings,
+        dates: group.datesByCrn?.get(section.crn),
       });
       toAdd.push(...result.classes);
       skipped.push(...result.skipped);

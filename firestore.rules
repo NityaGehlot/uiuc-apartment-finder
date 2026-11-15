@@ -207,7 +207,10 @@ service cloud.firestore {
 
     function validSchedule(schedule) {
       return schedule is map
-        && schedule.keys().hasOnly(['title', 'section', 'crn', 'type', 'days', 'start', 'end', 'room', 'semester'])
+        && schedule.keys().hasOnly(['title', 'section', 'crn', 'type', 'days', 'start', 'end', 'room', 'semester', 'startDate', 'endDate'])
+        // When the class begins and ends, from a pasted Self-Service schedule: "2026-08-24".
+        && (!('startDate' in schedule) || (schedule.startDate is string && schedule.startDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && (!('endDate' in schedule) || (schedule.endDate is string && schedule.endDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
         && schedule.title is string && schedule.title.size() <= 200
         && schedule.section is string && schedule.section.size() <= 10
         && schedule.crn is string && schedule.crn.size() <= 10

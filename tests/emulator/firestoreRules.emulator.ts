@@ -107,6 +107,20 @@ describe("needs saved in your account", () => {
   });
 });
 
+describe("classes with their schedule", () => {
+  const schedule = { title: "Calculus II", section: "EDE", crn: "46882", type: "Lecture", days: "TR", start: "10:00", end: "10:50", room: "144", semester: "Fall 2026" };
+  const fields = { name: "MATH 231", buildingName: "Armory", latitude: 40.104, longitude: -88.236, addedAt: 1 };
+
+  it("save with the dates the class begins and ends", async () => {
+    await setDoc(doc(asNitya, "users", nitya.uid, "classes", "c1"), { ...fields, schedule: { ...schedule, startDate: "2026-08-24", endDate: "2026-12-09" } });
+    expect((await getDoc(doc(asNitya, "users", nitya.uid, "classes", "c1"))).data()?.schedule.endDate).toBe("2026-12-09");
+  });
+
+  it("refuse a date that isn't one", async () => {
+    await denied(setDoc(doc(asNitya, "users", nitya.uid, "classes", "c2"), { ...fields, schedule: { ...schedule, startDate: "next week" } }));
+  });
+});
+
 describe("roommate groups, with the app's own code", () => {
   const nityaApp = () => createRoommatesService(asNitya);
   const alexApp = () => createRoommatesService(asAlex);

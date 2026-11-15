@@ -2465,3 +2465,111 @@ body[data-screen="roommates"] #roommates-section h2 {
   border-top: none;
   border-radius: 0 0 10px 10px;
 }
+
+/* "Your week" under My Classes: a calendar-app week view of each class meeting. */
+#week-section {
+  box-sizing: border-box;
+  margin: 0 24px 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#week-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.week__grid {
+  --hour-height: 66px;
+  display: grid;
+  grid-template-columns: 52px repeat(var(--days), minmax(0, 1fr));
+  grid-template-rows: auto calc(var(--hours) * var(--hour-height));
+}
+
+.week__day-name {
+  padding: 4px 0 6px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.week__hours {
+  display: grid;
+  grid-auto-rows: var(--hour-height);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.week__hour {
+  padding-right: 6px;
+  text-align: right;
+  transform: translateY(-0.5em);
+}
+
+.week__hour:first-child {
+  transform: none;
+}
+
+/* Each day: hour lines behind the class blocks. */
+.week__column {
+  position: relative;
+  border-left: 1px solid var(--border);
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 100% var(--hour-height);
+}
+
+.week__block {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  padding: 3px 6px;
+  border: 2px solid var(--surface);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: left;
+  color: white;
+  /* The same pink as the class tags on the map. */
+  background: var(--class-pink);
+  cursor: pointer;
+}
+
+.week__block:hover {
+  filter: brightness(0.88);
+}
+
+.week__block strong {
+  font-size: 0.8rem;
+}
+
+.week__empty,
+.week__unscheduled {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.week__unscheduled {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 800px) {
+  #week-section {
+    margin: 0 16px 16px;
+  }
+
+  .week__grid {
+    --hour-height: 48px;
+    grid-template-columns: 40px repeat(var(--days), minmax(0, 1fr));
+  }
+
+  .week__block span:last-child {
+    display: none;
+  }
+}

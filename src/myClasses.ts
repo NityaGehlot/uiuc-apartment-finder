@@ -161,13 +161,40 @@ export function averageWalkMinutes(place: LatLng, classes: CampusClass[]): numbe
   return Math.round(total / classes.length);
 }
 
-/** A class card's line under its name: "EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory 144", or the building. */
+/** Course Explorer's codes for rooms that have names instead of numbers. */
+const NAMED_ROOMS: Record<string, string> = { THEAT: "Theater", AUD: "Auditorium" };
+
+/** Where a class meets: "Armory, Room 144", "Lincoln Hall, Theater", or just the building. */
+export function classPlace(buildingName: string, room: string | null | undefined): string {
+  if (!room) {
+    return buildingName;
+  }
+  return `${buildingName}, ${NAMED_ROOMS[room.toUpperCase()] ?? `Room ${room}`}`;
+}
+
+/** "Aug 24 – Dec 9, 2026", or with both years when a class crosses into the next one. */
+export function classDates(startDate: string, endDate: string): string {
+  const date = (iso: string, withYear: boolean) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(withYear ? { year: "numeric" } : {}) });
+  const sameYear = startDate.slice(0, 4) === endDate.slice(0, 4);
+  return `${date(startDate, !sameYear)} – ${date(endDate, true)}`;
+}
+
+/**
+ * A class card's line under its name: "EDE Discussion/Recitation · TR 10:00–10:50 AM · Armory, Room 144",
+ * then the dates it runs when the pasted schedule gave them; just the building for a class added by hand.
+ */
 export function classMeeting(campusClass: CampusClass): string {
   const schedule = campusClass.schedule;
   if (!schedule) {
     return campusClass.buildingName;
   }
-  return [`${schedule.section} ${schedule.type}`, describeSchedule(schedule), [campusClass.buildingName, schedule.room].filter(Boolean).join(" ")].join(" · ");
+  return [
+    `${schedule.section} ${schedule.type}`,
+    describeSchedule(schedule),
+    classPlace(campusClass.buildingName, schedule.room),
+    ...(schedule.startDate && schedule.endDate ? [classDates(schedule.startDate, schedule.endDate)] : []),
+  ].join(" · ");
 }
 
 /** The short line above the class list: how many, or how to start. */

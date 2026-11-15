@@ -177,6 +177,20 @@ describe("sectionToClasses", () => {
     expect(classes[1].schedule.room).toBeNull();
   });
 
+  it("saves the dates the class runs with its schedule, when they're known", () => {
+    const { classes } = sectionToClasses({
+      semester: "Fall 2026",
+      subject: "MATH",
+      number: "231",
+      course: calculus,
+      section: calculus.sections[0],
+      buildings,
+      dates: { startDate: "2026-08-24", endDate: "2026-12-09" },
+    });
+    expect(classes[0].schedule).toMatchObject({ startDate: "2026-08-24", endDate: "2026-12-09" });
+    expect(add(0).classes[0].schedule).not.toHaveProperty("startDate");
+  });
+
   it("skips online meetings and buildings not on the map, and says why", () => {
     expect(add(2)).toEqual({
       classes: [],
@@ -206,10 +220,19 @@ CRN: 71690`;
 
   it("finds each class's subject, number, section, and CRN", () => {
     expect(parseSelfServicePage(page, subjects)).toEqual([
-      { subject: "MATH", number: "231", section: "EDE", crn: "46882" },
-      { subject: "CS", number: "199", section: "STR", crn: "31511" },
-      { subject: "STAT", number: "107", section: "Y20", crn: "71690" },
+      { subject: "MATH", number: "231", section: "EDE", crn: "46882", startDate: "2026-08-24", endDate: "2026-12-09" },
+      { subject: "CS", number: "199", section: "STR", crn: "31511", startDate: "2026-08-24", endDate: "2026-12-09" },
+      { subject: "STAT", number: "107", section: "Y20", crn: "71690", startDate: "2026-08-24", endDate: "2026-12-09" },
     ]);
+  });
+
+  it("keeps the dates each class begins and ends", () => {
+    expect(parseSelfServicePage(page, subjects)[0]).toEqual({ subject: "MATH", number: "231", section: "EDE", crn: "46882", startDate: "2026-08-24", endDate: "2026-12-09" });
+    // A class that runs part of the semester, with its dates on a later line.
+    expect(parseSelfServicePage("Calculus II | Mathematics 231 Section EDE |\nClass Begin: 10/19/2026 | Class End: 12/09/2026\nCRN: 46882", subjects)[0]).toMatchObject({
+      startDate: "2026-10-19",
+      endDate: "2026-12-09",
+    });
   });
 
   it("still finds classes from just their CRNs", () => {

@@ -41,6 +41,7 @@ import { currentScreen, onScreenChange, setUpScreens } from "./screens.ts";
 import { setUpRoommatesPanel } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
 import { createRoommatesService } from "./roommatesService.ts";
+import { setUpWeekCalendar } from "./weekCalendar.ts";
 import { accountNeedsStore } from "./needsService.ts";
 
 setUpScreens();
@@ -201,7 +202,13 @@ onScreenChange((screen) => {
     apartmentMap.showAllClasses();
   }
 });
+const weekCalendar = setUpWeekCalendar(document.querySelector<HTMLElement>("#week-calendar")!, (classId) => {
+  apartmentMap.focusClass(classId);
+  document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+weekCalendar.show([]);
 myClassesPanel.onChange((classes) => {
+  weekCalendar.show(classes);
   comparisonTable.showClasses(classes);
   detailsPanel.refresh();
   needsPanel.setClassesAvailable(classes.length > 0);

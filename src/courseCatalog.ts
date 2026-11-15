@@ -44,6 +44,9 @@ export interface ClassSchedule {
   end: string | null;
   room: string | null;
   semester: string;
+  /** "2026-08-24": when the class begins and ends, if the pasted Self-Service schedule said. */
+  startDate?: string;
+  endDate?: string;
 }
 
 /** "MATH 231", "math231", or a CRN like "46882" / "CRN 46882"; null when it's not one yet. */
@@ -106,6 +109,8 @@ export function sectionToClasses(choice: {
   course: CatalogCourse;
   section: CatalogSection;
   buildings: CourseBuildings;
+  /** When the class begins and ends, from a pasted Self-Service schedule. */
+  dates?: { startDate?: string; endDate?: string };
 }): { classes: NewClass[]; skipped: string[] } {
   const label = `${choice.subject} ${choice.number}`;
   const classes: NewClass[] = [];
@@ -133,6 +138,8 @@ export function sectionToClasses(choice: {
         end: meeting.end,
         room: realRoom(meeting.room),
         semester: choice.semester,
+        ...(choice.dates?.startDate ? { startDate: choice.dates.startDate } : {}),
+        ...(choice.dates?.endDate ? { endDate: choice.dates.endDate } : {}),
       },
     });
   }
