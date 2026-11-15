@@ -2573,3 +2573,56 @@ body[data-screen="roommates"] #roommates-section h2 {
     display: none;
   }
 }
+
+/* Importing a Google Calendar into "Your week", and stepping through its weeks. */
+.week__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.week__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.week__nav[hidden] {
+  display: none;
+}
+
+.week__range {
+  min-width: 170px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.week__import {
+  cursor: pointer;
+}
+
+.week__import-help,
+.week__status {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.week__status:empty {
+  display: none;
+}
+
+.week__all-day {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  background: var(--background);
+}
+
+/* Events that aren't one of your classes: the app's blue, so classes stay pink. */
+.week__block--event {
+  background: var(--listing-blue);
+  cursor: default;
+}

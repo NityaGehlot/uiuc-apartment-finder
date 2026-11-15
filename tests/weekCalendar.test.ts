@@ -84,3 +84,117 @@ describe("the calendar on My Classes", () => {
     expect(root.querySelector(".week__unscheduled")!.textContent).toBe("No set time: CS 124 · Siebel Center for Computer Science");
   });
 });
+
+describe("your imported Google Calendar", () => {
+  /** A made-up export: a class on Tuesdays and Thursdays, a one-off meeting, and an all-day event. */
+  const exported = [
+    "BEGIN:VCALENDAR",
+    "BEGIN:VEVENT",
+    "DTSTART;TZID=America/Chicago:20260915T100000",
+    "DTEND;TZID=America/Chicago:20260915T105000",
+    "RRULE:FREQ=WEEKLY;BYDAY=TU,TH",
+    "UID:math@test",
+    "SUMMARY:MATH 231",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "DTSTART:20260923T230000Z",
+    "DTEND:20260924T000000Z",
+    "UID:club@test",
+    "SUMMARY:Club meeting",
+    "LOCATION:Armory 136",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "DTSTART;VALUE=DATE:20260925",
+    "DTEND;VALUE=DATE:20260926",
+    "UID:fair@test",
+    "SUMMARY:Career Fair",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+
+  class MemoryStorage {
+    values = new Map<string, string>();
+    getItem(key: string) {
+      return this.values.get(key) ?? null;
+    }
+    setItem(key: string, value: string) {
+      this.values.set(key, value);
+    }
+    removeItem(key: string) {
+      this.values.delete(key);
+    }
+  }
+
+  let root: HTMLElement;
+  let onPick: ReturnType<typeof vi.fn<(classId: string) => void>>;
+  let storage: MemoryStorage;
+  const setUp = () => setUpWeekCalendar(root, onPick, { storage, today: () => "2026-09-24" });
+
+  beforeEach(() => {
+    document.body.innerHTML = `<div id="calendar"></div>`;
+    root = document.querySelector("#calendar")!;
+    onPick = vi.fn<(classId: string) => void>();
+    storage = new MemoryStorage();
+  });
+
+  async function importFile(text: string, name = "nitya@gmail.com.ics"): Promise<void> {
+    const input = root.querySelector<HTMLInputElement>('input[type="file"]')!;
+    Object.defineProperty(input, "files", { value: [new File([text], name, { type: "text/calendar" })], configurable: true });
+    input.dispatchEvent(new Event("change"));
+    await vi.waitFor(() => expect(root.querySelector(".week__status")!.textContent).not.toBe(""));
+  }
+
+  const blockTitles = () => [...root.querySelectorAll(".week__block strong")].map((title) => title.textContent);
+
+  it("explains how to get the file from Google Calendar", () => {
+    setUp().show([math]);
+    expect(root.querySelector(".week__import-help")!.textContent).toContain("Settings → Import & export → Export");
+  });
+
+  it("replaces the class calendar with this week of your real calendar", async () => {
+    const calendar = setUp();
+    calendar.show([clcv]);
+    await importFile(exported);
+    expect(root.querySelector(".week__status")!.textContent).toBe("Showing your Google Calendar (nitya@gmail.com.ics). It's kept in this browser only.");
+    expect(root.querySelector(".week__range")!.textContent).toBe("Sep 21 – 27, 2026");
+    expect(blockTitles()).toEqual(["MATH 231", "Club meeting", "MATH 231"]);
+    expect(root.querySelector(".week__all-day")!.textContent).toContain("Career Fair");
+  });
+
+  it("goes to other weeks with the arrows, and back to this week", async () => {
+    setUp().show([]);
+    await importFile(exported);
+    root.querySelector<HTMLButtonElement>(".week__next")!.click();
+    expect(root.querySelector(".week__range")!.textContent).toBe("Sep 28 – Oct 4, 2026");
+    expect(blockTitles()).toEqual(["MATH 231", "MATH 231"]);
+    root.querySelector<HTMLButtonElement>(".week__this-week")!.click();
+    expect(root.querySelector(".week__range")!.textContent).toBe("Sep 21 – 27, 2026");
+  });
+
+  it("finds one of your classes on the map when its event is clicked", async () => {
+    setUp().show([math]);
+    await importFile(exported);
+    root.querySelector<HTMLButtonElement>(".week__block")!.click();
+    expect(onPick).toHaveBeenCalledWith("m");
+  });
+
+  it("is still there after a reload, and Remove brings back the class calendar", async () => {
+    setUp().show([clcv]);
+    await importFile(exported);
+    const again = setUp();
+    again.show([clcv]);
+    expect(blockTitles()).toContain("Club meeting");
+    root.querySelector<HTMLButtonElement>(".week__remove")!.click();
+    expect(blockTitles()).toEqual(["CLCV 224", "CLCV 224"]);
+    expect(root.querySelector<HTMLElement>(".week__nav")!.hidden).toBe(true);
+    expect(storage.values.size).toBe(0);
+  });
+
+  it("says when a file has no events in it", async () => {
+    setUp().show([]);
+    await importFile("hello", "notes.txt");
+    expect(root.querySelector(".week__status")!.textContent).toBe(
+      "Couldn't find any events in notes.txt. In Google Calendar, export your calendar and choose the .ics file inside the download.",
+    );
+  });
+});
