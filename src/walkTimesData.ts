@@ -42,13 +42,21 @@ export function createWalkTimesLoader(loadFile: (fileName: string) => Promise<un
           return;
         }
         try {
-          const { meters } = (await loadFile(`walk-times/${fileName}`)) as { meters: (number | null)[] };
+          // For buildings, each walk also says which entry point (a door, or a corner of the outline) it ends at.
+          const { meters, entrances, entrance } = (await loadFile(`walk-times/${fileName}`)) as {
+            meters: (number | null)[];
+            entrances?: [number, number][];
+            entrance?: (number | null)[];
+          };
           const byId = new Map(buildings.map((building) => [building.id, building]));
           rememberWalks(
             files.apartmentIds.flatMap((id, position) => {
               const building = byId.get(id);
               const walk = meters[position];
-              return building && typeof walk === "number" ? [{ from: building, to: place, meters: walk }] : [];
+              const door = entrances?.[entrance?.[position] ?? -1];
+              return building && typeof walk === "number"
+                ? [{ from: building, to: place, meters: walk, ...(door ? { entrance: { latitude: door[0], longitude: door[1] } } : {}) }]
+                : [];
             }),
           );
         } catch {

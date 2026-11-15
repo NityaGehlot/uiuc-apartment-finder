@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MAIN_QUAD } from "../src/distance.ts";
 import { createWalkTimesLoader, walkTimesFileName } from "../src/walkTimesData.ts";
-import { forgetWalkTimes, walkInfo } from "../src/walkTimes.ts";
+import { entranceFor, forgetWalkTimes, walkInfo } from "../src/walkTimes.ts";
 
 const buildings = [
   { id: "a", latitude: 40.1045, longitude: -88.2205 },
@@ -71,5 +71,30 @@ describe("loading walking times for the places the person needs", () => {
     const loader = createWalkTimesLoader(fakeFiles({}));
     await expect(loader.load("Main Quad", MAIN_QUAD, buildings)).resolves.toBeUndefined();
     expect(walkInfo(buildings[0], MAIN_QUAD).estimate).toBe(true);
+  });
+});
+
+describe("the door each walk ends at", () => {
+  it("remembers which of a building's doors each apartment's walk goes to, for drawing the route there", async () => {
+    const loadFile = fakeFiles({
+      "walk-times/index.json": index,
+      "walk-times/siebel-center-for-computer-science.json": {
+        meters: [1635, 1476, 1],
+        entrances: [
+          [40.1137, -88.2243],
+          [40.1143, -88.2252],
+        ],
+        entrance: [1, 0, 0],
+      },
+    });
+    await createWalkTimesLoader(loadFile).load("Siebel Center for Computer Science", siebel, buildings);
+    expect(entranceFor(buildings[0], siebel)).toEqual({ latitude: 40.1137, longitude: -88.2243 });
+    expect(entranceFor(buildings[1], siebel)).toEqual({ latitude: 40.1143, longitude: -88.2252 });
+  });
+
+  it("has no door for walks measured to a single point, like the Main Quad", async () => {
+    const loadFile = fakeFiles({ "walk-times/index.json": index, "walk-times/main-quad.json": { meters: [800, 560, 999] } });
+    await createWalkTimesLoader(loadFile).load("Main Quad", MAIN_QUAD, buildings);
+    expect(entranceFor(buildings[0], MAIN_QUAD)).toBeNull();
   });
 });

@@ -9,6 +9,8 @@ import type { MeasuredWalk } from "./walkingRoutes.ts";
 
 /** Meters along streets, by "from|to" with coordinates rounded to about a meter. */
 const measured = new Map<string, number>();
+/** The door each measured walk ends at, by the same "from|to" keys. */
+const entrances = new Map<string, LatLng>();
 const listeners: (() => void)[] = [];
 
 const placeKey = (place: LatLng) => `${place.latitude.toFixed(5)},${place.longitude.toFixed(5)}`;
@@ -57,10 +59,18 @@ export function rememberWalks(walks: MeasuredWalk[]): void {
   }
   for (const walk of walks) {
     measured.set(walkKey(walk.from, walk.to), Math.round(walk.meters));
+    if (walk.entrance) {
+      entrances.set(walkKey(walk.from, walk.to), walk.entrance);
+    }
   }
   for (const listener of listeners) {
     listener();
   }
+}
+
+/** The door the walk from a place to a building ends at, so a drawn route goes there too; null if unknown. */
+export function entranceFor(from: LatLng, to: LatLng): LatLng | null {
+  return entrances.get(walkKey(from, to)) ?? null;
 }
 
 export function onWalkTimesChange(listener: () => void): void {
@@ -70,5 +80,6 @@ export function onWalkTimesChange(listener: () => void): void {
 /** Clears every known walk (and listener), for tests. */
 export function forgetWalkTimes(): void {
   measured.clear();
+  entrances.clear();
   listeners.length = 0;
 }

@@ -33,7 +33,7 @@ import { loadSavedApartments, saveApartments } from "./savedApartments.ts";
 import { setUpWalkColors, walkMinutesByBuilding } from "./walkColors.ts";
 import { MAIN_QUAD, WALKING_METERS_PER_MINUTE } from "./distance.ts";
 import { createWalkTimesLoader } from "./walkTimesData.ts";
-import { onWalkTimesChange, walkInfo } from "./walkTimes.ts";
+import { entranceFor, onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
@@ -59,6 +59,7 @@ const travel = createTravelPlanner({
     return walk.estimate ? Math.round(routeMeters / WALKING_METERS_PER_MINUTE) : walk.minutes;
   },
   pause: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  entrance: (from, to) => entranceFor(from, to),
 });
 
 const apartmentMap = new MapSwitcher({

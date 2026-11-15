@@ -25,6 +25,7 @@ npm run match-landlords  # find each building's page on its landlord's site (pub
 npm run check-links      # open every building's website once and record which links work (public/data/link-check.json)
 npm run fetch-places     # download nearby places (groceries, restaurants, bus stops) from OpenStreetMap into public/data/nearby-places.json
 npm run fetch-photos     # find a street-level photo of each building from Mapillary (needs a free token, below)
+npm run fetch-entrances  # download campus buildings' doors and outlines from OpenStreetMap, so walks end at the closest door (run before build-walk-times)
 npm run build-walk-times # work out walks along sidewalks and streets from every apartment to the Main Quad and each campus building, into public/data/walk-times/
 npm run fetch-courses    # download each semester's courses, sections, times, and buildings from UIUC Course Explorer into public/data/courses/
 npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)

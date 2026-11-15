@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { straightLineMeters } from "../src/distance.ts";
-import { buildWalkGraph, walkMetersTo, type WalkWay } from "../scripts/walkGraph.ts";
+import { buildWalkGraph, walkMetersTo, walkToNearestEntry, type WalkWay } from "../scripts/walkGraph.ts";
 
 /**
  * A tiny made-up neighborhood: an L-shaped street A–B–C, so walking from A to C has to turn the corner,
@@ -45,5 +45,26 @@ describe("walking along the street map", () => {
     const walks = walkMetersTo(graph, [place(A), place(B), place(C)], place(C));
     expect(walks[2]).toBeCloseTo(0, 0);
     expect(walks[1]).toBeCloseTo(meters(B, C), 0);
+  });
+});
+
+describe("walking to a building's closest door", () => {
+  // A long building beside the street with a door at each end: one by corner A, one by corner C.
+  const doorTowardA = { latitude: 40.1003, longitude: -88.23 };
+  const doorTowardC = { latitude: 40.1097, longitude: -88.22 };
+
+  it("ends each walk at whichever door is the shortest walk away, and says which", () => {
+    const graph = buildWalkGraph(ways);
+    const [fromA, fromC] = walkToNearestEntry(graph, [place(A), place(C)], [doorTowardA, doorTowardC]);
+    expect(fromA?.entry).toBe(0);
+    expect(fromC?.entry).toBe(1);
+    expect(fromA!.meters).toBeCloseTo(straightLineMeters(place(A), doorTowardA), 0);
+    expect(fromC!.meters).toBeLessThan(meters(C, B));
+  });
+
+  it("is the same as walking to a point when there's only one", () => {
+    const graph = buildWalkGraph(ways);
+    const [only] = walkToNearestEntry(graph, [place(A)], [place(C)]);
+    expect(only).toEqual({ meters: walkMetersTo(graph, [place(A)], place(C))[0], entry: 0 });
   });
 });

@@ -22,6 +22,8 @@ export interface MeasuredWalk {
   from: LatLng;
   to: LatLng;
   meters: number;
+  /** The building's door (or edge) the walk ends at, when it isn't the building's middle. */
+  entrance?: LatLng;
 }
 
 async function getJson(url: string, fetchFn: FetchFn): Promise<Record<string, unknown> | null> {

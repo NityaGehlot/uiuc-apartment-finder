@@ -83,10 +83,15 @@ function snap(graph: WalkGraph, place: LatLng): { node: number; meters: number }
   return best;
 }
 
-/** Shortest walking distance from one point to every other (Dijkstra's algorithm with a binary heap). */
-function distancesFrom(graph: WalkGraph, start: number): Map<number, number> {
-  const distances = new Map<number, number>([[start, 0]]);
-  const heap: [number, number][] = [[0, start]];
+/**
+ * Shortest walking distance to every point from the nearest of several starting points, each with a head
+ * start (e.g. the walk from a door to the sidewalk), and which start it came from (Dijkstra's algorithm
+ * with a binary heap, started from all of them at once).
+ */
+function distancesFrom(graph: WalkGraph, starts: { node: number; meters: number; label: number }[]): { distances: Map<number, number>; labels: Map<number, number> } {
+  const distances = new Map<number, number>();
+  const labels = new Map<number, number>();
+  const heap: [number, number][] = [];
   const push = (entry: [number, number]) => {
     heap.push(entry);
     let index = heap.length - 1;
@@ -124,6 +129,13 @@ function distancesFrom(graph: WalkGraph, start: number): Map<number, number> {
     }
     return top;
   };
+  for (const start of starts) {
+    if (start.meters < (distances.get(start.node) ?? Infinity)) {
+      distances.set(start.node, start.meters);
+      labels.set(start.node, start.label);
+      push([start.meters, start.node]);
+    }
+  }
   while (heap.length > 0) {
     const [distance, node] = pop();
     if (distance > (distances.get(node) ?? Infinity)) {
@@ -133,20 +145,31 @@ function distancesFrom(graph: WalkGraph, start: number): Map<number, number> {
       const through = distance + next.meters;
       if (through < (distances.get(next.node) ?? Infinity)) {
         distances.set(next.node, through);
+        labels.set(next.node, labels.get(node)!);
         push([through, next.node]);
       }
     }
   }
-  return distances;
+  return { distances, labels };
+}
+
+/**
+ * The walk in meters from each of `froms` to the closest of a building's entry points (its doors, or the
+ * corners of its outline), and which entry point that is; null where there's no way there.
+ */
+export function walkToNearestEntry(graph: WalkGraph, froms: LatLng[], entries: LatLng[]): ({ meters: number; entry: number } | null)[] {
+  const { distances, labels } = distancesFrom(
+    graph,
+    entries.map((entry, label) => ({ ...snap(graph, entry), label })),
+  );
+  return froms.map((from) => {
+    const start = snap(graph, from);
+    const along = distances.get(start.node);
+    return along === undefined ? null : { meters: start.meters + along, entry: labels.get(start.node)! };
+  });
 }
 
 /** The walk in meters from each of `froms` to one place, along the street map; null where there's no way there. */
 export function walkMetersTo(graph: WalkGraph, froms: LatLng[], to: LatLng): (number | null)[] {
-  const end = snap(graph, to);
-  const distances = distancesFrom(graph, end.node);
-  return froms.map((from) => {
-    const start = snap(graph, from);
-    const along = distances.get(start.node);
-    return along === undefined ? null : start.meters + along + end.meters;
-  });
+  return walkToNearestEntry(graph, froms, [to]).map((walk) => walk?.meters ?? null);
 }

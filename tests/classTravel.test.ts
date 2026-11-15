@@ -139,3 +139,23 @@ describe("the walk to a nearby place", () => {
     expect(planner.trip("walk", apartment, coffee)?.minutes).toBe(20);
   });
 });
+
+describe("routes end at the building's door", () => {
+  it("asks for the route to the door the walk was measured to, and files the trip under the building", async () => {
+    const southDoor = { latitude: 40.1137, longitude: -88.2243 };
+    const destinationsAsked: LatLng[] = [];
+    const planner = createTravelPlanner({
+      route: async (_profile, _from, to) => {
+        destinationsAsked.push(to);
+        return { meters: 1200, seconds: 900, path };
+      },
+      busTrip: null,
+      walkMinutes: () => 15,
+      pause: async () => {},
+      entrance: (_from, to) => (to === siebel ? southDoor : null),
+    });
+    await planner.plan(apartment, [siebel, altgeld]);
+    expect(destinationsAsked.slice(0, 2)).toEqual([southDoor, altgeld]);
+    expect(planner.trip("walk", apartment, siebel)?.minutes).toBe(15);
+  });
+});

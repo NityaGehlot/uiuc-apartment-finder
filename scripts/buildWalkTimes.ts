@@ -11,7 +11,8 @@ import { MAIN_QUAD } from "../src/distance.ts";
 import { type CampusBuilding, classBuildings } from "../src/myClasses.ts";
 import { walkTimesFileName } from "../src/walkTimesData.ts";
 import { downloadFromOverpass } from "./overpass.ts";
-import { buildWalkGraph, walkMetersTo, type WalkWay } from "./walkGraph.ts";
+import type { BuildingEntrances } from "./buildingEntrances.ts";
+import { buildWalkGraph, walkToNearestEntry, type WalkWay } from "./walkGraph.ts";
 
 /** A little wider than the apartments and campus, so routes near the edge can go around a block. */
 const WALK_AREA = "40.075,-88.26,40.135,-88.185";
@@ -25,6 +26,10 @@ out body geom qt;`;
 const readJson = async <T>(path: string) => JSON.parse(await readFile(path, "utf8")) as T;
 const { buildings } = await readJson<{ buildings: ApartmentBuilding[] }>("public/data/apartment-buildings.json");
 const { buildings: campus } = await readJson<{ buildings: CampusBuilding[] }>("public/data/campus-buildings.json");
+// Where you can walk into each building (npm run fetch-entrances); without it, walks end at buildings' middles.
+const entrances = await readJson<{ buildings: Record<string, BuildingEntrances> }>("public/data/building-entrances.json")
+  .then((file) => file.buildings)
+  .catch(() => ({}) as Record<string, BuildingEntrances>);
 
 console.log("Downloading the sidewalk and street map from OpenStreetMap…");
 const { elements } = await downloadFromOverpass(QUERY);
@@ -44,8 +49,13 @@ for (const destination of destinations) {
   if (Object.values(files).includes(fileName)) {
     continue; // Two buildings with the same name; the first one's walks stand.
   }
-  const meters = walkMetersTo(graph, buildings, destination).map((walk) => (walk === null ? null : Math.round(walk)));
-  await writeFile(`${folder}/${fileName}`, JSON.stringify({ meters }) + "\n");
+  // Walk to the closest door; without doors, to the closest side of the building; without either, its middle.
+  const known = entrances[destination.name];
+  const entries = known?.doors.length ? known.doors : known?.outline.length ? known.outline : null;
+  const walks = walkToNearestEntry(graph, buildings, entries ? entries.map(([latitude, longitude]) => ({ latitude, longitude })) : [destination]);
+  const meters = walks.map((walk) => (walk === null ? null : Math.round(walk.meters)));
+  const file = entries ? { meters, entrances: entries, entrance: walks.map((walk) => walk?.entry ?? null) } : { meters };
+  await writeFile(`${folder}/${fileName}`, JSON.stringify(file) + "\n");
   files[destination.name] = fileName;
 }
 await writeFile(

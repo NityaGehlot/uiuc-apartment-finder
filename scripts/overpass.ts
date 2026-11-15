@@ -12,6 +12,10 @@ const OVERPASS_SERVERS = [
 ];
 
 export interface OverpassElement {
+  type?: "node" | "way" | "relation";
+  id?: number;
+  /** For a relation, such as a building drawn as several outlines (with "out geom": each way's points). */
+  members?: { type: string; ref: number; role?: string; geometry?: { lat: number; lon: number }[] }[];
   /** For a single point. */
   lat?: number;
   lon?: number;

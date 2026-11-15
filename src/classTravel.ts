@@ -33,6 +33,8 @@ export interface TravelServices {
   /** Walking minutes along streets from the rest of the app, so every screen shows the same walk; given the route's length for places the app hasn't measured. */
   walkMinutes: (from: LatLng, to: LatLng, routeMeters: number) => number;
   pause: (ms: number) => Promise<void>;
+  /** The building door a walk was measured to, so the route ends there instead of the building's middle. */
+  entrance?: (from: LatLng, to: LatLng) => LatLng | null;
 }
 
 export interface TravelPlanner {
@@ -96,7 +98,8 @@ export function createTravelPlanner(services: TravelServices): TravelPlanner {
     if (travelMode === "bus") {
       return services.busTrip ? services.busTrip(from, to) : null;
     }
-    const route = await services.route(PROFILES[travelMode], from, to);
+    // Route to the door the walking time was measured to; the trip is still filed under the building.
+    const route = await services.route(PROFILES[travelMode], from, services.entrance?.(from, to) ?? to);
     await services.pause(PAUSE_MS);
     if (!route) {
       return null;
