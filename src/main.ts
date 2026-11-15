@@ -379,7 +379,7 @@ async function loadNearbyPlaces(): Promise<void> {
   detailsPanel.refresh();
 }
 
-setUpMapFilter();
+setUpMapFilter(localStorage, (hidden) => apartmentMap.setClassRoutesShown(!hidden.has("class")));
 showAll();
 void loadApartmentBuildings();
 void loadNearbyPlaces();

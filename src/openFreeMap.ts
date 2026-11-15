@@ -83,6 +83,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private needsFits: Map<string, NeedsFit> | null = null;
   private walkMinutes: Map<string, number> | null = null;
   private savedIds = new Set<string>();
+  private classRoutesShown = true;
   private searchedMarker: maplibregl.Marker | null = null;
   private classes: CampusClass[] = [];
   private classMarkers: maplibregl.Marker[] = [];
@@ -206,6 +207,11 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
         .addTo(this.map);
       this.flyTo(place);
     }
+  }
+
+  setClassRoutesShown(shown: boolean): void {
+    this.classRoutesShown = shown;
+    void this.drawTravelLines();
   }
 
   showAllClasses(): void {
@@ -378,7 +384,9 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   private async drawTravelLines(): Promise<void> {
     await this.styleLoaded;
     const from = this.travelFrom;
-    const data = travelLines(from ?? { latitude: 0, longitude: 0 }, from ? this.classes : [], this.options.travel, this.options.travel.mode());
+    // With "Your classes" switched off in the key, no routes to them either; the walk to a nearby place stays.
+    const routedClasses = from && this.classRoutesShown ? this.classes : [];
+    const data = travelLines(from ?? { latitude: 0, longitude: 0 }, routedClasses, this.options.travel, this.options.travel.mode());
     const toPlace = from && this.placeTo ? placeRoute(from, this.placeTo, this.options.travel) : null;
     this.showRouteLabels([
       ...data.features.flatMap((feature) =>

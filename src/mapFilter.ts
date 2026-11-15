@@ -33,7 +33,11 @@ export function parseHiddenKinds(saved: string | null): PinKind[] {
   return [];
 }
 
-export function setUpMapFilter(storage: SettingsStorage = localStorage): void {
+/**
+ * Sets up the key's rows. `onChange` hears which kinds are hidden, at the start and after every click,
+ * for what CSS can't hide, like the routes the map draws to your classes.
+ */
+export function setUpMapFilter(storage: SettingsStorage = localStorage, onChange: (hidden: ReadonlySet<PinKind>) => void = () => {}): void {
   const mapSection = document.querySelector<HTMLElement>("#map-section")!;
   const showAllButton = document.querySelector<HTMLButtonElement>("#map-key-show-all")!;
   const toggles = [...document.querySelectorAll<HTMLButtonElement>("#map-key .map-key__toggle")];
@@ -56,6 +60,7 @@ export function setUpMapFilter(storage: SettingsStorage = localStorage): void {
       toggle.setAttribute("aria-pressed", String(!hidden.has(toggle.dataset.kind as PinKind)));
     }
     showAllButton.hidden = hidden.size === 0 || onlyTheUsualHidden();
+    onChange(new Set(hidden));
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify([...hidden]));
     } catch {

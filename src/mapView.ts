@@ -47,6 +47,8 @@ export interface ApartmentMapView {
   showAllClasses(): void;
   /** Marks the buildings the person has classes in, and draws walking lines to them from the open apartment. */
   showClasses(classes: CampusClass[]): void;
+  /** Shows or hides the classes' routes and time labels, when "Your classes" is switched off in the key. */
+  setClassRoutesShown(shown: boolean): void;
   /** Moves to the building one of the person's classes meets in, e.g. from a class card's Map button in My classes. */
   focusClass(classId: string): void;
   /** Highlights the pin for what's selected, or none when given null. */

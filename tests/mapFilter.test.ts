@@ -76,6 +76,14 @@ describe("filtering the map with its key", () => {
     expect(showAll().hidden).toBe(true);
   });
 
+  it("tells the map which kinds are hidden, so it can stop drawing routes to hidden classes", () => {
+    const seen: string[][] = [];
+    setUpMapFilter(storage, (hidden) => seen.push([...hidden].sort()));
+    toggle("class").click();
+    toggle("class").click();
+    expect(seen).toEqual([["no-price"], ["class", "no-price"], ["no-price"]]);
+  });
+
   it("remembers what was hidden after a reload", () => {
     setUpMapFilter(storage);
     toggle("manual").click();
