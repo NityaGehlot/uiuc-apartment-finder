@@ -3734,3 +3734,15 @@ body[data-screen="roommates"] #roommates-section h2,
 .map-header {
   justify-content: flex-end;
 }
+
+/* Every row of the map key is as tall as the tallest, so a name that wraps doesn't leave the other rows shorter. */
+#map-section #map-key {
+  grid-auto-rows: 1fr;
+}
+
+/* Room under the key (and the Show all link) before the window's edge. */
+@media (min-width: 801px) {
+  body:is([data-screen="apartments"], [data-screen="roommates"]) main {
+    padding-bottom: 20px;
+  }
+}
