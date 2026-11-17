@@ -1,6 +1,16 @@
 import { friendlyError, listLoadError } from "./accounts.ts";
 import type { AccountState } from "./accountService.ts";
-import { type ChatMessage, type ChatRef, type ChatServices, chatKey, messagePreview, messageTime, unreadCount, validateMessage } from "./chat.ts";
+import {
+  type ChatMessage,
+  type ChatRef,
+  type ChatServices,
+  chatKey,
+  messagePreview,
+  messageTime,
+  type SharedApartment,
+  unreadCount,
+  validateMessage,
+} from "./chat.ts";
 import type { Me, RoommateGroup } from "./roommates.ts";
 
 export interface ChatPanelOptions {
@@ -14,6 +24,16 @@ export interface ChatPanelOptions {
   isShowing: () => boolean;
   onScreenChange: (listener: () => void) => void;
   openRoommates: () => void;
+  /** Shows an apartment shared in the chat on the map. */
+  onShowApartment: (buildingId: string) => void;
+  /** Hears when sharing becomes possible or not (signing in or out, joining or leaving a group). */
+  onCanShareChange: () => void;
+}
+
+/** What the rest of the app can do with the chat: the apartment panel's Share in chat button. */
+export interface ChatAccess {
+  canShare(): boolean;
+  share(apartment: SharedApartment): Promise<void>;
 }
 
 const SIGN_IN_REASON = "Sign in to chat with your roommates.";
@@ -23,9 +43,10 @@ const FOLLOW_PX = 80;
 
 /**
  * The Chat tab: the person's roommate group chat, with live messages (who sent each and when),
- * sending with Enter, deleting their own messages, and unread counts on the chat and the tab.
+ * apartments shared from the map as cards, sending with Enter, deleting their own messages, and
+ * unread counts on the chat and the tab.
  */
-export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): void {
+export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): ChatAccess {
   const { services } = options;
   root.innerHTML = `
     <p class="chat__status" role="status" aria-live="polite"></p>
@@ -160,11 +181,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): vo
         time.dateTime = new Date(message.sentAt).toISOString();
         time.textContent = message.pending ? "Sending…" : messageTime(message.sentAt, now);
         meta.append(sender, time);
-        const text = document.createElement("p");
-        text.className = "chat__text";
-        // textContent, so a message is always shown as typed and never runs as page code.
-        text.textContent = message.text;
-        row.append(meta, text);
+        row.append(meta, message.apartment ? apartmentCard(message.apartment) : messageText(message.text));
         if (mine) {
           const remove = document.createElement("button");
           remove.type = "button";
@@ -186,6 +203,32 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): vo
     if (following || newest?.senderUid === self.uid) {
       messageList.scrollTop = messageList.scrollHeight;
     }
+  }
+
+  function messageText(typed: string): HTMLElement {
+    const text = document.createElement("p");
+    text.className = "chat__text";
+    // textContent, so a message is always shown as typed and never runs as page code.
+    text.textContent = typed;
+    return text;
+  }
+
+  function apartmentCard(apartment: SharedApartment): HTMLElement {
+    const card = document.createElement("div");
+    card.className = "chat__card";
+    const name = document.createElement("strong");
+    name.className = "chat__card-name";
+    name.textContent = apartment.name;
+    const address = document.createElement("span");
+    address.className = "chat__card-address";
+    address.textContent = apartment.address;
+    const map = document.createElement("button");
+    map.type = "button";
+    map.className = "secondary-button chat__card-map";
+    map.textContent = "Show on map";
+    map.addEventListener("click", () => options.onShowApartment(apartment.id));
+    card.append(name, address, map);
+    return card;
   }
 
   /** While the chat is on screen, everything in it counts as read. */
@@ -283,6 +326,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): vo
             groupLoaded = true;
             watchMessagesOf(openChat());
             render();
+            options.onCanShareChange();
           },
           onError,
         ),
@@ -299,7 +343,18 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): vo
       ];
     }
     render();
+    options.onCanShareChange();
   });
+
+  return {
+    canShare: () => me !== null && group !== null,
+    async share(apartment) {
+      const chat = openChat();
+      if (me && chat) {
+        await services.shareApartment(chat, me, apartment);
+      }
+    },
+  };
 }
 
 function badgeText(count: number): string {

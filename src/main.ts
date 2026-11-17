@@ -38,7 +38,7 @@ import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
 import { currentScreen, onScreenChange, setUpScreens, showScreen } from "./screens.ts";
-import { setUpChatPanel } from "./chatPanel.ts";
+import { type ChatAccess, setUpChatPanel } from "./chatPanel.ts";
 import { createChatService } from "./chatService.ts";
 import { setUpRoommatesPanel, type ShortlistAccess } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
@@ -94,6 +94,8 @@ const reviews: ReviewsServices = {
 
 /** The roommate group's shortlist, set once the Roommates panel is set up below. */
 let shortlistAccess: ShortlistAccess | null = null;
+/** The group chat, set once the Chat panel is set up below. */
+let chatAccess: ChatAccess | null = null;
 const detailsPanel = setUpDetailsPanel(
   {
     isSaved: (buildingId) => savedBuildingsPanel.isSaved(buildingId),
@@ -106,6 +108,14 @@ const detailsPanel = setUpDetailsPanel(
     shortlist: {
       state: (buildingId) => shortlistAccess?.state(buildingId) ?? null,
       add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
+    },
+    shareInChat: {
+      canShare: () => chatAccess?.canShare() ?? false,
+      share: async (building) => {
+        await chatAccess?.share({ id: building.id, name: building.name, address: building.address });
+        // Open the chat, so the card is in view and a message about it can follow.
+        showScreen("chat");
+      },
     },
   },
   (selection) => apartmentMap.setSelection(selection),
@@ -165,7 +175,7 @@ shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#room
     document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
   },
 });
-setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
+chatAccess = setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
   services: createChatService(database),
   watchMyGroup: (uid, onChange, onError) => roommatesService.watchMyGroup(uid, onChange, onError),
   watchAccount,
@@ -174,6 +184,14 @@ setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
   isShowing: () => currentScreen() === "chat",
   onScreenChange: (listener) => onScreenChange(() => listener()),
   openRoommates: () => showScreen("roommates"),
+  onShowApartment: (buildingId) => {
+    // The map is on Apartments; the Chat tab hides it.
+    showScreen("apartments");
+    apartmentMap.focusBuilding(buildingId);
+    revealMap();
+  },
+  // The open apartment's Share in chat button appears once there's a group chat to share in.
+  onCanShareChange: () => detailsPanel.refresh(),
 });
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => {

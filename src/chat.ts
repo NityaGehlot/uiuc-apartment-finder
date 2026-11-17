@@ -1,7 +1,7 @@
 import type { Me } from "./roommates.ts";
 
 /**
- * Chat: a roommate group's group chat. Messages are stored in Firestore at groups/{id}/messages, and
+ * Chat: a roommate group's group chat, with messages and apartments shared from the map. Messages are stored in Firestore at groups/{id}/messages, and
  * when each person last read each chat at users/{uid}/chatReads/{chat key}, for unread counts
  * (firestore.rules checks who may do what).
  */
@@ -14,6 +14,15 @@ export interface ChatMessage {
   sentAt: number;
   /** Still on its way to the server. */
   pending?: boolean;
+  /** An apartment shared from the map, shown as a card (its text is empty). */
+  apartment?: SharedApartment;
+}
+
+/** An apartment as it's shared in a chat: enough to show it and find it on the map. */
+export interface SharedApartment {
+  id: string;
+  name: string;
+  address: string;
 }
 
 /** Which chat: for now, a roommate group's. */
@@ -27,6 +36,7 @@ export interface ChatServices {
   /** Keeps a live view of a chat's latest messages, oldest first; returns a function that stops watching. */
   watchMessages(chat: ChatRef, onChange: (messages: ChatMessage[]) => void, onError: (error: unknown) => void): () => void;
   send(chat: ChatRef, me: Me, text: string): Promise<void>;
+  shareApartment(chat: ChatRef, me: Me, apartment: SharedApartment): Promise<void>;
   deleteMessage(chat: ChatRef, messageId: string): Promise<void>;
   /** Keeps a live view of when the person last read each chat, by chat key. */
   watchReads(uid: string, onChange: (reads: Record<string, number>) => void, onError: (error: unknown) => void): () => void;
@@ -79,7 +89,8 @@ export function messagePreview(latest: ChatMessage | undefined, myUid: string): 
   if (!latest) {
     return "No messages yet";
   }
-  return `${latest.senderUid === myUid ? "You" : latest.senderUsername}: ${latest.text}`;
+  const who = latest.senderUid === myUid ? "You" : latest.senderUsername;
+  return latest.apartment ? `${who} shared ${latest.apartment.name}` : `${who}: ${latest.text}`;
 }
 
 /** The chat's name for remembering when it was last read: "group_{group id}". */

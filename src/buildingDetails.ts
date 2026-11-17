@@ -31,6 +31,11 @@ export interface BuildingActions {
     state(buildingId: string): "can-add" | "added" | null;
     add(building: BuildingWithDetails): Promise<void>;
   };
+  /** Sharing in the group chat; left out in tests that don't need it. */
+  shareInChat?: {
+    canShare(): boolean;
+    share(building: BuildingWithDetails): Promise<void>;
+  };
 }
 
 /**
@@ -126,6 +131,9 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
       });
     }
     buttons.append(shortlistButton);
+  }
+  if (actions.shareInChat?.canShare()) {
+    buttons.append(shareInChatButton(building, actions.shareInChat));
   }
   // The buttons go above the floor plans, so a long table can't push them out of sight.
   if (building.photo) {
@@ -269,4 +277,23 @@ export function buildingFacts(building: BuildingWithDetails, hasClasses = false)
     details.checkedOn ? `Details checked ${details.checkedOn}` : null,
   ];
   return facts.filter((fact): fact is string => fact !== null);
+}
+
+/** Shares the apartment in the group chat, as a card roommates can open on the map. */
+function shareInChatButton(building: BuildingWithDetails, chat: NonNullable<BuildingActions["shareInChat"]>): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary-button building-details__share";
+  button.textContent = "Share in chat";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await chat.share(building);
+      button.textContent = "✓ Shared in chat";
+    } catch {
+      button.textContent = "Couldn't share it. Try again";
+    }
+    button.disabled = false;
+  });
+  return button;
 }

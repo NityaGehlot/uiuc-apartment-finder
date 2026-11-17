@@ -48,6 +48,12 @@ describe("messagePreview", () => {
     expect(messagePreview(message("u1", 1, "ok"), "u1")).toBe("You: ok");
     expect(messagePreview(undefined, "u1")).toBe("No messages yet");
   });
+
+  it("says who shared an apartment", () => {
+    const shared = { ...message("u2", 1, ""), apartment: { id: "hub", name: "Hub on Campus", address: "1001 S Wright St" } };
+    expect(messagePreview(shared, "u1")).toBe("alex shared Hub on Campus");
+    expect(messagePreview({ ...shared, senderUid: "u1" }, "u1")).toBe("You shared Hub on Campus");
+  });
 });
 
 describe("chatKey", () => {

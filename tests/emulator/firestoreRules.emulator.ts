@@ -422,6 +422,19 @@ describe("a group's chat", () => {
     await denied(createChatService(asAlex).send(chat, { uid: alex.uid, username: "Nitya" }, "hi"));
   });
 
+  it("lets members share an apartment as a card, and refuses a bad one", async () => {
+    const { group, chat } = await testHouseWithAlex();
+    const hub = { id: "hub", name: "Hub on Campus", address: "1001 S Wright St" };
+    await createChatService(asNitya).shareApartment(chat, nitya, hub);
+    const [shared] = await messagesIn(asAlex, chat, 1);
+    expect(shared).toMatchObject({ senderUsername: "Nitya", text: "", apartment: hub });
+    const card = { senderUid: alex.uid, senderUsername: "alex", text: "", sentAt: serverTimestamp() };
+    await denied(addDoc(messages(asAlex, group.id), { ...card, apartment: { ...hub, website: "x" } }));
+    await denied(addDoc(messages(asAlex, group.id), { ...card, apartment: { ...hub, name: "x".repeat(201) } }));
+    await denied(addDoc(messages(asAlex, group.id), { ...card, apartment: { ...hub, id: 5 } }));
+    await denied(addDoc(messages(asSam, group.id), { ...card, senderUid: sam.uid, senderUsername: "sam", apartment: hub }));
+  });
+
   it("lets only the sender delete a message, and nobody edit one", async () => {
     const { group, chat } = await testHouseWithAlex();
     await createChatService(asNitya).send(chat, nitya, "mine");

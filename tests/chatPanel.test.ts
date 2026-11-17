@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
 import { type ChatMessage, type ChatRef, type ChatServices, chatKey } from "../src/chat.ts";
-import { setUpChatPanel } from "../src/chatPanel.ts";
+import { type ChatAccess, setUpChatPanel } from "../src/chatPanel.ts";
 import type { Me, RoommateGroup } from "../src/roommates.ts";
 
 /** A stand-in for Firestore: messages by chat, and when each person last read each chat. */
@@ -33,6 +33,14 @@ class FakeChat implements ChatServices {
     const list = this.messages.get(chatKey(chat)) ?? [];
     this.clock += 1_000;
     list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text, sentAt: this.clock });
+    this.messages.set(chatKey(chat), list);
+    this.notify();
+  }
+
+  async shareApartment(chat: ChatRef, me: Me, apartment: { id: string; name: string; address: string }) {
+    const list = this.messages.get(chatKey(chat)) ?? [];
+    this.clock += 1_000;
+    list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text: "", sentAt: this.clock, apartment });
     this.messages.set(chatKey(chat), list);
     this.notify();
   }
@@ -78,6 +86,9 @@ let signedInUid: string | null;
 let onChatScreen: boolean;
 let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
 let openedRoommates: number;
+let shownOnMap: string[];
+let canShareChanges: number;
+let access: ChatAccess;
 
 /** Lets the fake database's updates and the panel's awaits finish. */
 const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -120,9 +131,11 @@ beforeEach(() => {
   signedInUid = null;
   onChatScreen = true;
   openedRoommates = 0;
+  shownOnMap = [];
+  canShareChanges = 0;
   askToSignIn = vi.fn<(reason: string) => void>();
   window.confirm = () => true;
-  setUpChatPanel(panel(), {
+  access = setUpChatPanel(panel(), {
     services: chat,
     watchMyGroup: (uid, onChange) => {
       queueMicrotask(() => onChange(groupOf[uid] ?? null));
@@ -134,6 +147,8 @@ beforeEach(() => {
     isShowing: () => onChatScreen,
     onScreenChange: (listener) => screenListeners.push(listener),
     openRoommates: () => openedRoommates++,
+    onShowApartment: (buildingId) => shownOnMap.push(buildingId),
+    onCanShareChange: () => canShareChanges++,
   });
 });
 
@@ -225,6 +240,44 @@ describe("the group chat", () => {
     messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
     await settle();
     expect(texts()).toEqual(["keep me"]);
+  });
+});
+
+describe("sharing an apartment", () => {
+  const hub = { id: "hub", name: "Hub on Campus", address: "1001 S Wright St" };
+
+  it("is only possible in a group", async () => {
+    expect(access.canShare()).toBe(false);
+    groupOf = { u1: null };
+    await signIn(people.nitya);
+    expect(access.canShare()).toBe(false);
+    groupOf = { u1: house };
+    await signIn(people.nitya);
+    expect(access.canShare()).toBe(true);
+    expect(canShareChanges).toBeGreaterThan(0);
+  });
+
+  it("shows a card with the apartment that opens it on the map, for everyone", async () => {
+    await signIn(people.nitya);
+    await access.share(hub);
+    await settle();
+    await signIn(people.alex);
+    const card = panel().querySelector(".chat__card")!;
+    expect(card.querySelector(".chat__card-name")!.textContent).toBe("Hub on Campus");
+    expect(card.querySelector(".chat__card-address")!.textContent).toBe("1001 S Wright St");
+    expect(messageRows()[0].querySelector(".chat__sender")!.textContent).toBe("Nitya");
+    expect(panel().querySelector(".chat__item-preview")!.textContent).toBe("Nitya shared Hub on Campus");
+    card.querySelector<HTMLButtonElement>(".chat__card-map")!.click();
+    expect(shownOnMap).toEqual(["hub"]);
+  });
+
+  it("can be deleted like any message you sent", async () => {
+    await signIn(people.nitya);
+    await access.share(hub);
+    await settle();
+    messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    await settle();
+    expect(panel().querySelector(".chat__card")).toBeNull();
   });
 });
 

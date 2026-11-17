@@ -3190,3 +3190,26 @@ body[data-screen="chat"] main {
     grid-template-columns: 1fr;
   }
 }
+
+/* An apartment shared in the chat. */
+.chat__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.chat__card-address {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.chat__card-map {
+  margin-top: 4px;
+}

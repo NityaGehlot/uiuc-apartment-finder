@@ -189,21 +189,32 @@ service cloud.firestore {
       }
 
       // The group chat: members read it and send messages as themselves, stamped with the server's
-      // time; only the sender can delete a message, and nobody can edit one.
+      // time; a message is text, or an apartment shared from the map (with empty text). Only the
+      // sender can delete a message, and nobody can edit one.
       match /messages/{messageId} {
         function isMember() {
           return request.auth != null
             && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids;
         }
 
+        function validApartment(apartment) {
+          return apartment is map
+            && apartment.keys().hasOnly(['id', 'name', 'address'])
+            && apartment.id is string && apartment.id.size() > 0 && apartment.id.size() <= 300
+            && apartment.name is string && apartment.name.size() <= 200
+            && apartment.address is string && apartment.address.size() <= 300;
+        }
+
         allow read: if isMember();
 
         allow create: if isMember()
-          && request.resource.data.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'sentAt'])
+          && request.resource.data.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'sentAt'])
           && request.resource.data.senderUid == request.auth.uid
           && request.resource.data.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
           && request.resource.data.text is string
-          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+          && ('apartment' in request.resource.data
+            ? validApartment(request.resource.data.apartment) && request.resource.data.text == ''
+            : request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000)
           && request.resource.data.sentAt == request.time;
 
         allow update: if false;

@@ -41,6 +41,7 @@ export function createChatService(database: Firestore): ChatServices {
                 text: data.text,
                 sentAt: data.sentAt.toMillis(),
                 pending: message.metadata.hasPendingWrites,
+                ...(data.apartment ? { apartment: data.apartment } : {}),
               };
             }),
           ),
@@ -50,6 +51,16 @@ export function createChatService(database: Firestore): ChatServices {
 
     async send(chat, me, text) {
       await addDoc(messages(chat), { senderUid: me.uid, senderUsername: me.username, text: text.trim(), sentAt: serverTimestamp() });
+    },
+
+    async shareApartment(chat, me, apartment) {
+      await addDoc(messages(chat), {
+        senderUid: me.uid,
+        senderUsername: me.username,
+        text: "",
+        apartment: { id: apartment.id, name: apartment.name, address: apartment.address },
+        sentAt: serverTimestamp(),
+      });
     },
 
     async deleteMessage(chat, messageId) {
