@@ -279,7 +279,7 @@ function buildEmptyRow(): HTMLTableRowElement {
   row.className = "empty-row";
   const cell = document.createElement("td");
   cell.colSpan = COLUMNS.length + 2; // The columns, "Fits your needs", and the buttons.
-  cell.textContent = "No apartments to compare yet. Press ☆ Save on a map pin, or add one with the form below.";
+  cell.textContent = "Save places to compare them here.";
   row.append(cell);
   return row;
 }

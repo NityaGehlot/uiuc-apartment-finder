@@ -413,9 +413,9 @@ async function loadApartmentBuildings(): Promise<void> {
     void walkTimes.load("Main Quad", MAIN_QUAD, buildingsWithDetails);
     loadWalksToClasses();
     applyWalkColors();
-    buildingsStatus.textContent = `${buildingsWithDetails.length} apartment buildings near campus. Click a blue pin for details and its website; zoom in to see smaller buildings known by their address.`;
+    buildingsStatus.textContent = `${buildingsWithDetails.length} places`;
   } catch {
-    buildingsStatus.textContent = "Couldn't load apartment buildings. Reload the page to try again; apartments you added still work.";
+    buildingsStatus.textContent = "Couldn't load apartments. Reload to try again.";
     buildingsStatus.dataset.kind = "error";
   }
 }

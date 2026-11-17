@@ -99,7 +99,7 @@ describe("the 'Color pins by walk to my classes' switch", () => {
     const walkColors = setUpWalkColors({ storage, onChange: () => {} });
     expect(toggle().disabled).toBe(true);
     expect(hint().hidden).toBe(false);
-    expect(hint().textContent).toMatch(/Add your classes first/);
+    expect(hint().textContent).toMatch(/Add classes first/);
     walkColors.setClassesAvailable(true);
     expect(toggle().disabled).toBe(false);
     expect(hint().hidden).toBe(true);

@@ -30,6 +30,28 @@ describe("screenFromHash", () => {
   });
 });
 
+describe("how much the page says", () => {
+  it("has no paragraphs of instructions: every heading, label, and note is a few words", () => {
+    const visible = [...document.querySelectorAll("h2, h3, label, legend, p, .map-key__name, button, summary")].filter(
+      (element) => !element.closest(".visually-hidden, script, dialog, [data-help]") && !element.classList.contains("visually-hidden"),
+    );
+    /** What's on screen: a label's own words (not its menu's options), without text kept for screen readers. */
+    const shown = (element: Element) => {
+      const copy = element.cloneNode(true) as Element;
+      copy.querySelectorAll(".visually-hidden, select, option").forEach((hidden) => hidden.remove());
+      return copy.textContent ?? "";
+    };
+    const wordy = visible
+      .map((element) => shown(element).replace(/\s+/g, " ").trim())
+      .filter((text) => text.split(/\s+/).length > 10);
+    expect(wordy).toEqual([]);
+  });
+
+  it("has no footer line repeating what each price table says", () => {
+    expect(document.querySelector(".page-footer")).toBeNull();
+  });
+});
+
 describe("the navigation bar", () => {
   it("holds every screen, in order, with a name and an icon, and your account", () => {
     const nav = document.querySelector<HTMLElement>("nav.app-nav")!;

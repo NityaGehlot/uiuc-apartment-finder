@@ -393,10 +393,6 @@ body[data-screen="classes"] .class-finder__status:empty {
   display: none;
 }
 
-.add-classes__source {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-}
 
 /* "My classes  8 classes · pink on the map" on one line. */
 body[data-screen="classes"] #classes-section {
@@ -933,12 +929,6 @@ button[type="submit"]:disabled,
   color: var(--success);
 }
 
-.page-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-  padding: 16px;
-}
 
 /* Map details */
 .maplibregl-map {
@@ -3482,15 +3472,12 @@ body[data-screen="chat"] main {
     height: 100%;
   }
 
-  /* The page fills the window exactly, with the reminder about rent tucked under it. */
+  /* The page fills the window exactly. */
   body:is([data-screen="apartments"], [data-screen="roommates"]) main {
-    height: max(600px, calc(100vh - 36px));
+    height: max(600px, 100vh);
     padding-bottom: 0;
   }
 
-  body:is([data-screen="apartments"], [data-screen="roommates"]) .page-footer {
-    padding: 8px 16px;
-  }
 }
 
 /* The key: a compact strip under the map, so the map (and on a phone, the side panel) keeps the room. */
@@ -3598,7 +3585,7 @@ body[data-screen="roommates"] #roommates-section h2,
 #chat-section {
   display: flex;
   flex-direction: column;
-  height: max(480px, calc(100vh - 52px));
+  height: max(480px, calc(100vh - 16px));
   margin: 16px 20px 0;
 }
 
@@ -3609,9 +3596,6 @@ body[data-screen="roommates"] #roommates-section h2,
   min-height: 0;
 }
 
-body[data-screen="chat"] .page-footer {
-  padding: 8px 16px;
-}
 
 /* Signed out, or not in a group yet: the message and its button sit in the middle of the space. */
 #chat-panel:not(:has(.chat__conversation:not([hidden]))) {
@@ -3729,7 +3713,7 @@ body[data-screen="chat"] .page-footer {
 
 @media (max-width: 700px) {
   #chat-section {
-    height: max(420px, calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom) - 52px));
+    height: max(420px, calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom) - 12px));
     margin: 12px 12px 0;
   }
 
@@ -3744,4 +3728,9 @@ body[data-screen="chat"] .page-footer {
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
+}
+
+/* The map needs no title; its Map / 3D switch sits at its top right. */
+.map-header {
+  justify-content: flex-end;
 }

@@ -66,7 +66,7 @@ describe("reading reviews", () => {
     const fake = fakeServices(null);
     show(fake.services);
     fake.deliver([]);
-    expect(text(".reviews__status")).toBe("No reviews yet. Be the first to write one.");
+    expect(text(".reviews__status")).toBe("No reviews yet.");
     expect(section.querySelector<HTMLElement>(".reviews__summary")!.hidden).toBe(true);
   });
 
@@ -80,7 +80,7 @@ describe("reading reviews", () => {
   it("links to the apartment's reviews on Google Maps and Reddit", () => {
     show(fakeServices(null).services);
     const links = [...section.querySelectorAll<HTMLAnchorElement>(".reviews__links a")];
-    expect(links.map((link) => link.textContent)).toEqual(["See Google reviews ↗", 'Search r/UIUC for "Gregory Place West" ↗', 'Search r/UIUC for "JSM Living" ↗']);
+    expect(links.map((link) => link.textContent)).toEqual(["Google reviews ↗", "Reddit: Gregory Place West ↗", "Reddit: JSM Living ↗"]);
     expect(links[0].href).toContain("google.com/maps/search");
     expect(links[0].target).toBe("_blank");
   });

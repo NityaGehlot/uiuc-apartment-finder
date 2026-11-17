@@ -145,7 +145,7 @@ export function setUpMyClassesPanel({
     finder.hidden = !signedIn;
     if (!signedIn) {
       list.replaceChildren();
-      setStatus("Sign in to add your classes and see how far each apartment is from them.", "info");
+      setStatus("Sign in to add classes.", "info");
       return;
     }
     if (!loaded || editingId) {

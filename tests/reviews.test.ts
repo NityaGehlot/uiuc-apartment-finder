@@ -81,7 +81,7 @@ describe("links to reviews on other sites", () => {
 
   it("searches r/UIUC for the name students use, without the part after a colon or dash", () => {
     expect(redditSearches({ name: "Arbor Apartments: Walnut", addressOnly: false, landlord: null })).toEqual([
-      { label: 'Search r/UIUC for "Arbor Apartments" ↗', url: reddit("Arbor Apartments") },
+      { label: "Reddit: Arbor Apartments ↗", url: reddit("Arbor Apartments") },
     ]);
     expect(redditSearches({ name: "Hub Champaign - Daniel", addressOnly: false, landlord: null })[0].url).toBe(reddit("Hub Champaign"));
     expect(redditSearches({ name: "Burnham 310 (Leasing Office)", addressOnly: false, landlord: null })[0].url).toBe(reddit("Burnham 310"));
@@ -89,18 +89,18 @@ describe("links to reviews on other sites", () => {
 
   it("also searches the landlord, where most threads are", () => {
     expect(redditSearches({ name: "Gregory Place West", addressOnly: false, landlord: "JSM Living" })).toEqual([
-      { label: 'Search r/UIUC for "Gregory Place West" ↗', url: reddit("Gregory Place West") },
-      { label: 'Search r/UIUC for "JSM Living" ↗', url: reddit("JSM Living") },
+      { label: "Reddit: Gregory Place West ↗", url: reddit("Gregory Place West") },
+      { label: "Reddit: JSM Living ↗", url: reddit("JSM Living") },
     ]);
     expect(redditSearches({ name: "Seven07", addressOnly: false, landlord: "Seven07" })).toHaveLength(1);
   });
 
   it("searches only the landlord for buildings known just by their address, since nobody posts about an address", () => {
     expect(redditSearches({ name: "509 E Stoughton St", addressOnly: true, landlord: "Green Street Realty" })).toEqual([
-      { label: 'Search r/UIUC for "Green Street Realty" ↗', url: reddit("Green Street Realty") },
+      { label: "Reddit: Green Street Realty ↗", url: reddit("Green Street Realty") },
     ]);
     expect(redditSearches({ name: "509 E Stoughton St", addressOnly: true, landlord: null })).toEqual([
-      { label: 'Search r/UIUC for "509 E Stoughton" ↗', url: reddit("509 E Stoughton") },
+      { label: "Reddit: 509 E Stoughton ↗", url: reddit("509 E Stoughton") },
     ]);
   });
 });

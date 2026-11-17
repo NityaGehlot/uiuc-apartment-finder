@@ -37,7 +37,7 @@ export interface ChatAccess {
 }
 
 const SIGN_IN_REASON = "Sign in to chat with your roommates.";
-const NO_GROUP = "Make or join a group on the Roommates tab to get a group chat with your roommates.";
+const NO_GROUP = "Join a roommate group to chat.";
 /** Close enough to the bottom of the messages to keep following new ones. */
 const FOLLOW_PX = 80;
 

@@ -61,7 +61,7 @@ export function buildReviewsSection(
     const rating = averageRating(reviews);
     summary.hidden = rating === null;
     summary.textContent = rating ? `★ ${rating.average} · ${rating.count} review${rating.count === 1 ? "" : "s"}` : "";
-    setStatus(reviews.length === 0 ? "No reviews yet. Be the first to write one." : notice);
+    setStatus(reviews.length === 0 ? "No reviews yet." : notice);
     list.replaceChildren(
       ...sortReviews(reviews).map((review) =>
         buildReview(review, review === mine, {
@@ -234,7 +234,7 @@ function buildSignInButton(services: ReviewsServices): HTMLButtonElement {
 function buildOutsideLinks(building: { name: string; address: string; addressOnly: boolean; landlord: string | null }): HTMLElement {
   const links = document.createElement("p");
   links.className = "reviews__links";
-  for (const { label, url } of [{ label: "See Google reviews ↗", url: googleReviewsUrl(building) }, ...redditSearches(building)]) {
+  for (const { label, url } of [{ label: "Google reviews ↗", url: googleReviewsUrl(building) }, ...redditSearches(building)]) {
     const link = document.createElement("a");
     link.href = url;
     link.target = "_blank";

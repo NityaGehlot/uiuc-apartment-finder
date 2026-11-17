@@ -166,7 +166,7 @@ describe("before there's anyone to chat with", () => {
   it("points you to Roommates when you're not in a group", async () => {
     groupOf = { u1: null };
     await signIn(people.nitya);
-    expect(status()).toBe("Make or join a group on the Roommates tab to get a group chat with your roommates.");
+    expect(status()).toBe("Join a roommate group to chat.");
     expect(panel().querySelector<HTMLElement>(".chat__conversation")!.hidden).toBe(true);
     panel().querySelector<HTMLButtonElement>(".chat__go-roommates")!.click();
     expect(openedRoommates).toBe(1);

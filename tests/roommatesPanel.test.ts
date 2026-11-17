@@ -241,7 +241,7 @@ beforeEach(() => {
 describe("signed out", () => {
   it("asks you to sign in to make a group", async () => {
     await signOut();
-    expect(status()).toBe("Sign in to make a group with your roommates and vote on apartments together.");
+    expect(status()).toBe("Sign in to plan with your roommates.");
     await click("Sign in");
     expect(askToSignIn).toHaveBeenCalled();
   });

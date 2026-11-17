@@ -116,7 +116,7 @@ describe("finding a class by course", () => {
     await search("MATH 231");
     choices().forEach((choice) => (choice.querySelector("input")!.checked = true));
     root.querySelector<HTMLButtonElement>(".class-finder__add")!.click();
-    await vi.waitFor(() => expect(status()).toBe("Added 2 classes. They're on the map in pink."));
+    await vi.waitFor(() => expect(status()).toBe("Added 2 classes."));
     expect(added.map((each) => `${each.name} ${each.schedule.section} · ${each.building.name}`)).toEqual([
       "MATH 231 EL2 · Wohlers Hall",
       "MATH 231 EDE · Armory",

@@ -256,7 +256,7 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
       if (toAdd.length) {
         await services.addClasses(toAdd);
       }
-      const added = toAdd.length ? `Added ${toAdd.length} class${toAdd.length === 1 ? "" : "es"}. They're on the map in pink.` : "Nothing was added.";
+      const added = toAdd.length ? `Added ${toAdd.length} class${toAdd.length === 1 ? "" : "es"}.` : "Nothing was added.";
       setStatus([added, ...skipped].join(" "));
       show([]);
     } catch {

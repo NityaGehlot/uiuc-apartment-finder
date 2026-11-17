@@ -37,7 +37,7 @@ export function setUpApartmentSearchBox(handlers: {
 
   function showPlaceholder(): void {
     if (!input.disabled) {
-      input.placeholder = onClasses() ? "Search apartments or campus buildings" : "Search apartments, e.g. Seven07";
+      input.placeholder = onClasses() ? "Search apartments or campus buildings" : "Search apartments";
     }
   }
   // Both screens share this box, so it remembers each screen's own search and puts it back on return.

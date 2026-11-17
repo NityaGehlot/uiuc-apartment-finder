@@ -117,7 +117,7 @@ describe("the week, like Google Calendar", () => {
 
   it("says how to fill it in when there are no classes, and lists classes without set times", () => {
     setUp().show([]);
-    expect(root.querySelector(".week__empty")!.textContent).toBe("Your week will show here once you add classes or import your Google Calendar.");
+    expect(root.querySelector(".week__empty")!.textContent).toBe("Add classes or import your Google Calendar to fill your week.");
     setUp().show([math, handAdded]);
     expect(root.querySelector(".week__unscheduled")!.textContent).toBe("No set time: CS 124 · Siebel Center for Computer Science");
   });
@@ -196,6 +196,8 @@ describe("your Google Calendar, saved in your account", () => {
     const box = root.querySelector(".cal__source")!;
     expect(box.querySelector(".cal__import")!.textContent).toContain("Import Google Calendar");
     expect(box.textContent).toContain("Settings → Import & export → Export");
+    // Folded away under a short "How?" until someone wants it.
+    expect(box.querySelector("details:not([open]) > summary")!.textContent).toBe("How?");
     expect(box.querySelector<HTMLElement>(".cal__remove")!.hidden).toBe(true);
   });
 

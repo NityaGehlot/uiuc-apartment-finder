@@ -62,7 +62,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     <form class="roommates__create" novalidate hidden>
       <label>Group name <input name="groupName" maxlength="40" autocomplete="off" placeholder="e.g. Fall 2027 apartment" /></label>
       <button type="submit">Make group</button>
-      <p class="hint">Make a group, then invite your roommates by username or with a link.</p>
+      <p class="hint">Then invite roommates by username or link.</p>
     </form>
     <div class="roommates__group" hidden>
       <h3 class="roommates__name"></h3>
@@ -442,7 +442,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     render();
   }
 
-  signInButton.addEventListener("click", () => options.askToSignIn("Sign in to make a roommate group and vote on apartments together."));
+  signInButton.addEventListener("click", () => options.askToSignIn("Sign in to plan with your roommates."));
   root.querySelector(".roommates__not-now")!.addEventListener("click", closeJoin);
   joinButton.addEventListener("click", () => {
     const target = joinGroup;
@@ -563,7 +563,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     const uid = options.currentUserId();
     me = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
     if (!me) {
-      setStatus("Sign in to make a group with your roommates and vote on apartments together.");
+      setStatus("Sign in to plan with your roommates.");
       void readJoinLink();
       return;
     }

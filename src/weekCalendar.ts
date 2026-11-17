@@ -129,7 +129,7 @@ export function setUpWeekCalendar(
       <div class="cal__source">
         <h3>Google Calendar</h3>
         <p class="cal__source-status" role="status" aria-live="polite"></p>
-        <p class="hint cal__source-help">In Google Calendar, go to Settings → Import & export → Export, open the downloaded .zip, and choose the .ics file inside.</p>
+        <details class="cal__source-help" data-help><summary>How?</summary><p class="hint">In Google Calendar, go to Settings → Import & export → Export, open the downloaded .zip, and choose the .ics file inside.</p></details>
         <button type="button" class="secondary-button cal__sign-in">Sign in to import</button>
         <label class="secondary-button cal__import" hidden><span>Import Google Calendar (.ics)</span><input type="file" accept=".ics,text/calendar" hidden /></label>
         <button type="button" class="link-button cal__remove" hidden>Remove imported calendar</button>
@@ -211,7 +211,7 @@ export function setUpWeekCalendar(
     const happening = eventsBetween(events(), dates[0], dates[6]);
     const parts: HTMLElement[] = [];
     if (!imported && classes.length === 0) {
-      parts.push(element("p", "week__empty", "Your week will show here once you add classes or import your Google Calendar."));
+      parts.push(element("p", "week__empty", "Add classes or import your Google Calendar to fill your week."));
     }
     if (happening.allDay.length) {
       const dayName = (date: string) => WEEKDAYS[dates.indexOf(date)][0] + WEEKDAYS[dates.indexOf(date)].slice(1).toLowerCase();
@@ -380,7 +380,7 @@ export function setUpWeekCalendar(
     });
   });
   $(".cal__sign-in").addEventListener("click", () =>
-    options.askToSignIn?.("Sign in to import your Google Calendar. It's saved privately in your account, so it's there on any device."),
+    options.askToSignIn?.("Sign in to import your Google Calendar."),
   );
 
   /** A calendar imported before calendars were saved in accounts, removed from the browser once taken. */

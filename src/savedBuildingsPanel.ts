@@ -82,7 +82,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     signInButton.hidden = signedIn;
     sortControl.hidden = !signedIn || saved.length < 2;
     if (!signedIn) {
-      setStatus("Sign in to save apartments and see them here, on any device.", "info");
+      setStatus("Sign in to save places.", "info");
       return;
     }
     if (!loaded) {

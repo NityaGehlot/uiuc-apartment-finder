@@ -47,7 +47,7 @@ describe("the search box on the map", () => {
   });
 
   it("finds only apartments on the Apartments screen", () => {
-    expect(input().placeholder).toBe("Search apartments, e.g. Seven07");
+    expect(input().placeholder).toBe("Search apartments");
     type("siebel");
     expect(results()).toEqual([["Siebel Place Lofts", null]]);
   });

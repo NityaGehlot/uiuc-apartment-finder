@@ -186,7 +186,7 @@ export function buildStreetViewLink(url: string): HTMLAnchorElement {
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = "See it on Google Street View ↗";
+  link.textContent = "Street View ↗";
   return link;
 }
 

@@ -95,7 +95,7 @@ export function redditSearches(building: { name: string; addressOnly: boolean; l
     terms.push(building.landlord);
   }
   return terms.map((term) => ({
-    label: `Search r/UIUC for "${term}" ↗`,
+    label: `Reddit: ${term} ↗`,
     url: `https://www.reddit.com/r/UIUC/search/?q=${encodeURIComponent(term)}`,
   }));
 }
