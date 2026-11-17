@@ -11,7 +11,7 @@ import {
   unreadCount,
   validateMessage,
 } from "./chat.ts";
-import type { Me, RoommateGroup } from "./roommates.ts";
+import { type Me, type RoommateGroup, sortedMembers } from "./roommates.ts";
 
 export interface ChatPanelOptions {
   services: ChatServices;
@@ -53,14 +53,20 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     <button type="button" class="secondary-button chat__sign-in" hidden>Sign in</button>
     <button type="button" class="secondary-button chat__go-roommates" hidden>Go to Roommates</button>
     <div class="chat__layout">
-      <nav class="chat__list" aria-label="Chats" hidden><ul class="chat__items"></ul></nav>
+      <nav class="chat__list" aria-labelledby="chat-list-heading" hidden>
+        <h3 id="chat-list-heading" class="chat__list-heading">Chats</h3>
+        <ul class="chat__items"></ul>
+      </nav>
       <section class="chat__conversation" aria-labelledby="chat-title" hidden>
-        <h3 id="chat-title" class="chat__title"></h3>
+        <header class="chat__header">
+          <h3 id="chat-title" class="chat__title"></h3>
+          <p class="chat__members"></p>
+        </header>
         <p class="chat__empty hint">No messages yet. Say hi!</p>
         <ol class="chat__messages" aria-label="Messages"></ol>
         <form class="chat__compose" novalidate>
           <label class="visually-hidden" for="chat-message">Message</label>
-          <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message your roommates (Enter sends, Shift+Enter for a new line)"></textarea>
+          <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message your roommates" title="Enter sends; Shift+Enter starts a new line"></textarea>
           <button type="submit">Send</button>
         </form>
       </section>
@@ -73,6 +79,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const items = root.querySelector<HTMLUListElement>(".chat__items")!;
   const conversation = root.querySelector<HTMLElement>(".chat__conversation")!;
   const title = root.querySelector<HTMLElement>(".chat__title")!;
+  const members = root.querySelector<HTMLElement>(".chat__members")!;
   const empty = root.querySelector<HTMLElement>(".chat__empty")!;
   const messageList = root.querySelector<HTMLOListElement>(".chat__messages")!;
   const form = root.querySelector<HTMLFormElement>(".chat__compose")!;
@@ -163,6 +170,9 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     }
     const self = me;
     title.textContent = group.name;
+    members.textContent = sortedMembers(group)
+      .map((member) => member.username)
+      .join(", ");
     empty.hidden = messages.length > 0;
     const following = messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < FOLLOW_PX;
     const now = Date.now();

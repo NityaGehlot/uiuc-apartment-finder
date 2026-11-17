@@ -46,8 +46,12 @@ import { createRoommatesService } from "./roommatesService.ts";
 import { setUpWeekCalendar } from "./weekCalendar.ts";
 import { accountCalendarStore } from "./calendarService.ts";
 import { accountNeedsStore } from "./needsService.ts";
+import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
+import { pageScrolls } from "./mapScrolling.ts";
 
 setUpScreens();
+/** The Apartments screen's side panel: Search, Saved, Compare, and Add beside the map. */
+const apartmentsSidebar = setUpApartmentsSidebar();
 
 const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
@@ -137,6 +141,11 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
       apartmentMap.focusApartment(apartmentId);
     }
     revealMap();
+  },
+  onChooseNeeds: () => {
+    const needsForm = document.querySelector<HTMLElement>("#needs-form")!;
+    apartmentsSidebar.reveal(needsForm);
+    needsForm.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
   },
   onRemove: (apartmentId) => {
     const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
@@ -239,6 +248,19 @@ watchAccount((state) => {
 });
 /** Whether the map has zoomed to the classes since My classes opened, so it does once they've loaded. */
 let classesFitted = false;
+/**
+ * While the page is taller than the window, scrolling over the map scrolls the page and zooming takes
+ * ⌘ or Ctrl, so the map can't trap someone trying to reach what's below it (src/mapScrolling.ts).
+ */
+function updateMapScrolling(): void {
+  apartmentMap.setScrollFriendly(pageScrolls(document.documentElement.scrollHeight, window.innerHeight));
+}
+window.addEventListener("resize", updateMapScrolling);
+window.addEventListener("load", updateMapScrolling);
+// The page's height changes as panels open, lists load, and screens switch.
+new ResizeObserver(updateMapScrolling).observe(document.body);
+// Reading the page's height lays out the new screen first, so this sees its real height.
+onScreenChange(() => updateMapScrolling());
 onScreenChange((screen) => {
   // A campus building found on My classes isn't something to look for on Apartments.
   apartmentMap.showSearchedPlace(null);

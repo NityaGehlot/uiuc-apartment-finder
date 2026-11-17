@@ -57,6 +57,8 @@ export interface ApartmentMapView {
   highlight(selection: MapSelection | null): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
   onShown(): void;
+  /** While the page scrolls, the scroll wheel scrolls it and zooming the map takes ⌘ or Ctrl (src/mapScrolling.ts). */
+  setScrollFriendly(on: boolean): void;
 }
 
 /** The "Main Quad" label shown on both maps. */

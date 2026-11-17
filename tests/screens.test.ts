@@ -30,6 +30,24 @@ describe("screenFromHash", () => {
   });
 });
 
+describe("the navigation bar", () => {
+  it("holds every screen, in order, with a name and an icon, and your account", () => {
+    const nav = document.querySelector<HTMLElement>("nav.app-nav")!;
+    const tabs = [...nav.querySelectorAll<HTMLAnchorElement>("[data-screen-tab]")];
+    expect(tabs.map((each) => each.dataset.screenTab)).toEqual(["apartments", "classes", "roommates", "chat"]);
+    expect(tabs.map((each) => each.querySelector(".app-nav__label")?.textContent)).toEqual(["Apartments", "My Classes", "Roommates", "Chat"]);
+    for (const each of tabs) {
+      expect(each.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    }
+    expect(nav.querySelector("#account-button")).not.toBeNull();
+    expect(document.querySelectorAll("[data-screen-tab]")).toHaveLength(4);
+  });
+
+  it("names the app at the top of the bar", () => {
+    expect(document.querySelector("nav.app-nav h1")!.textContent!.replace(/\s+/g, " ").trim()).toBe("UIUC Apartment Finder");
+  });
+});
+
 describe("the two screens", () => {
   it("opens on Apartments, with that tab marked as the current page", () => {
     setUpScreens();

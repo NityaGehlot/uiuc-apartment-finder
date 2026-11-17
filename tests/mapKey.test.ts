@@ -25,9 +25,9 @@ describe("the map key", () => {
 });
 
 describe("where the filter and key sit", () => {
-  it("puts the filter box directly above the map, and the key directly below it", () => {
+  it("puts the filters in the side panel's Search tab, and the key directly below the map", () => {
     const mapLayout = document.querySelector("#map-section .map-layout")!;
-    expect(mapLayout.previousElementSibling?.id).toBe("needs-form");
+    expect(document.querySelector("#sidebar-search #needs-form")).not.toBeNull();
     expect(mapLayout.nextElementSibling?.id).toBe("map-key");
   });
 });

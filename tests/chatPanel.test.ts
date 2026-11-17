@@ -181,6 +181,12 @@ describe("the group chat", () => {
     expect(panel().querySelector(".chat__empty")!.textContent).toBe("No messages yet. Say hi!");
   });
 
+  it("keeps your chats in their own list, and says who's in the open one", async () => {
+    await signIn(people.nitya);
+    expect(panel().querySelector(".chat__list-heading")!.textContent).toBe("Chats");
+    expect(panel().querySelector(".chat__members")!.textContent).toBe("Nitya, alex");
+  });
+
   it("sends a message that everyone in the group sees, with who sent it and when", async () => {
     await signIn(people.nitya);
     await type("  hi  ");

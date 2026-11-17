@@ -33,7 +33,7 @@ export interface NeedsPanel {
   useAccount(store: NeedsStore | null): Promise<void>;
 }
 
-/** The "What are you looking for?" box above the map, with its list of best matches. */
+/** The "What are you looking for?" box in the Apartments side panel's Search tab, with its list of best matches. */
 export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
   const storage = options.storage ?? localStorage;
   const form = document.querySelector<HTMLFormElement>("#needs-form")!;

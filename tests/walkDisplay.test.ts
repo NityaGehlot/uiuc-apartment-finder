@@ -54,6 +54,7 @@ describe("walking times shown in the app", () => {
     const table = new ComparisonTable(document.querySelector("#table")!, document.querySelector("#sort")!, {
       onSelect: () => {},
       onRemove: () => {},
+      onChooseNeeds: () => {},
       buildingFor: () => building,
     });
     rememberWalks([

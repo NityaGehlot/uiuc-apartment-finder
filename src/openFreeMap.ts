@@ -457,6 +457,14 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     );
   }
 
+  setScrollFriendly(on: boolean): void {
+    if (on) {
+      this.map.cooperativeGestures.enable();
+    } else {
+      this.map.cooperativeGestures.disable();
+    }
+  }
+
   onShown(): void {
     this.map.resize();
   }

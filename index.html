@@ -5,26 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Compare apartments near the University of Illinois by price, space, and distance to campus." />
     <title>UIUC Apartment Finder</title>
+    <!-- The fonts (loaded at the top of src/style.css) come from Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
-    <header class="page-header">
-      <div class="page-header__text">
-        <h1>UIUC Apartment Finder</h1>
-        <p>Compare apartments near campus by rent per person, space, and walking distance to the Main Quad.</p>
-      </div>
+    <!--
+      The app's navigation, like a campus wayfinding sign: down the left side on a computer, along the
+      bottom on a phone. The orange stripe marks the screen you're on.
+    -->
+    <nav class="app-nav" aria-label="Screens">
+      <h1 class="app-nav__title"><span class="app-nav__uiuc">UIUC</span> <span class="app-nav__name">Apartment Finder</span></h1>
+      <a href="#apartments" data-screen-tab="apartments">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2" /></svg>
+        <span class="app-nav__label">Apartments</span>
+      </a>
+      <a href="#classes" data-screen-tab="classes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" /></svg>
+        <span class="app-nav__label">My Classes</span>
+      </a>
+      <a href="#roommates" data-screen-tab="roommates">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6" /></svg>
+        <span class="app-nav__label">Roommates</span>
+        <span class="tab-badge" aria-label="invites waiting" hidden></span>
+      </a>
+      <a href="#chat" data-screen-tab="chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+        <span class="app-nav__label">Chat</span>
+        <span class="tab-badge" hidden></span>
+      </a>
       <button type="button" id="account-button" class="account-button" aria-haspopup="dialog" aria-label="Sign in or create an account">
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-          <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2" />
-          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
-        <span id="account-button-label" class="account-button__label">Sign in</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+        <span id="account-button-label" class="account-button__label app-nav__label">Sign in</span>
       </button>
-    </header>
-    <nav class="screen-tabs" aria-label="Screens">
-      <a href="#apartments" data-screen-tab="apartments">Apartments</a>
-      <a href="#classes" data-screen-tab="classes">My Classes</a>
-      <a href="#roommates" data-screen-tab="roommates">Roommates <span class="tab-badge" aria-label="invites waiting" hidden></span></a>
-      <a href="#chat" data-screen-tab="chat">Chat <span class="tab-badge" hidden></span></a>
     </nav>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
@@ -91,6 +104,152 @@
 
     <main>
 
+      <!-- Apartments: one panel beside the map, with a tab for each job (src/apartmentsSidebar.ts). -->
+      <aside id="apartments-sidebar" class="sidebar" aria-label="Find apartments" data-screens="apartments">
+        <div class="sidebar__tabs" role="tablist" aria-label="Apartments">
+          <button type="button" role="tab" id="sidebar-tab-search" data-panel="search" aria-controls="sidebar-search" aria-selected="true">Search</button>
+          <button type="button" role="tab" id="sidebar-tab-saved" data-panel="saved" aria-controls="sidebar-saved" aria-selected="false">Saved</button>
+          <button type="button" role="tab" id="sidebar-tab-compare" data-panel="compare" aria-controls="sidebar-compare" aria-selected="false">Compare</button>
+          <button type="button" role="tab" id="sidebar-tab-add" data-panel="add" aria-controls="sidebar-add" aria-selected="false">Add</button>
+        </div>
+        <div id="sidebar-search" class="sidebar__panel" role="tabpanel" aria-labelledby="sidebar-tab-search">
+            <form id="needs-form" class="needs" data-screens="apartments" aria-labelledby="needs-heading" novalidate>
+              <h3 id="needs-heading" class="needs__heading">What are you looking for?</h3>
+              <div class="needs__fields">
+                <label>Rent per bed
+                  <select name="rentRange">
+                    <option value="">Any</option>
+                    <option value="-500">Under $500</option>
+                    <option value="500-600">$500 – $600</option>
+                    <option value="600-700">$600 – $700</option>
+                    <option value="700-800">$700 – $800</option>
+                    <option value="800-900">$800 – $900</option>
+                    <option value="900-1000">$900 – $1,000</option>
+                    <option value="1000-1100">$1,000 – $1,100</option>
+                    <option value="1100-1200">$1,100 – $1,200</option>
+                    <option value="1200-1300">$1,200 – $1,300</option>
+                    <option value="1300-1400">$1,300 – $1,400</option>
+                    <option value="1400-1500">$1,400 – $1,500</option>
+                    <option value="1500-1600">$1,500 – $1,600</option>
+                    <option value="1600-">$1,600 and up</option>
+                  </select>
+                </label>
+                <label>Bedrooms
+                  <select name="bedrooms">
+                    <option value="">Any</option>
+                    <option value="0">Studio</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5 or more</option>
+                  </select>
+                </label>
+                <label>Max walk
+                  <select name="maxWalkMinutes">
+                    <option value="">Any</option>
+                    <option value="5">5 min</option>
+                    <option value="10">10 min</option>
+                    <option value="15">15 min</option>
+                    <option value="20">20 min</option>
+                    <option value="30">30 min</option>
+                  </select>
+                </label>
+                <label>Walk to
+                  <select name="walkTo">
+                    <option value="quad">Main Quad</option>
+                    <option value="classes" disabled>My classes (average)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="needs__footer">
+                <label class="inline"><input type="checkbox" name="hideFullyLeased" checked /> Hide fully leased</label>
+                <span id="needs-saved" class="needs__saved" role="status" aria-live="polite"></span>
+                <button type="button" id="needs-clear" class="link-button">Clear</button>
+              </div>
+              <div id="needs-results" class="needs__results" hidden>
+                <p id="needs-count" class="needs__count" role="status" aria-live="polite"></p>
+                <ol id="needs-matches" class="needs__matches" aria-label="Best matches, closest walk first"></ol>
+                <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
+              </div>
+            </form>
+            <div class="walk-colors" data-screens="apartments">
+              <label class="inline"><input type="checkbox" id="walk-colors-toggle" disabled /> Color pins by walk to my classes</label>
+              <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes">My Classes</a>.</p>
+            </div>
+            <div id="rent-overlay-control" class="rent-overlay" data-screens="apartments" hidden>
+              <label class="inline">
+                <input type="checkbox" id="rent-overlay-toggle" /> Shade neighborhoods by median rent
+              </label>
+              <ul id="rent-legend" class="rent-legend" hidden></ul>
+              <p id="rent-overlay-source" class="hint" hidden></p>
+            </div>
+            <p id="buildings-status" class="hint" role="status" data-screens="apartments">Loading apartment buildings…</p>
+        </div>
+        <div id="sidebar-saved" class="sidebar__panel" role="tabpanel" aria-labelledby="sidebar-tab-saved" hidden>
+          <section id="saved-section" aria-labelledby="saved-heading" data-screens="apartments">
+            <h2 id="saved-heading">Saved apartments</h2>
+            <p id="saved-status" class="hint" role="status">Checking your account…</p>
+            <button type="button" id="saved-sign-in" class="secondary-button" hidden>Sign in to save apartments</button>
+            <label id="saved-sort-control" class="sort-control" hidden>
+              Sort by
+              <select id="saved-sort">
+                <option value="added">Order added</option>
+                <option value="newest">Newest first</option>
+                <option value="name">Name</option>
+                <option value="rent">Rent: lowest first</option>
+                <option value="walk">Walk to my classes: shortest first</option>
+              </select>
+            </label>
+            <ul id="saved-list" class="saved-list"></ul>
+          </section>
+        </div>
+        <div id="sidebar-compare" class="sidebar__panel" role="tabpanel" aria-labelledby="sidebar-tab-compare" hidden>
+          <section id="compare-section" aria-labelledby="compare-heading" data-screens="apartments">
+            <h2 id="compare-heading">Compare</h2>
+            <p id="listings-status" class="hint" role="status">Apartments you save on the map, and any you add, appear here side by side.</p>
+            <p class="hint">
+              Use Sort by or click a column name to reorder, or click a row to find it on the map. Walking times are estimates from straight-line
+              distance; check the listing for exact details.
+            </p>
+            <label class="sort-control">
+              Sort by
+              <select id="compare-sort">
+                <option value="added">Order added</option>
+                <option value="newest">Newest first</option>
+                <option value="fit">Best fit for your needs</option>
+              </select>
+            </label>
+            <p id="compare-fit-note" class="compare-fit-note" role="status" hidden></p>
+            <div class="table-scroll">
+              <table id="comparison-table"></table>
+            </div>
+          </section>
+        </div>
+        <div id="sidebar-add" class="sidebar__panel" role="tabpanel" aria-labelledby="sidebar-tab-add" hidden>
+          <section id="add-section" aria-labelledby="add-heading" data-screens="apartments">
+            <h2 id="add-heading">Add an apartment</h2>
+            <p class="hint">Considering a place that isn't listed? Add it here. It's saved in this browser only.</p>
+            <form id="add-apartment-form" novalidate>
+              <label>Name <input name="name" placeholder="e.g. 2BR at 309 Green" required /></label>
+              <label>Street address <input name="address" placeholder="e.g. 309 E Green St, Champaign" required /></label>
+              <label>Monthly rent ($) <input name="monthlyRent" inputmode="decimal" placeholder="e.g. 1200" /></label>
+              <fieldset>
+                <legend>That rent is for</legend>
+                <label class="inline"><input type="radio" name="rentType" value="wholeUnit" checked /> the whole unit</label>
+                <label class="inline"><input type="radio" name="rentType" value="perPerson" /> one person</label>
+              </fieldset>
+              <label>Bedrooms <input name="bedrooms" inputmode="numeric" placeholder="0 for a studio" /></label>
+              <label>Bathrooms <input name="bathrooms" inputmode="decimal" placeholder="e.g. 1.5" /></label>
+              <label>Square feet <input name="squareFeet" inputmode="numeric" placeholder="optional" /></label>
+              <label>Listing link <input name="listingUrl" type="url" placeholder="https://… (optional)" /></label>
+              <button type="submit">Add apartment</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </aside>
+
       <section id="map-section" aria-labelledby="map-heading">
         <div class="map-header">
           <h2 id="map-heading">Map</h2>
@@ -99,78 +258,6 @@
             <button type="button" id="three-d-map-button" aria-pressed="false">3D map</button>
           </div>
         </div>
-        <div class="walk-colors" data-screens="apartments">
-          <label class="inline"><input type="checkbox" id="walk-colors-toggle" disabled /> Color pins by walk to my classes</label>
-          <p id="walk-colors-hint" class="hint">Add your classes first in <a href="#classes">My Classes</a>.</p>
-        </div>
-        <p id="buildings-status" class="hint" role="status" data-screens="apartments">Loading apartment buildings…</p>
-        <div id="rent-overlay-control" class="rent-overlay" data-screens="apartments" hidden>
-          <label class="inline">
-            <input type="checkbox" id="rent-overlay-toggle" /> Shade neighborhoods by median rent
-          </label>
-          <ul id="rent-legend" class="rent-legend" hidden></ul>
-          <p id="rent-overlay-source" class="hint" hidden></p>
-        </div>
-        <form id="needs-form" class="needs" data-screens="apartments" aria-labelledby="needs-heading" novalidate>
-          <h3 id="needs-heading" class="needs__heading">What are you looking for?</h3>
-          <div class="needs__fields">
-            <label>Rent per bed
-              <select name="rentRange">
-                <option value="">Any</option>
-                <option value="-500">Under $500</option>
-                <option value="500-600">$500 – $600</option>
-                <option value="600-700">$600 – $700</option>
-                <option value="700-800">$700 – $800</option>
-                <option value="800-900">$800 – $900</option>
-                <option value="900-1000">$900 – $1,000</option>
-                <option value="1000-1100">$1,000 – $1,100</option>
-                <option value="1100-1200">$1,100 – $1,200</option>
-                <option value="1200-1300">$1,200 – $1,300</option>
-                <option value="1300-1400">$1,300 – $1,400</option>
-                <option value="1400-1500">$1,400 – $1,500</option>
-                <option value="1500-1600">$1,500 – $1,600</option>
-                <option value="1600-">$1,600 and up</option>
-              </select>
-            </label>
-            <label>Bedrooms
-              <select name="bedrooms">
-                <option value="">Any</option>
-                <option value="0">Studio</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5 or more</option>
-              </select>
-            </label>
-            <label>Max walk
-              <select name="maxWalkMinutes">
-                <option value="">Any</option>
-                <option value="5">5 min</option>
-                <option value="10">10 min</option>
-                <option value="15">15 min</option>
-                <option value="20">20 min</option>
-                <option value="30">30 min</option>
-              </select>
-            </label>
-            <label>Walk to
-              <select name="walkTo">
-                <option value="quad">Main Quad</option>
-                <option value="classes" disabled>My classes (average)</option>
-              </select>
-            </label>
-          </div>
-          <div class="needs__footer">
-            <label class="inline"><input type="checkbox" name="hideFullyLeased" checked /> Hide fully leased</label>
-            <span id="needs-saved" class="needs__saved" role="status" aria-live="polite"></span>
-            <button type="button" id="needs-clear" class="link-button">Clear</button>
-          </div>
-          <div id="needs-results" class="needs__results" hidden>
-            <p id="needs-count" class="needs__count" role="status" aria-live="polite"></p>
-            <ol id="needs-matches" class="needs__matches" aria-label="Best matches, closest walk first"></ol>
-            <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
-          </div>
-        </form>
         <div class="map-layout">
           <div>
             <div id="apartment-search" class="apartment-search" role="search">
@@ -289,22 +376,6 @@
         </p>
       </section>
 
-      <section id="saved-section" aria-labelledby="saved-heading" data-screens="apartments">
-        <h2 id="saved-heading">Saved apartments</h2>
-        <p id="saved-status" class="hint" role="status">Checking your account…</p>
-        <button type="button" id="saved-sign-in" class="secondary-button" hidden>Sign in to save apartments</button>
-        <label id="saved-sort-control" class="sort-control" hidden>
-          Sort by
-          <select id="saved-sort">
-            <option value="added">Order added</option>
-            <option value="newest">Newest first</option>
-            <option value="name">Name</option>
-            <option value="rent">Rent: lowest first</option>
-            <option value="walk">Walk to my classes: shortest first</option>
-          </select>
-        </label>
-        <ul id="saved-list" class="saved-list"></ul>
-      </section>
 
       <section id="classes-section" aria-labelledby="classes-heading" data-screens="classes">
         <h2 id="classes-heading">My Classes</h2>
@@ -337,47 +408,7 @@
         <p class="hint add-classes__source">Times and buildings from UIUC's Course Explorer. Walks follow streets at about 3 mph.</p>
       </section>
 
-      <section id="compare-section" aria-labelledby="compare-heading" data-screens="apartments">
-        <h2 id="compare-heading">Compare</h2>
-        <p id="listings-status" class="hint" role="status">Apartments you save on the map, and any you add below, appear here side by side.</p>
-        <p class="hint">
-          Use Sort by or click a column name to reorder, or click a row to find it on the map. Walking times are estimates from straight-line
-          distance; check the listing for exact details.
-        </p>
-        <label class="sort-control">
-          Sort by
-          <select id="compare-sort">
-            <option value="added">Order added</option>
-            <option value="newest">Newest first</option>
-            <option value="fit">Best fit for your needs</option>
-          </select>
-        </label>
-        <p id="compare-fit-note" class="compare-fit-note" role="status" hidden></p>
-        <div class="table-scroll">
-          <table id="comparison-table"></table>
-        </div>
-      </section>
 
-      <section id="add-section" aria-labelledby="add-heading" data-screens="apartments">
-        <h2 id="add-heading">Add an apartment</h2>
-        <p class="hint">Considering a place that isn't listed? Add it here. It's saved in this browser only.</p>
-        <form id="add-apartment-form" novalidate>
-          <label>Name <input name="name" placeholder="e.g. 2BR at 309 Green" required /></label>
-          <label>Street address <input name="address" placeholder="e.g. 309 E Green St, Champaign" required /></label>
-          <label>Monthly rent ($) <input name="monthlyRent" inputmode="decimal" placeholder="e.g. 1200" /></label>
-          <fieldset>
-            <legend>That rent is for</legend>
-            <label class="inline"><input type="radio" name="rentType" value="wholeUnit" checked /> the whole unit</label>
-            <label class="inline"><input type="radio" name="rentType" value="perPerson" /> one person</label>
-          </fieldset>
-          <label>Bedrooms <input name="bedrooms" inputmode="numeric" placeholder="0 for a studio" /></label>
-          <label>Bathrooms <input name="bathrooms" inputmode="decimal" placeholder="e.g. 1.5" /></label>
-          <label>Square feet <input name="squareFeet" inputmode="numeric" placeholder="optional" /></label>
-          <label>Listing link <input name="listingUrl" type="url" placeholder="https://… (optional)" /></label>
-          <button type="submit">Add apartment</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
     </main>
 
     <!-- Chat has the window to itself: the map and sidebar are hidden there. -->

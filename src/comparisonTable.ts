@@ -48,6 +48,8 @@ const COLUMNS: Column[] = [
 export interface TableActions {
   onSelect: (apartmentId: string) => void;
   onRemove: (apartmentId: string) => void;
+  /** Opens the Search tab, where the person chooses what they're looking for. */
+  onChooseNeeds: () => void;
   /** The map building behind a saved row, so its floor plans can be checked against the person's needs. */
   buildingFor: (buildingId: string) => BuildingWithDetails | undefined;
 }
@@ -205,12 +207,11 @@ export class ComparisonTable {
       const prompt = document.createElement("button");
       prompt.type = "button";
       prompt.className = "link-button";
-      prompt.textContent = "Choose what you're looking for above the map";
+      prompt.textContent = "Choose what you're looking for in Search";
       prompt.addEventListener("click", (event) => {
+        // Not a click on the row, which would find the apartment on the map.
         event.stopPropagation();
-        const needsForm = document.querySelector<HTMLElement>("#needs-form");
-        needsForm?.scrollIntoView({ behavior: "smooth", block: "center" });
-        needsForm?.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
+        this.actions.onChooseNeeds();
       });
       cell.append(prompt);
       return cell;

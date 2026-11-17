@@ -29,14 +29,19 @@ const buildings = [pricey, fits];
 const chosen: ApartmentNeeds = { ...NO_NEEDS, minRentPerBed: 800, maxRentPerBed: 1000, bedrooms: 2 };
 
 let table: ComparisonTable;
+let choseNeeds: number;
+let selected: string[];
 beforeEach(() => {
+  choseNeeds = 0;
+  selected = [];
   document.body.innerHTML = `
     <select id="compare-sort"><option value="added">Order added</option><option value="newest">Newest first</option><option value="fit">Best fit</option></select>
     <p id="compare-fit-note" hidden></p>
     <table id="comparison-table"></table>`;
   table = new ComparisonTable(document.querySelector("#comparison-table")!, document.querySelector("#compare-sort")!, {
-    onSelect: () => {},
+    onSelect: (id) => selected.push(id),
     onRemove: () => {},
+    onChooseNeeds: () => choseNeeds++,
     buildingFor: (id) => buildings.find((candidate) => candidate.id === id),
   });
   table.showApartments(buildings.map(savedBuildingToApartment));
@@ -52,7 +57,13 @@ describe("Compare and your needs", () => {
   });
 
   it("asks you to choose what you're looking for before anything is chosen", () => {
-    expect(fitCell(0).textContent).toBe("Choose what you're looking for above the map");
+    expect(fitCell(0).textContent).toBe("Choose what you're looking for in Search");
+  });
+
+  it("opens Search when that prompt is clicked, without also finding the row on the map", () => {
+    fitCell(0).querySelector("button")!.click();
+    expect(choseNeeds).toBe(1);
+    expect(selected).toEqual([]);
   });
 
   it("shows a check or cross for each need, and why", () => {

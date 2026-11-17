@@ -46,6 +46,7 @@ export class MapSwitcher {
   private classes: CampusClass[] = [];
   private savedIds = new Set<string>();
   private shortlistedIds = new Set<string>();
+  private scrollFriendly = false;
   private classRoutesShown = true;
   private searchedPlace: SearchedPlace | null = null;
 
@@ -98,6 +99,11 @@ export class MapSwitcher {
 
   showAllClasses(): void {
     this.maps[this.current]?.showAllClasses();
+  }
+
+  setScrollFriendly(on: boolean): void {
+    this.scrollFriendly = on;
+    this.maps[this.current]?.setScrollFriendly(on);
   }
 
   /** Fits the map to its box after the layout around it changed, e.g. a screen switch. */
@@ -155,6 +161,7 @@ export class MapSwitcher {
     map.markWalkColors(this.walkMinutes);
     map.markSaved(this.savedIds);
     map.markShortlisted(this.shortlistedIds);
+    map.setScrollFriendly(this.scrollFriendly);
     map.setClassRoutesShown(this.classRoutesShown);
     map.showClasses(this.classes);
     map.showApartments(this.apartments);
