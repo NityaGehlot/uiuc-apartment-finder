@@ -90,6 +90,22 @@ section {
   border-bottom: 3px solid transparent;
 }
 
+/* Four tabs on a phone: narrower, one line each, and the row scrolls rather than cutting one off. */
+@media (max-width: 700px) {
+  .screen-tabs {
+    justify-content: safe center;
+    gap: 0;
+    padding: 4px 8px 0;
+    overflow-x: auto;
+  }
+
+  .screen-tabs a {
+    padding: 10px 8px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}
+
 .screen-tabs a:hover {
   color: var(--illini-blue);
 }
@@ -2992,4 +3008,185 @@ body[data-screen="roommates"] #roommates-section h2 {
   color: white;
   background: var(--illini-blue);
   border-color: var(--illini-blue);
+}
+
+/* The Chat tab (src/chatPanel.ts): chats on the left, the open one on the right; the map is hidden. */
+body[data-screen="chat"] main {
+  display: none;
+}
+
+#chat-section {
+  margin: 0 24px 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#chat-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.chat__status {
+  margin: 0 0 8px;
+}
+
+.chat__status:empty {
+  display: none;
+}
+
+.chat__status[data-kind="error"] {
+  color: var(--error);
+}
+
+.chat__layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: 14px;
+}
+
+.chat__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--background);
+  cursor: pointer;
+}
+
+.chat__item[aria-current="true"] {
+  border-color: var(--illini-blue);
+}
+
+.chat__item-name {
+  font-weight: 600;
+}
+
+.chat__item-preview {
+  grid-column: 1;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat__item-unread {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+}
+
+.chat__conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  /* Tall enough for a conversation, with the box to type in always on screen. */
+  height: min(70vh, 640px);
+}
+
+.chat__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chat__empty {
+  margin: 0;
+}
+
+.chat__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 2px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.chat__message {
+  align-self: flex-start;
+  max-width: min(75%, 520px);
+  padding: 6px 10px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+
+/* Your own messages sit on the right, in Illini blue. */
+.chat__message--mine {
+  align-self: flex-end;
+  border-radius: 12px 12px 4px;
+  border-color: var(--illini-blue);
+  color: white;
+  background: var(--illini-blue);
+}
+
+.chat__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.chat__sender {
+  font-weight: 600;
+}
+
+.chat__time {
+  opacity: 0.75;
+}
+
+.chat__message--mine .chat__delete {
+  align-self: auto;
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: white;
+}
+
+.chat__text {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat__compose {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.chat__compose textarea {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+@media (max-width: 700px) {
+  #chat-section {
+    margin: 0 16px 16px;
+  }
+
+  .chat__layout {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,15 +1,18 @@
 /**
  * The app's screens: Apartments (search, map, needs, saved, Compare, Add), My classes (finding and
  * adding classes, beside the same map showing just your classes and saved apartments), and Roommates
- * (a group's shared shortlist). Each part of the page says which screens it's on with
+ * (a group's shared shortlist), and Chat (the group chat). Each part of the page says which screens it's on with
  * data-screens="apartments classes"; parts without it are on every screen. The address ends in
  * #classes or #roommates, so Back and shared links open the right screen.
  */
-export type Screen = "apartments" | "classes" | "roommates";
+export type Screen = "apartments" | "classes" | "roommates" | "chat";
 
 export function screenFromHash(hash: string): Screen {
   if (hash === "#classes") {
     return "classes";
+  }
+  if (hash === "#chat") {
+    return "chat";
   }
   // "#roommates", or an invite link: "#roommates/join/{group id}".
   return hash === "#roommates" || hash.startsWith("#roommates/") ? "roommates" : "apartments";

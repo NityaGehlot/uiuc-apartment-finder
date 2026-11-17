@@ -24,6 +24,10 @@ describe("screenFromHash", () => {
     expect(screenFromHash("#roommates")).toBe("roommates");
     expect(screenFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("roommates");
   });
+
+  it("opens Chat from #chat", () => {
+    expect(screenFromHash("#chat")).toBe("chat");
+  });
 });
 
 describe("the two screens", () => {

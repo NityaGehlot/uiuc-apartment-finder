@@ -37,7 +37,9 @@ import { entranceFor, onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
 import { fetchRoute } from "./walkingRoutes.ts";
-import { currentScreen, onScreenChange, setUpScreens } from "./screens.ts";
+import { currentScreen, onScreenChange, setUpScreens, showScreen } from "./screens.ts";
+import { setUpChatPanel } from "./chatPanel.ts";
+import { createChatService } from "./chatService.ts";
 import { setUpRoommatesPanel, type ShortlistAccess } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
 import { createRoommatesService } from "./roommatesService.ts";
@@ -146,8 +148,9 @@ watchAccount((state) => {
   reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
   detailsPanel.refresh();
 });
+const roommatesService = createRoommatesService(database);
 shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
-  services: createRoommatesService(database),
+  services: roommatesService,
   watchAccount,
   currentUserId,
   askToSignIn: (reason) => accountPanel.open(reason),
@@ -161,6 +164,16 @@ shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#room
     apartmentMap.focusBuilding(buildingId);
     document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
   },
+});
+setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
+  services: createChatService(database),
+  watchMyGroup: (uid, onChange, onError) => roommatesService.watchMyGroup(uid, onChange, onError),
+  watchAccount,
+  currentUserId,
+  askToSignIn: (reason) => accountPanel.open(reason),
+  isShowing: () => currentScreen() === "chat",
+  onScreenChange: (listener) => onScreenChange(() => listener()),
+  openRoommates: () => showScreen("roommates"),
 });
 const savedBuildingsPanel = setUpSavedBuildingsPanel({
   showOnMap: (buildingId) => {

@@ -24,6 +24,7 @@
       <a href="#apartments" data-screen-tab="apartments">Apartments</a>
       <a href="#classes" data-screen-tab="classes">My Classes</a>
       <a href="#roommates" data-screen-tab="roommates">Roommates <span class="tab-badge" aria-label="invites waiting" hidden></span></a>
+      <a href="#chat" data-screen-tab="chat">Chat <span class="tab-badge" hidden></span></a>
     </nav>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
@@ -378,6 +379,12 @@
         </form>
       </section>
     </main>
+
+    <!-- Chat has the window to itself: the map and sidebar are hidden there. -->
+    <section id="chat-section" aria-labelledby="chat-heading" data-screens="chat">
+      <h2 id="chat-heading">Chat</h2>
+      <div id="chat-panel"></div>
+    </section>
 
     <!-- Below the sidebar and map on My Classes, so they keep the full window above it. -->
     <section id="week-section" aria-labelledby="week-heading" data-screens="classes">

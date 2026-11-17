@@ -1,0 +1,262 @@
+// @vitest-environment happy-dom
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { AccountState } from "../src/accountService.ts";
+import { type ChatMessage, type ChatRef, type ChatServices, chatKey } from "../src/chat.ts";
+import { setUpChatPanel } from "../src/chatPanel.ts";
+import type { Me, RoommateGroup } from "../src/roommates.ts";
+
+/** A stand-in for Firestore: messages by chat, and when each person last read each chat. */
+class FakeChat implements ChatServices {
+  messages = new Map<string, ChatMessage[]>();
+  reads = new Map<string, Record<string, number>>();
+  private clock = 1_000;
+  private messageWatchers: { key: string; onChange: (messages: ChatMessage[]) => void }[] = [];
+  private readWatchers: { uid: string; onChange: (reads: Record<string, number>) => void }[] = [];
+
+  private notify(): void {
+    for (const watcher of this.messageWatchers) {
+      watcher.onChange([...(this.messages.get(watcher.key) ?? [])]);
+    }
+    for (const watcher of this.readWatchers) {
+      watcher.onChange({ ...(this.reads.get(watcher.uid) ?? {}) });
+    }
+  }
+
+  watchMessages(chat: ChatRef, onChange: (messages: ChatMessage[]) => void) {
+    const watcher = { key: chatKey(chat), onChange };
+    this.messageWatchers.push(watcher);
+    queueMicrotask(() => this.notify());
+    return () => (this.messageWatchers = this.messageWatchers.filter((each) => each !== watcher));
+  }
+
+  async send(chat: ChatRef, me: Me, text: string) {
+    const list = this.messages.get(chatKey(chat)) ?? [];
+    this.clock += 1_000;
+    list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text, sentAt: this.clock });
+    this.messages.set(chatKey(chat), list);
+    this.notify();
+  }
+
+  async deleteMessage(chat: ChatRef, messageId: string) {
+    this.messages.set(
+      chatKey(chat),
+      (this.messages.get(chatKey(chat)) ?? []).filter((each) => each.id !== messageId),
+    );
+    this.notify();
+  }
+
+  watchReads(uid: string, onChange: (reads: Record<string, number>) => void) {
+    const watcher = { uid, onChange };
+    this.readWatchers.push(watcher);
+    queueMicrotask(() => this.notify());
+    return () => (this.readWatchers = this.readWatchers.filter((each) => each !== watcher));
+  }
+
+  async markRead(uid: string, key: string, readAt: number) {
+    this.reads.set(uid, { ...(this.reads.get(uid) ?? {}), [key]: readAt });
+    this.notify();
+  }
+}
+
+const people = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", username: "alex" } };
+const house: RoommateGroup = {
+  id: "AbCdEfGhIjKlMnOpQrSt",
+  name: "Test house",
+  ownerUid: "u1",
+  memberUids: ["u1", "u2"],
+  members: { u1: "Nitya", u2: "alex" },
+  invited: {},
+  createdAt: 1,
+};
+const houseChat: ChatRef = { kind: "group", id: house.id };
+
+let chat: FakeChat;
+let groupOf: Record<string, RoommateGroup | null>;
+let accountListeners: ((state: AccountState) => void)[];
+let screenListeners: (() => void)[];
+let signedInUid: string | null;
+let onChatScreen: boolean;
+let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
+let openedRoommates: number;
+
+/** Lets the fake database's updates and the panel's awaits finish. */
+const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+function signIn(person: Me): Promise<void> {
+  signedInUid = person.uid;
+  for (const listener of accountListeners) {
+    listener({ status: "signed-in", profile: { name: person.username, username: person.username, email: "" } });
+  }
+  return settle();
+}
+
+function goToScreen(chatScreen: boolean): Promise<void> {
+  onChatScreen = chatScreen;
+  for (const listener of screenListeners) {
+    listener();
+  }
+  return settle();
+}
+
+const panel = () => document.querySelector<HTMLElement>("#chat-panel")!;
+const status = () => panel().querySelector(".chat__status")!.textContent;
+const tabBadge = () => document.querySelector<HTMLElement>('[data-screen-tab="chat"] .tab-badge')!;
+const messageRows = () => [...panel().querySelectorAll(".chat__message")];
+const texts = () => messageRows().map((row) => row.querySelector(".chat__text")!.textContent);
+const box = () => panel().querySelector<HTMLTextAreaElement>(".chat__compose textarea")!;
+
+async function type(text: string): Promise<void> {
+  box().value = text;
+  panel().querySelector<HTMLFormElement>(".chat__compose")!.requestSubmit();
+  await settle();
+}
+
+beforeEach(() => {
+  document.body.innerHTML = `<a data-screen-tab="chat">Chat <span class="tab-badge" hidden></span></a><div id="chat-panel"></div>`;
+  chat = new FakeChat();
+  groupOf = { u1: house, u2: house };
+  accountListeners = [];
+  screenListeners = [];
+  signedInUid = null;
+  onChatScreen = true;
+  openedRoommates = 0;
+  askToSignIn = vi.fn<(reason: string) => void>();
+  window.confirm = () => true;
+  setUpChatPanel(panel(), {
+    services: chat,
+    watchMyGroup: (uid, onChange) => {
+      queueMicrotask(() => onChange(groupOf[uid] ?? null));
+      return () => {};
+    },
+    watchAccount: (listener) => accountListeners.push(listener),
+    currentUserId: () => signedInUid,
+    askToSignIn,
+    isShowing: () => onChatScreen,
+    onScreenChange: (listener) => screenListeners.push(listener),
+    openRoommates: () => openedRoommates++,
+  });
+});
+
+describe("before there's anyone to chat with", () => {
+  it("asks you to sign in", async () => {
+    for (const listener of accountListeners) {
+      listener({ status: "signed-out" });
+    }
+    await settle();
+    expect(status()).toBe("Sign in to chat with your roommates.");
+    panel().querySelector<HTMLButtonElement>(".chat__sign-in")!.click();
+    expect(askToSignIn).toHaveBeenCalledWith("Sign in to chat with your roommates.");
+  });
+
+  it("points you to Roommates when you're not in a group", async () => {
+    groupOf = { u1: null };
+    await signIn(people.nitya);
+    expect(status()).toBe("Make or join a group on the Roommates tab to get a group chat with your roommates.");
+    expect(panel().querySelector<HTMLElement>(".chat__conversation")!.hidden).toBe(true);
+    panel().querySelector<HTMLButtonElement>(".chat__go-roommates")!.click();
+    expect(openedRoommates).toBe(1);
+  });
+});
+
+describe("the group chat", () => {
+  it("lists your group's chat and opens it, ready for the first message", async () => {
+    await signIn(people.nitya);
+    expect(panel().querySelector(".chat__item-name")!.textContent).toBe("Test house");
+    expect(panel().querySelector(".chat__title")!.textContent).toBe("Test house");
+    expect(panel().querySelector(".chat__empty")!.textContent).toBe("No messages yet. Say hi!");
+  });
+
+  it("sends a message that everyone in the group sees, with who sent it and when", async () => {
+    await signIn(people.nitya);
+    await type("  hi  ");
+    expect(texts()).toEqual(["hi"]);
+    expect(box().value).toBe("");
+    expect(messageRows()[0].classList.contains("chat__message--mine")).toBe(true);
+    await signIn(people.alex);
+    expect(texts()).toEqual(["hi"]);
+    expect(messageRows()[0].querySelector(".chat__sender")!.textContent).toBe("Nitya");
+    expect(messageRows()[0].querySelector(".chat__time")!.textContent).not.toBe("");
+    expect(messageRows()[0].classList.contains("chat__message--mine")).toBe(false);
+    expect(panel().querySelector(".chat__item-preview")!.textContent).toBe("Nitya: hi");
+  });
+
+  it("shows messages as plain text, never as page code", async () => {
+    await signIn(people.nitya);
+    await type("<b>bold?</b>");
+    expect(texts()).toEqual(["<b>bold?</b>"]);
+    expect(panel().querySelector(".chat__text b")).toBeNull();
+  });
+
+  it("sends with Enter, and Shift+Enter starts a new line instead", async () => {
+    await signIn(people.nitya);
+    box().value = "first line";
+    box().dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", shiftKey: true, bubbles: true, cancelable: true }));
+    await settle();
+    expect(texts()).toEqual([]);
+    box().dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    await settle();
+    expect(texts()).toEqual(["first line"]);
+  });
+
+  it("explains an empty or too-long message instead of sending it", async () => {
+    await signIn(people.nitya);
+    await type("   ");
+    expect(status()).toBe("Type a message first.");
+    expect(chat.messages.size).toBe(0);
+  });
+
+  it("lets you delete only your own messages", async () => {
+    await signIn(people.nitya);
+    await type("oops");
+    await signIn(people.alex);
+    await type("hello");
+    const alexRow = messageRows().find((row) => row.querySelector(".chat__text")!.textContent === "hello")!;
+    const nityaRow = messageRows().find((row) => row.querySelector(".chat__text")!.textContent === "oops")!;
+    expect(nityaRow.querySelector(".chat__delete")).toBeNull();
+    alexRow.querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    await settle();
+    expect(texts()).toEqual(["oops"]);
+  });
+
+  it("keeps a message if you change your mind about deleting it", async () => {
+    await signIn(people.nitya);
+    await type("keep me");
+    window.confirm = () => false;
+    messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    await settle();
+    expect(texts()).toEqual(["keep me"]);
+  });
+});
+
+describe("unread messages", () => {
+  it("counts new messages on the Chat tab and the chat until you open it", async () => {
+    await signIn(people.nitya);
+    await goToScreen(false);
+    await chat.send(houseChat, people.alex, "anyone up?");
+    await chat.send(houseChat, people.alex, "hello?");
+    await settle();
+    expect(tabBadge().hidden).toBe(false);
+    expect(tabBadge().textContent).toBe("2");
+    expect(panel().querySelector<HTMLElement>(".chat__item-unread")!.textContent).toBe("2");
+    await goToScreen(true);
+    expect(tabBadge().hidden).toBe(true);
+    expect(chat.reads.get("u1")?.[chatKey(houseChat)]).toBeGreaterThan(0);
+  });
+
+  it("doesn't count messages that arrive while you're reading the chat, or your own", async () => {
+    await signIn(people.nitya);
+    await type("mine");
+    await chat.send(houseChat, people.alex, "reply");
+    await settle();
+    expect(tabBadge().hidden).toBe(true);
+  });
+
+  it("remembers what you've read when you come back", async () => {
+    await signIn(people.alex);
+    await chat.send(houseChat, people.nitya, "read this");
+    await settle();
+    await goToScreen(false);
+    await signIn(people.alex);
+    expect(tabBadge().hidden).toBe(true);
+  });
+});

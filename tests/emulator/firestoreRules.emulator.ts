@@ -5,6 +5,7 @@
  */
 import { deleteApp, type FirebaseApp, initializeApp } from "firebase/app";
 import {
+  addDoc,
   arrayUnion,
   collection,
   connectFirestoreEmulator,
@@ -28,6 +29,8 @@ import type { ImportedCalendar } from "../../src/weekCalendar.ts";
 import { accountNeedsStore } from "../../src/needsService.ts";
 import type { Me, RoommateGroup } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
+import { type ChatMessage, type ChatRef } from "../../src/chat.ts";
+import { createChatService } from "../../src/chatService.ts";
 
 const PROJECT = "demo-apartment-finder";
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080").split(":");
@@ -360,5 +363,91 @@ describe("roommate groups refuse anything else", () => {
     const group = await testHouse();
     await createRoommatesService(asNitya).joinGroup(group, nitya);
     expect(await groupOf(asNitya, nitya)).toMatchObject({ memberUids: [nitya.uid], members: { u1: "Nitya" } });
+  });
+});
+
+describe("a group's chat", () => {
+  async function testHouseWithAlex(): Promise<{ group: RoommateGroup; chat: ChatRef }> {
+    await createRoommatesService(asNitya).createGroup(nitya, "Test house");
+    const group = (await groupOf(asNitya, nitya))!;
+    await createRoommatesService(asAlex).joinGroup(group, alex);
+    return { group, chat: { kind: "group", id: group.id } };
+  }
+
+  /** The chat's messages as the app sees them, once this many have arrived from the server. */
+  const messagesIn = (database: Firestore, chat: ChatRef, count: number) =>
+    new Promise<ChatMessage[]>((resolve, reject) => {
+      const stop = createChatService(database).watchMessages(
+        chat,
+        (messages) => {
+          if (messages.length === count && messages.every((each) => !each.pending)) {
+            stop();
+            resolve(messages);
+          }
+        },
+        reject,
+      );
+    });
+  const messages = (database: Firestore, groupId: string) => collection(database, "groups", groupId, "messages");
+
+  it("lets members send messages that everyone in the group reads, oldest first", async () => {
+    const { chat } = await testHouseWithAlex();
+    await createChatService(asNitya).send(chat, nitya, "hi");
+    await createChatService(asAlex).send(chat, alex, "hey!");
+    const seen = await messagesIn(asAlex, chat, 2);
+    expect(seen.map((each) => [each.senderUsername, each.text])).toEqual([
+      ["Nitya", "hi"],
+      ["alex", "hey!"],
+    ]);
+    expect(seen[0].sentAt).toBeGreaterThan(Date.now() - 60_000);
+  });
+
+  it("keeps it private to the group", async () => {
+    const { group, chat } = await testHouseWithAlex();
+    await createChatService(asNitya).send(chat, nitya, "secret plans");
+    await denied(getDocs(messages(asSam, group.id)));
+    await denied(createChatService(asSam).send(chat, sam, "let me in"));
+  });
+
+  it("refuses messages in someone else's name, at a made-up time, too long, or with extra fields", async () => {
+    const { group, chat } = await testHouseWithAlex();
+    const real = { senderUid: alex.uid, senderUsername: "alex", text: "hi", sentAt: serverTimestamp() };
+    await addDoc(messages(asAlex, group.id), real);
+    await denied(addDoc(messages(asAlex, group.id), { ...real, senderUid: nitya.uid, senderUsername: "Nitya" }));
+    await denied(addDoc(messages(asAlex, group.id), { ...real, senderUsername: "Nitya" }));
+    await denied(addDoc(messages(asAlex, group.id), { ...real, sentAt: new Date(2020, 0, 1) }));
+    await denied(addDoc(messages(asAlex, group.id), { ...real, text: "x".repeat(1001) }));
+    await denied(addDoc(messages(asAlex, group.id), { ...real, text: "" }));
+    await denied(addDoc(messages(asAlex, group.id), { ...real, pinned: true }));
+    await denied(createChatService(asAlex).send(chat, { uid: alex.uid, username: "Nitya" }, "hi"));
+  });
+
+  it("lets only the sender delete a message, and nobody edit one", async () => {
+    const { group, chat } = await testHouseWithAlex();
+    await createChatService(asNitya).send(chat, nitya, "mine");
+    const [sent] = await messagesIn(asNitya, chat, 1);
+    await denied(createChatService(asAlex).deleteMessage(chat, sent.id));
+    await denied(updateDoc(doc(messages(asNitya, group.id), sent.id), { text: "edited" }));
+    await createChatService(asNitya).deleteMessage(chat, sent.id);
+    expect((await getDocs(messages(asAlex, group.id))).size).toBe(0);
+  });
+
+  it("remembers when each person last read a chat, privately", async () => {
+    await createChatService(asNitya).markRead(nitya.uid, "group_x", 5);
+    const reads = await new Promise<Record<string, number>>((resolve, reject) => {
+      const stop = createChatService(asNitya).watchReads(
+        nitya.uid,
+        (latest) => {
+          if (latest.group_x) {
+            stop();
+            resolve(latest);
+          }
+        },
+        reject,
+      );
+    });
+    expect(reads).toEqual({ group_x: 5 });
+    await denied(createChatService(asAlex).markRead(nitya.uid, "group_x", 9));
+    await denied(getDocs(collection(asAlex, "users", nitya.uid, "chatReads")));
   });
 });

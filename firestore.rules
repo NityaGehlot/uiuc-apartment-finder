@@ -73,6 +73,14 @@ service cloud.firestore {
           && request.resource.data.importedAt is number;
       }
 
+      // When this person last read each chat (for unread counts): only they can see or change it.
+      match /chatReads/{chatKey} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['readAt'])
+          && request.resource.data.readAt is number;
+      }
+
       // Invites to roommate groups, one per group: only this person can see them, accept (delete), or
       // decline them. A member of the group sends (writes) one, and may cancel (delete) it.
       match /invites/{groupId} {
@@ -178,6 +186,29 @@ service cloud.firestore {
         allow update: if isMember() && (voting() || hiding() || undoing() || (isHidden(resource.data) && isNewItem()));
 
         allow delete: if isMember() && (resource.data.addedBy == request.auth.uid || group().ownerUid == request.auth.uid);
+      }
+
+      // The group chat: members read it and send messages as themselves, stamped with the server's
+      // time; only the sender can delete a message, and nobody can edit one.
+      match /messages/{messageId} {
+        function isMember() {
+          return request.auth != null
+            && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids;
+        }
+
+        allow read: if isMember();
+
+        allow create: if isMember()
+          && request.resource.data.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'sentAt'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+          && request.resource.data.sentAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isMember() && resource.data.senderUid == request.auth.uid;
       }
 
       function myUsername() {
