@@ -6,9 +6,18 @@ import type { TravelMode, TravelPlanner } from "./classTravel.ts";
 export interface ClassSpot extends LatLng {
   buildingName: string;
   classes: CampusClass[];
+  /** This building's color, shared by its marker, its route, and the route's time tag. */
+  color: string;
 }
 
-/** The person's classes grouped by building, so two classes in Siebel share one marker. */
+/**
+ * One color per class building, so routes that overlap can be told apart: strong colors that differ
+ * from the apartment pins (blue, purple, teal, gray), nearby places (orange), and the walk colors
+ * (green to red). The first is the classes' pink; after the last they start over.
+ */
+export const CLASS_ROUTE_COLORS = ["#db2777", "#0891b2", "#7c3aed", "#65a30d", "#b45309", "#4f46e5", "#be123c", "#0f766e"];
+
+/** The person's classes grouped by building (in the order they were added), so two classes in Siebel share one marker. */
 export function classSpots(classes: CampusClass[]): ClassSpot[] {
   const spots = new Map<string, ClassSpot>();
   for (const campusClass of [...classes].sort((a, b) => a.addedAt - b.addedAt)) {
@@ -21,6 +30,7 @@ export function classSpots(classes: CampusClass[]): ClassSpot[] {
         latitude: campusClass.latitude,
         longitude: campusClass.longitude,
         classes: [campusClass],
+        color: CLASS_ROUTE_COLORS[spots.size % CLASS_ROUTE_COLORS.length],
       });
     }
   }
@@ -35,13 +45,14 @@ export function buildClassMarker(spot: ClassSpot): HTMLElement {
   marker.textContent = names.join(" · ");
   marker.title = `${names.join(", ")} · ${spot.buildingName}`;
   marker.setAttribute("aria-label", marker.title);
+  marker.style.setProperty("--class-color", spot.color);
   return marker;
 }
 
 type Position = [number, number];
 type TravelLineFeature =
-  | { type: "Feature"; geometry: { type: "LineString"; coordinates: Position[] }; properties: { mode: TravelMode } }
-  | { type: "Feature"; geometry: { type: "Point"; coordinates: Position }; properties: { label: string } };
+  | { type: "Feature"; geometry: { type: "LineString"; coordinates: Position[] }; properties: { mode: TravelMode; color: string } }
+  | { type: "Feature"; geometry: { type: "Point"; coordinates: Position }; properties: { label: string; color: string } };
 
 /** The point halfway along a path, by distance, where its walking time is written. */
 function halfwayAlong(path: Position[]): Position {
@@ -76,8 +87,8 @@ export function travelLines(
     }
     const label = trip.meters === null ? `${trip.minutes} min` : `${trip.minutes} min · ${metersToMiles(trip.meters).toFixed(1)} mi`;
     return [
-      { type: "Feature", geometry: { type: "LineString", coordinates: trip.path }, properties: { mode } },
-      { type: "Feature", geometry: { type: "Point", coordinates: halfwayAlong(trip.path) }, properties: { label } },
+      { type: "Feature", geometry: { type: "LineString", coordinates: trip.path }, properties: { mode, color: spot.color } },
+      { type: "Feature", geometry: { type: "Point", coordinates: halfwayAlong(trip.path) }, properties: { label, color: spot.color } },
     ];
   });
   return { type: "FeatureCollection", features };
@@ -95,12 +106,16 @@ export function placeRoute(from: LatLng, place: LatLng, planner: Pick<TravelPlan
 
 /**
  * A route's time and distance as a small tag. It's a page element (like the pins) rather than map text,
- * so it can sit above every pin and never be hidden: pink for classes, orange for nearby places.
+ * so it can sit above every pin and never be hidden: in its class building's color, or orange for a
+ * nearby place.
  */
-export function buildRouteLabel(text: string, kind: "class" | "place"): HTMLElement {
+export function buildRouteLabel(text: string, kind: "class" | "place", color?: string): HTMLElement {
   const label = document.createElement("div");
   label.className = `route-label route-label--${kind}`;
   label.textContent = text;
+  if (color) {
+    label.style.setProperty("--route-color", color);
+  }
   return label;
 }
 

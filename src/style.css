@@ -1299,13 +1299,35 @@ button[type="submit"]:disabled,
   transition: color 0.2s;
 }
 
+/*
+ * The apartment's buttons, so each label fits on one line in the narrow panel: Visit website on its
+ * own row, Save and Share in chat side by side, and Add to group shortlist on its own row. "dense"
+ * lets Share in chat move up beside Save. Signed out, Save is alone, so it takes the whole row.
+ */
 .building-details__buttons {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row dense;
   gap: 8px;
 }
 
 .building-details__buttons > * {
-  flex: 1;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+/* Save, Share in chat, and Add to group shortlist look alike, so the row reads as one set. */
+.building-details__buttons > button {
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.building-details__website,
+.building-details__shortlist,
+.building-details__save:last-child {
+  grid-column: 1 / -1;
 }
 
 /* The main action in the details, so it can't be missed. */
@@ -1925,12 +1947,15 @@ button[type="submit"]:disabled,
   font-size: 0.9rem;
 }
 
-/* A pink tag for each building the person has classes in, pointing down at the building (src/classMarkers.ts). */
+/*
+ * A tag for each building the person has classes in, pointing down at the building, in that building's
+ * color (--class-color, set in src/classMarkers.ts) so it matches the route to it.
+ */
 .class-marker {
   position: relative;
   padding: 3px 8px;
   border-radius: 6px;
-  background: var(--class-pink);
+  background: var(--class-color, var(--class-pink));
   color: white;
   font-size: 0.75rem;
   font-weight: 700;
@@ -1947,7 +1972,7 @@ button[type="submit"]:disabled,
   bottom: -7px;
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: var(--class-pink);
+  border-top-color: var(--class-color, var(--class-pink));
   border-bottom: 0;
 }
 
@@ -2030,8 +2055,9 @@ button[type="submit"]:disabled,
   padding: 2px 8px;
   border-radius: 999px;
   background: white;
-  border: 2px solid var(--class-pink);
-  color: var(--class-pink);
+  /* The color of the route it labels (--route-color, set in src/classMarkers.ts). */
+  border: 2px solid var(--route-color, var(--class-pink));
+  color: var(--route-color, var(--class-pink));
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
@@ -2987,9 +3013,15 @@ body[data-screen="roommates"] #roommates-section h2 {
   font-size: 0.85rem;
 }
 
-.shortlist__buttons [aria-pressed="true"] {
-  border-color: var(--illini-orange);
-  background: #fff1e6;
+/* Your vote: a pressed 👍 is green, a pressed 👎 is red. */
+.shortlist__up[aria-pressed="true"] {
+  border-color: var(--success);
+  background: #e6f4ea;
+}
+
+.shortlist__down[aria-pressed="true"] {
+  border-color: var(--error);
+  background: #fdecea;
 }
 
 /* Copy link: the button darkens and says "Copied ✓" for a moment, so you know it worked. */

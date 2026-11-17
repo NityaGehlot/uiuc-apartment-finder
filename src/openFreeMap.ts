@@ -32,8 +32,6 @@ maplibregl.setWorkerUrl(mapWorkerUrl);
 
 /** The map source for routes to the person's classes. */
 const TRAVEL_LINES_SOURCE = "travel-lines";
-/** Class markers and their walking lines share one color that no other pin uses (also in style.css). */
-const CLASS_COLOR = "#db2777";
 /** The walk to a nearby place, in the nearby places' Illini orange (also in style.css). */
 const PLACE_COLOR = "#e84a27";
 const PLACE_ROUTE_SOURCE = "place-route";
@@ -403,7 +401,9 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     const toPlace = from && this.placeTo ? placeRoute(from, this.placeTo, this.options.travel) : null;
     this.showRouteLabels([
       ...data.features.flatMap((feature) =>
-        feature.geometry.type === "Point" ? [{ at: feature.geometry.coordinates, text: (feature.properties as { label: string }).label, kind: "class" as const }] : [],
+        feature.geometry.type === "Point"
+          ? [{ at: feature.geometry.coordinates, text: (feature.properties as { label: string }).label, kind: "class" as const, color: feature.properties.color }]
+          : [],
       ),
       ...(toPlace ? [{ at: toPlace.at, text: toPlace.label, kind: "place" as const }] : []),
     ]);
@@ -432,7 +432,8 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
         source: TRAVEL_LINES_SOURCE,
         filter: ["==", ["get", "mode"], mode],
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": CLASS_COLOR, "line-width": mode === "walk" ? 3 : 4, ...(dashes ? { "line-dasharray": dashes } : {}) },
+        // Each class building's route in its own color (src/classMarkers.ts), so overlapping routes stay apart.
+        paint: { "line-color": ["get", "color"], "line-width": mode === "walk" ? 3 : 4, ...(dashes ? { "line-dasharray": dashes } : {}) },
       });
     }
     // The walk to a nearby place: dotted like a walk, in the nearby places' orange.
@@ -447,12 +448,12 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
   }
 
   /** Replaces the routes' time-and-distance tags; as page elements they sit above every pin, unlike map text. */
-  private showRouteLabels(labels: { at: [number, number]; text: string; kind: "class" | "place" }[]): void {
+  private showRouteLabels(labels: { at: [number, number]; text: string; kind: "class" | "place"; color?: string }[]): void {
     for (const label of this.routeLabels) {
       label.remove();
     }
-    this.routeLabels = labels.map(({ at, text, kind }) =>
-      new maplibregl.Marker({ element: buildRouteLabel(text, kind), anchor: "center" }).setLngLat(at).addTo(this.map),
+    this.routeLabels = labels.map(({ at, text, kind, color }) =>
+      new maplibregl.Marker({ element: buildRouteLabel(text, kind, color), anchor: "center" }).setLngLat(at).addTo(this.map),
     );
   }
 
