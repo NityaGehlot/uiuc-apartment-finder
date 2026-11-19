@@ -3,8 +3,6 @@ import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from 
 import { MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
-import type { ApartmentNeeds } from "./apartmentNeeds.ts";
-import { buildingRating } from "./apartmentRating.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
 import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
@@ -33,12 +31,6 @@ export interface BuildingActions {
     state(buildingId: string): "can-add" | "added" | null;
     add(building: BuildingWithDetails): Promise<void>;
   };
-  /** What the person is looking for, for "Fit for you"; left out in tests that don't need it. */
-  fit?: {
-    needs(): ApartmentNeeds;
-    /** Opens the Search tab, where they choose what they're looking for. */
-    onChooseNeeds(): void;
-  };
   /** Sharing in one of the person's chats; left out in tests that don't need it. */
   shareInChat?: {
     /** The chats it can go to (none when signed out): key, name, and whether it's a group or one-on-one chat. */
@@ -66,9 +58,6 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   rent.className = "apartment-details__rent";
   rent.textContent = startingRent(building) ?? "Price not added yet";
   summary.append(title, rent);
-  if (actions.fit) {
-    summary.append(buildFitForYou(building, actions.fit, actions.myClasses()));
-  }
   const leaseStatus = describeLeaseStatus(building.listing);
   if (leaseStatus) {
     const availability = document.createElement("div");
@@ -407,54 +396,4 @@ function openSharePopUp(building: BuildingWithDetails, targets: ReturnType<Share
   } else {
     dialog.setAttribute("open", "");
   }
-}
-
-/**
- * "Fit for you": how well the apartment fits what the person is looking for, out of 10, with what
- * matches (✓), what doesn't (✗), and what we have no data for (?), from the same checks as Compare.
- * Before they've chosen anything, a link to the Search tab to choose.
- */
-function buildFitForYou(building: BuildingWithDetails, fit: NonNullable<BuildingActions["fit"]>, classes: CampusClass[]): HTMLElement {
-  const box = document.createElement("div");
-  box.className = "fit-for-you";
-  const rating = buildingRating(building, fit.needs(), classes);
-  if (!rating) {
-    box.classList.add("fit-for-you--empty");
-    const choose = document.createElement("button");
-    choose.type = "button";
-    choose.className = "link-button";
-    choose.textContent = "Choose what you're looking for";
-    choose.addEventListener("click", () => fit.onChooseNeeds());
-    box.append(choose, " to see how well it fits");
-    return box;
-  }
-  box.dataset.level = rating.score === null ? "unknown" : rating.score >= 8 ? "high" : rating.score >= 5 ? "mid" : "low";
-  const score = document.createElement("div");
-  score.className = "fit-for-you__score";
-  const number = document.createElement("strong");
-  number.textContent = rating.score === null ? "?" : String(rating.score);
-  const outOf = document.createElement("span");
-  outOf.textContent = "/10";
-  score.append(number, outOf);
-  const label = document.createElement("span");
-  label.className = "fit-for-you__label";
-  label.textContent = "Fit for you";
-  const list = document.createElement("ul");
-  list.className = "fit-for-you__checks";
-  const add = (texts: string[], kind: string, mark: string) => {
-    for (const text of texts) {
-      const item = document.createElement("li");
-      item.className = kind;
-      item.textContent = `${mark} ${text}`;
-      list.append(item);
-    }
-  };
-  add(rating.met, "met", "✓");
-  add(rating.missed, "missed", "✗");
-  add(rating.unknown, "unknown", "?");
-  const words = document.createElement("div");
-  words.className = "fit-for-you__words";
-  words.append(label, list);
-  box.append(score, words);
-  return box;
 }
