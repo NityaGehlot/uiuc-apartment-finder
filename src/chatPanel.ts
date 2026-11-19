@@ -5,6 +5,8 @@ import {
   type ChatRef,
   type ChatServices,
   chatKey,
+  type DirectChat,
+  directChatProblem,
   messagePreview,
   messageTime,
   type SharedApartment,
@@ -26,14 +28,26 @@ export interface ChatPanelOptions {
   openRoommates: () => void;
   /** Shows an apartment shared in the chat on the map. */
   onShowApartment: (buildingId: string) => void;
-  /** Hears when sharing becomes possible or not (signing in or out, joining or leaving a group). */
+  /** Hears when sharing becomes possible or not (signing in or out, a chat opening or going away). */
   onCanShareChange: () => void;
 }
 
 /** What the rest of the app can do with the chat: the apartment panel's Share in chat button. */
 export interface ChatAccess {
   canShare(): boolean;
+  /** Shares the apartment in the chat that's open. */
   share(apartment: SharedApartment): Promise<void>;
+}
+
+/** One chat in the list: the group chat or a one-on-one chat. */
+interface ChatEntry {
+  ref: ChatRef;
+  key: string;
+  name: string;
+  /** Who's in it, under its name when it's open. */
+  people: string;
+  /** When it was started, for ordering one-on-one chats with no messages yet. */
+  startedAt: number;
 }
 
 const SIGN_IN_REASON = "Sign in to chat with your roommates.";
@@ -42,9 +56,9 @@ const NO_GROUP = "Join a roommate group to chat.";
 const FOLLOW_PX = 80;
 
 /**
- * The Chat tab: the person's roommate group chat, with live messages (who sent each and when),
- * apartments shared from the map as cards, sending with Enter, deleting their own messages, and
- * unread counts on the chat and the tab.
+ * The Chat tab: the person's roommate group chat and their one-on-one chats (started with anyone by
+ * username), each with live messages (who sent each and when), apartments shared from the map as
+ * cards, sending with Enter, deleting their own messages, and unread counts on each chat and the tab.
  */
 export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): ChatAccess {
   const { services } = options;
@@ -56,6 +70,11 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
       <nav class="chat__list" aria-labelledby="chat-list-heading" hidden>
         <h3 id="chat-list-heading" class="chat__list-heading">Chats</h3>
         <ul class="chat__items"></ul>
+        <form class="chat__new" novalidate>
+          <label class="visually-hidden" for="chat-new-username">Start a chat with a username</label>
+          <input id="chat-new-username" maxlength="20" autocomplete="off" placeholder="Username" />
+          <button type="submit" class="secondary-button">New chat</button>
+        </form>
       </nav>
       <section class="chat__conversation" aria-labelledby="chat-title" hidden>
         <header class="chat__header">
@@ -66,7 +85,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         <ol class="chat__messages" aria-label="Messages"></ol>
         <form class="chat__compose" novalidate>
           <label class="visually-hidden" for="chat-message">Message</label>
-          <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message your roommates" title="Enter sends; Shift+Enter starts a new line"></textarea>
+          <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message" title="Enter sends; Shift+Enter starts a new line"></textarea>
           <button type="submit">Send</button>
         </form>
       </section>
@@ -77,9 +96,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const roommatesButton = root.querySelector<HTMLButtonElement>(".chat__go-roommates")!;
   const list = root.querySelector<HTMLElement>(".chat__list")!;
   const items = root.querySelector<HTMLUListElement>(".chat__items")!;
+  const newChatForm = root.querySelector<HTMLFormElement>(".chat__new")!;
   const conversation = root.querySelector<HTMLElement>(".chat__conversation")!;
   const title = root.querySelector<HTMLElement>(".chat__title")!;
-  const members = root.querySelector<HTMLElement>(".chat__members")!;
+  const people = root.querySelector<HTMLElement>(".chat__members")!;
   const empty = root.querySelector<HTMLElement>(".chat__empty")!;
   const messageList = root.querySelector<HTMLOListElement>(".chat__messages")!;
   const form = root.querySelector<HTMLFormElement>(".chat__compose")!;
@@ -89,13 +109,16 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   let me: Me | null = null;
   let group: RoommateGroup | null = null;
   let groupLoaded = false;
-  let messages: ChatMessage[] = [];
+  let directChats: DirectChat[] = [];
   let reads: Record<string, number> = {};
   let stopWatching: (() => void)[] = [];
-  /** The open chat's messages, and how to stop watching them. */
-  let watchingChat: { key: string; stop: () => void } | null = null;
-
-  const openChat = (): ChatRef | null => (group ? { kind: "group", id: group.id } : null);
+  /** Every chat's messages, and how to stop watching each, by chat key. */
+  const messagesByKey = new Map<string, ChatMessage[]>();
+  const messageWatchers = new Map<string, () => void>();
+  /** The chat that's open, by key; the first in the list when none has been picked. */
+  let openKey: string | null = null;
+  /** One-on-one chats whose spelling of the person's own name has been corrected already. */
+  const namesFixed = new Set<string>();
 
   const setStatus = (message: string, kind: "info" | "error" = "info") => {
     status.textContent = message;
@@ -112,67 +135,152 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     }
   }
 
+  const messagesOf = (key: string) => messagesByKey.get(key) ?? [];
+  const latestAt = (entry: ChatEntry) => messagesOf(entry.key).at(-1)?.sentAt ?? entry.startedAt;
+
+  /** The group chat first, then one-on-one chats, most recent first. */
+  function chats(): ChatEntry[] {
+    if (!me) {
+      return [];
+    }
+    const self = me;
+    const entries: ChatEntry[] = [];
+    if (group) {
+      const ref: ChatRef = { kind: "group", id: group.id };
+      entries.push({
+        ref,
+        key: chatKey(ref),
+        name: group.name,
+        people: sortedMembers(group)
+          .map((member) => member.username)
+          .join(", "),
+        startedAt: group.createdAt,
+      });
+    }
+    const directs = directChats.map((chat): ChatEntry => {
+      const ref: ChatRef = { kind: "direct", id: chat.id };
+      const otherUid = chat.memberUids.find((uid) => uid !== self.uid) ?? "";
+      const other = chat.members[otherUid] ?? "someone";
+      return { ref, key: chatKey(ref), name: other, people: `Just you and ${other}`, startedAt: chat.createdAt };
+    });
+    return [...entries, ...directs.sort((a, b) => latestAt(b) - latestAt(a))];
+  }
+
+  function openChat(): ChatEntry | null {
+    const all = chats();
+    return all.find((entry) => entry.key === openKey) ?? all[0] ?? null;
+  }
+
+  function unread(entry: ChatEntry): number {
+    return me ? unreadCount(messagesOf(entry.key), reads[entry.key], me.uid) : 0;
+  }
+
+  /** Watches the messages of every chat in the list (for previews and unread counts), and stops for any that left it. */
+  function watchEveryChat(): void {
+    const current = new Map(chats().map((entry) => [entry.key, entry]));
+    for (const [key, stop] of messageWatchers) {
+      if (!current.has(key)) {
+        stop();
+        messageWatchers.delete(key);
+        messagesByKey.delete(key);
+      }
+    }
+    for (const [key, entry] of current) {
+      if (!messageWatchers.has(key)) {
+        messageWatchers.set(
+          key,
+          services.watchMessages(
+            entry.ref,
+            (latest) => {
+              messagesByKey.set(key, latest);
+              render();
+              markReadIfShowing();
+            },
+            (error) => setStatus(listLoadError((error as { code?: string }).code, "messages"), "error"),
+          ),
+        );
+      }
+    }
+  }
+
+  function stopEveryChat(): void {
+    for (const stop of messageWatchers.values()) {
+      stop();
+    }
+    messageWatchers.clear();
+    messagesByKey.clear();
+  }
+
   function render(): void {
+    const all = chats();
+    const open = openChat();
     signInButton.hidden = me !== null;
-    roommatesButton.hidden = !me || !groupLoaded || group !== null;
-    list.hidden = conversation.hidden = !me || !group;
+    roommatesButton.hidden = !me || !groupLoaded || group !== null || all.length > 0;
+    list.hidden = !me;
+    conversation.hidden = !open;
     if (!me) {
       setStatus(SIGN_IN_REASON);
-    } else if (groupLoaded && !group) {
+    } else if (groupLoaded && !group && all.length === 0) {
       setStatus(NO_GROUP);
     } else if (status.textContent === SIGN_IN_REASON || status.textContent === NO_GROUP) {
       setStatus("");
     }
-    renderList();
-    renderMessages();
+    renderList(all, open);
+    renderMessages(open);
   }
 
-  function unread(): number {
-    const chat = openChat();
-    return me && chat ? unreadCount(messages, reads[chatKey(chat)], me.uid) : 0;
-  }
-
-  function renderList(): void {
-    const chat = openChat();
-    if (!me || !group || !chat) {
+  function renderList(all: ChatEntry[], open: ChatEntry | null): void {
+    if (!me) {
       items.replaceChildren();
     } else {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "chat__item";
-      button.setAttribute("aria-current", "true");
-      const name = document.createElement("span");
-      name.className = "chat__item-name";
-      name.textContent = group.name;
-      const preview = document.createElement("span");
-      preview.className = "chat__item-preview";
-      preview.textContent = messagePreview(messages.at(-1), me.uid);
-      const count = document.createElement("span");
-      count.className = "tab-badge chat__item-unread";
-      count.hidden = unread() === 0;
-      count.textContent = badgeText(unread());
-      button.append(name, preview, count);
-      item.append(button);
-      items.replaceChildren(item);
+      const self = me;
+      items.replaceChildren(
+        ...all.map((entry) => {
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "chat__item";
+          button.setAttribute("aria-current", String(entry.key === open?.key));
+          const name = document.createElement("span");
+          name.className = "chat__item-name";
+          name.textContent = entry.name;
+          const preview = document.createElement("span");
+          preview.className = "chat__item-preview";
+          preview.textContent = messagePreview(messagesOf(entry.key).at(-1), self.uid);
+          const count = document.createElement("span");
+          count.className = "tab-badge chat__item-unread";
+          count.hidden = unread(entry) === 0;
+          count.textContent = badgeText(unread(entry));
+          button.append(name, preview, count);
+          button.addEventListener("click", () => {
+            openKey = entry.key;
+            setStatus("");
+            render();
+            markReadIfShowing();
+            options.onCanShareChange();
+          });
+          item.append(button);
+          return item;
+        }),
+      );
     }
+    const total = all.reduce((sum, entry) => sum + unread(entry), 0);
     if (tabBadge) {
-      tabBadge.hidden = unread() === 0;
-      tabBadge.textContent = badgeText(unread());
-      tabBadge.setAttribute("aria-label", `${unread()} unread messages`);
+      tabBadge.hidden = total === 0;
+      tabBadge.textContent = badgeText(total);
+      tabBadge.setAttribute("aria-label", `${total} unread messages`);
     }
   }
 
-  function renderMessages(): void {
-    if (!me || !group) {
+  function renderMessages(open: ChatEntry | null): void {
+    if (!me || !open) {
       messageList.replaceChildren();
       return;
     }
     const self = me;
-    title.textContent = group.name;
-    members.textContent = sortedMembers(group)
-      .map((member) => member.username)
-      .join(", ");
+    const messages = messagesOf(open.key);
+    title.textContent = open.name;
+    people.textContent = open.people;
     empty.hidden = messages.length > 0;
     const following = messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < FOLLOW_PX;
     const now = Date.now();
@@ -199,9 +307,8 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
           remove.textContent = "Delete";
           remove.setAttribute("aria-label", `Delete your message “${message.text.slice(0, 40)}”`);
           remove.addEventListener("click", () => {
-            const chat = openChat();
-            if (chat && confirm("Delete this message for everyone?")) {
-              void attempt(() => services.deleteMessage(chat, message.id));
+            if (confirm("Delete this message for everyone?")) {
+              void attempt(() => services.deleteMessage(open.ref, message.id));
             }
           });
           meta.append(remove);
@@ -241,49 +348,42 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     return card;
   }
 
-  /** While the chat is on screen, everything in it counts as read. */
+  /** While a chat is open on screen, everything in it counts as read. */
   function markReadIfShowing(): void {
-    const chat = openChat();
-    if (!me || !chat || !options.isShowing() || document.visibilityState === "hidden") {
+    const open = openChat();
+    if (!me || !open || !options.isShowing() || document.visibilityState === "hidden") {
       return;
     }
     // The server's time on the newest message, so a message from someone with a fast clock isn't missed.
-    const newest = messages.filter((message) => !message.pending).at(-1)?.sentAt;
-    const key = chatKey(chat);
-    if (newest === undefined || (reads[key] ?? -1) >= newest) {
+    const newest = messagesOf(open.key)
+      .filter((message) => !message.pending)
+      .at(-1)?.sentAt;
+    if (newest === undefined || (reads[open.key] ?? -1) >= newest) {
       return;
     }
-    reads = { ...reads, [key]: newest };
-    renderList();
-    void attempt(() => services.markRead(me!.uid, key, newest));
+    reads = { ...reads, [open.key]: newest };
+    render();
+    void attempt(() => services.markRead(me!.uid, open.key, newest));
   }
 
-  function watchMessagesOf(chat: ChatRef | null): void {
-    const key = chat ? chatKey(chat) : null;
-    if (watchingChat?.key === key) {
+  /** In a one-on-one chat someone else started, their spelling of this person's name is replaced with the exact one. */
+  function fixMyNames(): void {
+    if (!me) {
       return;
     }
-    watchingChat?.stop();
-    watchingChat = null;
-    messages = [];
-    if (chat && key) {
-      const stop = services.watchMessages(
-        chat,
-        (latest) => {
-          messages = latest;
-          render();
-          markReadIfShowing();
-        },
-        (error) => setStatus(listLoadError((error as { code?: string }).code, "messages"), "error"),
-      );
-      watchingChat = { key, stop };
+    const self = me;
+    for (const chat of directChats) {
+      if (chat.members[self.uid] !== self.username && !namesFixed.has(chat.id)) {
+        namesFixed.add(chat.id);
+        void attempt(() => services.useMyExactName(chat, self));
+      }
     }
   }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const chat = openChat();
-    if (!me || !chat) {
+    const open = openChat();
+    if (!me || !open) {
       return;
     }
     const text = box.value;
@@ -294,7 +394,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     }
     setStatus("");
     box.value = "";
-    void attempt(() => services.send(chat, me!, text.trim())).then((sent) => {
+    void attempt(() => services.send(open.ref, me!, text.trim())).then((sent) => {
       // Give the text back so nothing typed is lost.
       if (!sent && !box.value) {
         box.value = text;
@@ -310,20 +410,63 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     }
   });
 
+  newChatForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!me) {
+      return;
+    }
+    const self = me;
+    const input = newChatForm.querySelector("input")!;
+    const typed = input.value.trim();
+    const problem = directChatProblem(typed, self.username);
+    if (problem) {
+      setStatus(problem, "error");
+      return;
+    }
+    void attempt(async () => {
+      const result = await services.startDirectChat(self, typed);
+      if (result === "no-such-user") {
+        setStatus(`No one has the username “${typed}”.`, "error");
+        return;
+      }
+      if (!directChats.some((chat) => chat.id === result.id)) {
+        directChats = [...directChats, result];
+      }
+      openKey = chatKey({ kind: "direct", id: result.id });
+      input.value = "";
+      setStatus("");
+      watchEveryChat();
+      render();
+      options.onCanShareChange();
+      box.focus();
+    });
+  });
+
   signInButton.addEventListener("click", () => options.askToSignIn(SIGN_IN_REASON));
   roommatesButton.addEventListener("click", () => options.openRoommates());
   options.onScreenChange(() => markReadIfShowing());
   document.addEventListener("visibilitychange", () => markReadIfShowing());
+
+  /** After the list of chats changes: watch the new ones, redraw, and let the Share button know. */
+  function chatsChanged(): void {
+    watchEveryChat();
+    render();
+    markReadIfShowing();
+    options.onCanShareChange();
+  }
 
   options.watchAccount((state) => {
     for (const stop of stopWatching) {
       stop();
     }
     stopWatching = [];
+    stopEveryChat();
     group = null;
     groupLoaded = false;
+    directChats = [];
     reads = {};
-    watchMessagesOf(null);
+    openKey = null;
+    namesFixed.clear();
     const uid = options.currentUserId();
     me = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
     if (me) {
@@ -334,9 +477,16 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
           (latest) => {
             group = latest;
             groupLoaded = true;
-            watchMessagesOf(openChat());
-            render();
-            options.onCanShareChange();
+            chatsChanged();
+          },
+          onError,
+        ),
+        services.watchMyDirectChats(
+          me.uid,
+          (latest) => {
+            directChats = latest;
+            fixMyNames();
+            chatsChanged();
           },
           onError,
         ),
@@ -345,7 +495,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
           (latest) => {
             // Keep a newer read time this page just saved until the database catches up.
             reads = { ...latest, ...Object.fromEntries(Object.entries(reads).filter(([key, at]) => at > (latest[key] ?? -1))) };
-            renderList();
+            render();
             markReadIfShowing();
           },
           onError,
@@ -357,11 +507,11 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   });
 
   return {
-    canShare: () => me !== null && group !== null,
+    canShare: () => me !== null && openChat() !== null,
     async share(apartment) {
-      const chat = openChat();
-      if (me && chat) {
-        await services.shareApartment(chat, me, apartment);
+      const open = openChat();
+      if (me && open) {
+        await services.shareApartment(open.ref, me, apartment);
       }
     },
   };

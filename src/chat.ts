@@ -1,9 +1,10 @@
 import type { Me } from "./roommates.ts";
 
 /**
- * Chat: a roommate group's group chat, with messages and apartments shared from the map. Messages are stored in Firestore at groups/{id}/messages, and
- * when each person last read each chat at users/{uid}/chatReads/{chat key}, for unread counts
- * (firestore.rules checks who may do what).
+ * Chat: a roommate group's group chat, and one-on-one chats with anyone by username, with messages
+ * and apartments shared from the map. Messages are stored in Firestore at groups/{id}/messages and
+ * directChats/{id}/messages, and when each person last read each chat at
+ * users/{uid}/chatReads/{chat key}, for unread counts (firestore.rules checks who may do what).
  */
 export interface ChatMessage {
   id: string;
@@ -25,10 +26,20 @@ export interface SharedApartment {
   address: string;
 }
 
-/** Which chat: for now, a roommate group's. */
+/** Which chat: a roommate group's, or a one-on-one chat. */
 export interface ChatRef {
-  kind: "group";
+  kind: "group" | "direct";
   id: string;
+}
+
+/** A private chat between two people, stored at directChats/{id}. */
+export interface DirectChat {
+  /** The two account ids in order, joined with "_" (directChatId), so each pair has one chat. */
+  id: string;
+  memberUids: [string, string];
+  /** Each person's username, by account id. */
+  members: Record<string, string>;
+  createdAt: number;
 }
 
 /** What the Chat tab needs from the database (src/chatService.ts, or a stand-in in tests). */
@@ -38,6 +49,12 @@ export interface ChatServices {
   send(chat: ChatRef, me: Me, text: string): Promise<void>;
   shareApartment(chat: ChatRef, me: Me, apartment: SharedApartment): Promise<void>;
   deleteMessage(chat: ChatRef, messageId: string): Promise<void>;
+  /** Keeps a live view of the person's one-on-one chats. */
+  watchMyDirectChats(uid: string, onChange: (chats: DirectChat[]) => void, onError: (error: unknown) => void): () => void;
+  /** Opens the one-on-one chat with whoever has this username, starting it if it's new. */
+  startDirectChat(me: Me, username: string): Promise<DirectChat | "no-such-user">;
+  /** Corrects the spelling of the person's own name in a one-on-one chat someone else started (it was as they typed it). */
+  useMyExactName(chat: DirectChat, me: Me): Promise<void>;
   /** Keeps a live view of when the person last read each chat, by chat key. */
   watchReads(uid: string, onChange: (reads: Record<string, number>) => void, onError: (error: unknown) => void): () => void;
   markRead(uid: string, chatKey: string, readAt: number): Promise<void>;
@@ -96,4 +113,26 @@ export function messagePreview(latest: ChatMessage | undefined, myUid: string): 
 /** The chat's name for remembering when it was last read: "group_{group id}". */
 export function chatKey(chat: ChatRef): string {
   return `${chat.kind}_${chat.id}`;
+}
+
+/** One chat per pair of people, whoever starts it: their account ids in order, joined with "_". */
+export function directChatId(uidA: string, uidB: string): string {
+  return [uidA, uidB].sort().join("_");
+}
+
+const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
+
+/** Explains why a username can't start a chat, before looking it up, or null when it's worth trying. */
+export function directChatProblem(typed: string, myUsername: string): string | null {
+  const username = typed.trim();
+  if (!username) {
+    return "Type a username.";
+  }
+  if (!USERNAME_PATTERN.test(username)) {
+    return "Usernames are 3–20 letters, numbers, or underscores.";
+  }
+  if (username.toLowerCase() === myUsername.toLowerCase()) {
+    return "That's you!";
+  }
+  return null;
 }

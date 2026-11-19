@@ -197,25 +197,9 @@ service cloud.firestore {
             && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids;
         }
 
-        function validApartment(apartment) {
-          return apartment is map
-            && apartment.keys().hasOnly(['id', 'name', 'address'])
-            && apartment.id is string && apartment.id.size() > 0 && apartment.id.size() <= 300
-            && apartment.name is string && apartment.name.size() <= 200
-            && apartment.address is string && apartment.address.size() <= 300;
-        }
-
         allow read: if isMember();
 
-        allow create: if isMember()
-          && request.resource.data.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'sentAt'])
-          && request.resource.data.senderUid == request.auth.uid
-          && request.resource.data.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
-          && request.resource.data.text is string
-          && ('apartment' in request.resource.data
-            ? validApartment(request.resource.data.apartment) && request.resource.data.text == ''
-            : request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000)
-          && request.resource.data.sentAt == request.time;
+        allow create: if isMember() && validNewMessage();
 
         allow update: if false;
 
@@ -279,6 +263,78 @@ service cloud.firestore {
           && request.resource.data.invited.diff(resource.data.invited).affectedKeys().hasOnly([me])
           && !(me in request.resource.data.invited);
       }
+    }
+
+    // One-on-one chats, one per pair of people (the id is their two account ids in order, joined with
+    // "_"). Only the two people can see the chat or its messages. Either can start it, under both
+    // usernames (any capitalization, since a profile is private); each may then set their own name
+    // to its exact spelling, and nothing else changes.
+    match /directChats/{chatId} {
+      function nameIsTheirs(uid) {
+        return request.resource.data.members[uid] is string
+          && request.resource.data.members[uid].lower() == get(/databases/$(database)/documents/users/$(uid)).data.username.lower();
+      }
+
+      // Checking whether a chat exists yet is allowed; reading one is only for its two people.
+      allow get: if request.auth != null && (resource == null || request.auth.uid in resource.data.memberUids);
+      allow list: if request.auth != null && request.auth.uid in resource.data.memberUids;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['memberUids', 'members', 'createdAt'])
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() == 2
+        && request.auth.uid in request.resource.data.memberUids
+        && request.resource.data.memberUids[0] < request.resource.data.memberUids[1]
+        && chatId == request.resource.data.memberUids[0] + '_' + request.resource.data.memberUids[1]
+        && request.resource.data.members.keys().hasOnly(request.resource.data.memberUids)
+        && nameIsTheirs(request.resource.data.memberUids[0])
+        && nameIsTheirs(request.resource.data.memberUids[1])
+        && request.resource.data.createdAt is number;
+
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.memberUids
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.members[request.auth.uid] == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username;
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function isMember() {
+          return request.auth != null
+            && request.auth.uid in get(/databases/$(database)/documents/directChats/$(chatId)).data.memberUids;
+        }
+
+        allow read: if isMember();
+
+        allow create: if isMember() && validNewMessage();
+
+        allow update: if false;
+
+        allow delete: if isMember() && resource.data.senderUid == request.auth.uid;
+      }
+    }
+
+    // A chat message, in a group chat or a one-on-one chat: sent as yourself, stamped with the server's
+    // time, either text or an apartment shared from the map (with empty text).
+    function validNewMessage() {
+      let message = request.resource.data;
+      return message.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'sentAt'])
+        && message.senderUid == request.auth.uid
+        && message.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
+        && message.text is string
+        && ('apartment' in message
+          ? validSharedApartment(message.apartment) && message.text == ''
+          : message.text.size() > 0 && message.text.size() <= 1000)
+        && message.sentAt == request.time;
+    }
+
+    function validSharedApartment(apartment) {
+      return apartment is map
+        && apartment.keys().hasOnly(['id', 'name', 'address'])
+        && apartment.id is string && apartment.id.size() > 0 && apartment.id.size() <= 300
+        && apartment.name is string && apartment.name.size() <= 200
+        && apartment.address is string && apartment.address.size() <= 300;
     }
 
     // Reviews of apartments: anyone can read them. Only someone signed in can write one, as themselves

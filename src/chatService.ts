@@ -4,6 +4,7 @@ import {
   deleteDoc,
   doc,
   type Firestore,
+  getDoc,
   limitToLast,
   onSnapshot,
   orderBy,
@@ -11,8 +12,11 @@ import {
   serverTimestamp,
   setDoc,
   type Timestamp,
+  updateDoc,
+  where,
 } from "firebase/firestore";
-import type { ChatMessage, ChatRef, ChatServices } from "./chat.ts";
+import { usernameKey } from "./accounts.ts";
+import { type ChatMessage, type ChatRef, type ChatServices, type DirectChat, directChatId } from "./chat.ts";
 
 /** Enough history to scroll back through, without loading a whole semester of messages. */
 const MESSAGES_SHOWN = 200;
@@ -23,7 +27,9 @@ const MESSAGES_SHOWN = 200;
  * The app passes its Firebase database; the emulator tests pass a local one.
  */
 export function createChatService(database: Firestore): ChatServices {
-  const messages = (chat: ChatRef) => collection(database, "groups", chat.id, "messages");
+  // A group chat's messages live in its group; a one-on-one chat's in directChats/{id}.
+  const messages = (chat: ChatRef) => collection(database, chat.kind === "group" ? "groups" : "directChats", chat.id, "messages");
+  const directChats = collection(database, "directChats");
 
   return {
     watchMessages(chat, onChange, onError) {
@@ -73,6 +79,39 @@ export function createChatService(database: Firestore): ChatServices {
         (snapshot) => onChange(Object.fromEntries(snapshot.docs.map((read) => [read.id, (read.data() as { readAt: number }).readAt]))),
         onError,
       );
+    },
+
+    watchMyDirectChats(uid, onChange, onError) {
+      return onSnapshot(
+        query(directChats, where("memberUids", "array-contains", uid)),
+        (snapshot) => onChange(snapshot.docs.map((chat) => ({ ...(chat.data() as Omit<DirectChat, "id">), id: chat.id }))),
+        onError,
+      );
+    },
+
+    async startDirectChat(me, username) {
+      const found = await getDoc(doc(database, "usernames", usernameKey(username)));
+      if (!found.exists()) {
+        return "no-such-user";
+      }
+      const otherUid = (found.data() as { uid: string }).uid;
+      const id = directChatId(me.uid, otherUid);
+      const existing = await getDoc(doc(directChats, id));
+      if (existing.exists()) {
+        return { ...(existing.data() as Omit<DirectChat, "id">), id };
+      }
+      // The other person's name as typed; their own app corrects its spelling when they open the chat.
+      const chat: Omit<DirectChat, "id"> = {
+        memberUids: [me.uid, otherUid].sort() as [string, string],
+        members: { [me.uid]: me.username, [otherUid]: username.trim() },
+        createdAt: Date.now(),
+      };
+      await setDoc(doc(directChats, id), chat);
+      return { ...chat, id };
+    },
+
+    async useMyExactName(chat, me) {
+      await updateDoc(doc(directChats, chat.id), { [`members.${me.uid}`]: me.username });
     },
 
     async markRead(uid, chatKey, readAt) {

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
-import { type ChatMessage, type ChatRef, type ChatServices, chatKey } from "../src/chat.ts";
+import { type ChatMessage, type ChatRef, type ChatServices, chatKey, type DirectChat, directChatId } from "../src/chat.ts";
 import { type ChatAccess, setUpChatPanel } from "../src/chatPanel.ts";
 import type { Me, RoommateGroup } from "../src/roommates.ts";
 
@@ -12,6 +12,10 @@ class FakeChat implements ChatServices {
   private clock = 1_000;
   private messageWatchers: { key: string; onChange: (messages: ChatMessage[]) => void }[] = [];
   private readWatchers: { uid: string; onChange: (reads: Record<string, number>) => void }[] = [];
+  /** One-on-one chats by id, and who can be found by username. */
+  directChats = new Map<string, DirectChat>();
+  usernames: Record<string, Me> = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", username: "alex" }, sam: { uid: "u3", username: "sam" } };
+  private directWatchers: { uid: string; onChange: (chats: DirectChat[]) => void }[] = [];
 
   private notify(): void {
     for (const watcher of this.messageWatchers) {
@@ -20,6 +24,37 @@ class FakeChat implements ChatServices {
     for (const watcher of this.readWatchers) {
       watcher.onChange({ ...(this.reads.get(watcher.uid) ?? {}) });
     }
+    for (const watcher of this.directWatchers) {
+      watcher.onChange([...this.directChats.values()].filter((each) => each.memberUids.includes(watcher.uid)));
+    }
+  }
+
+  watchMyDirectChats(uid: string, onChange: (chats: DirectChat[]) => void) {
+    const watcher = { uid, onChange };
+    this.directWatchers.push(watcher);
+    queueMicrotask(() => this.notify());
+    return () => (this.directWatchers = this.directWatchers.filter((each) => each !== watcher));
+  }
+
+  async startDirectChat(me: Me, username: string) {
+    const other = this.usernames[username.trim().toLowerCase()];
+    if (!other) {
+      return "no-such-user" as const;
+    }
+    const id = directChatId(me.uid, other.uid);
+    const existing = this.directChats.get(id);
+    if (existing) {
+      return existing;
+    }
+    const created: DirectChat = { id, memberUids: [me.uid, other.uid].sort() as [string, string], members: { [me.uid]: me.username, [other.uid]: other.username }, createdAt: 1 };
+    this.directChats.set(id, created);
+    this.notify();
+    return created;
+  }
+
+  async useMyExactName(chat: DirectChat, me: Me) {
+    this.directChats.get(chat.id)!.members[me.uid] = me.username;
+    this.notify();
   }
 
   watchMessages(chat: ChatRef, onChange: (messages: ChatMessage[]) => void) {
@@ -66,7 +101,7 @@ class FakeChat implements ChatServices {
   }
 }
 
-const people = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", username: "alex" } };
+const people = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", username: "alex" }, sam: { uid: "u3", username: "sam" } };
 const house: RoommateGroup = {
   id: "AbCdEfGhIjKlMnOpQrSt",
   name: "Test house",
@@ -284,6 +319,95 @@ describe("sharing an apartment", () => {
     messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
     await settle();
     expect(panel().querySelector(".chat__card")).toBeNull();
+  });
+});
+
+describe("one-on-one chats", () => {
+  const itemNames = () => [...panel().querySelectorAll(".chat__item-name")].map((each) => each.textContent);
+  const item = (name: string) => [...panel().querySelectorAll<HTMLButtonElement>(".chat__item")].find((each) => each.querySelector(".chat__item-name")!.textContent === name)!;
+  const title = () => panel().querySelector(".chat__title")!.textContent;
+  async function startChat(username: string): Promise<void> {
+    const newChat = panel().querySelector<HTMLFormElement>(".chat__new")!;
+    newChat.querySelector("input")!.value = username;
+    newChat.requestSubmit();
+    await settle();
+  }
+
+  it("starts a private chat by username that only the two of you see, and it's kept", async () => {
+    await signIn(people.nitya);
+    await startChat(" Sam ");
+    expect(itemNames()).toEqual(["Test house", "sam"]);
+    expect(title()).toBe("sam");
+    expect(panel().querySelector(".chat__members")!.textContent).toBe("Just you and sam");
+    await type("want to look at Seven07 together?");
+    groupOf.u3 = null;
+    await signIn(people.sam);
+    expect(itemNames()).toEqual(["Nitya"]);
+    expect(panel().querySelector(".chat__item-preview")!.textContent).toBe("Nitya: want to look at Seven07 together?");
+    item("Nitya").click();
+    await settle();
+    expect(texts()).toEqual(["want to look at Seven07 together?"]);
+    await signIn(people.alex);
+    expect(itemNames()).toEqual(["Test house"]);
+  });
+
+  it("works without a roommate group", async () => {
+    groupOf.u3 = null;
+    await signIn(people.sam);
+    expect(panel().querySelector<HTMLElement>(".chat__new")!.closest("[hidden]")).toBeNull();
+    await startChat("nitya");
+    expect(title()).toBe("Nitya");
+    await type("hi!");
+    expect(texts()).toEqual(["hi!"]);
+  });
+
+  it("explains a username that won't work", async () => {
+    await signIn(people.nitya);
+    await startChat("  ");
+    expect(status()).toBe("Type a username.");
+    await startChat("no one here");
+    expect(status()).toBe("Usernames are 3–20 letters, numbers, or underscores.");
+    await startChat("nobody");
+    expect(status()).toBe("No one has the username “nobody”.");
+    await startChat("NITYA");
+    expect(status()).toBe("That's you!");
+    expect(itemNames()).toEqual(["Test house"]);
+  });
+
+  it("opens the same chat again rather than making a second one", async () => {
+    await signIn(people.nitya);
+    await startChat("alex");
+    await startChat("alex");
+    expect(itemNames()).toEqual(["Test house", "alex"]);
+  });
+
+  it("keeps each chat's messages apart, switching from the list", async () => {
+    await signIn(people.nitya);
+    await type("for the group");
+    await startChat("sam");
+    await type("just for sam");
+    expect(texts()).toEqual(["just for sam"]);
+    item("Test house").click();
+    await settle();
+    expect(title()).toBe("Test house");
+    expect(texts()).toEqual(["for the group"]);
+    expect(item("Test house").getAttribute("aria-current")).toBe("true");
+    expect(item("sam").getAttribute("aria-current")).toBe("false");
+  });
+
+  it("counts unread messages in a chat that isn't open, on it and on the tab", async () => {
+    await signIn(people.nitya);
+    const fromSam = await chat.startDirectChat(people.sam, "nitya");
+    if (fromSam === "no-such-user") {
+      throw new Error("sam's chat should start");
+    }
+    await chat.send({ kind: "direct", id: fromSam.id }, people.sam, "are you free at 5?");
+    await settle();
+    expect(item("sam").querySelector<HTMLElement>(".chat__item-unread")!.hidden).toBe(false);
+    expect(tabBadge().textContent).toBe("1");
+    item("sam").click();
+    await settle();
+    expect(tabBadge().hidden).toBe(true);
   });
 });
 

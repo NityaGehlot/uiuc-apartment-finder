@@ -29,7 +29,7 @@ import type { ImportedCalendar } from "../../src/weekCalendar.ts";
 import { accountNeedsStore } from "../../src/needsService.ts";
 import type { Me, RoommateGroup } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
-import { type ChatMessage, type ChatRef } from "../../src/chat.ts";
+import { type ChatMessage, type ChatRef, type DirectChat } from "../../src/chat.ts";
 import { createChatService } from "../../src/chatService.ts";
 
 const PROJECT = "demo-apartment-finder";
@@ -462,5 +462,57 @@ describe("a group's chat", () => {
     expect(reads).toEqual({ group_x: 5 });
     await denied(createChatService(asAlex).markRead(nitya.uid, "group_x", 9));
     await denied(getDocs(collection(asAlex, "users", nitya.uid, "chatReads")));
+  });
+});
+
+describe("one-on-one chats", () => {
+  /** The chats someone sees in their list, once the server has them. */
+  const chatsOf = (database: Firestore, person: Me, count: number) =>
+    new Promise<DirectChat[]>((resolve, reject) => {
+      const stop = createChatService(database).watchMyDirectChats(
+        person.uid,
+        (chats) => {
+          if (chats.length === count) {
+            stop();
+            resolve(chats);
+          }
+        },
+        reject,
+      );
+    });
+  const directMessages = (database: Firestore, id: string) => collection(database, "directChats", id, "messages");
+
+  it("starts a chat by username, kept for both people, with messages only they can read", async () => {
+    const started = await createChatService(asNitya).startDirectChat(nitya, "Alex");
+    expect(started).toMatchObject({ id: "u1_u2", memberUids: ["u1", "u2"], members: { u1: "Nitya", u2: "Alex" } });
+    // Alex's own app sets the exact spelling of their name, and only theirs.
+    await createChatService(asAlex).useMyExactName(started as DirectChat, alex);
+    await denied(updateDoc(doc(asAlex, "directChats", "u1_u2"), { "members.u1": "nitya" }));
+    await denied(updateDoc(doc(asAlex, "directChats", "u1_u2"), { "members.u2": "notalex" }));
+    expect((await getDoc(doc(asNitya, "directChats", "u1_u2"))).data()!.members).toEqual({ u1: "Nitya", u2: "alex" });
+    const chat: ChatRef = { kind: "direct", id: "u1_u2" };
+    await createChatService(asNitya).send(chat, nitya, "hi alex");
+    await createChatService(asAlex).send(chat, alex, "hey!");
+    expect((await chatsOf(asAlex, alex, 1)).map((each) => each.id)).toEqual(["u1_u2"]);
+    expect((await getDocs(directMessages(asAlex, "u1_u2"))).docs.map((message) => message.data().text).sort()).toEqual(["hey!", "hi alex"]);
+    await denied(getDocs(directMessages(asSam, "u1_u2")));
+    await denied(getDoc(doc(asSam, "directChats", "u1_u2")));
+    await denied(createChatService(asSam).send(chat, sam, "let me in"));
+  });
+
+  it("opens the same chat when either person starts it again", async () => {
+    await createChatService(asNitya).startDirectChat(nitya, "alex");
+    expect(await createChatService(asAlex).startDirectChat(alex, "nitya")).toMatchObject({ id: "u1_u2" });
+    expect(await createChatService(asNitya).startDirectChat(nitya, "nobody")).toBe("no-such-user");
+  });
+
+  it("refuses chats for other people, under fake names, or with a third person", async () => {
+    const fields = { createdAt: 1 };
+    await denied(setDoc(doc(asSam, "directChats", "u1_u2"), { ...fields, memberUids: ["u1", "u2"], members: { u1: "Nitya", u2: "alex" } }));
+    await denied(setDoc(doc(asNitya, "directChats", "u1_u2"), { ...fields, memberUids: ["u1", "u2"], members: { u1: "Nitya", u2: "Totally alex" } }));
+    await denied(setDoc(doc(asNitya, "directChats", "u2_u1"), { ...fields, memberUids: ["u2", "u1"], members: { u1: "Nitya", u2: "alex" } }));
+    await denied(setDoc(doc(asNitya, "directChats", "u1_u2"), { ...fields, memberUids: ["u1", "u2", "u3"], members: { u1: "Nitya", u2: "alex", u3: "sam" } }));
+    await createChatService(asNitya).startDirectChat(nitya, "alex");
+    await denied(updateDoc(doc(asNitya, "directChats", "u1_u2"), { members: { u1: "Nitya", u2: "someone" } }));
   });
 });

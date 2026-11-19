@@ -3597,15 +3597,15 @@ body[data-screen="roommates"] #roommates-section h2,
 }
 
 
-/* Signed out, or not in a group yet: the message and its button sit in the middle of the space. */
-#chat-panel:not(:has(.chat__conversation:not([hidden]))) {
+/* Signed out: the message and its button sit in the middle of the space. */
+#chat-panel:not(:has(.chat__list:not([hidden]))) {
   align-items: center;
   justify-content: center;
   gap: 12px;
   text-align: center;
 }
 
-#chat-panel:not(:has(.chat__conversation:not([hidden]))) .chat__layout {
+#chat-panel:not(:has(.chat__list:not([hidden]))) .chat__layout {
   display: none;
 }
 
@@ -3745,4 +3745,41 @@ body[data-screen="roommates"] #roommates-section h2,
   body:is([data-screen="apartments"], [data-screen="roommates"]) main {
     padding-bottom: 20px;
   }
+}
+
+/* The chat list: chats on top, the box to start a one-on-one chat by username at the bottom. */
+.chat__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat__items {
+  flex: 1;
+}
+
+.chat__new {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.chat__new input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+}
+
+.chat__new button {
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+
+/* With no chat open yet, the conversation's space stays empty beside the list. */
+.chat__layout:has(.chat__conversation[hidden]) {
+  background: var(--surface);
 }
