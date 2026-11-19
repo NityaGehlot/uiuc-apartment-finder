@@ -48,6 +48,7 @@ export function createChatService(database: Firestore): ChatServices {
                 sentAt: data.sentAt.toMillis(),
                 pending: message.metadata.hasPendingWrites,
                 ...(data.apartment ? { apartment: data.apartment } : {}),
+                ...(data.replyTo ? { replyTo: data.replyTo } : {}),
               };
             }),
           ),
@@ -55,8 +56,14 @@ export function createChatService(database: Firestore): ChatServices {
       );
     },
 
-    async send(chat, me, text) {
-      await addDoc(messages(chat), { senderUid: me.uid, senderUsername: me.username, text: text.trim(), sentAt: serverTimestamp() });
+    async send(chat, me, text, replyTo) {
+      await addDoc(messages(chat), {
+        senderUid: me.uid,
+        senderUsername: me.username,
+        text: text.trim(),
+        ...(replyTo ? { replyTo: { id: replyTo.id, senderUsername: replyTo.senderUsername, preview: replyTo.preview } } : {}),
+        sentAt: serverTimestamp(),
+      });
     },
 
     async shareApartment(chat, me, apartment) {

@@ -14,7 +14,7 @@ import {
   type LinkCheckResult,
   mergeBuildingDetails,
 } from "./apartmentBuilding.ts";
-import { findMatches, hasNeeds } from "./apartmentNeeds.ts";
+import { type ApartmentNeeds, findMatches, hasNeeds, NO_NEEDS } from "./apartmentNeeds.ts";
 import { setUpApartmentSearchBox } from "./apartmentSearchBox.ts";
 import { applyBuildingPhotos, type BuildingPhoto } from "./buildingPhoto.ts";
 import { ComparisonTable } from "./comparisonTable.ts";
@@ -96,6 +96,17 @@ const reviews: ReviewsServices = {
   askToSignIn: (reason) => accountPanel.open(reason),
 };
 
+/** What the person is looking for, set once the needs box is set up below. */
+let currentNeeds: () => ApartmentNeeds = () => NO_NEEDS;
+
+/** Opens the Search tab on the Apartments screen, ready to choose what you're looking for. */
+function chooseNeeds(): void {
+  showScreen("apartments");
+  const needsForm = document.querySelector<HTMLElement>("#needs-form")!;
+  apartmentsSidebar.reveal(needsForm);
+  needsForm.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
+}
+
 /** The roommate group's shortlist, set once the Roommates panel is set up below. */
 let shortlistAccess: ShortlistAccess | null = null;
 /** The group chat, set once the Chat panel is set up below. */
@@ -109,6 +120,8 @@ const detailsPanel = setUpDetailsPanel(
     markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
     travel,
     reviews,
+    // "Fit for you" under the price: rated against the needs box, from the same checks as Compare.
+    fit: { needs: () => currentNeeds(), onChooseNeeds: chooseNeeds },
     shortlist: {
       state: (buildingId) => shortlistAccess?.state(buildingId) ?? null,
       add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
@@ -142,11 +155,7 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
     }
     revealMap();
   },
-  onChooseNeeds: () => {
-    const needsForm = document.querySelector<HTMLElement>("#needs-form")!;
-    apartmentsSidebar.reveal(needsForm);
-    needsForm.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
-  },
+  onChooseNeeds: chooseNeeds,
   onRemove: (apartmentId) => {
     const saved = comparedBuildings.find((building) => `saved:${building.id}` === apartmentId);
     if (saved) {
@@ -234,6 +243,8 @@ const needsPanel = setUpNeedsPanel({
   onChange: (needs) => {
     comparisonTable.showNeeds(needs);
     applyNeeds();
+    // The open apartment's "Fit for you" follows the needs box.
+    detailsPanel.refresh();
   },
   onPick: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
@@ -241,6 +252,7 @@ const needsPanel = setUpNeedsPanel({
   },
 });
 comparisonTable.showNeeds(needsPanel.needs());
+currentNeeds = () => needsPanel.needs();
 // Signed in, the needs box loads and saves the person's answers in their account, so they come back next time.
 watchAccount((state) => {
   const uid = currentUserId();

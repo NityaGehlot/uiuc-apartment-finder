@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ChatMessage, chatKey, directChatId, MAX_MESSAGE_LENGTH, messagePreview, messageTime, unreadCount, validateMessage } from "../src/chat.ts";
+import { type ChatMessage, chatKey, directChatId, MAX_MESSAGE_LENGTH, messagePreview, messageTime, replyQuote, unreadCount, validateMessage } from "../src/chat.ts";
 
 const message = (senderUid: string, sentAt: number, text = "hi"): ChatMessage => ({
   id: `m${sentAt}`,
@@ -67,5 +67,12 @@ describe("directChatId", () => {
   it("is the same for two people whoever starts the chat, so there's one chat per pair", () => {
     expect(directChatId("u2", "u1")).toBe("u1_u2");
     expect(directChatId("u1", "u2")).toBe("u1_u2");
+  });
+});
+
+describe("replyQuote", () => {
+  it("keeps who sent the original and its start, or a shared apartment's name", () => {
+    expect(replyQuote(message("u2", 5, "x".repeat(120)))).toEqual({ id: "m5", senderUsername: "alex", preview: "x".repeat(80) });
+    expect(replyQuote({ ...message("u2", 6, ""), apartment: { id: "hub", name: "Hub on Campus", address: "" } })).toEqual({ id: "m6", senderUsername: "alex", preview: "Hub on Campus" });
   });
 });

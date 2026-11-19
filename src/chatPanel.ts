@@ -9,6 +9,8 @@ import {
   directChatProblem,
   messagePreview,
   messageTime,
+  type ReplyQuote,
+  replyQuote,
   type SharedApartment,
   unreadCount,
   validateMessage,
@@ -70,6 +72,10 @@ const SIGN_IN_REASON = "Sign in to chat with your roommates.";
 const NO_GROUP = "Join a roommate group to chat.";
 /** Close enough to the bottom of the messages to keep following new ones. */
 const FOLLOW_PX = 80;
+/** How long to press and hold a message to open its menu, like Messages on a phone. */
+const HOLD_MS = 500;
+/** How long a message stays highlighted after its quote is clicked. */
+const FOUND_MS = 1500;
 
 /**
  * The Chat tab: the person's roommate group chat and their one-on-one chats (started with anyone by
@@ -99,7 +105,14 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
           <p class="chat__members"></p>
         </header>
         <p class="chat__empty hint">No messages yet. Say hi!</p>
-        <ol class="chat__messages" aria-label="Messages"></ol>
+        <ol class="chat__messages" aria-label="Messages (press and hold, right-click, or press Enter on one for Reply and Delete)"></ol>
+        <div class="chat__replying" hidden>
+          <div class="chat__replying-text">
+            <span class="chat__replying-who"></span>
+            <span class="chat__replying-preview"></span>
+          </div>
+          <button type="button" class="chat__replying-cancel" aria-label="Cancel reply">✕</button>
+        </div>
         <form class="chat__compose" novalidate>
           <label class="visually-hidden" for="chat-message">Message</label>
           <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message" title="Enter sends; Shift+Enter starts a new line"></textarea>
@@ -121,6 +134,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const empty = root.querySelector<HTMLElement>(".chat__empty")!;
   const messageList = root.querySelector<HTMLOListElement>(".chat__messages")!;
   const form = root.querySelector<HTMLFormElement>(".chat__compose")!;
+  const replyingBar = root.querySelector<HTMLElement>(".chat__replying")!;
   const box = form.querySelector("textarea")!;
   const tabBadge = document.querySelector<HTMLElement>('[data-screen-tab="chat"] .tab-badge');
 
@@ -137,6 +151,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   let openKey: string | null = null;
   /** Which chats the list shows: all of them, group chats, or one-on-one chats. */
   let filter: ChatFilter = "all";
+  /** The message the next one will reply to, if Reply was picked. */
+  let replyingTo: ReplyQuote | null = null;
+  /** The open message menu, if any. */
+  let menu: HTMLElement | null = null;
   /** One-on-one chats whose spelling of the person's own name has been corrected already. */
   const namesFixed = new Set<string>();
 
@@ -284,6 +302,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
           count.textContent = badgeText(unread(entry));
           button.append(name, preview, count);
           button.addEventListener("click", () => {
+            if (entry.key !== openKey) {
+              replyingTo = null;
+              renderReplying();
+            }
             openKey = entry.key;
             setStatus("");
             render();
@@ -336,20 +358,14 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         time.dateTime = new Date(message.sentAt).toISOString();
         time.textContent = message.pending ? "Sending…" : messageTime(message.sentAt, now);
         meta.append(sender, time);
-        row.append(meta, message.apartment ? apartmentCard(message.apartment) : messageText(message.text));
-        if (mine) {
-          const remove = document.createElement("button");
-          remove.type = "button";
-          remove.className = "link-button chat__delete";
-          remove.textContent = "Delete";
-          remove.setAttribute("aria-label", `Delete your message “${message.text.slice(0, 40)}”`);
-          remove.addEventListener("click", () => {
-            if (confirm("Delete this message for everyone?")) {
-              void attempt(() => services.deleteMessage(open.ref, message.id));
-            }
-          });
-          meta.append(remove);
+        row.dataset.id = message.id;
+        row.tabIndex = 0;
+        row.setAttribute("aria-haspopup", "menu");
+        if (message.replyTo) {
+          row.append(quoteStrip(message.replyTo));
         }
+        row.append(meta, message.apartment ? apartmentCard(message.apartment) : messageText(message.text));
+        whenHeld(row, () => openMenu(row, message, mine, open.ref));
         return row;
       }),
     );
@@ -357,6 +373,115 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     if (following || newest?.senderUid === self.uid) {
       messageList.scrollTop = messageList.scrollHeight;
     }
+  }
+
+  /** Calls back when the message is pressed and held, right-clicked, or chosen with Enter. */
+  function whenHeld(row: HTMLElement, onHeld: () => void): void {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const cancel = () => clearTimeout(timer);
+    row.addEventListener("pointerdown", (event) => {
+      // Not when pressing a button inside it, like a card's Show on map.
+      if ((event.target as Element).closest("button")) {
+        return;
+      }
+      cancel();
+      timer = setTimeout(onHeld, HOLD_MS);
+    });
+    for (const end of ["pointerup", "pointerleave", "pointercancel", "pointermove"]) {
+      row.addEventListener(end, (event) => {
+        // A finger drifts a little while held; only a real move (a scroll) cancels.
+        if (end === "pointermove" && Math.hypot((event as PointerEvent).movementX ?? 0, (event as PointerEvent).movementY ?? 0) < 4) {
+          return;
+        }
+        cancel();
+      });
+    }
+    row.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      cancel();
+      onHeld();
+    });
+    row.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === "ContextMenu") && event.target === row) {
+        event.preventDefault();
+        onHeld();
+      }
+    });
+  }
+
+  function closeMenu(): void {
+    menu?.remove();
+    menu = null;
+  }
+
+  /** A small menu beside the message: Reply, and Delete on your own. */
+  function openMenu(row: HTMLElement, message: ChatMessage, mine: boolean, chat: ChatRef): void {
+    closeMenu();
+    const box = document.createElement("div");
+    box.className = "chat__menu";
+    box.setAttribute("role", "menu");
+    const item = (label: string, onPick: () => void) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("role", "menuitem");
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        closeMenu();
+        onPick();
+      });
+      box.append(button);
+    };
+    item("Reply", () => startReply(message));
+    if (mine) {
+      item("Delete", () => {
+        if (confirm("Delete this message for everyone?")) {
+          void attempt(() => services.deleteMessage(chat, message.id));
+        }
+      });
+    }
+    row.append(box);
+    menu = box;
+    box.querySelector("button")!.focus();
+  }
+
+  function startReply(message: ChatMessage): void {
+    replyingTo = replyQuote(message);
+    renderReplying();
+    box.focus();
+  }
+
+  function renderReplying(): void {
+    replyingBar.hidden = !replyingTo;
+    if (replyingTo) {
+      replyingBar.querySelector(".chat__replying-who")!.textContent = `Replying to ${replyingTo.senderUsername}`;
+      replyingBar.querySelector(".chat__replying-preview")!.textContent = replyingTo.preview;
+    }
+  }
+
+  /** The grey strip above a reply, quoting the original; clicking it finds the original in the chat. */
+  function quoteStrip(quote: ReplyQuote): HTMLElement {
+    const strip = document.createElement("button");
+    strip.type = "button";
+    strip.className = "chat__quote";
+    strip.setAttribute("aria-label", `Reply to ${quote.senderUsername}: ${quote.preview}. Show the original`);
+    const who = document.createElement("span");
+    who.className = "chat__quote-who";
+    who.textContent = quote.senderUsername;
+    const text = document.createElement("span");
+    text.className = "chat__quote-text";
+    text.textContent = quote.preview;
+    strip.append(who, text);
+    strip.addEventListener("click", () => {
+      const original = [...messageList.querySelectorAll<HTMLElement>(".chat__message")].find((each) => each.dataset.id === quote.id);
+      if (!original) {
+        setStatus("That message was deleted.");
+        return;
+      }
+      original.scrollIntoView({ behavior: "smooth", block: "center" });
+      original.classList.add("chat__message--found");
+      setTimeout(() => original.classList.remove("chat__message--found"), FOUND_MS);
+    });
+    return strip;
   }
 
   function messageText(typed: string): HTMLElement {
@@ -431,7 +556,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     }
     setStatus("");
     box.value = "";
-    void attempt(() => services.send(open.ref, me!, text.trim())).then((sent) => {
+    const quote = replyingTo ?? undefined;
+    replyingTo = null;
+    renderReplying();
+    void attempt(() => services.send(open.ref, me!, text.trim(), quote)).then((sent) => {
       // Give the text back so nothing typed is lost.
       if (!sent && !box.value) {
         box.value = text;
@@ -490,6 +618,23 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     });
     filters.append(button);
   }
+
+  replyingBar.querySelector(".chat__replying-cancel")!.addEventListener("click", () => {
+    replyingTo = null;
+    renderReplying();
+    box.focus();
+  });
+  // A click anywhere else, or Escape, closes an open message menu.
+  document.addEventListener("click", (event) => {
+    if (menu && !menu.contains(event.target as Node)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
 
   signInButton.addEventListener("click", () => options.askToSignIn(SIGN_IN_REASON));
   roommatesButton.addEventListener("click", () => options.openRoommates());

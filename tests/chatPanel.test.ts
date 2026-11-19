@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
-import { type ChatMessage, type ChatRef, type ChatServices, chatKey, type DirectChat, directChatId } from "../src/chat.ts";
+import { type ChatMessage, type ChatRef, type ChatServices, chatKey, type DirectChat, directChatId, type ReplyQuote } from "../src/chat.ts";
 import { type ChatAccess, setUpChatPanel } from "../src/chatPanel.ts";
 import type { Me, RoommateGroup } from "../src/roommates.ts";
 
@@ -64,10 +64,10 @@ class FakeChat implements ChatServices {
     return () => (this.messageWatchers = this.messageWatchers.filter((each) => each !== watcher));
   }
 
-  async send(chat: ChatRef, me: Me, text: string) {
+  async send(chat: ChatRef, me: Me, text: string, replyTo?: ReplyQuote) {
     const list = this.messages.get(chatKey(chat)) ?? [];
     this.clock += 1_000;
-    list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text, sentAt: this.clock });
+    list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text, sentAt: this.clock, ...(replyTo ? { replyTo } : {}) });
     this.messages.set(chatKey(chat), list);
     this.notify();
   }
@@ -150,6 +150,13 @@ const tabBadge = () => document.querySelector<HTMLElement>('[data-screen-tab="ch
 const messageRows = () => [...panel().querySelectorAll(".chat__message")];
 const texts = () => messageRows().map((row) => row.querySelector(".chat__text")!.textContent);
 const box = () => panel().querySelector<HTMLTextAreaElement>(".chat__compose textarea")!;
+
+/** Opens a message's menu the way a right-click does. */
+function openMenu(row: Element): void {
+  row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+}
+const menuItems = () => [...panel().querySelectorAll<HTMLButtonElement>(".chat__menu button")].map((item) => item.textContent);
+const menuItem = (label: string) => [...panel().querySelectorAll<HTMLButtonElement>(".chat__menu button")].find((item) => item.textContent === label)!;
 
 async function type(text: string): Promise<void> {
   box().value = text;
@@ -268,8 +275,10 @@ describe("the group chat", () => {
     await type("hello");
     const alexRow = messageRows().find((row) => row.querySelector(".chat__text")!.textContent === "hello")!;
     const nityaRow = messageRows().find((row) => row.querySelector(".chat__text")!.textContent === "oops")!;
-    expect(nityaRow.querySelector(".chat__delete")).toBeNull();
-    alexRow.querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    openMenu(nityaRow);
+    expect(menuItems()).toEqual(["Reply"]);
+    openMenu(alexRow);
+    menuItem("Delete").click();
     await settle();
     expect(texts()).toEqual(["oops"]);
   });
@@ -278,9 +287,80 @@ describe("the group chat", () => {
     await signIn(people.nitya);
     await type("keep me");
     window.confirm = () => false;
-    messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    openMenu(messageRows()[0]);
+    menuItem("Delete").click();
     await settle();
     expect(texts()).toEqual(["keep me"]);
+  });
+});
+
+describe("holding a message", () => {
+  it("hides Delete until you open a message's menu, which has Reply too", async () => {
+    await signIn(people.nitya);
+    await type("mine");
+    expect(panel().querySelector(".chat__delete")).toBeNull();
+    expect(panel().querySelector(".chat__menu")).toBeNull();
+    openMenu(messageRows()[0]);
+    expect(menuItems()).toEqual(["Reply", "Delete"]);
+  });
+
+  it("opens the menu when you press and hold, but not on a quick tap", async () => {
+    await signIn(people.nitya);
+    await type("hold me");
+    vi.useFakeTimers();
+    try {
+      const row = messageRows()[0];
+      row.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+      vi.advanceTimersByTime(200);
+      row.dispatchEvent(new MouseEvent("pointerup", { bubbles: true }));
+      vi.advanceTimersByTime(600);
+      expect(panel().querySelector(".chat__menu")).toBeNull();
+      row.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
+      vi.advanceTimersByTime(500);
+      expect(menuItems()).toEqual(["Reply", "Delete"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("closes the menu with Escape", async () => {
+    await signIn(people.nitya);
+    await type("hi");
+    openMenu(messageRows()[0]);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(panel().querySelector(".chat__menu")).toBeNull();
+  });
+
+  it("replies with a quote of the original that everyone sees, which jumps to it", async () => {
+    await signIn(people.alex);
+    await type("anyone free to tour Hub at 5?");
+    await signIn(people.nitya);
+    openMenu(messageRows()[0]);
+    menuItem("Reply").click();
+    expect(panel().querySelector(".chat__replying")!.textContent).toContain("Replying to alex");
+    expect(panel().querySelector(".chat__replying")!.textContent).toContain("anyone free to tour Hub at 5?");
+    await type("yes, I can");
+    expect(panel().querySelector<HTMLElement>(".chat__replying")!.hidden).toBe(true);
+    await signIn(people.alex);
+    const reply = messageRows()[1];
+    expect(reply.querySelector(".chat__text")!.textContent).toBe("yes, I can");
+    expect(reply.querySelector(".chat__quote-who")!.textContent).toBe("alex");
+    expect(reply.querySelector(".chat__quote-text")!.textContent).toBe("anyone free to tour Hub at 5?");
+    reply.querySelector<HTMLButtonElement>(".chat__quote")!.click();
+    expect(messageRows()[0].classList.contains("chat__message--found")).toBe(true);
+  });
+
+  it("quotes a shared apartment by its name, and the reply can be cancelled", async () => {
+    await signIn(people.nitya);
+    await access.share({ id: "hub", name: "Hub on Campus", address: "1001 S Wright St" }, chatKey(houseChat));
+    await settle();
+    openMenu(messageRows()[0]);
+    menuItem("Reply").click();
+    expect(panel().querySelector(".chat__replying")!.textContent).toContain("Hub on Campus");
+    panel().querySelector<HTMLButtonElement>(".chat__replying-cancel")!.click();
+    expect(panel().querySelector<HTMLElement>(".chat__replying")!.hidden).toBe(true);
+    await type("no reply");
+    expect(messageRows()[1].querySelector(".chat__quote")).toBeNull();
   });
 });
 
@@ -328,7 +408,8 @@ describe("sharing an apartment", () => {
     await signIn(people.nitya);
     await access.share(hub, chatKey(houseChat));
     await settle();
-    messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
+    openMenu(messageRows()[0]);
+    menuItem("Delete").click();
     await settle();
     expect(panel().querySelector(".chat__card")).toBeNull();
   });

@@ -17,6 +17,27 @@ export interface ChatMessage {
   pending?: boolean;
   /** An apartment shared from the map, shown as a card (its text is empty). */
   apartment?: SharedApartment;
+  /** The message this one replies to, as it was quoted when the reply was sent. */
+  replyTo?: ReplyQuote;
+}
+
+/** A reply's quote of the original: kept with the reply, so it still shows if the original is deleted. */
+export interface ReplyQuote {
+  id: string;
+  senderUsername: string;
+  /** The start of the original message, or the shared apartment's name. */
+  preview: string;
+}
+
+/** How much of the original a reply quotes. */
+export const QUOTE_LENGTH = 80;
+
+export function replyQuote(original: ChatMessage): ReplyQuote {
+  return {
+    id: original.id,
+    senderUsername: original.senderUsername,
+    preview: original.apartment ? original.apartment.name : original.text.slice(0, QUOTE_LENGTH),
+  };
 }
 
 /** An apartment as it's shared in a chat: enough to show it and find it on the map. */
@@ -46,7 +67,8 @@ export interface DirectChat {
 export interface ChatServices {
   /** Keeps a live view of a chat's latest messages, oldest first; returns a function that stops watching. */
   watchMessages(chat: ChatRef, onChange: (messages: ChatMessage[]) => void, onError: (error: unknown) => void): () => void;
-  send(chat: ChatRef, me: Me, text: string): Promise<void>;
+  /** Sends a message, quoting the one it replies to if any. */
+  send(chat: ChatRef, me: Me, text: string, replyTo?: ReplyQuote): Promise<void>;
   shareApartment(chat: ChatRef, me: Me, apartment: SharedApartment): Promise<void>;
   deleteMessage(chat: ChatRef, messageId: string): Promise<void>;
   /** Keeps a live view of the person's one-on-one chats. */

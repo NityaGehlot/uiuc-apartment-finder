@@ -435,6 +435,18 @@ describe("a group's chat", () => {
     await denied(addDoc(messages(asSam, group.id), { ...card, senderUid: sam.uid, senderUsername: "sam", apartment: hub }));
   });
 
+  it("keeps a reply's quote of the original, and refuses a bad one", async () => {
+    const { group, chat } = await testHouseWithAlex();
+    await createChatService(asNitya).send(chat, nitya, "tour at 5?");
+    const [original] = await messagesIn(asAlex, chat, 1);
+    await createChatService(asAlex).send(chat, alex, "yes", { id: original.id, senderUsername: "Nitya", preview: "tour at 5?" });
+    const [, reply] = await messagesIn(asNitya, chat, 2);
+    expect(reply.replyTo).toEqual({ id: original.id, senderUsername: "Nitya", preview: "tour at 5?" });
+    const message = { senderUid: alex.uid, senderUsername: "alex", text: "hi", sentAt: serverTimestamp() };
+    await denied(addDoc(messages(asAlex, group.id), { ...message, replyTo: { id: original.id, senderUsername: "Nitya", preview: "x".repeat(201) } }));
+    await denied(addDoc(messages(asAlex, group.id), { ...message, replyTo: { id: original.id, senderUsername: "Nitya", preview: "ok", extra: true } }));
+  });
+
   it("lets only the sender delete a message, and nobody edit one", async () => {
     const { group, chat } = await testHouseWithAlex();
     await createChatService(asNitya).send(chat, nitya, "mine");

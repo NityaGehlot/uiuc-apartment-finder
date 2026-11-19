@@ -1,6 +1,8 @@
+import type { BuildingWithDetails } from "./apartmentBuilding.ts";
 import type { ApartmentNeeds } from "./apartmentNeeds.ts";
 import type { CampusClass } from "./myClasses.ts";
 import { checkNeeds, type ComparedPlace } from "./needsFit.ts";
+import { savedBuildingToApartment } from "./savedBuildings.ts";
 
 /**
  * "Apartment Finder's rating for you": how well an apartment fits what someone is looking for, out of
@@ -28,6 +30,11 @@ export function ratingForYou(place: ComparedPlace, needs: ApartmentNeeds, classe
   const missed = textsFor("no");
   const known = met.length + missed.length;
   return { score: known ? Math.round((10 * met.length) / known) : null, met, missed, unknown: textsFor("unknown") };
+}
+
+/** The rating for a building on the map, seen exactly as Compare sees it once it's saved. */
+export function buildingRating(building: BuildingWithDetails, needs: ApartmentNeeds, classes: CampusClass[]): RatingForYou | null {
+  return ratingForYou({ apartment: savedBuildingToApartment(building), building }, needs, classes);
 }
 
 /** Everything the AI may use to write its message, one fact a line; it's told not to add anything else. */

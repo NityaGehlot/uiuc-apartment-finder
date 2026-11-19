@@ -3263,12 +3263,6 @@ body[data-screen="chat"] main {
   opacity: 0.75;
 }
 
-.chat__message--mine .chat__delete {
-  align-self: auto;
-  margin-left: auto;
-  font-size: 0.75rem;
-  color: white;
-}
 
 .chat__text {
   margin: 2px 0 0;
@@ -3952,4 +3946,248 @@ body[data-screen="roommates"] #roommates-section h2,
 .share-dialog__kind {
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/*
+ * "Fit for you" under an apartment's price: the score out of 10 in the signage font, colored by how
+ * well it fits (green 8–10, amber 5–7, red below, gray when we can't tell), beside what matches (✓),
+ * what doesn't (✗), and what we have no data for (?).
+ */
+.fit-for-you {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  --fit-color: var(--muted);
+}
+
+.fit-for-you[data-level="high"] {
+  --fit-color: var(--success);
+}
+
+.fit-for-you[data-level="mid"] {
+  --fit-color: #b45309;
+}
+
+.fit-for-you[data-level="low"] {
+  --fit-color: var(--error);
+}
+
+.fit-for-you__score {
+  font-family: var(--sign-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.fit-for-you__score strong {
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--fit-color);
+}
+
+.fit-for-you__label {
+  font-family: var(--sign-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--illini-blue);
+}
+
+.fit-for-you__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.fit-for-you__checks .met {
+  color: var(--success);
+}
+
+.fit-for-you__checks .missed {
+  color: var(--error);
+}
+
+.fit-for-you__checks .unknown {
+  color: var(--muted);
+}
+
+/* Before anything is chosen: one line with a link to Search. */
+.fit-for-you--empty {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.fit-for-you--empty .link-button {
+  font-size: inherit;
+}
+
+/*
+ * Holding a message (or right-clicking it, or Enter) opens a small menu beside it: Reply, and Delete on
+ * your own. Holding doesn't select the text, so the menu opens cleanly on a phone.
+ */
+.chat__message {
+  position: relative;
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: default;
+}
+
+.chat__message:focus-visible {
+  outline-offset: 3px;
+}
+
+.chat__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgb(19 41 75 / 0.18);
+}
+
+.chat__message--mine .chat__menu {
+  left: auto;
+  right: 0;
+}
+
+.chat__menu button {
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chat__menu button:hover,
+.chat__menu button:focus-visible {
+  background: var(--background);
+}
+
+/* Delete is the one that can't be undone, so it's in red. */
+.chat__menu button:last-child:not(:first-child) {
+  color: var(--error);
+}
+
+/* A reply's quote of the original: a slim strip inside the bubble, above the reply. */
+.chat__quote {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 2px 0 6px;
+  padding: 4px 8px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--background);
+  border: none;
+  border-left: 3px solid var(--illini-blue);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.chat__message--mine .chat__quote {
+  color: white;
+  background: rgb(255 255 255 / 0.14);
+  border-left-color: white;
+}
+
+.chat__quote-who {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.chat__quote-text {
+  overflow: hidden;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+/* The original, found from a reply's quote: outlined in orange for a moment. */
+.chat__message--found {
+  outline: 3px solid var(--illini-orange);
+  outline-offset: 2px;
+  transition: outline-color 0.3s;
+}
+
+/* "Replying to alex", above the box to type in, with ✕ to cancel. */
+.chat__replying {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.chat__replying-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 8px;
+  border-left: 3px solid var(--illini-orange);
+}
+
+.chat__replying-who {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--illini-blue);
+}
+
+.chat__replying-preview {
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat__replying-cancel {
+  padding: 4px 8px;
+  font-size: 1rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.chat__replying-cancel:hover {
+  color: var(--text);
+  background: var(--background);
+}
+
+.chat__replying:not([hidden]) + .chat__compose {
+  border-top: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__message--found {
+    transition: none;
+  }
 }

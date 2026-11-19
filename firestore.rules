@@ -319,7 +319,8 @@ service cloud.firestore {
     // time, either text or an apartment shared from the map (with empty text).
     function validNewMessage() {
       let message = request.resource.data;
-      return message.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'sentAt'])
+      return message.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'replyTo', 'sentAt'])
+        && (!('replyTo' in message) || validReplyQuote(message.replyTo))
         && message.senderUid == request.auth.uid
         && message.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
         && message.text is string
@@ -327,6 +328,15 @@ service cloud.firestore {
           ? validSharedApartment(message.apartment) && message.text == ''
           : message.text.size() > 0 && message.text.size() <= 1000)
         && message.sentAt == request.time;
+    }
+
+    // A reply's quote of the original: its id, who sent it, and its first 80 characters (or the apartment's name).
+    function validReplyQuote(quote) {
+      return quote is map
+        && quote.keys().hasOnly(['id', 'senderUsername', 'preview'])
+        && quote.id is string && quote.id.size() > 0 && quote.id.size() <= 100
+        && quote.senderUsername is string && quote.senderUsername.size() <= 20
+        && quote.preview is string && quote.preview.size() <= 200;
     }
 
     function validSharedApartment(apartment) {
