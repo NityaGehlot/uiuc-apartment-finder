@@ -6,18 +6,36 @@ import { formatBedrooms, formatDollars } from "./format.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 import { formatAverageWalk, formatWalk, walkInfo, walkingMinutes } from "./walkTimes.ts";
 import { bestFitId, checkNeeds, type ComparedPlace, describeSetAside, rankByFit, setAsideNeeds } from "./needsFit.ts";
+import { buildTrueCost, trueCostOfApartment } from "./trueCost.ts";
 
 interface Column {
   label: string;
   /** The value used for sorting; null sorts last. `classes` are the signed-in person's classes. */
   sortValue: (apartment: Apartment, classes: CampusClass[]) => number | string | null;
   render: (apartment: Apartment, classes: CampusClass[]) => string;
+  /** Something to show instead of the plain text, like a breakdown that opens. */
+  element?: (apartment: Apartment) => HTMLElement | null;
 }
 
 const COLUMNS: Column[] = [
   { label: "Apartment", sortValue: (a) => a.title.toLowerCase(), render: (a) => a.title },
   { label: "Address", sortValue: (a) => a.address.toLowerCase(), render: (a) => a.address },
   { label: "Rent / person", sortValue: rentPerPerson, render: (a) => formatDollars(rentPerPerson(a)) },
+  {
+    label: "True monthly / person",
+    sortValue: (a) => trueCostOfApartment(a)?.total ?? null,
+    render: (a) => formatDollars(trueCostOfApartment(a)?.total ?? null),
+    element: (a) => {
+      const cost = trueCostOfApartment(a);
+      if (!cost) {
+        return null;
+      }
+      const breakdown = buildTrueCost(cost, null);
+      // Opening the breakdown isn't a click on the row, which would find the apartment on the map.
+      breakdown.addEventListener("click", (event) => event.stopPropagation());
+      return breakdown;
+    },
+  },
   {
     label: "Listed rent",
     sortValue: (a) => a.monthlyRent,
@@ -235,7 +253,12 @@ export class ComparisonTable {
     row.addEventListener("click", () => this.actions.onSelect(apartment.id));
     COLUMNS.forEach((column, index) => {
       const cell = document.createElement("td");
-      cell.textContent = column.render(apartment, this.classes);
+      const shown = column.element?.(apartment);
+      if (shown) {
+        cell.append(shown);
+      } else {
+        cell.textContent = column.render(apartment, this.classes);
+      }
       row.append(cell);
       if (index === 0) {
         if (isBestFit) {

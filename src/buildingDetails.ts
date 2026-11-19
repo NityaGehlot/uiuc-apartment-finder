@@ -3,6 +3,7 @@ import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from 
 import { MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
+import { buildTrueCost, trueCostOfPlans } from "./trueCost.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
 import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
@@ -58,6 +59,11 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   rent.className = "apartment-details__rent";
   rent.textContent = startingRent(building) ?? "Price not added yet";
   summary.append(title, rent);
+  // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
+  const cost = trueCostOfPlans(building.listing?.floorPlans ?? []);
+  if (cost) {
+    summary.append(buildTrueCost(cost, "From about"));
+  }
   const leaseStatus = describeLeaseStatus(building.listing);
   if (leaseStatus) {
     const availability = document.createElement("div");

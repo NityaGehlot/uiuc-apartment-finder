@@ -1,3 +1,4 @@
+import type { TrueCost } from "./trueCost.ts";
 /** One apartment the app can show, whether pulled from a landlord's site or added by hand. */
 export interface Apartment {
   id: string;
@@ -24,6 +25,8 @@ export interface Apartment {
   savedBuildingId?: string;
   /** Text for buildings with several floor plans, shown instead of the single number, e.g. "2–4". */
   labels?: { listedRent?: string; bedrooms?: string; bathrooms?: string; squareFeet?: string };
+  /** For a building saved from the map: its true monthly cost, from its floor plans (src/trueCost.ts). */
+  trueCost?: TrueCost | null;
 }
 
 export const MANUAL_SOURCE = "Added by you";

@@ -1,3 +1,4 @@
+import { trueCostOfPlans } from "./trueCost.ts";
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
 import { formatPerBed, isLeased, rentPerBedRange } from "./listings.ts";
@@ -100,6 +101,7 @@ export function savedBuildingToApartment(building: BuildingWithDetails): Apartme
       bathrooms: rangeLabel(plans.map((plan) => plan.bathrooms)),
       squareFeet: rangeLabel(plans.flatMap((plan) => [plan.squareFeetMin, plan.squareFeetMax])),
     },
+    trueCost: trueCostOfPlans(plans),
   };
 }
 

@@ -6,6 +6,7 @@ import type { CampusClass } from "./myClasses.ts";
 import { type SavedBuilding, savedBuildingViews, type SavedBuildingView, type SavedSort, sortSavedViews } from "./savedBuildings.ts";
 import { restoreSavedBuilding, saveBuilding, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
 import { showUndoToast } from "./undoToast.ts";
+import { buildTrueCost, trueCostOfPlans } from "./trueCost.ts";
 
 export interface SavedBuildingsPanel {
   /** Tells the panel which buildings are on the map, for links and "Show on map". */
@@ -107,6 +108,11 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     details.className = "saved-card__details";
     details.textContent = [entry.address, entry.building?.landlord].filter(Boolean).join(" · ") || "Address not known";
     card.append(title, details);
+    // Rent plus a share of typical utilities, the same as in the apartment's panel and Compare.
+    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? []) : null;
+    if (cost) {
+      card.append(buildTrueCost(cost, "From about"));
+    }
 
     const buttons = document.createElement("div");
     buttons.className = "saved-card__buttons";
