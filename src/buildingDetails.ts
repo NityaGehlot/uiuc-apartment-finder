@@ -31,10 +31,11 @@ export interface BuildingActions {
     state(buildingId: string): "can-add" | "added" | null;
     add(building: BuildingWithDetails): Promise<void>;
   };
-  /** Sharing in the group chat; left out in tests that don't need it. */
+  /** Sharing in one of the person's chats; left out in tests that don't need it. */
   shareInChat?: {
-    canShare(): boolean;
-    share(building: BuildingWithDetails): Promise<void>;
+    /** The chats it can go to (none when signed out): key, name, and whether it's a group or one-on-one chat. */
+    targets(): { key: string; name: string; kind: "group" | "direct" }[];
+    share(building: BuildingWithDetails, chatKey: string): Promise<void>;
   };
 }
 
@@ -132,8 +133,8 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
     }
     buttons.append(shortlistButton);
   }
-  if (actions.shareInChat?.canShare()) {
-    buttons.append(shareInChatButton(building, actions.shareInChat));
+  if (actions.shareInChat && actions.shareInChat.targets().length > 0) {
+    buttons.append(...shareInChatButton(building, actions.shareInChat));
   }
   // The buttons go above the floor plans, so a long table can't push them out of sight.
   if (building.photo) {
@@ -279,21 +280,120 @@ export function buildingFacts(building: BuildingWithDetails, hasClasses = false)
   return facts.filter((fact): fact is string => fact !== null);
 }
 
-/** Shares the apartment in the group chat, as a card roommates can open on the map. */
-function shareInChatButton(building: BuildingWithDetails, chat: NonNullable<BuildingActions["shareInChat"]>): HTMLButtonElement {
+/** A people icon, for a group chat's badge in the share pop-up. */
+const GROUP_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6" /></svg>';
+
+type ShareInChat = NonNullable<BuildingActions["shareInChat"]>;
+
+/**
+ * Shares the apartment as a card in one of the person's chats: straight into their only chat, or, with
+ * more than one, from a pop-up (like the sign-in one) listing each chat with a badge and its kind.
+ */
+function shareInChatButton(building: BuildingWithDetails, chat: ShareInChat): HTMLElement[] {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "secondary-button building-details__share";
   button.textContent = "Share in chat";
-  button.addEventListener("click", async () => {
+  button.setAttribute("aria-haspopup", "dialog");
+
+  async function shareTo(key: string): Promise<void> {
     button.disabled = true;
     try {
-      await chat.share(building);
+      await chat.share(building, key);
       button.textContent = "✓ Shared in chat";
     } catch {
       button.textContent = "Couldn't share it. Try again";
     }
     button.disabled = false;
+  }
+
+  button.addEventListener("click", () => {
+    const targets = chat.targets();
+    if (targets.length === 1) {
+      void shareTo(targets[0].key);
+    } else if (targets.length > 1) {
+      openSharePopUp(building, targets, (key) => void shareTo(key), button);
+    }
   });
-  return button;
+  return [button];
+}
+
+/** The pop-up for picking a chat; it closes on a pick, ✕, Esc, or a click outside it, and gives focus back. */
+function openSharePopUp(building: BuildingWithDetails, targets: ReturnType<ShareInChat["targets"]>, onPick: (key: string) => void, opener: HTMLElement): void {
+  const dialog = document.createElement("dialog");
+  dialog.className = "share-dialog";
+  dialog.setAttribute("aria-labelledby", "share-dialog-title");
+  const header = document.createElement("div");
+  header.className = "share-dialog__header";
+  const heading = document.createElement("h2");
+  heading.id = "share-dialog-title";
+  heading.textContent = `Share ${building.name}`;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "share-dialog__close";
+  close.setAttribute("aria-label", "Close");
+  close.textContent = "✕";
+  header.append(heading, close);
+  const address = document.createElement("p");
+  address.className = "share-dialog__address";
+  address.textContent = building.address;
+  const list = document.createElement("ul");
+  list.className = "share-dialog__list";
+  list.append(
+    ...targets.map((target) => {
+      const item = document.createElement("li");
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "share-dialog__option";
+      option.dataset.kind = target.kind;
+      const badge = document.createElement("span");
+      badge.className = "share-dialog__badge";
+      if (target.kind === "group") {
+        badge.innerHTML = GROUP_ICON;
+      } else {
+        badge.textContent = target.name.charAt(0).toUpperCase();
+      }
+      const name = document.createElement("span");
+      name.className = "share-dialog__name";
+      name.textContent = target.name;
+      const kind = document.createElement("span");
+      kind.className = "share-dialog__kind";
+      kind.textContent = target.kind === "group" ? "Group chat" : "Direct message";
+      option.append(badge, name, kind);
+      option.addEventListener("click", () => {
+        finish();
+        onPick(target.key);
+      });
+      item.append(option);
+      return item;
+    }),
+  );
+  dialog.append(header, address, list);
+
+  function finish(): void {
+    if (dialog.open && typeof dialog.close === "function") {
+      dialog.close();
+    }
+    dialog.remove();
+    opener.focus();
+  }
+  close.addEventListener("click", finish);
+  // Esc closes the pop-up; so does a click on the dimmed page around it.
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    finish();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      finish();
+    }
+  });
+
+  document.body.append(dialog);
+  if (typeof dialog.showModal === "function") {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute("open", "");
+  }
 }

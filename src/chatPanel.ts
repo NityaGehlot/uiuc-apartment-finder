@@ -32,19 +32,35 @@ export interface ChatPanelOptions {
   onCanShareChange: () => void;
 }
 
+/** A chat an apartment can be shared into, as the Share in chat list names it. */
+export interface ShareTarget {
+  key: string;
+  name: string;
+  kind: ChatRef["kind"];
+}
+
 /** What the rest of the app can do with the chat: the apartment panel's Share in chat button. */
 export interface ChatAccess {
-  canShare(): boolean;
-  /** Shares the apartment in the chat that's open. */
-  share(apartment: SharedApartment): Promise<void>;
+  /** The person's chats, in the list's order (none when signed out). */
+  shareTargets(): ShareTarget[];
+  /** Shares the apartment in the chat with this key, and opens that chat. */
+  share(apartment: SharedApartment, key: string): Promise<void>;
 }
+
+/** Which chats the list shows. */
+type ChatFilter = "all" | "group" | "direct";
+const FILTERS: { filter: ChatFilter; label: string; none: string }[] = [
+  { filter: "all", label: "All", none: "No chats yet." },
+  { filter: "group", label: "Groups", none: "No group chats yet." },
+  { filter: "direct", label: "Direct", none: "No one-on-one chats yet." },
+];
 
 /** One chat in the list: the group chat or a one-on-one chat. */
 interface ChatEntry {
   ref: ChatRef;
   key: string;
   name: string;
-  /** Who's in it, under its name when it's open. */
+  /** Who's in it, under its name when it's open (nothing for a one-on-one chat, whose name says it). */
   people: string;
   /** When it was started, for ordering one-on-one chats with no messages yet. */
   startedAt: number;
@@ -69,6 +85,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     <div class="chat__layout">
       <nav class="chat__list" aria-labelledby="chat-list-heading" hidden>
         <h3 id="chat-list-heading" class="chat__list-heading">Chats</h3>
+        <div class="chat__filters" role="group" aria-label="Show"></div>
         <ul class="chat__items"></ul>
         <form class="chat__new" novalidate>
           <label class="visually-hidden" for="chat-new-username">Start a chat with a username</label>
@@ -96,6 +113,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const roommatesButton = root.querySelector<HTMLButtonElement>(".chat__go-roommates")!;
   const list = root.querySelector<HTMLElement>(".chat__list")!;
   const items = root.querySelector<HTMLUListElement>(".chat__items")!;
+  const filters = root.querySelector<HTMLElement>(".chat__filters")!;
   const newChatForm = root.querySelector<HTMLFormElement>(".chat__new")!;
   const conversation = root.querySelector<HTMLElement>(".chat__conversation")!;
   const title = root.querySelector<HTMLElement>(".chat__title")!;
@@ -117,6 +135,8 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const messageWatchers = new Map<string, () => void>();
   /** The chat that's open, by key; the first in the list when none has been picked. */
   let openKey: string | null = null;
+  /** Which chats the list shows: all of them, group chats, or one-on-one chats. */
+  let filter: ChatFilter = "all";
   /** One-on-one chats whose spelling of the person's own name has been corrected already. */
   const namesFixed = new Set<string>();
 
@@ -161,7 +181,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
       const ref: ChatRef = { kind: "direct", id: chat.id };
       const otherUid = chat.memberUids.find((uid) => uid !== self.uid) ?? "";
       const other = chat.members[otherUid] ?? "someone";
-      return { ref, key: chatKey(ref), name: other, people: `Just you and ${other}`, startedAt: chat.createdAt };
+      return { ref, key: chatKey(ref), name: other, people: "", startedAt: chat.createdAt };
     });
     return [...entries, ...directs.sort((a, b) => latestAt(b) - latestAt(a))];
   }
@@ -230,12 +250,23 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   }
 
   function renderList(all: ChatEntry[], open: ChatEntry | null): void {
+    for (const button of filters.querySelectorAll<HTMLButtonElement>("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    }
     if (!me) {
       items.replaceChildren();
     } else {
       const self = me;
+      const shown = all.filter((entry) => filter === "all" || entry.ref.kind === filter);
+      if (shown.length === 0 && all.length > 0) {
+        const none = document.createElement("li");
+        none.className = "chat__none hint";
+        none.textContent = FILTERS.find((each) => each.filter === filter)!.none;
+        items.replaceChildren(none);
+        return finishList(all);
+      }
       items.replaceChildren(
-        ...all.map((entry) => {
+        ...shown.map((entry) => {
           const item = document.createElement("li");
           const button = document.createElement("button");
           button.type = "button";
@@ -264,6 +295,11 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         }),
       );
     }
+    finishList(all);
+  }
+
+  /** The Chat tab's count of unread messages, across every chat (not just the ones the filter shows). */
+  function finishList(all: ChatEntry[]): void {
     const total = all.reduce((sum, entry) => sum + unread(entry), 0);
     if (tabBadge) {
       tabBadge.hidden = total === 0;
@@ -281,6 +317,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     const messages = messagesOf(open.key);
     title.textContent = open.name;
     people.textContent = open.people;
+    people.hidden = !open.people;
     empty.hidden = messages.length > 0;
     const following = messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < FOLLOW_PX;
     const now = Date.now();
@@ -442,6 +479,18 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     });
   });
 
+  for (const { filter: each, label } of FILTERS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.filter = each;
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      filter = each;
+      render();
+    });
+    filters.append(button);
+  }
+
   signInButton.addEventListener("click", () => options.askToSignIn(SIGN_IN_REASON));
   roommatesButton.addEventListener("click", () => options.openRoommates());
   options.onScreenChange(() => markReadIfShowing());
@@ -507,11 +556,14 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   });
 
   return {
-    canShare: () => me !== null && openChat() !== null,
-    async share(apartment) {
-      const open = openChat();
-      if (me && open) {
-        await services.shareApartment(open.ref, me, apartment);
+    shareTargets: () => chats().map((entry) => ({ key: entry.key, name: entry.name, kind: entry.ref.kind })),
+    async share(apartment, key) {
+      const target = chats().find((entry) => entry.key === key);
+      if (me && target) {
+        await services.shareApartment(target.ref, me, apartment);
+        // Open that chat, so the card is in view when the Chat tab opens.
+        openKey = key;
+        render();
       }
     },
   };

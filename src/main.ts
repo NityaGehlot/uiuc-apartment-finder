@@ -114,9 +114,9 @@ const detailsPanel = setUpDetailsPanel(
       add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
     },
     shareInChat: {
-      canShare: () => chatAccess?.canShare() ?? false,
-      share: async (building) => {
-        await chatAccess?.share({ id: building.id, name: building.name, address: building.address });
+      targets: () => chatAccess?.shareTargets() ?? [],
+      share: async (building, key) => {
+        await chatAccess?.share({ id: building.id, name: building.name, address: building.address }, key);
         // Open the chat, so the card is in view and a message about it can follow.
         showScreen("chat");
       },

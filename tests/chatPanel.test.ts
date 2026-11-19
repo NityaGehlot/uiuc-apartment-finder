@@ -287,20 +287,32 @@ describe("the group chat", () => {
 describe("sharing an apartment", () => {
   const hub = { id: "hub", name: "Hub on Campus", address: "1001 S Wright St" };
 
-  it("is only possible in a group", async () => {
-    expect(access.canShare()).toBe(false);
+  it("is only possible with a chat to share into", async () => {
+    expect(access.shareTargets()).toEqual([]);
     groupOf = { u1: null };
     await signIn(people.nitya);
-    expect(access.canShare()).toBe(false);
+    expect(access.shareTargets()).toEqual([]);
     groupOf = { u1: house };
     await signIn(people.nitya);
-    expect(access.canShare()).toBe(true);
+    expect(access.shareTargets()).toEqual([{ key: chatKey(houseChat), name: "Test house", kind: "group" }]);
     expect(canShareChanges).toBeGreaterThan(0);
+  });
+
+  it("goes to the chat you pick, which then opens", async () => {
+    await signIn(people.nitya);
+    await chat.startDirectChat(people.nitya, "sam");
+    await settle();
+    expect(access.shareTargets().map((target) => target.name)).toEqual(["Test house", "sam"]);
+    await access.share(hub, "direct_u1_u3");
+    await settle();
+    expect(panel().querySelector(".chat__title")!.textContent).toBe("sam");
+    expect(panel().querySelector(".chat__card-name")!.textContent).toBe("Hub on Campus");
+    expect(chat.messages.get(chatKey(houseChat)) ?? []).toEqual([]);
   });
 
   it("shows a card with the apartment that opens it on the map, for everyone", async () => {
     await signIn(people.nitya);
-    await access.share(hub);
+    await access.share(hub, chatKey(houseChat));
     await settle();
     await signIn(people.alex);
     const card = panel().querySelector(".chat__card")!;
@@ -314,7 +326,7 @@ describe("sharing an apartment", () => {
 
   it("can be deleted like any message you sent", async () => {
     await signIn(people.nitya);
-    await access.share(hub);
+    await access.share(hub, chatKey(houseChat));
     await settle();
     messageRows()[0].querySelector<HTMLButtonElement>(".chat__delete")!.click();
     await settle();
@@ -338,7 +350,8 @@ describe("one-on-one chats", () => {
     await startChat(" Sam ");
     expect(itemNames()).toEqual(["Test house", "sam"]);
     expect(title()).toBe("sam");
-    expect(panel().querySelector(".chat__members")!.textContent).toBe("Just you and sam");
+    // Just their username: no "who's in it" line under it.
+    expect(panel().querySelector<HTMLElement>(".chat__members")!.hidden).toBe(true);
     await type("want to look at Seven07 together?");
     groupOf.u3 = null;
     await signIn(people.sam);
@@ -393,6 +406,47 @@ describe("one-on-one chats", () => {
     expect(texts()).toEqual(["for the group"]);
     expect(item("Test house").getAttribute("aria-current")).toBe("true");
     expect(item("sam").getAttribute("aria-current")).toBe("false");
+  });
+
+  it("previews each chat's newest message, like an apartment the other person shared after you said hello", async () => {
+    groupOf.u3 = null;
+    await signIn(people.sam);
+    const started = await chat.startDirectChat(people.nitya, "sam");
+    if (started === "no-such-user") {
+      throw new Error("the chat should start");
+    }
+    const direct: ChatRef = { kind: "direct", id: started.id };
+    await chat.send(direct, people.nitya, "hi");
+    await settle();
+    await type("hello");
+    await chat.shareApartment(direct, people.nitya, { id: "johnstowne", name: "Johnstowne", address: "502 East John Street, Champaign" });
+    await settle();
+    expect(panel().querySelector(".chat__item-preview")!.textContent).toBe("Nitya shared Johnstowne");
+  });
+
+  it("shows all chats, only group chats, or only one-on-one chats", async () => {
+    await signIn(people.nitya);
+    await startChat("sam");
+    const filter = (label: string) => [...panel().querySelectorAll<HTMLButtonElement>(".chat__filters button")].find((each) => each.textContent === label)!;
+    expect([...panel().querySelectorAll(".chat__filters button")].map((each) => each.textContent)).toEqual(["All", "Groups", "Direct"]);
+    expect(filter("All").getAttribute("aria-pressed")).toBe("true");
+    filter("Direct").click();
+    expect(itemNames()).toEqual(["sam"]);
+    expect(filter("Direct").getAttribute("aria-pressed")).toBe("true");
+    expect(filter("All").getAttribute("aria-pressed")).toBe("false");
+    filter("Groups").click();
+    expect(itemNames()).toEqual(["Test house"]);
+    filter("All").click();
+    expect(itemNames()).toEqual(["Test house", "sam"]);
+  });
+
+  it("says when a filter leaves nothing to show", async () => {
+    groupOf.u1 = null;
+    await signIn(people.nitya);
+    await startChat("sam");
+    [...panel().querySelectorAll<HTMLButtonElement>(".chat__filters button")].find((each) => each.textContent === "Groups")!.click();
+    expect(itemNames()).toEqual([]);
+    expect(panel().querySelector(".chat__none")!.textContent).toBe("No group chats yet.");
   });
 
   it("counts unread messages in a chat that isn't open, on it and on the tab", async () => {
