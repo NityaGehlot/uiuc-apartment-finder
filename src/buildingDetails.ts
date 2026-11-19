@@ -3,7 +3,7 @@ import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from 
 import { MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
-import { buildTrueCost, trueCostOfPlans } from "./trueCost.ts";
+import { buildTrueCost, type CostAdjustments, trueCostOfPlans } from "./trueCost.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
 import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
@@ -32,6 +32,8 @@ export interface BuildingActions {
     state(buildingId: string): "can-add" | "added" | null;
     add(building: BuildingWithDetails): Promise<void>;
   };
+  /** The person's own costs for a saved apartment (or the estimates); left out in tests that don't need it. */
+  costsFor?: (buildingId: string) => CostAdjustments;
   /** Sharing in one of the person's chats; left out in tests that don't need it. */
   shareInChat?: {
     /** The chats it can go to (none when signed out): key, name, and whether it's a group or one-on-one chat. */
@@ -60,7 +62,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   rent.textContent = startingRent(building) ?? "Price not added yet";
   summary.append(title, rent);
   // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
-  const cost = trueCostOfPlans(building.listing?.floorPlans ?? []);
+  const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id));
   if (cost) {
     summary.append(buildTrueCost(cost, "From about"));
   }

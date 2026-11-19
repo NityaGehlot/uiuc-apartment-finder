@@ -117,6 +117,8 @@ const detailsPanel = setUpDetailsPanel(
     markPlaces: (places) => apartmentMap.showNearbyPlaces(places),
     travel,
     reviews,
+    // A saved apartment's true monthly cost uses the person's own costs from its Saved card.
+    costsFor: (buildingId) => savedBuildingsPanel.costsFor(buildingId),
     shortlist: {
       state: (buildingId) => shortlistAccess?.state(buildingId) ?? null,
       add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
@@ -367,7 +369,7 @@ savedBuildingsPanel.onChange((buildings) => {
 
 function showAll(): void {
   apartmentMap.showApartments(manualApartments);
-  comparisonTable.showApartments([...comparedBuildings.map(savedBuildingToApartment), ...manualApartments]);
+  comparisonTable.showApartments([...comparedBuildings.map((building) => savedBuildingToApartment(building, savedBuildingsPanel.costsFor(building.id))), ...manualApartments]);
 }
 
 setUpAddApartmentForm(addApartmentForm, (apartment) => {

@@ -4,9 +4,10 @@ import { friendlyError, listLoadError } from "./accounts.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
 import type { CampusClass } from "./myClasses.ts";
 import { type SavedBuilding, savedBuildingViews, type SavedBuildingView, type SavedSort, sortSavedViews } from "./savedBuildings.ts";
-import { restoreSavedBuilding, saveBuilding, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
+import { clearCosts, restoreSavedBuilding, saveBuilding, saveCosts, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
 import { showUndoToast } from "./undoToast.ts";
-import { buildTrueCost, trueCostOfPlans } from "./trueCost.ts";
+import { buildCostForm, buildResetCosts } from "./costForm.ts";
+import { buildTrueCost, type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
 
 export interface SavedBuildingsPanel {
   /** Tells the panel which buildings are on the map, for links and "Show on map". */
@@ -16,6 +17,8 @@ export interface SavedBuildingsPanel {
   onChange(listener: (buildings: BuildingWithDetails[]) => void): void;
   /** Saves or un-saves a building; asks the person to sign in first when they aren't. */
   toggleSave(building: BuildingWithDetails): Promise<boolean>;
+  /** The person's own costs for a saved building, or the estimates. */
+  costsFor(buildingId: string): CostAdjustments;
 }
 
 interface PanelOptions {
@@ -41,6 +44,8 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
   /** False until the first saved list arrives after signing in, so "none saved yet" isn't shown too early. */
   let loaded = false;
   const listeners: ((buildings: BuildingWithDetails[]) => void)[] = [];
+  /** Saved buildings whose "Adjust costs" form is open, kept open when the list redraws after a save. */
+  const openCostForms = new Set<string>();
 
   signInButton.addEventListener("click", () => askToSignIn("Sign in to save apartments and see them here."));
   sortSelect.addEventListener("change", render);
@@ -108,10 +113,18 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     details.className = "saved-card__details";
     details.textContent = [entry.address, entry.building?.landlord].filter(Boolean).join(" · ") || "Address not known";
     card.append(title, details);
-    // Rent plus a share of typical utilities, the same as in the apartment's panel and Compare.
-    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? []) : null;
+    // Rent plus a share of typical utilities (or the person's own costs), the same as in the apartment's panel and Compare.
+    const costs = entry.costs ?? NO_ADJUSTMENTS;
+    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? [], costs) : null;
     if (cost) {
-      card.append(buildTrueCost(cost, "From about"));
+      const actions = document.createElement("div");
+      actions.className = "saved-card__cost-actions";
+      actions.append(buildAdjustCosts(entry, costs, cost.bedrooms));
+      const reset = buildResetCosts(costs, () => clearCosts(currentUserId()!, entry.buildingId));
+      if (reset) {
+        actions.append(reset);
+      }
+      card.append(buildTrueCost(cost, "From about"), actions);
     }
 
     const buttons = document.createElement("div");
@@ -141,6 +154,25 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     buttons.append(remove);
     card.append(buttons);
     return card;
+  }
+
+  /** "Adjust costs", which opens the form for this apartment's own costs; it stays open while the list redraws. */
+  function buildAdjustCosts(entry: SavedBuildingView, costs: CostAdjustments, bedrooms: number): HTMLElement {
+    const box = document.createElement("details");
+    box.className = "saved-card__costs";
+    box.open = openCostForms.has(entry.buildingId);
+    box.addEventListener("toggle", () => (box.open ? openCostForms.add(entry.buildingId) : openCostForms.delete(entry.buildingId)));
+    const summary = document.createElement("summary");
+    summary.textContent = "Adjust costs";
+    const uid = currentUserId()!;
+    box.append(
+      summary,
+      buildCostForm(costs, bedrooms, {
+        onSave: (adjusted) => saveCosts(uid, entry.buildingId, adjusted),
+        onReset: () => clearCosts(uid, entry.buildingId),
+      }),
+    );
+    return box;
   }
 
   /** Removes a saved building, offering Undo in case it was an accident. */
@@ -173,6 +205,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       listeners.push(listener);
     },
     isSaved: (buildingId) => saved.some((entry) => entry.buildingId === buildingId),
+    costsFor: (buildingId) => saved.find((entry) => entry.buildingId === buildingId)?.costs ?? NO_ADJUSTMENTS,
     async toggleSave(building) {
       const uid = currentUserId();
       const savedEntry = saved.find((entry) => entry.buildingId === building.id);

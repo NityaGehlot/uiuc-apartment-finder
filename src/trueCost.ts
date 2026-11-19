@@ -6,19 +6,49 @@ import type { FloorPlan } from "./listings.ts";
  * compared fairly once everything is counted. The amounts are estimates for Champaign-Urbana (the
  * university's Off-Campus Community Living guide, and a Citizens Utility Board diary of real Urbana
  * bills: about 361 kWh of electricity a month); bills for the whole apartment are split among its
- * bedrooms, and a studio counts as one person.
+ * bedrooms, and a studio counts as one person. For a saved apartment, the person can adjust them:
+ * utilities included in rent, their own amounts, parking, and fees.
  */
-const UTILITIES: { label: string; perApartment?: number; perPerson?: number }[] = [
-  { label: "Electric", perApartment: 60 },
-  { label: "Gas (heat)", perApartment: 40 },
-  { label: "Internet", perApartment: 35 },
-  { label: "Water & trash", perPerson: 20 },
+export type UtilityKey = "electric" | "gas" | "internet" | "water";
+
+export const UTILITIES: { key: UtilityKey; label: string; perApartment?: number; perPerson?: number }[] = [
+  { key: "electric", label: "Electric", perApartment: 60 },
+  { key: "gas", label: "Gas (heat)", perApartment: 40 },
+  { key: "internet", label: "Internet", perApartment: 35 },
+  { key: "water", label: "Water & trash", perPerson: 20 },
 ];
+
+/** What someone changed about a saved apartment's costs; every amount is per person, per month (one-time fees aside). */
+export interface CostAdjustments {
+  /** Utilities included in the rent, so they cost nothing extra. */
+  included: UtilityKey[];
+  /** Their own amount for a utility, in place of the estimate. */
+  amounts: Partial<Record<UtilityKey, number>>;
+  parking: number;
+  /** Other monthly fees, like an amenity fee. */
+  monthlyFees: number;
+  /** Application, admin, and move-in fees, spread over the lease. */
+  oneTimeFees: number;
+  leaseMonths: number;
+}
+
+export const NO_ADJUSTMENTS: CostAdjustments = { included: [], amounts: {}, parking: 0, monthlyFees: 0, oneTimeFees: 0, leaseMonths: 12 };
+
+/** The most any one cost may be, so a typo can't make an apartment cost a fortune. */
+export const MAX_COST = 5000;
+export const MAX_ONE_TIME_FEES = 10_000;
+export const MAX_LEASE_MONTHS = 24;
 
 export interface CostItem {
   label: string;
-  /** Dollars a month, for one person. */
+  /** Dollars a month, for one person (0 when included in rent). */
   amount: number;
+  /** Included in the rent, so it's shown but not added. */
+  included?: boolean;
+  /** The person's own amount rather than the estimate. */
+  yours?: boolean;
+  /** Extra words after the amount, e.g. "($300 over 12 months)". */
+  detail?: string;
 }
 
 export interface TrueCost {
@@ -26,9 +56,12 @@ export interface TrueCost {
   rent: number;
   /** How many people the apartment's bills are split among (0 for a studio). */
   bedrooms: number;
-  utilities: CostItem[];
-  /** Rent plus utilities, a month, for one person. */
+  /** Each utility, then any parking and fees. */
+  items: CostItem[];
+  /** Rent plus everything else, a month, for one person. */
   total: number;
+  /** Whether the person changed anything from the estimates. */
+  adjusted: boolean;
 }
 
 /** One person's share of each typical utility, in whole dollars. */
@@ -40,14 +73,51 @@ export function utilityEstimates(bedrooms: number | null): CostItem[] {
   }));
 }
 
-function trueCost(rent: number, bedrooms: number): TrueCost {
-  const utilities = utilityEstimates(bedrooms);
-  return { rent, bedrooms, utilities, total: rent + utilities.reduce((sum, item) => sum + item.amount, 0) };
+/** The estimate for one utility, per person, for an apartment with this many bedrooms. */
+export function utilityEstimate(key: UtilityKey, bedrooms: number | null): number {
+  return utilityEstimates(bedrooms)[UTILITIES.findIndex((utility) => utility.key === key)].amount;
+}
+
+export function isAdjusted(adjustments: CostAdjustments): boolean {
+  return (
+    adjustments.included.length > 0 ||
+    Object.keys(adjustments.amounts).length > 0 ||
+    adjustments.parking > 0 ||
+    adjustments.monthlyFees > 0 ||
+    adjustments.oneTimeFees > 0 ||
+    adjustments.leaseMonths !== NO_ADJUSTMENTS.leaseMonths
+  );
+}
+
+function trueCost(rent: number, bedrooms: number, adjustments: CostAdjustments): TrueCost {
+  const utilities = UTILITIES.map(({ key, label }): CostItem => {
+    if (adjustments.included.includes(key)) {
+      return { label, amount: 0, included: true };
+    }
+    const yours = adjustments.amounts[key];
+    return yours === undefined ? { label, amount: utilityEstimate(key, bedrooms) } : { label, amount: yours, yours: true };
+  });
+  const extras: CostItem[] = [];
+  if (adjustments.parking > 0) {
+    extras.push({ label: "Parking", amount: adjustments.parking });
+  }
+  if (adjustments.monthlyFees > 0) {
+    extras.push({ label: "Other monthly fees", amount: adjustments.monthlyFees });
+  }
+  if (adjustments.oneTimeFees > 0) {
+    extras.push({
+      label: "One-time fees",
+      amount: Math.round(adjustments.oneTimeFees / adjustments.leaseMonths),
+      detail: `(${dollars(adjustments.oneTimeFees)} over ${adjustments.leaseMonths} months)`,
+    });
+  }
+  const items = [...utilities, ...extras];
+  return { rent, bedrooms, items, total: rent + items.reduce((sum, item) => sum + item.amount, 0), adjusted: isAdjusted(adjustments) };
 }
 
 /** The lowest true monthly cost among a building's floor plans (each with its own share of the bills), or null when none has both a rent and a bedroom count. */
-export function trueCostOfPlans(plans: FloorPlan[]): TrueCost | null {
-  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms)] : []));
+export function trueCostOfPlans(plans: FloorPlan[], adjustments: CostAdjustments = NO_ADJUSTMENTS): TrueCost | null {
+  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms, adjustments)] : []));
   return costs.reduce<TrueCost | null>((lowest, cost) => (lowest === null || cost.total < lowest.total ? cost : lowest), null);
 }
 
@@ -57,27 +127,59 @@ export function trueCostOfApartment(apartment: Apartment): TrueCost | null {
     return apartment.trueCost;
   }
   const rent = rentPerPerson(apartment);
-  return rent === null || apartment.bedrooms === null ? null : trueCost(rent, apartment.bedrooms);
+  return rent === null || apartment.bedrooms === null ? null : trueCost(rent, apartment.bedrooms, NO_ADJUSTMENTS);
 }
 
-const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+/** A number from 0 up to the most that makes sense, or null. */
+function amountUpTo(value: unknown, most: number): number | null {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= most ? Math.round(value) : null;
+}
+
+/** Adjustments as read back from the database, keeping only sensible values (anything else is the estimate). */
+export function cleanAdjustments(raw: unknown): CostAdjustments {
+  const data = (raw ?? {}) as Partial<Record<keyof CostAdjustments, unknown>>;
+  const keys = UTILITIES.map((utility) => utility.key);
+  const included = Array.isArray(data.included) ? keys.filter((key) => (data.included as unknown[]).includes(key)) : [];
+  const amounts: Partial<Record<UtilityKey, number>> = {};
+  for (const key of keys) {
+    const amount = amountUpTo((data.amounts as Record<string, unknown> | undefined)?.[key], MAX_COST);
+    if (amount !== null) {
+      amounts[key] = amount;
+    }
+  }
+  const lease = amountUpTo(data.leaseMonths, MAX_LEASE_MONTHS);
+  return {
+    included,
+    amounts,
+    parking: amountUpTo(data.parking, MAX_COST) ?? 0,
+    monthlyFees: amountUpTo(data.monthlyFees, MAX_COST) ?? 0,
+    oneTimeFees: amountUpTo(data.oneTimeFees, MAX_ONE_TIME_FEES) ?? 0,
+    leaseMonths: lease && lease >= 1 ? lease : NO_ADJUSTMENTS.leaseMonths,
+  };
+}
+
+export const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 
 /**
  * "About $1,139/month with utilities" ("From about…" for a building's cheapest floor plan, or just "$1,139" in Compare),
- * which opens to show the rent, each utility, and how the bills were split.
+ * which opens to show the rent, each utility, and any parking and fees. With the person's own costs,
+ * it says so, and marks what they changed.
  */
 export function buildTrueCost(cost: TrueCost, lead: "About" | "From about" | null): HTMLDetailsElement {
   const details = document.createElement("details");
   details.className = "true-cost";
+  details.dataset.adjusted = String(cost.adjusted);
   const summary = document.createElement("summary");
   // In Compare's narrow column, just the amount; elsewhere, a sentence.
-  summary.textContent = lead ? `${lead} ${dollars(cost.total)}/month with utilities` : dollars(cost.total);
+  summary.textContent = lead ? `${lead} ${dollars(cost.total)}/month with ${cost.adjusted ? "your costs" : "utilities"}` : dollars(cost.total);
   const list = document.createElement("ul");
   list.className = "true-cost__items";
-  for (const { label, amount } of [{ label: "Rent", amount: cost.rent }, ...cost.utilities]) {
-    const item = document.createElement("li");
-    item.textContent = `${label} ${dollars(amount)}`;
-    list.append(item);
+  for (const item of [{ label: "Rent", amount: cost.rent } as CostItem, ...cost.items]) {
+    const line = document.createElement("li");
+    line.textContent = item.included
+      ? `${item.label}: included in rent`
+      : [`${item.label} ${dollars(item.amount)}`, item.yours ? "(yours)" : "", item.detail ?? ""].filter(Boolean).join(" ");
+    list.append(line);
   }
   const note = document.createElement("p");
   note.className = "true-cost__note";

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { type Apartment, MANUAL_SOURCE } from "../src/apartment.ts";
 import { MAIN_QUAD } from "../src/distance.ts";
 import { cleanFloorPlans } from "../src/listings.ts";
-import { buildTrueCost, trueCostOfApartment, trueCostOfPlans, utilityEstimates } from "../src/trueCost.ts";
+import { buildTrueCost, cleanAdjustments, type CostAdjustments, NO_ADJUSTMENTS, trueCostOfApartment, trueCostOfPlans, utilityEstimates } from "../src/trueCost.ts";
 
 const amounts = (bedrooms: number | null) => utilityEstimates(bedrooms).map((item) => [item.label, item.amount]);
 
@@ -95,5 +95,57 @@ describe("buildTrueCost", () => {
     const element = buildTrueCost(trueCostOfPlans(cleanFloorPlans([{ bedrooms: 0, rentPerBedMin: 1000 }]))!, "About");
     expect(element.querySelector("summary")!.textContent).toBe("About $1,155/month with utilities");
     expect(element.querySelector(".true-cost__note")!.textContent).toBe("Utilities are typical Champaign costs for one person.");
+  });
+});
+
+describe("your own costs for an apartment", () => {
+  const fourBed = cleanFloorPlans([{ bedrooms: 4, rentPerBedMin: 1085 }]);
+  const yours = (changes: Partial<CostAdjustments>): CostAdjustments => ({ ...NO_ADJUSTMENTS, ...changes });
+  const lines = (adjustments: CostAdjustments) => [...buildTrueCost(trueCostOfPlans(fourBed, adjustments)!, "From about").querySelectorAll("li")].map((item) => item.textContent);
+
+  it("takes out a utility included in rent, and adds parking", () => {
+    const cost = trueCostOfPlans(fourBed, yours({ included: ["internet"], parking: 60 }))!;
+    expect(cost.total).toBe(1139 - 9 + 60);
+    expect(cost.adjusted).toBe(true);
+    expect(lines(yours({ included: ["internet"], parking: 60 }))).toEqual([
+      "Rent $1,085",
+      "Electric $15",
+      "Gas (heat) $10",
+      "Internet: included in rent",
+      "Water & trash $20",
+      "Parking $60",
+    ]);
+  });
+
+  it("uses your amount for a utility, and spreads one-time fees over the lease", () => {
+    const adjustments = yours({ amounts: { electric: 40 }, monthlyFees: 15, oneTimeFees: 300, leaseMonths: 12 });
+    expect(trueCostOfPlans(fourBed, adjustments)!.total).toBe(1085 + 40 + 10 + 9 + 20 + 15 + 25);
+    expect(lines(adjustments)).toEqual([
+      "Rent $1,085",
+      "Electric $40 (yours)",
+      "Gas (heat) $10",
+      "Internet $9",
+      "Water & trash $20",
+      "Other monthly fees $15",
+      "One-time fees $25 ($300 over 12 months)",
+    ]);
+  });
+
+  it("says when the total includes your costs", () => {
+    const element = buildTrueCost(trueCostOfPlans(fourBed, yours({ parking: 60 }))!, "From about");
+    expect(element.querySelector("summary")!.textContent).toBe("From about $1,199/month with your costs");
+    expect(trueCostOfPlans(fourBed, NO_ADJUSTMENTS)!.adjusted).toBe(false);
+  });
+
+  it("keeps only sensible numbers read back from the database", () => {
+    expect(cleanAdjustments({ included: ["internet", "pool"], amounts: { electric: -5, gas: 50 }, parking: 60, monthlyFees: "x", oneTimeFees: 99999, leaseMonths: 0 })).toEqual({
+      included: ["internet"],
+      amounts: { gas: 50 },
+      parking: 60,
+      monthlyFees: 0,
+      oneTimeFees: 0,
+      leaseMonths: 12,
+    });
+    expect(cleanAdjustments(undefined)).toEqual(NO_ADJUSTMENTS);
   });
 });

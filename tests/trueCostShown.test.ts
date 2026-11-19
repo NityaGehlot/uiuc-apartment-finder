@@ -6,6 +6,7 @@ import { ComparisonTable } from "../src/comparisonTable.ts";
 import { MAIN_QUAD } from "../src/distance.ts";
 import { cleanFloorPlans } from "../src/listings.ts";
 import { savedBuildingToApartment } from "../src/savedBuildings.ts";
+import { NO_ADJUSTMENTS } from "../src/trueCost.ts";
 
 function building(name: string, plans: { bedrooms: number | null; rentPerBedMin: number }[] | null): BuildingWithDetails {
   return {
@@ -37,6 +38,11 @@ describe("true monthly cost in an apartment's panel", () => {
     expect(summary.children[2].querySelector("summary")!.textContent).toBe("From about $1,139/month with utilities");
   });
 
+  it("uses your costs for a saved apartment", () => {
+    const panel = buildBuildingDetails(fourBed, { ...actions, costsFor: () => ({ ...NO_ADJUSTMENTS, parking: 60 }) });
+    expect(panel.querySelector(".true-cost summary")!.textContent).toBe("From about $1,199/month with your costs");
+  });
+
   it("isn't shown when we don't know the rent and bedrooms", () => {
     expect(buildBuildingDetails(unknown, actions).querySelector(".true-cost")).toBeNull();
   });
@@ -54,7 +60,7 @@ describe("true monthly cost in Compare", () => {
       onChooseNeeds: () => {},
       buildingFor: (id) => buildings.find((each) => each.id === id),
     });
-    table.showApartments(buildings.map(savedBuildingToApartment));
+    table.showApartments(buildings.map((building) => savedBuildingToApartment(building)));
   });
   const headers = () => [...document.querySelectorAll("#comparison-table thead th")].map((header) => header.textContent);
   const column = () => headers().findIndex((header) => header?.startsWith("True monthly"));
@@ -70,6 +76,11 @@ describe("true monthly cost in Compare", () => {
     document.querySelectorAll("#comparison-table thead th")[column()].querySelector("button")!.click();
     const names = [...document.querySelectorAll("#comparison-table tbody tr")].map((row) => row.querySelector("td")!.firstChild!.textContent);
     expect(names).toEqual(["Seven07", "Studio Place", "Mystery Place"]);
+  });
+
+  it("uses your costs for a saved apartment", () => {
+    const withParking = savedBuildingToApartment(fourBed, { ...NO_ADJUSTMENTS, parking: 60 });
+    expect(withParking.trueCost!.total).toBe(1199);
   });
 
   it("opens its breakdown without also finding the apartment on the map", () => {

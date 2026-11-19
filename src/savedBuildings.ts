@@ -1,4 +1,4 @@
-import { trueCostOfPlans } from "./trueCost.ts";
+import { type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
 import { formatPerBed, isLeased, rentPerBedRange } from "./listings.ts";
@@ -14,6 +14,8 @@ export interface SavedBuilding {
   address: string;
   /** Milliseconds since 1970; the list starts in the order things were saved. */
   savedAt: number;
+  /** The person's own costs for it (utilities included in rent, parking, fees), when they've adjusted them. */
+  costs?: CostAdjustments;
 }
 
 /** A saved building joined with what the map currently knows about it (link, landlord, location). */
@@ -34,8 +36,8 @@ export function toSavedBuilding(building: BuildingWithDetails, savedAt: number):
 }
 
 /** Only the fields stored in the database, which its rules insist on; a view's map building isn't one. */
-export function storedFields({ buildingId, name, address, savedAt }: SavedBuilding): SavedBuilding {
-  return { buildingId, name, address, savedAt };
+export function storedFields({ buildingId, name, address, savedAt, costs }: SavedBuilding): SavedBuilding {
+  return { buildingId, name, address, savedAt, ...(costs ? { costs } : {}) };
 }
 
 /** In the order they were saved, each paired with the building on the map when it's still there. */
@@ -74,7 +76,7 @@ function availability(building: BuildingWithDetails): string {
  * A saved building as a row in the Compare table: one row per building, using its cheapest open
  * floor plan for the rent and ranges for everything else.
  */
-export function savedBuildingToApartment(building: BuildingWithDetails): Apartment {
+export function savedBuildingToApartment(building: BuildingWithDetails, costs: CostAdjustments = NO_ADJUSTMENTS): Apartment {
   const plans = building.listing?.floorPlans ?? [];
   const perBed = rentPerBedRange(building.listing);
   const rent = perBed?.min ?? building.details.rentPerPersonFrom ?? null;
@@ -101,7 +103,7 @@ export function savedBuildingToApartment(building: BuildingWithDetails): Apartme
       bathrooms: rangeLabel(plans.map((plan) => plan.bathrooms)),
       squareFeet: rangeLabel(plans.flatMap((plan) => [plan.squareFeetMin, plan.squareFeetMax])),
     },
-    trueCost: trueCostOfPlans(plans),
+    trueCost: trueCostOfPlans(plans, costs),
   };
 }
 

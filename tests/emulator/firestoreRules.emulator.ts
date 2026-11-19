@@ -528,3 +528,25 @@ describe("one-on-one chats", () => {
     await denied(updateDoc(doc(asNitya, "directChats", "u1_u2"), { members: { u1: "Nitya", u2: "someone" } }));
   });
 });
+
+describe("a saved apartment's own costs", () => {
+  const saved = (database: Firestore) => doc(database, "users", nitya.uid, "savedBuildings", "seven07");
+  const entry = { buildingId: "seven07", name: "Seven07", address: "707 S 4th St", savedAt: 1 };
+  const costs = { included: ["internet"], amounts: { electric: 40 }, parking: 60, monthlyFees: 0, oneTimeFees: 300, leaseMonths: 12 };
+
+  it("are kept with it, for only that person", async () => {
+    await setDoc(saved(asNitya), entry);
+    await updateDoc(saved(asNitya), { costs });
+    expect((await getDoc(saved(asNitya))).data()!.costs).toEqual(costs);
+    await denied(getDoc(saved(asAlex)));
+    await denied(updateDoc(saved(asAlex), { costs }));
+  });
+
+  it("refuses costs that don't make sense", async () => {
+    await setDoc(saved(asNitya), entry);
+    await denied(updateDoc(saved(asNitya), { costs: { ...costs, parking: -5 } }));
+    await denied(updateDoc(saved(asNitya), { costs: { ...costs, leaseMonths: 0 } }));
+    await denied(updateDoc(saved(asNitya), { costs: { ...costs, included: ["pool"] } }));
+    await denied(updateDoc(saved(asNitya), { costs: { ...costs, tip: 5 } }));
+  });
+});

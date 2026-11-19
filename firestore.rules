@@ -29,7 +29,8 @@ service cloud.firestore {
       match /savedBuildings/{savedId} {
         allow read, delete: if request.auth != null && request.auth.uid == uid;
         allow create, update: if request.auth != null && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['buildingId', 'name', 'address', 'savedAt'])
+          && request.resource.data.keys().hasOnly(['buildingId', 'name', 'address', 'savedAt', 'costs'])
+          && (!('costs' in request.resource.data) || validCosts(request.resource.data.costs))
           && request.resource.data.buildingId is string && request.resource.data.buildingId.size() <= 300
           && request.resource.data.name is string && request.resource.data.name.size() <= 200
           && request.resource.data.address is string && request.resource.data.address.size() <= 300
@@ -402,6 +403,20 @@ service cloud.firestore {
         && (schedule.end == null || (schedule.end is string && schedule.end.size() <= 5))
         && (schedule.room == null || (schedule.room is string && schedule.room.size() <= 20))
         && schedule.semester is string && schedule.semester.size() <= 30;
+    }
+
+    // A saved apartment's own costs (src/trueCost.ts): which utilities are included in rent, the
+    // person's own amounts, parking, fees, and the lease length one-time fees are spread over.
+    function validCosts(costs) {
+      return costs is map
+        && costs.keys().hasOnly(['included', 'amounts', 'parking', 'monthlyFees', 'oneTimeFees', 'leaseMonths'])
+        && costs.included is list && costs.included.size() <= 4
+        && costs.included.toSet().hasOnly(['electric', 'gas', 'internet', 'water'])
+        && costs.amounts is map && costs.amounts.keys().hasOnly(['electric', 'gas', 'internet', 'water'])
+        && costs.parking is number && costs.parking >= 0 && costs.parking <= 5000
+        && costs.monthlyFees is number && costs.monthlyFees >= 0 && costs.monthlyFees <= 5000
+        && costs.oneTimeFees is number && costs.oneTimeFees >= 0 && costs.oneTimeFees <= 10000
+        && costs.leaseMonths is number && costs.leaseMonths >= 1 && costs.leaseMonths <= 24;
     }
 
     function validGroupName(name) {

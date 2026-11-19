@@ -4154,3 +4154,141 @@ body[data-screen="roommates"] #roommates-section h2,
 #comparison-table .true-cost__note {
   max-width: 180px;
 }
+
+/* A saved apartment's "Adjust costs": a link under its true monthly cost that opens the form in the card. */
+.saved-card__costs {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.saved-card__costs > summary {
+  width: fit-content;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--illini-blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cost-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.cost-form h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cost-form__utilities {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Each utility on one row: its name, its amount, and "Included" (in rent), lined up as columns. */
+.cost-form__utility {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.cost-form__utility > label:first-child {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.cost-form__utility > label.inline {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.cost-form input:not([type="checkbox"]) {
+  width: 4.5em;
+  padding: 5px 8px;
+}
+
+.cost-form input:disabled {
+  opacity: 0.45;
+}
+
+.cost-form__extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.cost-form__extras label {
+  font-size: 0.85rem;
+}
+
+.cost-form__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.cost-form__buttons button {
+  padding: 7px 14px;
+  font-size: 0.9rem;
+}
+
+.cost-form__status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.cost-form__status:empty {
+  display: none;
+}
+
+.cost-form__status[data-kind="error"] {
+  color: var(--error);
+}
+
+.cost-form__status[data-kind="success"] {
+  color: var(--success);
+}
+
+/* A cost with the person's own numbers: its line says "with your costs", in green so it's clearly theirs. */
+.true-cost[data-adjusted="true"] summary {
+  color: var(--success);
+}
+
+/* "Adjust costs" and, once costs were changed, "Reset costs" side by side under the true monthly cost. */
+.saved-card__cost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  width: 100%;
+}
+
+.saved-card__cost-actions .saved-card__costs {
+  width: auto;
+}
+
+/* With the form open, it takes the full width, and its own Reset costs is the one shown. */
+.saved-card__cost-actions .saved-card__costs[open] {
+  flex-basis: 100%;
+}
+
+.saved-card__cost-actions:has(.saved-card__costs[open]) .saved-card__reset-costs {
+  display: none;
+}
+
+.saved-card__reset-costs {
+  align-self: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--error);
+}

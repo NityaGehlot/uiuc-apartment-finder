@@ -44,7 +44,7 @@ beforeEach(() => {
     onChooseNeeds: () => choseNeeds++,
     buildingFor: (id) => buildings.find((candidate) => candidate.id === id),
   });
-  table.showApartments(buildings.map(savedBuildingToApartment));
+  table.showApartments(buildings.map((building) => savedBuildingToApartment(building)));
 });
 
 const headers = () => [...document.querySelectorAll("#comparison-table thead th")].map((header) => header.textContent);
