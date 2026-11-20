@@ -1,3 +1,4 @@
+import type { BuildingPhoto } from "./buildingPhoto.ts";
 import { estimatedWalkingMinutes, type LatLng, straightLineMeters } from "./distance.ts";
 
 /** The kinds of places shown near an apartment; people choose which ones they care about. */
@@ -24,6 +25,25 @@ export interface NearbyPlace extends LatLng {
   phone?: string;
   /** As OpenStreetMap writes them, e.g. "Mo-Fr 07:00-20:00". */
   hours?: string;
+  /** A street-level photo of it, chosen by `npm run fetch-place-photos` (public/data/place-photos.json). */
+  photo?: BuildingPhoto;
+}
+
+/** How a place's photo is found again: its kind, name, and spot, since places from OpenStreetMap have no id of their own. */
+export function placePhotoKey(place: NearbyPlace): string {
+  return `${place.category}|${place.name}|${place.latitude.toFixed(5)},${place.longitude.toFixed(5)}`;
+}
+
+/** The places worth a photo: all but bus stops, where a street photo of a pole rarely helps. */
+export function placesToPhotograph(places: NearbyPlace[]): NearbyPlace[] {
+  return places.filter((place) => place.category !== "bus");
+}
+
+export function applyPlacePhotos(places: NearbyPlace[], photos: Record<string, BuildingPhoto>): NearbyPlace[] {
+  return places.map((place) => {
+    const photo = photos[placePhotoKey(place)];
+    return photo ? { ...place, photo } : place;
+  });
 }
 
 export interface ClosestPlace {

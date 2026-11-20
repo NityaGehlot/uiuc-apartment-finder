@@ -43,6 +43,8 @@ Sign-in and profiles use Firebase (free Spark plan, no credit card). The project
 
 `npm run fetch-photos` picks a recent street-level photo aimed at each building and saves its ID to `public/data/building-photos.json`. It needs `MAPILLARY_TOKEN` in `.env` (mapillary.com/dashboard/developers, read access only). The app also reads that token when it's built, to load each photo, so it reaches visitors' browsers; that's expected for this public, read-only token. To hide a bad photo, add `"hidePhoto": true` to the building in `building-details.json`.
 
+`npm run fetch-place-photos` does the same for nearby places (all but bus stops, after `npm run fetch-places`), saving to `public/data/place-photos.json`; a place without a photo shows a drawing of its kind.
+
 ## My classes
 
 The app has two screens, Apartments and My classes (`#classes`), switched by tabs (`src/screens.ts`). On My classes, signed-in students find their classes from Course Explorer by course, CRN, or a pasted Self-Service schedule, or add one by campus building (from `public/data/campus-buildings.json`). Classes are saved in their account in Firestore; the apartment panel, Compare table, and needs box then show walking times to each class and the average. This needs the `classes` rules in `firestore.rules` published in the Firebase console.

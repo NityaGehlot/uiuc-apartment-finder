@@ -17,6 +17,7 @@
     "fetch-listings": "tsx scripts/fetchListings.ts",
     "schedule-listings": "tsx scripts/scheduleListings.ts",
     "fetch-photos": "tsx scripts/fetchBuildingPhotos.ts",
+    "fetch-place-photos": "tsx scripts/fetchPlacePhotos.ts",
     "fetch-places": "tsx scripts/fetchNearbyPlaces.ts",
     "fetch-entrances": "tsx scripts/fetchBuildingEntrances.ts",
     "build-walk-times": "tsx scripts/buildWalkTimes.ts",

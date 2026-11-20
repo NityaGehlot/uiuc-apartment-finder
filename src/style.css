@@ -4292,3 +4292,27 @@ body[data-screen="roommates"] #roommates-section h2,
   font-weight: 600;
   color: var(--error);
 }
+
+/*
+ * A nearby place's picture of its kind (src/placeDetails.ts), in the photo's spot when it has no
+ * street-level photo: a simple drawing in Illini Blue on map paper, the photo's height so cards line up.
+ */
+.place-details__picture {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.place-details__picture svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--illini-blue);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}

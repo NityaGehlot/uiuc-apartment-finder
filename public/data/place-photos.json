@@ -1,0 +1,1166 @@
+{
+  "fetchedAt": "2026-11-20T00:02:45.182Z",
+  "source": "Mapillary (CC BY-SA)",
+  "photos": {
+    "restaurant|Siam Terrace|40.11257,-88.20955": {
+      "imageId": "1133481038439110",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Caffe Paradiso|40.10576,-88.21944": {
+      "imageId": "951688982080483",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Ikenberry Dining Hall|40.10384,-88.23532": {
+      "imageId": "102822845463424",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Houlihan's|40.09385,-88.23770": {
+      "imageId": "24682812564747208",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Chipotle|40.11040,-88.23063": {
+      "imageId": "3002968096638344",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Zhang Liang DIY Malatang|40.11068,-88.23057": {
+      "imageId": "3002968096638344",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Noodles & Company|40.11047,-88.23058": {
+      "imageId": "3002968096638344",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Etc. Coffeehouse|40.11025,-88.22415": {
+      "imageId": "705811545877357",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Ko-Fusion|40.11769,-88.24235": {
+      "imageId": "191642103366105",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "restaurant|Peking Garden|40.11800,-88.24496": {
+      "imageId": "1167651535127507",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|The Himalayan Chimney|40.11841,-88.24500": {
+      "imageId": "3542522625883983",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Golden Harbor|40.11115,-88.24379": {
+      "imageId": "2282572935522604",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Sushi Ichiban|40.11085,-88.22908": {
+      "imageId": "1192302041259130",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Dunkin'|40.11018,-88.23000": {
+      "imageId": "245294307441028",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|The Red Herring|40.10674,-88.22513": {
+      "imageId": "2959776714243461",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Mia Za's|40.11020,-88.22923": {
+      "imageId": "392176455752593",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Dunkin'|40.11674,-88.21146": {
+      "imageId": "1504022014135031",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Yangguofu Malatang|40.11018,-88.22985": {
+      "imageId": "245294307441028",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Mid Summer Lounge|40.11019,-88.22945": {
+      "imageId": "4139176976180432",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Cao's Hot Pot|40.11084,-88.23024": {
+      "imageId": "1016336262241120",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Rosati's Pizza|40.10654,-88.22169": {
+      "imageId": "242364444489417",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Subway|40.11044,-88.22955": {
+      "imageId": "1171840826641297",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Basil Thai|40.10642,-88.22168": {
+      "imageId": "144504744551702",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Chopstix|40.11036,-88.23688": {
+      "imageId": "231884648884658",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Bangkok Thai Restaurant & Pho 911|40.11045,-88.23248": {
+      "imageId": "983506412207303",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Cocomero|40.10999,-88.22908": {
+      "imageId": "156943373281206",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Spoon House|40.11043,-88.22942": {
+      "imageId": "1584623868555954",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|D.P. Dough|40.10998,-88.24103": {
+      "imageId": "906405943618006",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Neil Street Blues|40.11910,-88.24372": {
+      "imageId": "1222811702417014",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Subway|40.10616,-88.22169": {
+      "imageId": "144504744551702",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Dubai Grill|40.10686,-88.22197": {
+      "imageId": "381026620330398",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Jimmy John's|40.10556,-88.21938": {
+      "imageId": "447088996638156",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Jimmy John's|40.10982,-88.24084": {
+      "imageId": "906405943618006",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|I Cafe|40.09361,-88.23756": {
+      "imageId": "24682812564747208",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|The Library Café|40.11120,-88.24577": {
+      "imageId": "4323311911026715",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "coffee|Elm City Roastery|40.11259,-88.20942": {
+      "imageId": "1391662192532225",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|El Oasis|40.11704,-88.20289": {
+      "imageId": "2002225297220141",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Shawarma Joint|40.11681,-88.20707": {
+      "imageId": "1344136117403294",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Jimmy John's|40.11678,-88.20718": {
+      "imageId": "847339971051943",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Susuru Ramen|40.11019,-88.22954": {
+      "imageId": "4139176976180432",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Cracked on Green|40.11019,-88.22962": {
+      "imageId": "295105208623290",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Caffé Bene Urbana|40.10611,-88.22131": {
+      "imageId": "555814595637650",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Kaja|40.10687,-88.22172": {
+      "imageId": "242364444489417",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Atomic Wings|40.11041,-88.22924": {
+      "imageId": "4766450996721049",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Big Grove Tavern|40.11827,-88.24325": {
+      "imageId": "739772631821993",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Rainbow Garden|40.10063,-88.24392": {
+      "imageId": "3173772889462835",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Wingstop|40.11069,-88.24307": {
+      "imageId": "9165447696891543",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Sakayana|40.11014,-88.23310": {
+      "imageId": "405474561102152",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.10473,-88.22756": {
+      "imageId": "825488739839903",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Thai Fusion|40.11019,-88.22979": {
+      "imageId": "750086899143621",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.11398,-88.22458": {
+      "imageId": "25266337892970427",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|McDonald's|40.11046,-88.22982": {
+      "imageId": "126646629719379",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Einstein Bros. Bagels|40.11619,-88.21965": {
+      "imageId": "1560798768501362",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Maize|40.11668,-88.24072": {
+      "imageId": "559751805460493",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "restaurant|Tacos & Arepas House|40.08803,-88.24801": {
+      "imageId": "850012801278842",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.11248,-88.22675": {
+      "imageId": "560318755220854",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "park|Patterson Parklet|40.11293,-88.21160": {
+      "imageId": "1230671825472566",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Writer's Room|40.11090,-88.20803": {
+      "imageId": "722044577567473",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Patricio’s Pizza|40.11096,-88.20761": {
+      "imageId": "819493350579963",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "gym|Defy Gravity|40.11105,-88.20738": {
+      "imageId": "866385670903712",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Jurassic Grill|40.11040,-88.23311": {
+      "imageId": "847262115949361",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Dave's Hot Chicken|40.09171,-88.24623": {
+      "imageId": "732415236482523",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Starbucks|40.09163,-88.24623": {
+      "imageId": "732415236482523",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "gym|Orangetheory Fitness|40.09103,-88.24645": {
+      "imageId": "1407723467013863",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Moe's Southwest Grill|40.09021,-88.24648": {
+      "imageId": "1393482449021495",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Strawberry Fields Café|40.11249,-88.21146": {
+      "imageId": "2198660193992445",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Bab Plus|40.10665,-88.22132": {
+      "imageId": "279938007044631",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Caffe Bene|40.11040,-88.23089": {
+      "imageId": "264448752068018",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Burrito King|40.11269,-88.22766": {
+      "imageId": "378827637282018",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|BrewLab Coffee|40.11063,-88.23193": {
+      "imageId": "1163436914186894",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Intermezzo Cafe|40.10851,-88.22297": {
+      "imageId": "348904663653152",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Royal BBQ|40.11039,-88.23165": {
+      "imageId": "935010517087707",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|La Paloma|40.11079,-88.22387": {
+      "imageId": "812813397788515",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Domino's|40.11006,-88.23981": {
+      "imageId": "2946548108993507",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Shiquan Wonton|40.11034,-88.23617": {
+      "imageId": "847757872777253",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Naya Indian Cuisine|40.11038,-88.23554": {
+      "imageId": "447751599888759",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Jimmy John's|40.11019,-88.23023": {
+      "imageId": "608180223897937",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "grocery|Target|40.11018,-88.23018": {
+      "imageId": "245294307441028",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "pharmacy|CVS Pharmacy|40.10946,-88.24394": {
+      "imageId": "1516059216481292",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Starbucks|40.11086,-88.22433": {
+      "imageId": "1196223102469299",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Pokelab Champaign|40.11081,-88.23056": {
+      "imageId": "3002968096638344",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Paris Super Crepes|40.11096,-88.23058": {
+      "imageId": "1016336262241120",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.11255,-88.22804": {
+      "imageId": "606489604067117",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Teamoji|40.11019,-88.22938": {
+      "imageId": "610573823450961",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Kung Fu Tea|40.10650,-88.22132": {
+      "imageId": "555814595637650",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|C-U La La Noodle|40.11042,-88.23227": {
+      "imageId": "602386390760908",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Shawarma Joint|40.11020,-88.22930": {
+      "imageId": "392176455752593",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Taco Bell|40.11040,-88.23145": {
+      "imageId": "350106506815960",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.11561,-88.24399": {
+      "imageId": "663429396656311",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "coffee|BakeLab|40.11590,-88.21909": {
+      "imageId": "1349377656826196",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Panda Express|40.11043,-88.22910": {
+      "imageId": "1192302041259130",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Masijta Grill|40.11354,-88.20880": {
+      "imageId": "1156303633261253",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Le Peep|40.08723,-88.24800": {
+      "imageId": "1545267486640656",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Sakura|40.11258,-88.20866": {
+      "imageId": "1340511147463870",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Northern Cuisine|40.11040,-88.23325": {
+      "imageId": "2782523762046146",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Juanito's Tacos|40.11076,-88.22551": {
+      "imageId": "621575675531009",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Yogi|40.11042,-88.23003": {
+      "imageId": "2878937705704816",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Baldarotta’s Porketta & Sicilian Sausage|40.11460,-88.21022": {
+      "imageId": "234146312014850",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Moge Tee|40.11012,-88.23138": {
+      "imageId": "3260203087545986",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Four Chicago Grill|40.11269,-88.22774": {
+      "imageId": "815128711266673",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Yummy Future Original|40.11018,-88.22993": {
+      "imageId": "245294307441028",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Kajiken|40.11019,-88.22970": {
+      "imageId": "750086899143621",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Qdoba|40.10991,-88.22906": {
+      "imageId": "156943373281206",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Yummy Future Matcha House|40.11013,-88.23320": {
+      "imageId": "243155057739970",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Matcha En|40.10973,-88.23023": {
+      "imageId": "245294307441028",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|bb.q Chicken|40.10635,-88.22133": {
+      "imageId": "555814595637650",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|China King|40.08775,-88.24802": {
+      "imageId": "1328659955419379",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.09876,-88.24531": {
+      "imageId": "4254480404776736",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.09949,-88.24475": {
+      "imageId": "1165589212305051",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Cactus Grill|40.09958,-88.24474": {
+      "imageId": "1165589212305051",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Subway|40.09965,-88.24472": {
+      "imageId": "1165589212305051",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Ye Olde Donut Shoppe|40.09972,-88.24471": {
+      "imageId": "1128531132792606",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pharmacy|CarleRx Pharmacy|40.11683,-88.21507": {
+      "imageId": "1794758817912432",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Jupiter's Pizzeria & Billiards|40.11777,-88.24140": {
+      "imageId": "276643457166724",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "restaurant|Sticky Rice|40.11986,-88.24367": {
+      "imageId": "585207544637315",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Stango Zambian Cuisine|40.12006,-88.24101": {
+      "imageId": "862968935114138",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "restaurant|Wood N' Hog BBQ|40.12015,-88.24102": {
+      "imageId": "179781057935197",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "gym|Luyando Boxing & Fitness|40.12006,-88.24075": {
+      "imageId": "793561885248447",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "restaurant|TerraBYTE|40.11026,-88.22186": {
+      "imageId": "4678365572181656",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|InfiniTEA|40.11029,-88.22170": {
+      "imageId": "1760574710802056",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|Tasty Tart|40.11197,-88.24377": {
+      "imageId": "1913949216191593",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Little Caesars|40.10859,-88.24383": {
+      "imageId": "755710817494112",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Jet's Pizza|40.11060,-88.24307": {
+      "imageId": "1272930211501301",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "coffee|Corner Café|40.09870,-88.22109": {
+      "imageId": "1389575442586943",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Bevier Cafe|40.10521,-88.22458": {
+      "imageId": "1318226382723513",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Dutch Bros. Coffee|40.11042,-88.21897": {
+      "imageId": "117251420686941",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Mo's Burritos|40.10706,-88.24394": {
+      "imageId": "1276910694235741",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Yeah! BBQ|40.11124,-88.24458": {
+      "imageId": "140751194706991",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "restaurant|Lanxang Thai-Lao Cuisine|40.10507,-88.24384": {
+      "imageId": "777894111791373",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|El Toro|40.10429,-88.24405": {
+      "imageId": "1953811708496620",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.11704,-88.20390": {
+      "imageId": "1577169623515176",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Pekara Bakery & Bistro|40.12031,-88.24060": {
+      "imageId": "625066212664064",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "laundry|Starcrest Cleaners|40.10928,-88.24415": {
+      "imageId": "1516059216481292",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Choong Man Chicken|40.10982,-88.24050": {
+      "imageId": "988832518565469",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Indian Chaat Café|40.10982,-88.24100": {
+      "imageId": "906405943618006",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Elite|40.11037,-88.23659": {
+      "imageId": "1724369877748946",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "coffee|BakeLab Patisserie|40.09414,-88.24728": {
+      "imageId": "1033920619038890",
+      "year": 2026,
+      "creator": "smichae"
+    },
+    "coffee|7 Brew Coffee|40.09414,-88.24573": {
+      "imageId": "694672619996350",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "coffee|Coffee Bar|40.11599,-88.21533": {
+      "imageId": "2642152312793753",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Napoli's Italian Restaurant|40.09427,-88.24728": {
+      "imageId": "1337135441343166",
+      "year": 2026,
+      "creator": "smichae"
+    },
+    "restaurant|Jim's Texas Craft BBQ|40.11088,-88.20774": {
+      "imageId": "819493350579963",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "grocery|Ashar African Market|40.11747,-88.20341": {
+      "imageId": "589450358856740",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Farren's at the Inman|40.11612,-88.24246": {
+      "imageId": "666321586548515",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|The Space|40.11816,-88.24287": {
+      "imageId": "1087268953265174",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|El Paraiso|40.11260,-88.20846": {
+      "imageId": "836287182077766",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Baxters Grille|40.09714,-88.24554": {
+      "imageId": "2058761021556188",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Mezza House|40.11841,-88.24486": {
+      "imageId": "3542522625883983",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Smith Burger Company|40.11919,-88.24290": {
+      "imageId": "1890871678423920",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|MOVOC China Malatang|40.11007,-88.23330": {
+      "imageId": "243155057739970",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Burrito King|40.11043,-88.23267": {
+      "imageId": "374158774416648",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Mo's Burritos|40.12252,-88.24399": {
+      "imageId": "1341058734317394",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Ishi|40.09880,-88.24707": {
+      "imageId": "888079542133283",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "grocery|Tienda Guatemala|40.11584,-88.20885": {
+      "imageId": "1875957866466895",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Culver's|40.08546,-88.24614": {
+      "imageId": "1186947336820511",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "library|Grainger Engineering Library|40.11244,-88.22686": {
+      "imageId": "560146731991219",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "library|Champaign Public Library|40.11129,-88.24591": {
+      "imageId": "3924253977695474",
+      "year": 2017,
+      "creator": "lvl5"
+    },
+    "park|Leal Park|40.11588,-88.21039": {
+      "imageId": "4119399731637929",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|The Bread Company|40.10668,-88.22362": {
+      "imageId": "1087121390164283",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|KFC|40.11676,-88.21225": {
+      "imageId": "1515849866222863",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Maize|40.10143,-88.24437": {
+      "imageId": "4067696296874942",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.09862,-88.24517": {
+      "imageId": "2610620122651061",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.11691,-88.20403": {
+      "imageId": "1577169623515176",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|NYC Halal Bros|40.10997,-88.23515": {
+      "imageId": "859385578076605",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "pharmacy|Walgreens|40.10998,-88.23274": {
+      "imageId": "1845782512268168",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "pharmacy|CVS Pharmacy|40.10956,-88.24432": {
+      "imageId": "1380795800223163",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Victory Park|40.11192,-88.19707": {
+      "imageId": "481812366501442",
+      "year": 2017,
+      "creator": "kevin_garcia"
+    },
+    "restaurant|Tres Nopales|40.11195,-88.20867": {
+      "imageId": "1171328631720800",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "library|Urbana Free Library|40.11131,-88.20948": {
+      "imageId": "1981469046019985",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Starbucks|40.11297,-88.20462": {
+      "imageId": "1082764183933264",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "grocery|Niemanns|40.11308,-88.23397": {
+      "imageId": "671330752361717",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Firefighter's Park|40.11406,-88.24543": {
+      "imageId": "1512232953279333",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|McDonald's|40.11825,-88.20444": {
+      "imageId": "429959731825371",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "grocery|World Harvest|40.11262,-88.21145": {
+      "imageId": "824428096903477",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Courier Cafe|40.11294,-88.20937": {
+      "imageId": "789737537289565",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Burger King|40.11665,-88.22319": {
+      "imageId": "1687489172654939",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Potbelly|40.11007,-88.23187": {
+      "imageId": "257631199562432",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|McDonald's|40.09752,-88.24524": {
+      "imageId": "775376621979360",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|The Ribeye|40.09616,-88.24541": {
+      "imageId": "1516702862979729",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Steak 'n Shake|40.09496,-88.24582": {
+      "imageId": "818160817294904",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Sooie Bros.|40.09774,-88.24573": {
+      "imageId": "2214705099021818",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Dunkin'|40.11050,-88.24394": {
+      "imageId": "822091890402627",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Espresso Royale|40.10682,-88.22363": {
+      "imageId": "2247513105756068",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Encanto Restaurant and Bar|40.11217,-88.20811": {
+      "imageId": "24737280282579368",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Alma Mater Plaza|40.10999,-88.22849": {
+      "imageId": "194125242813161",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Papa John's|40.11039,-88.23805": {
+      "imageId": "394360052061535",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "gym|Anytime Fitness|40.10841,-88.24432": {
+      "imageId": "821320156956642",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Ittonken|40.10768,-88.24392": {
+      "imageId": "1521479612517199",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Chophouse on Main|40.11785,-88.24331": {
+      "imageId": "1437062004375754",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Nando Milano|40.11754,-88.24331": {
+      "imageId": "709530121804073",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Dim Sum House|40.11047,-88.23331": {
+      "imageId": "847262115949361",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Forage Kitchen|40.11008,-88.23174": {
+      "imageId": "257631199562432",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "park|Hallene Gateway Plaza|40.10859,-88.21991": {
+      "imageId": "1772710317379378",
+      "year": 2026,
+      "creator": "seateaeye"
+    },
+    "park|McCollum Park|40.10443,-88.24336": {
+      "imageId": "2640164749668474",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Robert Hosier Memorial Garden|40.10247,-88.24366": {
+      "imageId": "1335694214600376",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Bannon Mini Park|40.12423,-88.24291": {
+      "imageId": "1231227015335514",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "park|Stampofski Park|40.11642,-88.24242": {
+      "imageId": "2448006415594085",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Sam's Cafe|40.11699,-88.24267": {
+      "imageId": "812413641382564",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Les Gourmets Cuisine|40.11691,-88.24270": {
+      "imageId": "812413641382564",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|The Caffeine Rx|40.11680,-88.24275": {
+      "imageId": "812413641382564",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Pizzeria Antica|40.11686,-88.24299": {
+      "imageId": "3399528980188508",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|The Literary|40.11728,-88.24325": {
+      "imageId": "1188957826249750",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Watson's Shack and Rail|40.11774,-88.24390": {
+      "imageId": "2074466369749959",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Hamilton Walker's|40.11749,-88.24390": {
+      "imageId": "647521751657363",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Huaraches Moroleon|40.10583,-88.19519": {
+      "imageId": "3114445988729055",
+      "year": 2025,
+      "creator": "MondaySequel"
+    },
+    "restaurant|Wingstop|40.11286,-88.20404": {
+      "imageId": "147813334205354",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|DD Fish|40.11282,-88.23919": {
+      "imageId": "801481322738628",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Biaggi's Ristorante Italiano|40.08655,-88.24698": {
+      "imageId": "1407304650764541",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Chipotle|40.09053,-88.24638": {
+      "imageId": "1546981133108700",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|SangEat Indian Restaurant & Bar|40.09295,-88.24605": {
+      "imageId": "1396912598278906",
+      "year": 2025,
+      "creator": "smichae"
+    },
+    "restaurant|Kohinoor|40.12127,-88.24222": {
+      "imageId": "491294499541541",
+      "year": 2022,
+      "creator": "apmwa"
+    },
+    "restaurant|Papa Del's|40.10324,-88.24418": {
+      "imageId": "1311050060719545",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Vinny's By The Slice & More|40.11051,-88.24002": {
+      "imageId": "371819187947086",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Taco Bell|40.09546,-88.24555": {
+      "imageId": "1889831668550212",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "grocery|H Mart|40.11442,-88.20584": {
+      "imageId": "2941212516071875",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Merry Ann's Diner|40.09839,-88.24425": {
+      "imageId": "1149718480636559",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "laundry|Courtesy Cleaners Laundromat|40.11582,-88.20716": {
+      "imageId": "1974477636679123",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|7 Brew|40.11610,-88.20711": {
+      "imageId": "1974477636679123",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Windy City Express|40.11620,-88.20869": {
+      "imageId": "1875957866466895",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Subway|40.11671,-88.21767": {
+      "imageId": "24411439308538455",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "park|Art in the Park|40.11041,-88.20457": {
+      "imageId": "1098668915413391",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Smoothie King|40.09293,-88.24514": {
+      "imageId": "1944632272746359",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Raising Cane's|40.11006,-88.23228": {
+      "imageId": "5008438882504501",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Wood N’ Hog BBQ|40.11621,-88.20789": {
+      "imageId": "1309075560429815",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Panda Express|40.11681,-88.20670": {
+      "imageId": "25863707726552033",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Culver's|40.11614,-88.20951": {
+      "imageId": "690764057395739",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Niro’s Gyros|40.09779,-88.24848": {
+      "imageId": "1282355593794418",
+      "year": 2026,
+      "creator": "smichae"
+    },
+    "restaurant|Bangkok Thai Restaurant & Pho 911|40.12364,-88.20058": {
+      "imageId": "602378714106015",
+      "year": 2021,
+      "creator": "apmwa"
+    },
+    "restaurant|Blue Ethiopian Cuisine & Cafe|40.11704,-88.24261": {
+      "imageId": "3399528980188508",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "restaurant|Domino's|40.11592,-88.20295": {
+      "imageId": "1414838486876736",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "library|Main Library|40.10472,-88.22899": {
+      "imageId": "1346863603891975",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "library|Archives and Special Collections Facility|40.10471,-88.22717": {
+      "imageId": "1339107604411229",
+      "year": 2025,
+      "creator": "apmwa"
+    },
+    "coffee|Fernie’s High Horse|40.11182,-88.20873": {
+      "imageId": "825785603275547",
+      "year": 2025,
+      "creator": "apmwa"
+    }
+  }
+}

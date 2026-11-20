@@ -165,12 +165,13 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
 }
 
 /** A street-level photo with its required credit; it removes itself if the photo can't load. */
-function buildPhoto(photo: BuildingPhoto, buildingName: string): HTMLElement {
+/** A street-level photo with its credit; when it can't load, it's removed, or handed to `onMissing` to replace. */
+export function buildPhoto(photo: BuildingPhoto, buildingName: string, onMissing: (figure: HTMLElement) => void = (figure) => figure.remove()): HTMLElement {
   const figure = document.createElement("figure");
   figure.className = "building-details__photo";
   const image = document.createElement("img");
   image.alt = `Street-level photo of ${buildingName}`;
-  image.addEventListener("error", () => figure.remove());
+  image.addEventListener("error", () => onMissing(figure));
   const caption = document.createElement("figcaption");
   const credit = document.createElement("a");
   credit.href = photoPageUrl(photo);
@@ -183,7 +184,7 @@ function buildPhoto(photo: BuildingPhoto, buildingName: string): HTMLElement {
     if (address) {
       image.src = address;
     } else {
-      figure.remove();
+      onMissing(figure);
     }
   });
   return figure;

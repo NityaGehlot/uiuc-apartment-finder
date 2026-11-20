@@ -24,7 +24,7 @@ import { setUpMapFilter } from "./mapFilter.ts";
 import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
-import type { NearbyPlace } from "./nearbyPlaces.ts";
+import { applyPlacePhotos, type NearbyPlace } from "./nearbyPlaces.ts";
 import { setUpNeedsPanel } from "./needsPanel.ts";
 import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
@@ -466,8 +466,12 @@ async function loadClassBuildings(): Promise<void> {
 }
 
 async function loadNearbyPlaces(): Promise<void> {
-  const data = await loadOptionalDataFile<{ places: NearbyPlace[] }>("nearby-places.json");
-  nearbyPlaces = data?.places ?? [];
+  const [data, photos] = await Promise.all([
+    loadOptionalDataFile<{ places: NearbyPlace[] }>("nearby-places.json"),
+    // Street-level photos of the places, from `npm run fetch-place-photos`; places without one show a picture of their kind.
+    loadOptionalDataFile<{ photos: Record<string, BuildingPhoto> }>("place-photos.json"),
+  ]);
+  nearbyPlaces = applyPlacePhotos(data?.places ?? [], photos?.photos ?? {});
   detailsPanel.refresh();
 }
 
