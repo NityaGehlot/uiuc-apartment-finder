@@ -75,14 +75,19 @@ export function buildPlaceDetails(place: NearbyPlace, origin: PlaceOrigin, onBac
   website.textContent = link.label;
 
   // Its street-level photo at the top, like an apartment's; a picture of its kind when there's none, or it won't load.
-  const top = place.photo ? buildPhoto(place.photo, place.name, (figure) => figure.replaceWith(buildCategoryPicture(place.category))) : buildCategoryPicture(place.category);
+  // A bus stop has neither, just its details.
+  const category = place.category;
+  if (category === "bus") {
+    details.append(back, summary, website, buildStreetViewLink(streetViewUrl(place)));
+    return details;
+  }
+  const top = place.photo ? buildPhoto(place.photo, place.name, (figure) => figure.replaceWith(buildCategoryPicture(category))) : buildCategoryPicture(category);
   details.append(back, top, summary, website, buildStreetViewLink(streetViewUrl(place)));
   return details;
 }
 
-/** Simple line drawings, one for each kind of place (24 by 24, drawn with strokes). */
-const CATEGORY_DRAWINGS: Record<PlaceCategory, string> = {
-  bus: "M5 4h14v12H5z M5 11h14 M8 19v-3 M16 19v-3 M8 13.5h.01 M16 13.5h.01",
+/** Simple line drawings, one for each kind of place but bus stops (24 by 24, drawn with strokes). */
+const CATEGORY_DRAWINGS: Record<Exclude<PlaceCategory, "bus">, string> = {
   grocery: "M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2 M9 20h.01 M17 20h.01",
   restaurant: "M7 3v8a2 2 0 0 0 2 2v8 M5 3v6 M9 3v6 M17 3c-2 0-3 2-3 5v5h3v8",
   coffee: "M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M16 11h1.5a2.5 2.5 0 0 1 0 5H16 M8 3v3 M12 3v3",
@@ -94,7 +99,7 @@ const CATEGORY_DRAWINGS: Record<PlaceCategory, string> = {
 };
 
 /** A drawn picture of the place's kind, in the photo's spot, so a place without a photo still looks finished. */
-function buildCategoryPicture(category: PlaceCategory): HTMLElement {
+function buildCategoryPicture(category: Exclude<PlaceCategory, "bus">): HTMLElement {
   const picture = document.createElement("div");
   picture.className = "place-details__picture";
   picture.dataset.category = category;

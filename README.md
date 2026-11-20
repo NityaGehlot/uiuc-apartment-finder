@@ -43,7 +43,7 @@ Sign-in and profiles use Firebase (free Spark plan, no credit card). The project
 
 `npm run fetch-photos` picks a recent street-level photo aimed at each building and saves its ID to `public/data/building-photos.json`. It needs `MAPILLARY_TOKEN` in `.env` (mapillary.com/dashboard/developers, read access only). The app also reads that token when it's built, to load each photo, so it reaches visitors' browsers; that's expected for this public, read-only token. To hide a bad photo, add `"hidePhoto": true` to the building in `building-details.json`.
 
-`npm run fetch-place-photos` does the same for nearby places (all but bus stops, after `npm run fetch-places`), saving to `public/data/place-photos.json`; a place without a photo shows a drawing of its kind.
+`npm run fetch-place-photos` does the same for nearby places, all but bus stops (after `npm run fetch-places`), saving to `public/data/place-photos.json`; it keeps photos already found and only searches places without one. A place without a photo shows a drawing of its kind; bus stops show neither.
 
 ## My classes
 

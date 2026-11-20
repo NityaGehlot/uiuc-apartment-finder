@@ -34,15 +34,20 @@ export function placePhotoKey(place: NearbyPlace): string {
   return `${place.category}|${place.name}|${place.latitude.toFixed(5)},${place.longitude.toFixed(5)}`;
 }
 
-/** The places worth a photo: all but bus stops, where a street photo of a pole rarely helps. */
-export function placesToPhotograph(places: NearbyPlace[]): NearbyPlace[] {
-  return places.filter((place) => place.category !== "bus");
+/** Bus stops show no picture at all: a street photo of a stop is usually just a pole. */
+export function hasPicture(place: NearbyPlace): boolean {
+  return place.category !== "bus";
+}
+
+/** The places still to look for a photo of: all but bus stops, and not ones that already have a photo. */
+export function placesToPhotograph(places: NearbyPlace[], found: Record<string, BuildingPhoto>): NearbyPlace[] {
+  return places.filter((place) => hasPicture(place) && !found[placePhotoKey(place)]);
 }
 
 export function applyPlacePhotos(places: NearbyPlace[], photos: Record<string, BuildingPhoto>): NearbyPlace[] {
   return places.map((place) => {
     const photo = photos[placePhotoKey(place)];
-    return photo ? { ...place, photo } : place;
+    return photo && hasPicture(place) ? { ...place, photo } : place;
   });
 }
 

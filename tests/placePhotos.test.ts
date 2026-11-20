@@ -15,7 +15,17 @@ describe("photos of nearby places", () => {
   });
 
   it("are looked for at every kind of place but bus stops", () => {
-    expect(placesToPhotograph([coffee, busStop])).toEqual([coffee]);
+    expect(placesToPhotograph([coffee, busStop], {})).toEqual([coffee]);
+  });
+
+  it("aren't looked for again for a place that already has one", () => {
+    const park: NearbyPlace = { ...coffee, category: "park", name: "Scott Park" };
+    expect(placesToPhotograph([coffee, park, busStop], { [placePhotoKey(coffee)]: photo })).toEqual([park]);
+  });
+
+  it("are never attached to a bus stop", () => {
+    const [stop] = applyPlacePhotos([busStop], { [placePhotoKey(busStop)]: photo });
+    expect(stop.photo).toBeUndefined();
   });
 
   it("are attached to the places they belong to", () => {
@@ -51,8 +61,14 @@ describe("a nearby place's card", () => {
     }
   });
 
-  it("shows a picture of its kind when it has no photo, for every kind of place", () => {
-    for (const { id } of PLACE_CATEGORIES) {
+  it("shows no photo or picture for a bus stop, just its details", () => {
+    const card = buildPlaceDetails({ ...busStop, photo }, origin, () => {});
+    expect(card.querySelector(".building-details__photo, .place-details__picture")).toBeNull();
+    expect(card.querySelector(".place-details__back")!.nextElementSibling!.className).toBe("apartment-details");
+  });
+
+  it("shows a picture of its kind when it has no photo, for every kind of place but bus stops", () => {
+    for (const { id } of PLACE_CATEGORIES.filter((category) => category.id !== "bus")) {
       const card = buildPlaceDetails({ ...coffee, category: id }, origin, () => {});
       expect(picture(card)!.dataset.category).toBe(id);
       expect(picture(card)!.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
