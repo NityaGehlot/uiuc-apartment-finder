@@ -39,7 +39,6 @@ export function parseHiddenKinds(saved: string | null): PinKind[] {
  */
 export function setUpMapFilter(storage: SettingsStorage = localStorage, onChange: (hidden: ReadonlySet<PinKind>) => void = () => {}): void {
   const mapSection = document.querySelector<HTMLElement>("#map-section")!;
-  const showAllButton = document.querySelector<HTMLButtonElement>("#map-key-show-all")!;
   const toggles = [...document.querySelectorAll<HTMLButtonElement>("#map-key .map-key__toggle")];
 
   let hidden = new Set<PinKind>(HIDDEN_AT_FIRST);
@@ -49,9 +48,6 @@ export function setUpMapFilter(storage: SettingsStorage = localStorage, onChange
   } catch {
     // The browser blocked saved settings; start with the usual pins showing.
   }
-  /** Show all is offered only when something besides the usual is hidden. */
-  const onlyTheUsualHidden = () => hidden.size === HIDDEN_AT_FIRST.length && HIDDEN_AT_FIRST.every((kind) => hidden.has(kind));
-
   const apply = () => {
     for (const kind of PIN_KINDS) {
       mapSection.classList.toggle(`hide-pins-${kind}`, hidden.has(kind));
@@ -59,7 +55,6 @@ export function setUpMapFilter(storage: SettingsStorage = localStorage, onChange
     for (const toggle of toggles) {
       toggle.setAttribute("aria-pressed", String(!hidden.has(toggle.dataset.kind as PinKind)));
     }
-    showAllButton.hidden = hidden.size === 0 || onlyTheUsualHidden();
     onChange(new Set(hidden));
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify([...hidden]));
@@ -77,9 +72,5 @@ export function setUpMapFilter(storage: SettingsStorage = localStorage, onChange
       apply();
     });
   }
-  showAllButton.addEventListener("click", () => {
-    hidden.clear();
-    apply();
-  });
   apply();
 }
