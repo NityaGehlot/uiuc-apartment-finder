@@ -148,7 +148,8 @@ export function describeMatchCount(matchCount: number, noPriceCount: number): st
     return "No apartments match. Try a different price range or a longer walk.";
   }
   const matches = matchCount === 1 ? "1 apartment matches" : `${matchCount} apartments match`;
-  return noPriceCount > 0 ? `${matches} · ${noPriceCount} with no price or bedroom info are hidden (show them in the key below the map)` : matches;
+  // The key's "No price or bedroom info" row shows them, so the count alone is enough here.
+  return noPriceCount > 0 ? `${matches} · ${noPriceCount} without prices hidden` : matches;
 }
 
 /** A number from saved answers, or null when it's missing or outside what the form offers. */

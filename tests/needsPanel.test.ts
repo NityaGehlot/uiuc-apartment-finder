@@ -120,7 +120,7 @@ describe("the needs results", () => {
     const onPick = vi.fn();
     const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick });
     panel.showResults(result(["Close", "Far"], 3));
-    expect(document.querySelector("#needs-count")!.textContent).toBe("2 apartments match · 3 with no price or bedroom info are hidden (show them in the key below the map)");
+    expect(document.querySelector("#needs-count")!.textContent).toBe("2 apartments match · 3 without prices hidden");
     const items = [...document.querySelectorAll<HTMLButtonElement>("#needs-matches button")];
     expect(items.map((item) => item.querySelector(".needs-match__name")!.textContent)).toEqual(["Close", "Far"]);
     expect(items[0].textContent).toMatch(/\$900\/bed/);
