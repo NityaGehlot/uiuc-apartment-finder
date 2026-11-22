@@ -583,11 +583,12 @@ h2 {
   box-shadow: none;
 }
 
+/* Every key entry is a small rounded square (the map's own pins stay round). */
 .map-key__dot {
   grid-row: span 2;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border-radius: 3px;
   background: currentColor;
   border: 2px solid white;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
@@ -628,7 +629,6 @@ h2 {
 
 .map-key__dot[data-kind="class"] {
   color: var(--class-pink);
-  border-radius: 3px;
 }
 
 .map-key__dot[data-kind="no-price"] {
