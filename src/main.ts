@@ -44,6 +44,8 @@ import { setUpRoommatesPanel, type ShortlistAccess } from "./roommatesPanel.ts";
 import { database } from "./firebaseConfig.ts";
 import { createRoommatesService } from "./roommatesService.ts";
 import { setUpWeekCalendar } from "./weekCalendar.ts";
+import { setUpCalendarClasses } from "./calendarClassesPanel.ts";
+import { addPickedClasses } from "./myClassesService.ts";
 import { accountCalendarStore } from "./calendarService.ts";
 import { accountNeedsStore } from "./needsService.ts";
 import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
@@ -224,8 +226,10 @@ const apartmentSearchBox = setUpApartmentSearchBox({
   },
   onPickCampus: (building) => apartmentMap.showSearchedPlace(building),
 });
+/** UIUC's courses from Course Explorer, shared by Add classes and the classes found in a Google Calendar. */
+const courseCatalog = createCourseCatalog((fileName) => loadDataFile(fileName));
 const myClassesPanel = setUpMyClassesPanel({
-  catalog: createCourseCatalog((fileName) => loadDataFile(fileName)),
+  catalog: courseCatalog,
   askToSignIn: (reason) => accountPanel.open(reason),
   onViewOnMap: (classId) => {
     apartmentMap.focusClass(classId);
@@ -283,8 +287,17 @@ const weekCalendar = setUpWeekCalendar(
     apartmentMap.focusClass(classId);
     document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
   },
-  { askToSignIn: (reason) => accountPanel.open(reason) },
+  {
+    askToSignIn: (reason) => accountPanel.open(reason),
+    // Google Calendar part 2: the classes in an imported calendar, offered to add to My Classes and the map.
+    onCalendar: (events, justImported) => void calendarClasses.calendarChanged(events, justImported),
+  },
 );
+const calendarClasses = setUpCalendarClasses(weekCalendar.classesSlot, {
+  catalog: courseCatalog,
+  classes: () => myClassesPanel.classes(),
+  addClasses: (classes) => addPickedClasses(currentUserId()!, classes),
+});
 // The imported Google Calendar is saved in the account: it shows when signed in, and hides on signing out.
 watchAccount((state) => {
   const uid = currentUserId();

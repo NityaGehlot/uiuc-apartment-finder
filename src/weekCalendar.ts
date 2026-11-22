@@ -30,6 +30,8 @@ export interface WeekCalendarOptions {
   /** Today's date, "2026-11-16"; a stand-in in tests. */
   today?: () => string;
   askToSignIn?: (reason: string) => void;
+  /** Hears the imported calendar's events: just imported (true), loaded from the account, or removed (null). */
+  onCalendar?: (events: CalendarEvent[] | null, justImported: boolean) => void;
 }
 
 /** Where calendars were kept in the browser before they were saved in accounts (2026-11-15). */
@@ -110,6 +112,8 @@ export function setUpWeekCalendar(
   options: WeekCalendarOptions = {},
 ): {
   show(classes: CampusClass[]): void;
+  /** Under the import button, where the classes found in the calendar are listed (src/calendarClassesPanel.ts). */
+  classesSlot: HTMLElement;
   /** Signing in loads the calendar saved in the account; null on signing out hides it. */
   useAccount(store: CalendarStore | null): Promise<void>;
 } {
@@ -133,6 +137,7 @@ export function setUpWeekCalendar(
         <button type="button" class="secondary-button cal__sign-in">Sign in to import</button>
         <label class="secondary-button cal__import" hidden><span>Import Google Calendar (.ics)</span><input type="file" accept=".ics,text/calendar" hidden /></label>
         <button type="button" class="link-button cal__remove" hidden>Remove imported calendar</button>
+        <div class="cal__classes"></div>
       </div>
     </aside>
     <div class="cal__main">
@@ -364,6 +369,7 @@ export function setUpWeekCalendar(
     const cutoff = `${addDays(today(), -KEEP_PAST_DAYS)}T00:00`;
     imported = { fileName, events: parsed.filter((event) => event.repeat || event.end >= cutoff) };
     render();
+    options.onCalendar?.(imported.events, true);
     try {
       await store.save(imported);
     } catch {
@@ -375,6 +381,7 @@ export function setUpWeekCalendar(
     imported = null;
     $(".cal__source-status").textContent = "";
     render();
+    options.onCalendar?.(null, false);
     void store?.remove().catch(() => {
       $(".cal__source-status").textContent = "Couldn't remove it from your account. Check your connection and try again.";
     });
@@ -395,6 +402,7 @@ export function setUpWeekCalendar(
   }
 
   return {
+    classesSlot: $(".cal__classes"),
     show(latest) {
       classes = latest;
       render();
@@ -421,6 +429,7 @@ export function setUpWeekCalendar(
         imported = saved;
       }
       render();
+      options.onCalendar?.(imported?.events ?? null, false);
     },
   };
 }
