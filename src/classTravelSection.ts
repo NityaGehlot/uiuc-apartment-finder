@@ -3,7 +3,7 @@ import { classSpots } from "./classMarkers.ts";
 import { TRAVEL_MODES, type TravelPlanner, type Trip } from "./classTravel.ts";
 import type { LatLng } from "./distance.ts";
 import type { CampusClass } from "./myClasses.ts";
-import { withIcon } from "./icons.ts";
+import { icon, withIcon } from "./icons.ts";
 
 const NO_BUS_YET = "Bus times aren't available right now.";
 
@@ -18,14 +18,13 @@ export function describeBus(trip: Trip | null | undefined, campusClass: CampusCl
   if (trip === null || !trip.bus) {
     return NO_BUS_YET;
   }
-  const { schedule, options } = trip.bus;
+  const { schedule } = trip.bus;
   // Where to get on and off, and the walk from the stop when it's a long one.
   const which = (option: BusOption) =>
     `${option.routeName} from ${option.boardStop} to ${option.alightStop}${option.walkFrom > MAX_WALK_TO_STOP_MINUTES ? `, then a ${option.walkFrom}-min walk` : ""}`;
-  const meeting = campusClass.schedule ? nextMeeting(campusClass.schedule, now) : null;
+  const { option, departure, meeting } = busChoice(trip.bus, campusClass, now);
   const classTime = meeting && `${meeting.day}'s ${clockTime(meeting.start)} class`;
-  const departure = meeting && meeting.date <= schedule.feedEnd ? latestBusFor(schedule, options, meeting.date, meeting.start) : null;
-  const parts = [which(departure?.option ?? options[0])];
+  const parts = [which(option)];
   if (meeting && meeting.date > schedule.feedEnd) {
     parts.push(`MTD hasn't posted the schedule for ${classTime} yet`);
   } else if (meeting) {
@@ -36,6 +35,58 @@ export function describeBus(trip: Trip | null | undefined, campusClass: CampusCl
   }
   return parts.join(" · ");
 }
+
+/** The bus to show for a class: the latest one that makes its next meeting, or else the fastest. */
+function busChoice(bus: NonNullable<Trip["bus"]>, campusClass: CampusClass, now: Date) {
+  const { schedule, options } = bus;
+  const meeting = campusClass.schedule ? nextMeeting(campusClass.schedule, now) : null;
+  const departure = meeting && meeting.date <= schedule.feedEnd ? latestBusFor(schedule, options, meeting.date, meeting.start) : null;
+  return { option: departure?.option ?? options[0], departure, meeting };
+}
+
+/** Dark text on a light route color, white on a dark one. */
+function textOn(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.5 ? "#13294b" : "#ffffff";
+}
+
+/** The route's number on its own MTD color, like the signs at the stop ("22" on purple for 22 Illini). */
+function routeBadge(bus: NonNullable<Trip["bus"]>, option: BusOption): HTMLElement {
+  const color = bus.schedule.routes[option.pattern.route]?.[1] ?? "#1d58a7";
+  const badge = document.createElement("span");
+  badge.className = "route-badge";
+  badge.setAttribute("role", "img");
+  badge.setAttribute("aria-label", option.routeName);
+  badge.textContent = option.routeName.split(" ")[0];
+  badge.style.backgroundColor = color;
+  badge.style.color = textOn(color);
+  return badge;
+}
+
+/** A bus trip drawn like Citymapper's: walk, ride, walk, each as wide as it takes. */
+function buildCommuteStrip(bus: NonNullable<Trip["bus"]>, option: BusOption): HTMLElement {
+  const strip = document.createElement("div");
+  strip.className = "commute-strip";
+  strip.setAttribute("role", "img");
+  strip.setAttribute("aria-label", `Walk ${option.walkTo} min, ride ${option.routeName} ${option.ride} min, walk ${option.walkFrom} min`);
+  const part = (mode: "walk" | "bus", minutes: number, ...content: (Node | string)[]) => {
+    const piece = document.createElement("span");
+    piece.className = "commute-strip__part";
+    piece.dataset.mode = mode;
+    piece.style.flexGrow = String(Math.max(minutes, 1));
+    piece.append(...content, String(minutes));
+    return piece;
+  };
+  strip.append(
+    part("walk", option.walkTo, icon("walk")),
+    part("bus", option.ride, routeBadge(bus, option)),
+    part("walk", option.walkFrom, icon("walk")),
+  );
+  return strip;
+}
+
+/** Of walking, biking, and the bus, the quickest; driving is left out, since its time doesn't count parking. */
+const FASTEST_AMONG = new Set(["walk", "bike", "bus"]);
 
 /**
  * "Getting to your classes" in an apartment's side panel: every class with its walking, biking,
@@ -93,6 +144,12 @@ export function buildClassTravel(from: LatLng, classes: CampusClass[], planner: 
             time.dataset.mode = mode;
             // "…" while it's on its way, "—" when there's no route.
             withIcon(time, icon, trip ? `${trip.minutes} min` : trip === null ? "—" : "…");
+            if (trip?.bus) {
+              time.firstElementChild!.after(routeBadge(trip.bus, trip.bus.options[0]));
+            }
+            if (trip && FASTEST_AMONG.has(mode)) {
+              time.dataset.minutes = String(trip.minutes);
+            }
             time.setAttribute("aria-label", `${label}: ${trip ? `${trip.minutes} minutes` : trip === null ? "no route" : "loading"}`);
             const note = mode === "bus" && !planner.busAvailable ? NO_BUS_YET : trip?.note;
             if (note) {
@@ -100,12 +157,20 @@ export function buildClassTravel(from: LatLng, classes: CampusClass[], planner: 
             }
             times.append(time);
           }
+          // The quickest way that doesn't need parking gets the orange mark.
+          const timed = [...times.querySelectorAll<HTMLElement>("[data-minutes]")];
+          const quickest = Math.min(...timed.map((chip) => Number(chip.dataset.minutes)));
+          timed.find((chip) => Number(chip.dataset.minutes) === quickest)?.setAttribute("data-fastest", "true");
           item.append(name, times);
-          // With Bus chosen, which bus to take and when to leave, under the times.
+          // With Bus chosen, the trip as a strip, then which bus to take and when to leave.
           if (planner.mode() === "bus" && planner.busAvailable) {
+            const busTrip = planner.trip("bus", from, campusClass);
+            if (busTrip?.bus) {
+              item.append(buildCommuteStrip(busTrip.bus, busChoice(busTrip.bus, campusClass, now()).option));
+            }
             const bus = document.createElement("div");
             bus.className = "class-travel__bus";
-            bus.textContent = describeBus(planner.trip("bus", from, campusClass), campusClass, now(), planner.trip("walk", from, campusClass));
+            bus.textContent = describeBus(busTrip, campusClass, now(), planner.trip("walk", from, campusClass));
             item.append(bus);
           }
           return item;

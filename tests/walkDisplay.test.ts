@@ -34,12 +34,12 @@ describe("walking times shown in the app", () => {
     expect(buildingFacts(building)).toContain("7 min walk to the Main Quad");
   });
 
-  it("gives the average walk to your classes in the side panel, marking estimates", () => {
-    const estimated = buildBuildingDetails(building, noActions).querySelector(".building-details__walks")!.textContent;
-    expect(estimated).toMatch(/^Avg walk to your classes: ≈ \d+ min$/);
+  it("gives the average walk to your classes in the side panel's stat row, marking estimates", () => {
+    const walkStat = () => buildBuildingDetails(building, noActions).querySelector('.stat[data-stat="walk"]')!;
+    expect(walkStat().querySelector("dd")!.textContent).toMatch(/^≈ \d+ min$/);
+    expect(walkStat().querySelector("dt")!.textContent).toBe("to your classes");
     rememberWalks([{ from: building, to: siebel, meters: 1600 }]);
-    const routed = buildBuildingDetails(building, noActions).querySelector(".building-details__walks")!.textContent;
-    expect(routed).toBe("Avg walk to your classes: 20 min");
+    expect(walkStat().querySelector("dd")!.textContent).toBe("20 min");
   });
 
   it("adds Getting to your classes, with every way of travel, when there's a planner", () => {

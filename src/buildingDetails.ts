@@ -1,7 +1,8 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from "./buildingPhoto.ts";
 import { MAIN_QUAD } from "./distance.ts";
-import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
+import { formatDollars } from "./format.ts";
+import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, isLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
 import { amenityLabels } from "./amenities.ts";
 import { buildTrueCost, type CostAdjustments, trueCostOfPlans } from "./trueCost.ts";
@@ -67,6 +68,8 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   hero.className = "apartment-details__hero";
   hero.append(title, rent);
   summary.append(hero);
+  const classes = actions.myClasses();
+  summary.append(buildStatRow(building, classes));
   // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
   const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id));
   if (cost) {
@@ -83,8 +86,8 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
 
   const facts = document.createElement("ul");
   facts.className = "building-details__facts";
-  const classes = actions.myClasses();
-  for (const fact of buildingFacts(building, classes.length > 0)) {
+  // The walk is in the stat row, so the facts skip it.
+  for (const fact of buildingFacts(building, true)) {
     const item = document.createElement("li");
     item.textContent = fact;
     facts.append(item);
@@ -102,9 +105,6 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
       tags.append(tag);
     }
     summary.append(tags);
-  }
-  if (classes.length) {
-    summary.append(buildClassWalks(building, classes));
   }
 
   const saveButton = document.createElement("button");
@@ -279,13 +279,45 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
 
 
 /** "Avg walk to your classes: 11 min"; each class's walk, bike, drive, and bus times are in Getting to your classes. */
-function buildClassWalks(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
-  const average = document.createElement("p");
-  average.className = "building-details__walks";
-  const averageText = document.createElement("strong");
-  averageText.textContent = `Avg walk to your classes: ${formatAverageWalk(building, classes)}`;
-  average.append(averageText);
-  return average;
+/**
+ * The apartment's key numbers right under its name, each a big number with a small label (like
+ * Zillow's facts row): the cheapest rent per bed, the bedroom range, the walk to the person's classes
+ * (or the Main Quad), and how many layouts are still open. Anything unknown is left out.
+ */
+function buildStatRow(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
+  const row = document.createElement("dl");
+  row.className = "stat-row";
+  const add = (kind: string, value: string, label: string) => {
+    const stat = document.createElement("div");
+    stat.className = "stat";
+    stat.dataset.stat = kind;
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const number = document.createElement("dd");
+    number.textContent = value;
+    stat.append(number, term);
+    row.append(stat);
+  };
+  const plans = building.listing?.floorPlans ?? [];
+  const lowest = rentPerBedRange(building.listing)?.min ?? building.details.rentPerPersonFrom ?? null;
+  if (lowest !== null) {
+    add("rent", formatDollars(lowest), "per bed");
+  }
+  const bedrooms = plans.map((plan) => plan.bedrooms).filter((count): count is number => count !== null && count !== undefined);
+  if (bedrooms.length) {
+    const name = (count: number) => (count === 0 ? "Studio" : String(count));
+    const [fewest, most] = [Math.min(...bedrooms), Math.max(...bedrooms)];
+    add("beds", fewest === most ? name(fewest) : `${name(fewest)}–${name(most)}`, "beds");
+  }
+  add(
+    "walk",
+    classes.length ? (formatAverageWalk(building, classes) ?? "—") : formatWalk(building, MAIN_QUAD),
+    classes.length ? "to your classes" : "to the Quad",
+  );
+  if (plans.length) {
+    add("open", `${plans.filter((plan) => !isLeased(plan)).length} of ${plans.length}`, "layouts open");
+  }
+  return row;
 }
 
 /**

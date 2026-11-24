@@ -48,6 +48,17 @@ describe("Getting to your classes, in the side panel", () => {
     expect(section.querySelector('.class-travel__time[data-mode="drive"]')!.getAttribute("title")).toBe("Not counting parking");
   });
 
+  it("marks the fastest way that doesn't need parking: walking, biking, or the bus", () => {
+    const section = buildClassTravel(apartment, [cs124], planner({
+      walk: { minutes: 16, meters: 1296, path },
+      bike: { minutes: 6, meters: 1400, path },
+      // Driving is faster, but it doesn't count parking, so it isn't marked.
+      drive: { minutes: 4, meters: 1600, path, note: "Not counting parking" },
+    }));
+    const fastest = [...section.querySelectorAll<HTMLElement>('.class-travel__time[data-fastest="true"]')].map((chip) => chip.dataset.mode);
+    expect(fastest).toEqual(["bike"]);
+  });
+
   it("shows … while a time is on its way, and — when there's no route", () => {
     const section = buildClassTravel(apartment, [cs124], planner({ walk: { minutes: 16, meters: 1296, path }, bike: null }));
     expect(chips(section)).toEqual(["16 min", "—", "…", "—"]);

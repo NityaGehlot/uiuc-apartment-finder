@@ -4695,3 +4695,112 @@ body[data-screen="roommates"] #roommates-section h2,
 tbody tr:hover {
   background: var(--navy-50);
 }
+
+/* An apartment's key numbers under its name: big numbers, small labels (src/buildingDetails.ts). */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  margin: 0 0 4px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--navy-50);
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  box-shadow: 1px 0 0 var(--color-surface);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--sign-font);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* The walk is the number this app is about, so it gets the orange mark. */
+.stat[data-stat="walk"] dd {
+  color: var(--orange-600);
+}
+
+/* Getting to your classes: each way of travel as a chip, the quickest marked in orange (src/classTravelSection.ts). */
+.class-travel__times {
+  gap: 6px;
+}
+
+.class-travel__time {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--navy-50);
+  color: var(--navy-800);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.class-travel__time[data-fastest="true"] {
+  background: var(--orange-500);
+  color: var(--color-on-orange);
+}
+
+/* A bus route's number on its own MTD color. */
+.route-badge {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: var(--sign-font);
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* A bus trip as a strip: walk, ride, walk, each as wide as it takes (like Citymapper). */
+.commute-strip {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.commute-strip__part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 52px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.commute-strip__part[data-mode="walk"] {
+  background: var(--navy-50);
+  color: var(--navy-600);
+}
+
+.commute-strip__part[data-mode="bus"] {
+  background: var(--navy-800);
+  color: #ffffff;
+}
+
+/* The travel mode the map is drawing: navy, like the chosen tab. */
+.class-travel__mode[aria-pressed="true"] {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
