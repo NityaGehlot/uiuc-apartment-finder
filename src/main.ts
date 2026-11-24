@@ -35,8 +35,10 @@ import { MAIN_QUAD, WALKING_METERS_PER_MINUTE } from "./distance.ts";
 import { createWalkTimesLoader } from "./walkTimesData.ts";
 import { entranceFor, onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
+import type { BusSchedule } from "./busPlanner.ts";
+import { createBusTrips } from "./busTrips.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
-import { fetchRoute } from "./walkingRoutes.ts";
+import { fetchRoute, fetchTravelTimes } from "./walkingRoutes.ts";
 import { currentScreen, onScreenChange, setUpScreens, showScreen } from "./screens.ts";
 import { type ChatAccess, setUpChatPanel } from "./chatPanel.ts";
 import { createChatService } from "./chatService.ts";
@@ -59,16 +61,20 @@ const listingsStatus = document.querySelector<HTMLElement>("#listings-status")!;
 const buildingsStatus = document.querySelector<HTMLElement>("#buildings-status")!;
 const addApartmentForm = document.querySelector<HTMLFormElement>("#add-apartment-form")!;
 
-/** Walking, biking, and driving routes to the person's classes, for the apartment that's open. */
+const pauseBetweenRequests = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Walking, biking, driving, and bus routes to the person's classes, for the apartment that's open. */
 const travel = createTravelPlanner({
   route: (profile, from, to) => fetchRoute(profile, from, to),
-  busTrip: null,
+  table: (profile, from, destinations) => fetchTravelTimes(profile, from, destinations),
+  // MTD's schedule is only downloaded the first time someone opens an apartment with classes.
+  busTrip: createBusTrips({ loadSchedule: () => loadDataFile<BusSchedule>("bus-schedule.json") }),
   walkMinutes: (from, to, routeMeters) => {
     // The app's own walk along streets when it has one, so the panel and map agree with everything else.
     const walk = walkInfo(from, to);
     return walk.estimate ? Math.round(routeMeters / WALKING_METERS_PER_MINUTE) : walk.minutes;
   },
-  pause: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  pause: pauseBetweenRequests,
   entrance: (from, to) => entranceFor(from, to),
 });
 

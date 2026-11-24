@@ -28,6 +28,7 @@ npm run fetch-photos     # find a street-level photo of each building from Mapil
 npm run fetch-entrances  # download campus buildings' doors and outlines from OpenStreetMap, so walks end at the closest door (run before build-walk-times)
 npm run build-walk-times # work out walks along sidewalks and streets from every apartment to the Main Quad and each campus building, into public/data/walk-times/
 npm run fetch-courses    # download each semester's courses, sections, times, and buildings from UIUC Course Explorer into public/data/courses/
+npm run fetch-bus-schedule  # download MTD's bus schedule (GTFS) into public/data/bus-schedule.json, for bus times to classes
 npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)
 ```
 
@@ -38,6 +39,8 @@ Sign-in and profiles use Firebase (free Spark plan, no credit card). The project
 ## Building photos (Mapillary, free token, no card)
 
 `npm run fetch-courses` downloads Fall 2026 and Spring 2027 from UIUC Course Explorer's public API (answers.uillinois.edu/88215: no sign-in, all course and schedule data), one request a second, about 4 minutes a semester. Its robots.txt keeps search engines out of /cisapp/, but the university offers the API for programs to use, so we use it lightly and save the results instead of asking per visitor. Edit `SEMESTERS` in `scripts/fetchCourses.ts` when a new semester is posted. If buildings show up as "not found on the map", teach `scripts/courseExplorer.ts` the new shortening and run `npm run fetch-courses -- --match-only` (no downloading).
+
+`npm run fetch-bus-schedule` downloads MTD's published schedule (developer.mtd.org/gtfs, free, no key; MTD asks programs to use it rather than their API for bulk data) and keeps what bus times need: stops, routes, trips grouped by pattern, service days, and each bus's path. Run it each semester when MTD posts the new schedule; the file covers specific dates (today Aug 9 – Dec 19, 2026), and after the last one the app says the schedule isn't posted yet. It needs the `unzip` command (macOS and Linux have it).
 
 `npm run build-walk-times` downloads Champaign-Urbana's outdoor sidewalks, paths, and streets from OpenStreetMap once and finds the shortest walk from each apartment building to the Main Quad and to every campus building where classes meet (about a minute). Run it again after the apartment or campus building lists change. The app loads only the files it needs. The dotted route drawn when someone opens an apartment comes from OpenStreetMap walking directions by FOSSGIS (routing.openstreetmap.de), one request per class building, a second apart, as their rules require; it must stay light use, so never ask it for many walks at once. The same service gives the biking and driving routes in "Getting to your classes", fetched the same way.
 

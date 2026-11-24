@@ -50,3 +50,32 @@ export async function fetchRoute(
   const route = (body?.routes as { distance: number; duration: number; geometry: { coordinates: Position[] } }[] | undefined)?.[0];
   return route ? { meters: route.distance, seconds: route.duration, path: route.geometry.coordinates } : null;
 }
+
+/**
+ * The time to each of many places in one request (the service's "table"), for showing every class's
+ * time at once; null for a place with no way there, or null for all when the service is down. Only
+ * walking asks for lengths too (the app's walking pace comes from them): measuring them makes the
+ * biking server take seconds instead of a blink.
+ */
+export async function fetchTravelTimes(
+  profile: RouteProfile,
+  from: LatLng,
+  destinations: LatLng[],
+  fetchFn: FetchFn = fetch,
+): Promise<({ meters: number | null; seconds: number } | null)[] | null> {
+  const places = [from, ...destinations].map(position).join(";");
+  const servicePath = SERVICE_PATHS[profile].replace("/route/", "/table/");
+  const annotations = profile === "foot" ? "duration,distance" : "duration";
+  const body = await getJson(`${ROUTING_URL}/${servicePath}/${places}?sources=0&annotations=${annotations}`, fetchFn);
+  const meters = (body?.distances as (number | null)[][] | undefined)?.[0];
+  const seconds = (body?.durations as (number | null)[][] | undefined)?.[0];
+  if (!seconds || (profile === "foot" && !meters)) {
+    return null;
+  }
+  // The first answer is the apartment to itself.
+  return destinations.map((_place, index) => {
+    const time = seconds[index + 1];
+    const length = meters?.[index + 1] ?? null;
+    return time === null ? null : { meters: length, seconds: time };
+  });
+}

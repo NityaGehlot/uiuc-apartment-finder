@@ -82,12 +82,17 @@ export function travelLines(
 ): { type: "FeatureCollection"; features: TravelLineFeature[] } {
   const features = classSpots(classes).flatMap((spot): TravelLineFeature[] => {
     const trip = planner.trip(mode, from, spot);
-    if (!trip) {
+    // No route yet, or none to draw (walking beats the bus).
+    if (!trip || trip.path.length < 2) {
       return [];
     }
-    const label = trip.meters === null ? `${trip.minutes} min` : `${trip.minutes} min · ${metersToMiles(trip.meters).toFixed(1)} mi`;
+    // A bus trip says which bus ("14 min · 22 Illini"); its distance would count the bus's whole loop of streets.
+    const busName = trip.bus?.options[0].routeName;
+    const label = busName ? `${trip.minutes} min · ${busName}` : trip.meters === null ? `${trip.minutes} min` : `${trip.minutes} min · ${metersToMiles(trip.meters).toFixed(1)} mi`;
+    // A bus trip draws each part in its own style: walks dotted, the ride solid.
+    const legs = trip.legs ?? [{ mode, path: trip.path }];
     return [
-      { type: "Feature", geometry: { type: "LineString", coordinates: trip.path }, properties: { mode, color: spot.color } },
+      ...legs.map((leg): TravelLineFeature => ({ type: "Feature", geometry: { type: "LineString", coordinates: leg.path }, properties: { mode: leg.mode, color: spot.color } })),
       { type: "Feature", geometry: { type: "Point", coordinates: halfwayAlong(trip.path) }, properties: { label, color: spot.color } },
     ];
   });

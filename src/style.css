@@ -2120,6 +2120,13 @@ button[type="submit"]:disabled,
   cursor: help;
 }
 
+/* With Bus chosen: which bus and when to leave, under a class's times. */
+.class-travel__bus {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
 /* A route's time and distance, as a tag that sits above every pin so it's always readable (src/classMarkers.ts). */
 .route-label {
   z-index: 10;

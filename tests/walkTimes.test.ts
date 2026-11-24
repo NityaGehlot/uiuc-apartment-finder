@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { estimatedWalkingMinutes, MAIN_QUAD } from "../src/distance.ts";
 import { averageWalkMinutes, type CampusClass, walksToClasses } from "../src/myClasses.ts";
-import { fetchRoute, ROUTING_URL } from "../src/walkingRoutes.ts";
+import { fetchRoute, fetchTravelTimes, ROUTING_URL } from "../src/walkingRoutes.ts";
 import {
   forgetWalkTimes,
   formatWalk,
@@ -66,6 +66,26 @@ describe("the directions service", () => {
     const car = ok(answer);
     await fetchRoute("car", apartment, siebel, car);
     expect(car.mock.calls[0][0]).toContain(`${ROUTING_URL}/routed-car/route/v1/driving/`);
+  });
+
+  it("asks for the walking times and lengths to many places in one request", async () => {
+    const altgeld = { latitude: 40.1092, longitude: -88.2283 };
+    const fetchFn = ok({ code: "Ok", distances: [[0, 1635, null]], durations: [[0, 330, null]] });
+    const times = await fetchTravelTimes("foot", apartment, [siebel, altgeld], fetchFn);
+    expect(fetchFn.mock.calls[0][0]).toBe(
+      `${ROUTING_URL}/routed-foot/table/v1/foot/-88.233016,40.106107;-88.2249,40.1138;-88.2283,40.1092?sources=0&annotations=duration,distance`,
+    );
+    // A place with no way there comes back null.
+    expect(times).toEqual([{ meters: 1635, seconds: 330 }, null]);
+  });
+
+  it("asks for biking times only, since measuring lengths too makes the server take seconds instead of a blink", async () => {
+    const fetchFn = ok({ code: "Ok", durations: [[0, 264]] });
+    const times = await fetchTravelTimes("bike", apartment, [siebel], fetchFn);
+    expect(fetchFn.mock.calls[0][0]).toContain("/routed-bike/table/v1/bike/");
+    expect(fetchFn.mock.calls[0][0]).toMatch(/annotations=duration$/);
+    expect(times).toEqual([{ meters: null, seconds: 264 }]);
+    expect(await fetchTravelTimes("foot", apartment, [siebel], vi.fn(async () => new Response("", { status: 503 })))).toBeNull();
   });
 
   it("gives up quietly when the service can't find a route or is down", async () => {
