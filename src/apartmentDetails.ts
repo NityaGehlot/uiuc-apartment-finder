@@ -3,6 +3,7 @@ import { streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingActions, buildStreetViewLink } from "./buildingDetails.ts";
 import { formatBedrooms, formatRentPerPerson } from "./format.ts";
 import { buildNearbySection } from "./nearbySection.ts";
+import { linkOut } from "./icons.ts";
 
 /** Details for the side panel about an apartment someone added by hand. */
 export function buildApartmentDetails(apartment: Apartment, actions: BuildingActions): HTMLElement {
@@ -28,7 +29,7 @@ export function buildApartmentDetails(apartment: Apartment, actions: BuildingAct
     link.href = apartment.listingUrl;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Open the listing ↗";
+    linkOut(link, "Open the listing");
     details.append(link);
   }
   details.append(buildStreetViewLink(streetViewUrl(apartment)));

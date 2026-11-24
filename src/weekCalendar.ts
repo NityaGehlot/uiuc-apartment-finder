@@ -1,6 +1,7 @@
 import { addDays, addMonths, classesToEvents, courseColor, monthTitle, monthWeeks, sundayOf, unscheduledClasses, weekTitle } from "./calendarView.ts";
 import { type CalendarEvent, eventsBetween, parseIcs, type WeekEvent } from "./icsCalendar.ts";
 import type { CampusClass } from "./myClasses.ts";
+import { fillIcons } from "./icons.ts";
 
 /**
  * "Your week" on My Classes, organized like Google Calendar: Today and arrows over a Sunday-to-Saturday
@@ -125,8 +126,8 @@ export function setUpWeekCalendar(
       <div class="cal__mini">
         <div class="cal__mini-header">
           <span class="cal__mini-title"></span>
-          <button type="button" class="cal__icon cal__mini-prev" aria-label="Previous month">‹</button>
-          <button type="button" class="cal__icon cal__mini-next" aria-label="Next month">›</button>
+          <button type="button" class="cal__icon cal__mini-prev" aria-label="Previous month"><span data-icon="chevron-left"></span></button>
+          <button type="button" class="cal__icon cal__mini-next" aria-label="Next month"><span data-icon="chevron-right"></span></button>
         </div>
         <div class="cal__mini-grid"></div>
       </div>
@@ -143,8 +144,8 @@ export function setUpWeekCalendar(
     <div class="cal__main">
       <div class="cal__toolbar">
         <button type="button" class="secondary-button cal__today">Today</button>
-        <button type="button" class="cal__icon cal__prev" aria-label="Previous">‹</button>
-        <button type="button" class="cal__icon cal__next" aria-label="Next">›</button>
+        <button type="button" class="cal__icon cal__prev" aria-label="Previous"><span data-icon="chevron-left"></span></button>
+        <button type="button" class="cal__icon cal__next" aria-label="Next"><span data-icon="chevron-right"></span></button>
         <h3 class="cal__title"></h3>
         <div class="cal__views" role="group" aria-label="View">
           <button type="button" class="cal__view" data-view="week" aria-pressed="true">Week</button>
@@ -153,6 +154,7 @@ export function setUpWeekCalendar(
       </div>
       <div class="cal__body"></div>
     </div>`;
+  fillIcons(root);
   const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const fileInput = $<HTMLInputElement>('input[type="file"]');
 

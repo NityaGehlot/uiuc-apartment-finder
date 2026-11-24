@@ -16,6 +16,7 @@ import {
   validateGroupName,
   voters,
 } from "./roommates.ts";
+import { icon, withIcon } from "./icons.ts";
 
 /** How long the Copy link button shows "Copied ✓". */
 const COPIED_MS = 1500;
@@ -239,7 +240,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
           const button = document.createElement("button");
           button.type = "button";
           button.className = `secondary-button ${vote === 1 ? "shortlist__up" : "shortlist__down"}`;
-          button.textContent = vote === 1 ? "👍" : "👎";
+          button.append(icon(vote === 1 ? "thumb-up" : "thumb-down", { filled: mine === vote }));
           button.setAttribute("aria-label", `${vote === 1 ? "Thumbs up" : "Thumbs down"} for ${item.name}`);
           button.setAttribute("aria-pressed", String(mine === vote));
           // Clicking your own vote again takes it back.
@@ -249,7 +250,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         const who = voters(item, current);
         const voterLine = document.createElement("span");
         voterLine.className = "shortlist__voters hint";
-        voterLine.textContent = [who.up.length ? `👍 ${who.up.join(", ")}` : "", who.down.length ? `👎 ${who.down.join(", ")}` : ""].filter(Boolean).join(" · ");
+        voterLine.replaceChildren(
+          ...[who.up.length ? [icon("thumb-up"), who.up.join(", ")] : [], who.down.length ? [icon("thumb-down"), who.down.join(", ")] : []]
+            .filter((part) => part.length > 0)
+            .flatMap((part, index) => (index > 0 ? [" · ", ...part] : part)),
+        );
         const map = document.createElement("button");
         map.type = "button";
         map.className = "secondary-button shortlist__map";
@@ -501,10 +506,10 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(linkInput.value);
-      // The button itself says it worked: darker, "Copied ✓", for a moment.
+      // The button itself says it worked: darker, "Copied" with a check, for a moment.
       clearTimeout(copiedTimer);
       copyButton.classList.add("is-copied");
-      copyButton.textContent = "Copied ✓";
+      withIcon(copyButton, "check", "Copied");
       copiedTimer = setTimeout(() => {
         copyButton.classList.remove("is-copied");
         copyButton.textContent = "Copy link";

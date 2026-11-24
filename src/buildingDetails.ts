@@ -10,6 +10,7 @@ import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
 import type { TravelPlanner } from "./classTravel.ts";
 import { buildClassTravel } from "./classTravelSection.ts";
 import { buildReviewsSection, type ReviewsServices } from "./reviewsSection.ts";
+import { icon, linkOut, withIcon } from "./icons.ts";
 
 /** What the buttons in a building's details do. */
 export interface BuildingActions {
@@ -92,7 +93,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   saveButton.type = "button";
   saveButton.className = "building-details__save";
   const showSaved = (saved: boolean) => {
-    saveButton.textContent = saved ? "★ Saved" : "☆ Save";
+    withIcon(saveButton, "star", saved ? "Saved" : "Save", { filled: saved });
     saveButton.setAttribute("aria-pressed", String(saved));
   };
   showSaved(actions.isSaved(building.id));
@@ -112,7 +113,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   websiteButton.href = link.url;
   websiteButton.target = "_blank";
   websiteButton.rel = "noopener";
-  websiteButton.textContent = link.label;
+  linkOut(websiteButton, link.label);
   buttons.append(websiteButton, saveButton);
   const shortlistState = actions.shortlist?.state(building.id) ?? null;
   if (actions.shortlist && shortlistState) {
@@ -121,7 +122,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
     shortlistButton.type = "button";
     shortlistButton.className = "secondary-button building-details__shortlist";
     const showAdded = () => {
-      shortlistButton.textContent = "✓ On the group shortlist";
+      withIcon(shortlistButton, "check", "On the group shortlist");
       shortlistButton.disabled = true;
     };
     if (shortlistState === "added") {
@@ -196,7 +197,7 @@ export function buildStreetViewLink(url: string): HTMLAnchorElement {
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = "Street View ↗";
+  linkOut(link, "Street View");
   return link;
 }
 
@@ -246,8 +247,9 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
   const source = document.createElement("p");
   source.className = "floor-plans__source";
   const link = document.createElement("a");
-  link.textContent = `${listing.landlord} ↗`;
+  link.textContent = listing.landlord;
   if (isWebLink(listing.url)) {
+    linkOut(link, listing.landlord);
     link.href = listing.url;
     link.target = "_blank";
     link.rel = "noopener";
@@ -289,9 +291,6 @@ export function buildingFacts(building: BuildingWithDetails, hasClasses = false)
   return facts.filter((fact): fact is string => fact !== null);
 }
 
-/** A people icon, for a group chat's badge in the share pop-up. */
-const GROUP_ICON =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6" /></svg>';
 
 type ShareInChat = NonNullable<BuildingActions["shareInChat"]>;
 
@@ -310,7 +309,7 @@ function shareInChatButton(building: BuildingWithDetails, chat: ShareInChat): HT
     button.disabled = true;
     try {
       await chat.share(building, key);
-      button.textContent = "✓ Shared in chat";
+      withIcon(button, "check", "Shared in chat");
     } catch {
       button.textContent = "Couldn't share it. Try again";
     }
@@ -328,7 +327,7 @@ function shareInChatButton(building: BuildingWithDetails, chat: ShareInChat): HT
   return [button];
 }
 
-/** The pop-up for picking a chat; it closes on a pick, ✕, Esc, or a click outside it, and gives focus back. */
+/** The pop-up for picking a chat; it closes on a pick, the close button, Esc, or a click outside it, and gives focus back. */
 function openSharePopUp(building: BuildingWithDetails, targets: ReturnType<ShareInChat["targets"]>, onPick: (key: string) => void, opener: HTMLElement): void {
   const dialog = document.createElement("dialog");
   dialog.className = "share-dialog";
@@ -342,7 +341,7 @@ function openSharePopUp(building: BuildingWithDetails, targets: ReturnType<Share
   close.type = "button";
   close.className = "share-dialog__close";
   close.setAttribute("aria-label", "Close");
-  close.textContent = "✕";
+  close.append(icon("x"));
   header.append(heading, close);
   const address = document.createElement("p");
   address.className = "share-dialog__address";
@@ -359,7 +358,7 @@ function openSharePopUp(building: BuildingWithDetails, targets: ReturnType<Share
       const badge = document.createElement("span");
       badge.className = "share-dialog__badge";
       if (target.kind === "group") {
-        badge.innerHTML = GROUP_ICON;
+        badge.append(icon("users"));
       } else {
         badge.textContent = target.name.charAt(0).toUpperCase();
       }

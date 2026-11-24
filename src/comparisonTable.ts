@@ -7,6 +7,7 @@ import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 import { formatAverageWalk, formatWalk, walkInfo, walkingMinutes } from "./walkTimes.ts";
 import { bestFitId, checkNeeds, type ComparedPlace, describeSetAside, rankByFit, setAsideNeeds } from "./needsFit.ts";
 import { buildTrueCost, trueCostOfApartment } from "./trueCost.ts";
+import { icon } from "./icons.ts";
 
 interface Column {
   label: string;
@@ -77,7 +78,7 @@ const ADDED = "added";
 const NEWEST = "newest";
 const BEST_FIT = "fit";
 
-const CHECK_MARKS = { yes: "✓", no: "✗", unknown: "?" } as const;
+const CHECK_ICONS = { yes: "check", no: "x", unknown: "question-mark" } as const;
 
 /**
  * A table comparing apartments side by side, in the order they were added. A Sort by menu or a click
@@ -239,7 +240,7 @@ export class ComparisonTable {
     for (const check of checkNeeds(this.place(apartment), this.needs, this.classes)) {
       const item = document.createElement("li");
       item.dataset.result = check.result;
-      item.textContent = `${CHECK_MARKS[check.result]} ${check.text}`;
+      item.append(icon(CHECK_ICONS[check.result]), check.text);
       list.append(item);
     }
     cell.append(list);

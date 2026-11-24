@@ -28,7 +28,7 @@ describe("mergeBuildingDetails", () => {
   it("removes a link a person marked dead with website: null", () => {
     const [merged] = mergeBuildingDetails([seven07], { Seven07: { website: null } });
     expect(merged.website).toBeNull();
-    expect(buildingLink(merged).label).toBe("Search for this building ↗");
+    expect(buildingLink(merged).label).toBe("Search for this building");
   });
 
   it("leaves buildings without details unchanged", () => {
@@ -47,14 +47,14 @@ describe("formatRentRange", () => {
 
 describe("buildingLink", () => {
   it("opens the building's website when it has one", () => {
-    expect(buildingLink(seven07)).toEqual({ url: "https://liveseven07.com", label: "Visit website ↗" });
+    expect(buildingLink(seven07)).toEqual({ url: "https://liveseven07.com", label: "Visit website" });
   });
 
   it("falls back to a web search when there is no website or the link isn't a web address", () => {
     for (const website of [null, "javascript:alert(1)"]) {
       const link = buildingLink({ ...seven07, website });
       expect(link.url).toBe("https://www.google.com/search?q=Seven07%20apartments%20Champaign%20IL");
-      expect(link.label).toBe("Search for this building ↗");
+      expect(link.label).toBe("Search for this building");
     }
   });
 });
@@ -81,7 +81,7 @@ describe("applyLinkCheck", () => {
     for (const status of ["broken", "not-found-page"]) {
       const [checked] = applyLinkCheck([seven07], check(status));
       expect(checked.website).toBeNull();
-      expect(buildingLink(checked).label).toBe("Search for this building ↗");
+      expect(buildingLink(checked).label).toBe("Search for this building");
     }
   });
 
@@ -89,7 +89,7 @@ describe("applyLinkCheck", () => {
     const results = { [seven07.id]: { status: "broken" as const, url: "https://liveseven07.com", finalUrl: "", homepageUrl: "https://landlord.example.com/" } };
     const [checked] = applyLinkCheck([seven07], results);
     expect(checked.website).toBe("https://landlord.example.com/");
-    expect(buildingLink(checked).label).toBe("Landlord's website ↗");
+    expect(buildingLink(checked).label).toBe("Landlord's website");
   });
 
   it("follows links that moved and keeps ones that work", () => {
@@ -109,7 +109,7 @@ describe("applyLandlordPages", () => {
     const unnamed = { ...seven07, id: "508 e john st|508 east john street", name: "508 E John St", website: null };
     const [matched] = applyLandlordPages([unnamed], { [unnamed.id]: { landlord: "JSM Living", url: "https://www.jsmliving.com/node/130077" } });
     expect(matched).toMatchObject({ website: "https://www.jsmliving.com/node/130077", landlord: "JSM Living" });
-    expect(buildingLink(matched).label).toBe("Visit website ↗");
+    expect(buildingLink(matched).label).toBe("Visit website");
   });
 
   it("lets a link typed in by hand win over a landlord match", () => {

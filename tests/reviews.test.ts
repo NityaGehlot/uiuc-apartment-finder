@@ -9,7 +9,6 @@ import {
   type Review,
   reviewDocumentId,
   sortReviews,
-  starsText,
   validateReview,
 } from "../src/reviews.ts";
 
@@ -48,13 +47,6 @@ describe("sortReviews", () => {
   });
 });
 
-describe("starsText", () => {
-  it("shows the rating as filled and empty stars", () => {
-    expect(starsText(4)).toBe("★★★★☆");
-    expect(starsText(1)).toBe("★☆☆☆☆");
-  });
-});
-
 describe("reviewDocumentId", () => {
   it("is one per person per apartment, and safe for the database", () => {
     expect(reviewDocumentId("1008 S 4th|1008 south 4th street", "uid123")).toBe("1008%20S%204th%7C1008%20south%204th%20street__uid123");
@@ -81,7 +73,7 @@ describe("links to reviews on other sites", () => {
 
   it("searches r/UIUC for the name students use, without the part after a colon or dash", () => {
     expect(redditSearches({ name: "Arbor Apartments: Walnut", addressOnly: false, landlord: null })).toEqual([
-      { label: "Reddit: Arbor Apartments ↗", url: reddit("Arbor Apartments") },
+      { label: "Reddit: Arbor Apartments", url: reddit("Arbor Apartments") },
     ]);
     expect(redditSearches({ name: "Hub Champaign - Daniel", addressOnly: false, landlord: null })[0].url).toBe(reddit("Hub Champaign"));
     expect(redditSearches({ name: "Burnham 310 (Leasing Office)", addressOnly: false, landlord: null })[0].url).toBe(reddit("Burnham 310"));
@@ -89,18 +81,18 @@ describe("links to reviews on other sites", () => {
 
   it("also searches the landlord, where most threads are", () => {
     expect(redditSearches({ name: "Gregory Place West", addressOnly: false, landlord: "JSM Living" })).toEqual([
-      { label: "Reddit: Gregory Place West ↗", url: reddit("Gregory Place West") },
-      { label: "Reddit: JSM Living ↗", url: reddit("JSM Living") },
+      { label: "Reddit: Gregory Place West", url: reddit("Gregory Place West") },
+      { label: "Reddit: JSM Living", url: reddit("JSM Living") },
     ]);
     expect(redditSearches({ name: "Seven07", addressOnly: false, landlord: "Seven07" })).toHaveLength(1);
   });
 
   it("searches only the landlord for buildings known just by their address, since nobody posts about an address", () => {
     expect(redditSearches({ name: "509 E Stoughton St", addressOnly: true, landlord: "Green Street Realty" })).toEqual([
-      { label: "Reddit: Green Street Realty ↗", url: reddit("Green Street Realty") },
+      { label: "Reddit: Green Street Realty", url: reddit("Green Street Realty") },
     ]);
     expect(redditSearches({ name: "509 E Stoughton St", addressOnly: true, landlord: null })).toEqual([
-      { label: "Reddit: 509 E Stoughton ↗", url: reddit("509 E Stoughton") },
+      { label: "Reddit: 509 E Stoughton", url: reddit("509 E Stoughton") },
     ]);
   });
 });

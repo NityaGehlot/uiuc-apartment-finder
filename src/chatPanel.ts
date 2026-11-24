@@ -16,6 +16,7 @@ import {
   validateMessage,
 } from "./chat.ts";
 import { type Me, type RoommateGroup, sortedMembers } from "./roommates.ts";
+import { fillIcons } from "./icons.ts";
 
 export interface ChatPanelOptions {
   services: ChatServices;
@@ -111,7 +112,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
             <span class="chat__replying-who"></span>
             <span class="chat__replying-preview"></span>
           </div>
-          <button type="button" class="chat__replying-cancel" aria-label="Cancel reply">✕</button>
+          <button type="button" class="chat__replying-cancel" aria-label="Cancel reply"><span data-icon="x"></span></button>
         </div>
         <form class="chat__compose" novalidate>
           <label class="visually-hidden" for="chat-message">Message</label>
@@ -120,6 +121,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         </form>
       </section>
     </div>`;
+  fillIcons(root);
 
   const status = root.querySelector<HTMLElement>(".chat__status")!;
   const signInButton = root.querySelector<HTMLButtonElement>(".chat__sign-in")!;

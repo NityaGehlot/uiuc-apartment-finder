@@ -58,11 +58,6 @@ export function sortReviews(reviews: Review[]): Review[] {
   return [...reviews].sort((a, b) => b.updatedAt - a.updatedAt);
 }
 
-/** "★★★★☆" for 4 stars. */
-export function starsText(rating: number): string {
-  return "★".repeat(rating) + "☆".repeat(5 - rating);
-}
-
 /** "Nov 5, 2026". */
 export function formatReviewDate(time: number): string {
   return new Date(time).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -95,7 +90,7 @@ export function redditSearches(building: { name: string; addressOnly: boolean; l
     terms.push(building.landlord);
   }
   return terms.map((term) => ({
-    label: `Reddit: ${term} ↗`,
+    label: `Reddit: ${term}`,
     url: `https://www.reddit.com/r/UIUC/search/?q=${encodeURIComponent(term)}`,
   }));
 }

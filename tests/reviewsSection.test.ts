@@ -54,10 +54,11 @@ describe("reading reviews", () => {
     show(fake.services);
     expect(text(".reviews__status")).toBe("Loading reviews…");
     fake.deliver([theirs, mine]);
-    expect(text(".reviews__summary")).toBe("★ 4.5 · 2 reviews");
+    expect(text(".reviews__summary")).toBe("4.5 · 2 reviews");
     const items = [...section.querySelectorAll(".review")];
     expect(items.map((item) => item.querySelector(".review__author")!.textContent)).toEqual(["NityaG", "illini_fan"]);
-    expect(items[1].querySelector(".review__stars")!.textContent).toBe("★★★★★");
+    // Five stars, filled as many as the rating.
+    expect([...items[1].querySelectorAll(".review__stars svg")].map((star) => star.getAttribute("data-filled"))).toEqual(["true", "true", "true", "true", "true"]);
     expect(items[1].querySelector(".review__text")!.textContent).toBe("Great landlord and quick repairs.");
     expect(items[1].querySelector(".review__date")!.textContent).toBe("Oct 1, 2026");
   });
@@ -80,7 +81,7 @@ describe("reading reviews", () => {
   it("links to the apartment's reviews on Google Maps and Reddit", () => {
     show(fakeServices(null).services);
     const links = [...section.querySelectorAll<HTMLAnchorElement>(".reviews__links a")];
-    expect(links.map((link) => link.textContent)).toEqual(["Google reviews ↗", "Reddit: Gregory Place West ↗", "Reddit: JSM Living ↗"]);
+    expect(links.map((link) => link.textContent)).toEqual(["Google reviews", "Reddit: Gregory Place West", "Reddit: JSM Living"]);
     expect(links[0].href).toContain("google.com/maps/search");
     expect(links[0].target).toBe("_blank");
   });
@@ -162,7 +163,7 @@ describe("after saving an edit", () => {
     form.requestSubmit();
 
     await vi.waitFor(() => expect(section.querySelector(".reviews__form")).toBeNull());
-    expect(section.querySelector(".review--mine .review__stars")!.textContent).toBe("★★★★★");
+    expect(section.querySelectorAll('.review--mine .review__stars svg[data-filled="true"]')).toHaveLength(5);
     expect(section.querySelector(".review--mine .review__edit")).not.toBeNull();
     expect(text(".reviews__status")).toBe("Your review is saved.");
 

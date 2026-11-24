@@ -30,14 +30,14 @@ describe("Add to group shortlist, in an apartment's panel", () => {
     const button = shortlistButton(panel)!;
     expect(button.textContent).toBe("+ Add to group shortlist");
     button.click();
-    await vi.waitFor(() => expect(button.textContent).toBe("✓ On the group shortlist"));
+    await vi.waitFor(() => expect(button.textContent).toBe("On the group shortlist"));
     expect(add).toHaveBeenCalledWith(seven07);
     expect(button.disabled).toBe(true);
   });
 
   it("says when it's already on the shortlist", () => {
     const button = shortlistButton(buildBuildingDetails(seven07, { ...actions, shortlist: { state: () => "added", add: async () => {} } }))!;
-    expect(button.textContent).toBe("✓ On the group shortlist");
+    expect(button.textContent).toBe("On the group shortlist");
     expect(button.disabled).toBe(true);
   });
 });

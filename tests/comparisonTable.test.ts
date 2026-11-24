@@ -68,9 +68,10 @@ describe("Compare and your needs", () => {
 
   it("shows a check or cross for each need, and why", () => {
     table.showNeeds(chosen);
-    expect(fitCell(0).textContent).toContain("✗ $1,500/bed (want $800 – $1,000)");
-    expect(fitCell(0).textContent).toContain("✓ 2 bed");
-    expect(fitCell(1).textContent).toContain("✓ $900/bed");
+    const marks = (cell: HTMLElement) => [...cell.querySelectorAll("li")].map((item) => `${item.querySelector("svg")?.dataset.icon} ${item.textContent}`);
+    expect(marks(fitCell(0))).toContain("x $1,500/bed (want $800 – $1,000)");
+    expect(marks(fitCell(0))).toContain("check 2 bed");
+    expect(marks(fitCell(1))).toContain("check $900/bed");
   });
 
   it("marks the apartment that fits best", () => {

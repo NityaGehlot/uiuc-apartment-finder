@@ -1,5 +1,6 @@
 import type { BusOption, BusSchedule } from "./busPlanner.ts";
 import type { LatLng } from "./distance.ts";
+import type { IconName } from "./icons.ts";
 
 /**
  * Getting from an apartment to each class building by every way Google Maps offers: walking, biking,
@@ -11,11 +12,11 @@ export type TravelMode = "walk" | "bike" | "drive" | "bus";
 /** The free directions service's names for walking, biking, and driving. */
 export type RouteProfile = "foot" | "bike" | "car";
 
-export const TRAVEL_MODES: { mode: TravelMode; label: string; icon: string }[] = [
-  { mode: "walk", label: "Walk", icon: "🚶" },
-  { mode: "bike", label: "Bike", icon: "🚲" },
-  { mode: "drive", label: "Drive", icon: "🚗" },
-  { mode: "bus", label: "Bus", icon: "🚌" },
+export const TRAVEL_MODES: { mode: TravelMode; label: string; icon: IconName }[] = [
+  { mode: "walk", label: "Walk", icon: "walk" },
+  { mode: "bike", label: "Bike", icon: "bike" },
+  { mode: "drive", label: "Drive", icon: "car" },
+  { mode: "bus", label: "Bus", icon: "bus" },
 ];
 
 type Position = [number, number];

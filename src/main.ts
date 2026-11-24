@@ -52,7 +52,10 @@ import { accountCalendarStore } from "./calendarService.ts";
 import { accountNeedsStore } from "./needsService.ts";
 import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
 import { pageScrolls } from "./mapScrolling.ts";
+import { fillIcons } from "./icons.ts";
 
+// The page's own icons (navigation, close buttons), before anything else reads it.
+fillIcons(document);
 setUpScreens();
 /** The Apartments screen's side panel: Search, Saved, Compare, and Add beside the map. */
 const apartmentsSidebar = setUpApartmentsSidebar();

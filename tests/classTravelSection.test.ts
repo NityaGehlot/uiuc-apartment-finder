@@ -44,13 +44,13 @@ describe("Getting to your classes, in the side panel", () => {
     }));
     expect(section.querySelector("h4")!.textContent).toBe("Getting to your classes");
     expect(section.querySelector(".class-travel__class")!.textContent).toContain("CS 124 · Siebel Center for Computer Science");
-    expect(chips(section)).toEqual(["🚶 16 min", "🚲 6 min", "🚗 4 min", "🚌 —"]);
+    expect(chips(section)).toEqual(["16 min", "6 min", "4 min", "—"]);
     expect(section.querySelector('.class-travel__time[data-mode="drive"]')!.getAttribute("title")).toBe("Not counting parking");
   });
 
   it("shows … while a time is on its way, and — when there's no route", () => {
     const section = buildClassTravel(apartment, [cs124], planner({ walk: { minutes: 16, meters: 1296, path }, bike: null }));
-    expect(chips(section)).toEqual(["🚶 16 min", "🚲 —", "🚗 …", "🚌 —"]);
+    expect(chips(section)).toEqual(["16 min", "—", "…", "—"]);
   });
 
   it("explains that bus trips aren't available yet", () => {
@@ -79,9 +79,9 @@ describe("Getting to your classes, in the side panel", () => {
     document.body.innerHTML = "";
     const section = buildClassTravel(apartment, [cs124], real);
     document.body.append(section);
-    expect(chips(section)[1]).toBe("🚲 …");
+    expect(chips(section)[1]).toBe("…");
     await real.plan(apartment, [cs124]);
-    expect(chips(section)).toEqual(["🚶 16 min", "🚲 6 min", "🚗 4 min", "🚌 —"]);
+    expect(chips(section)).toEqual(["16 min", "6 min", "4 min", "—"]);
   });
 
   it("stops updating once the panel shows something else", () => {

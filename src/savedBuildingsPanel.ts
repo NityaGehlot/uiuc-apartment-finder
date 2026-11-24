@@ -8,6 +8,7 @@ import { clearCosts, restoreSavedBuilding, saveBuilding, saveCosts, unsaveBuildi
 import { showUndoToast } from "./undoToast.ts";
 import { buildCostForm, buildResetCosts } from "./costForm.ts";
 import { buildTrueCost, type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
+import { linkOut } from "./icons.ts";
 
 export interface SavedBuildingsPanel {
   /** Tells the panel which buildings are on the map, for links and "Show on map". */
@@ -95,7 +96,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       return; // Still waiting for the saved list; keep showing "Loading…" (or an error, if one happened).
     }
     if (saved.length === 0) {
-      setStatus("No saved apartments yet. Click a blue pin on the map and press ☆ Save.", "info");
+      setStatus("No saved apartments yet. Open one on the map and press Save.", "info");
       return;
     }
     setStatus(`${saved.length} saved apartment${saved.length === 1 ? "" : "s"}.`, "info");
@@ -143,7 +144,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       website.href = link.url;
       website.target = "_blank";
       website.rel = "noopener";
-      website.textContent = link.label;
+      linkOut(website, link.label);
       buttons.append(mapButton, website);
     }
     const remove = document.createElement("button");

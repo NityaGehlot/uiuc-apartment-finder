@@ -22,9 +22,9 @@ describe("closestPlaces", () => {
 
 describe("placeLink", () => {
   it("uses the place's website, or a search when it has no safe one", () => {
-    expect(placeLink({ ...places[0], website: "https://market.example" })).toEqual({ url: "https://market.example", label: "Visit website ↗" });
+    expect(placeLink({ ...places[0], website: "https://market.example" })).toEqual({ url: "https://market.example", label: "Visit website" });
     expect(placeLink(places[0]).url).toContain("google.com/search");
-    expect(placeLink({ ...places[0], website: "javascript:alert(1)" }).label).toBe("Search for this place ↗");
+    expect(placeLink({ ...places[0], website: "javascript:alert(1)" }).label).toBe("Search for this place");
   });
 });
 

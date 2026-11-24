@@ -70,7 +70,7 @@ describe("bus times in Getting to your classes", () => {
     const planner = setUp();
     const section = buildClassTravel(apartment, [classAt(classBuilding, "CS 124")], planner, mondayMorning);
     document.body.append(section);
-    await vi.waitFor(() => expect(busChip(section).textContent).toBe("🚌 14 min"));
+    await vi.waitFor(() => expect(busChip(section).textContent).toBe("14 min"));
     expect(section.querySelector<HTMLButtonElement>('.class-travel__mode[data-mode="bus"]')!.disabled).toBe(false);
     // Bus details show once Bus is chosen, like the map's route.
     expect(busLine(section)).toBeUndefined();
@@ -86,7 +86,7 @@ describe("bus times in Getting to your classes", () => {
     document.body.append(section);
     section.querySelector<HTMLButtonElement>('.class-travel__mode[data-mode="bus"]')!.click();
     // The only bus goes north, so it's a ride to Illini Union and a 34-minute walk back.
-    await vi.waitFor(() => expect(busChip(section).textContent).toBe("🚌 46 min"));
+    await vi.waitFor(() => expect(busChip(section).textContent).toBe("46 min"));
     expect(busLine(section)).toBe(
       "22 Illini from Green & Wright to Illini Union, then a 34-min walk · No bus gets there in time for Mon's 8:30 AM class · Walking is faster (2 min)",
     );
@@ -100,7 +100,7 @@ describe("bus times in Getting to your classes", () => {
     section.querySelector<HTMLButtonElement>('.class-travel__mode[data-mode="bus"]')!.click();
     // The 8:20 bus reaches Illini Union at 8:30, then 38 minutes on foot: 9:08.
     await vi.waitFor(() => expect(busLine(section)).toBe("22 Illini from Green & Wright to Illini Union, then a 38-min walk · Leave by 8:18 AM for Mon's 9:30 AM class"));
-    expect(busChip(section).textContent).toBe("🚌 50 min");
+    expect(busChip(section).textContent).toBe("50 min");
   });
 
   it("shows which bus without a leave-by time for a class with no set days and time", async () => {

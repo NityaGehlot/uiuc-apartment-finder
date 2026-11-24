@@ -68,6 +68,43 @@ body {
   background: var(--background);
 }
 
+/* Icons (src/icons.ts): Tabler's line icons, the size and color of the text beside them. */
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  stroke-width: 1.75;
+}
+
+/* A control or line with an icon: the icon centered beside its label. */
+button:has(> .icon),
+a:has(> .icon),
+.class-travel__time:has(> .icon),
+.reviews__summary,
+.review__stars,
+.shortlist__voters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+}
+
+/* "Opens another site": a smaller icon after the label. */
+.link-out .icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.fit-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+}
+
+.fit-checks li > .icon {
+  margin-top: 0.15em;
+}
+
 main {
   max-width: 1400px;
   margin: 0 auto;
@@ -1893,7 +1930,7 @@ button[type="submit"]:disabled,
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
 }

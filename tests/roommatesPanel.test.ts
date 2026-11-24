@@ -298,7 +298,7 @@ describe("copying the invite link", () => {
       await vi.advanceTimersByTimeAsync(0);
       const copyButton = panel().querySelector<HTMLButtonElement>(".roommates__copy")!;
       expect(copyButton.classList.contains("is-copied")).toBe(true);
-      expect(copyButton.textContent).toBe("Copied ✓");
+      expect(copyButton.textContent).toBe("Copied");
       expect(status()).toBe(before);
       await vi.advanceTimersByTimeAsync(2000);
       expect(copyButton.classList.contains("is-copied")).toBe(false);
@@ -485,7 +485,10 @@ describe("the shared shortlist", () => {
     await clickIn("Seven07", ".shortlist__up");
     expect(names()).toEqual(["Seven07", "Hub on Campus"]);
     expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("+2");
-    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("👍 alex, Nitya");
+    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("alex, Nitya");
+    expect(row("Seven07").querySelector(".shortlist__voters svg")!.getAttribute("data-icon")).toBe("thumb-up");
+    // Your own vote shows as a filled thumb.
+    expect(row("Seven07").querySelector(".shortlist__up svg")!.getAttribute("data-filled")).toBe("true");
     expect(row("Seven07").querySelector(".shortlist__up")!.getAttribute("aria-pressed")).toBe("true");
   });
 
@@ -498,7 +501,8 @@ describe("the shared shortlist", () => {
     expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("0");
     await clickIn("Seven07", ".shortlist__down");
     expect(row("Seven07").querySelector(".shortlist__score")!.textContent).toBe("−1");
-    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("👎 alex");
+    expect(row("Seven07").querySelector(".shortlist__voters")!.textContent).toBe("alex");
+    expect(row("Seven07").querySelector(".shortlist__voters svg")!.getAttribute("data-icon")).toBe("thumb-down");
   });
 
   it("shows an apartment on the map", async () => {

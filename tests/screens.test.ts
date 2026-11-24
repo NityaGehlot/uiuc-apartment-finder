@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { currentScreen, onScreenChange, screenFromHash, setUpScreens, showScreen } from "../src/screens.ts";
+import { fillIcons } from "../src/icons.ts";
 
 beforeEach(() => {
   document.documentElement.innerHTML = readFileSync("index.html", "utf8");
@@ -54,6 +55,7 @@ describe("how much the page says", () => {
 
 describe("the navigation bar", () => {
   it("holds every screen, in order, with a name and an icon, and your account", () => {
+    fillIcons(document);
     const nav = document.querySelector<HTMLElement>("nav.app-nav")!;
     const tabs = [...nav.querySelectorAll<HTMLAnchorElement>("[data-screen-tab]")];
     expect(tabs.map((each) => each.dataset.screenTab)).toEqual(["apartments", "classes", "roommates", "chat"]);

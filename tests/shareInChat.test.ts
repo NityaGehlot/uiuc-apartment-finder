@@ -38,7 +38,7 @@ describe("Share in chat, in an apartment's panel", () => {
     const button = shareButton(buildBuildingDetails(seven07, { ...actions, shareInChat: { targets: () => [house], share } }))!;
     expect(button.textContent).toBe("Share in chat");
     button.click();
-    await vi.waitFor(() => expect(button.textContent).toBe("✓ Shared in chat"));
+    await vi.waitFor(() => expect(button.textContent).toBe("Shared in chat"));
     expect(share).toHaveBeenCalledWith(seven07, "group_house");
     expect(popUp()).toBeNull();
   });
@@ -64,12 +64,12 @@ describe("Share in chat, in an apartment's panel", () => {
     const button = shareButton(buildBuildingDetails(seven07, { ...actions, shareInChat: { targets: () => [house, sam], share } }))!;
     button.click();
     rows()[1].click();
-    await vi.waitFor(() => expect(button.textContent).toBe("✓ Shared in chat"));
+    await vi.waitFor(() => expect(button.textContent).toBe("Shared in chat"));
     expect(share).toHaveBeenCalledWith(seven07, "direct_u1_u3");
     expect(popUp()).toBeNull();
   });
 
-  it("closes with ✕ without sharing anything", () => {
+  it("closes with its close button without sharing anything", () => {
     const share = vi.fn(async () => {});
     shareButton(buildBuildingDetails(seven07, { ...actions, shareInChat: { targets: () => [house, sam], share } }))!.click();
     popUp()!.querySelector<HTMLButtonElement>(".share-dialog__close")!.click();

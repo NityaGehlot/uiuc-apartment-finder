@@ -132,10 +132,10 @@ export function formatRentRange(details: BuildingDetails): string | null {
 /** Where clicking a building goes: its website, or a web search for it when no website is known. */
 export function buildingLink(building: ApartmentBuilding): { url: string; label: string } {
   if (building.website && isWebLink(building.website)) {
-    return { url: building.website, label: building.websiteIsLandlordHome ? "Landlord's website ↗" : "Visit website ↗" };
+    return { url: building.website, label: building.websiteIsLandlordHome ? "Landlord's website" : "Visit website" };
   }
   const query = `${building.name} apartments Champaign IL`;
-  return { url: `https://www.google.com/search?q=${encodeURIComponent(query)}`, label: "Search for this building ↗" };
+  return { url: `https://www.google.com/search?q=${encodeURIComponent(query)}`, label: "Search for this building" };
 }
 
 /** Google Maps' free link to the street-level view nearest a place. */

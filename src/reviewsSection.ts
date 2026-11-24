@@ -6,9 +6,9 @@ import {
   redditSearches,
   type Review,
   sortReviews,
-  starsText,
   validateReview,
 } from "./reviews.ts";
+import { icon, linkOut } from "./icons.ts";
 
 /** What the Reviews section needs from the rest of the app, so tests can stand in for the database. */
 export interface ReviewsServices {
@@ -60,7 +60,7 @@ export function buildReviewsSection(
     const mine = account ? reviews.find((review) => review.uid === account.uid) : undefined;
     const rating = averageRating(reviews);
     summary.hidden = rating === null;
-    summary.textContent = rating ? `★ ${rating.average} · ${rating.count} review${rating.count === 1 ? "" : "s"}` : "";
+    summary.replaceChildren(...(rating ? [icon("star", { filled: true }), `${rating.average} · ${rating.count} review${rating.count === 1 ? "" : "s"}`] : []));
     setStatus(reviews.length === 0 ? "No reviews yet." : notice);
     list.replaceChildren(
       ...sortReviews(reviews).map((review) =>
@@ -108,7 +108,7 @@ export function buildReviewsSection(
       input.value = String(value);
       input.checked = mine?.rating === value;
       label.title = `${value} star${value === 1 ? "" : "s"}`;
-      label.append(input, `${value} ★`);
+      label.append(input, icon("star", { filled: true }), String(value));
       stars.append(label);
     }
     const textArea = document.createElement("textarea");
@@ -193,7 +193,7 @@ function buildReview(review: Review, isMine: boolean, actions: { onEdit: () => v
   author.textContent = isMine ? `${review.username} (you)` : review.username;
   const stars = document.createElement("span");
   stars.className = "review__stars";
-  stars.textContent = starsText(review.rating);
+  stars.replaceChildren(...Array.from({ length: 5 }, (_unused, index) => icon("star", { filled: index < review.rating })));
   stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
   const date = document.createElement("span");
   date.className = "review__date";
@@ -234,12 +234,12 @@ function buildSignInButton(services: ReviewsServices): HTMLButtonElement {
 function buildOutsideLinks(building: { name: string; address: string; addressOnly: boolean; landlord: string | null }): HTMLElement {
   const links = document.createElement("p");
   links.className = "reviews__links";
-  for (const { label, url } of [{ label: "Google reviews ↗", url: googleReviewsUrl(building) }, ...redditSearches(building)]) {
+  for (const { label, url } of [{ label: "Google reviews", url: googleReviewsUrl(building) }, ...redditSearches(building)]) {
     const link = document.createElement("a");
     link.href = url;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = label;
+    linkOut(link, label);
     links.append(link);
   }
   return links;

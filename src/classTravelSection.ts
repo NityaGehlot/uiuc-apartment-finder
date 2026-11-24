@@ -3,6 +3,7 @@ import { classSpots } from "./classMarkers.ts";
 import { TRAVEL_MODES, type TravelPlanner, type Trip } from "./classTravel.ts";
 import type { LatLng } from "./distance.ts";
 import type { CampusClass } from "./myClasses.ts";
+import { withIcon } from "./icons.ts";
 
 const NO_BUS_YET = "Bus times aren't available right now.";
 
@@ -55,7 +56,7 @@ export function buildClassTravel(from: LatLng, classes: CampusClass[], planner: 
     button.type = "button";
     button.className = "class-travel__mode";
     button.dataset.mode = mode;
-    button.textContent = `${icon} ${label}`;
+    withIcon(button, icon, label);
     if (mode === "bus" && !planner.busAvailable) {
       button.disabled = true;
       button.title = NO_BUS_YET;
@@ -91,7 +92,7 @@ export function buildClassTravel(from: LatLng, classes: CampusClass[], planner: 
             time.className = "class-travel__time";
             time.dataset.mode = mode;
             // "…" while it's on its way, "—" when there's no route.
-            time.textContent = `${icon} ${trip ? `${trip.minutes} min` : trip === null ? "—" : "…"}`;
+            withIcon(time, icon, trip ? `${trip.minutes} min` : trip === null ? "—" : "…");
             time.setAttribute("aria-label", `${label}: ${trip ? `${trip.minutes} minutes` : trip === null ? "no route" : "loading"}`);
             const note = mode === "bus" && !planner.busAvailable ? NO_BUS_YET : trip?.note;
             if (note) {

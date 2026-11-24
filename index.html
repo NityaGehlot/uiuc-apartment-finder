@@ -17,25 +17,25 @@
     <nav class="app-nav" aria-label="Screens">
       <h1 class="app-nav__title"><span class="app-nav__uiuc">UIUC</span> <span class="app-nav__name">Apartment Finder</span></h1>
       <a href="#apartments" data-screen-tab="apartments">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2" /></svg>
+        <span data-icon="building"></span>
         <span class="app-nav__label">Apartments</span>
       </a>
       <a href="#classes" data-screen-tab="classes">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" /></svg>
+        <span data-icon="book"></span>
         <span class="app-nav__label">My Classes</span>
       </a>
       <a href="#roommates" data-screen-tab="roommates">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.8 3.5 2.8 3.5 5.6" /></svg>
+        <span data-icon="users"></span>
         <span class="app-nav__label">Roommates</span>
         <span class="tab-badge" aria-label="invites waiting" hidden></span>
       </a>
       <a href="#chat" data-screen-tab="chat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+        <span data-icon="message"></span>
         <span class="app-nav__label">Chat</span>
         <span class="tab-badge" hidden></span>
       </a>
       <button type="button" id="account-button" class="account-button" aria-haspopup="dialog" aria-label="Sign in or create an account">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+        <span data-icon="user"></span>
         <span id="account-button-label" class="account-button__label app-nav__label">Sign in</span>
       </button>
     </nav>
@@ -43,7 +43,7 @@
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
       <div class="account-dialog__header">
         <h2 id="account-dialog-title">Your account</h2>
-        <button type="button" class="account-dialog__close" data-close aria-label="Close">✕</button>
+        <button type="button" class="account-dialog__close" data-close aria-label="Close"><span data-icon="x"></span></button>
       </div>
 
       <div id="signed-out-view">
@@ -171,9 +171,9 @@
                 <p id="needs-count" class="needs__count" role="status" aria-live="polite"></p>
                 <ol id="needs-matches" class="needs__matches" aria-label="Best matches, closest walk first"></ol>
                 <nav id="needs-pages" class="needs__pages" aria-label="Pages of matches" hidden>
-                  <button type="button" id="needs-previous" class="needs__page-arrow" aria-label="Previous page">‹</button>
+                  <button type="button" id="needs-previous" class="needs__page-arrow" aria-label="Previous page"><span data-icon="chevron-left"></span></button>
                   <span id="needs-page" aria-live="polite"></span>
-                  <button type="button" id="needs-next" class="needs__page-arrow" aria-label="Next page">›</button>
+                  <button type="button" id="needs-next" class="needs__page-arrow" aria-label="Next page"><span data-icon="chevron-right"></span></button>
                 </nav>
               </div>
             </form>
@@ -280,7 +280,7 @@
             <div id="three-d-map" class="map" role="region" aria-label="3D map of apartments" hidden></div>
           </div>
           <aside id="details-panel" class="details-panel" aria-label="Apartment details" hidden>
-            <button type="button" id="details-close" class="details-panel__close" aria-label="Close details">✕</button>
+            <button type="button" id="details-close" class="details-panel__close" aria-label="Close details"><span data-icon="x"></span></button>
             <div id="details-content"></div>
           </aside>
         </div>
