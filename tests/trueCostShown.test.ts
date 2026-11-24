@@ -33,9 +33,11 @@ const actions = { isSaved: () => false, onToggleSave: async () => false, myClass
 describe("true monthly cost in an apartment's panel", () => {
   it("sits right under the price, and opens to its breakdown", () => {
     const summary = buildBuildingDetails(fourBed, actions).querySelector(".apartment-details")!;
-    expect(summary.children[1].className).toBe("apartment-details__rent");
-    expect(summary.children[2].className).toBe("true-cost");
-    expect(summary.children[2].querySelector("summary")!.textContent).toBe("From about $1,139/month with utilities");
+    // The name and price sit together in the navy band; the true cost comes right after it.
+    expect(summary.children[0].className).toBe("apartment-details__hero");
+    expect(summary.children[0].lastElementChild!.className).toBe("apartment-details__rent");
+    expect(summary.children[1].className).toBe("true-cost");
+    expect(summary.children[1].querySelector("summary")!.textContent).toBe("From about $1,139/month with utilities");
   });
 
   it("uses your costs for a saved apartment", () => {

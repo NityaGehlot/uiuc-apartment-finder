@@ -131,6 +131,51 @@ describe("the needs results", () => {
     expect(onPick).toHaveBeenCalledWith("far");
   });
 
+  describe("match cards", () => {
+    const photo = { imageId: "123", year: 2024, creator: "illini_photos" };
+    const withPhoto = (name: string) => ({ ...building(name), photo });
+    const card = (index = 0) => document.querySelectorAll<HTMLElement>("#needs-matches .needs-match")[index];
+
+    it("leads with the apartment's photo, its price in big type, and the minutes as a badge on the photo", async () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {}, photoAddress: async () => "https://images.example/123.jpg" });
+      panel.showResults({ fits: new Map(), matches: [{ building: withPhoto("Hub"), walkMinutes: 7, rentPerBed: { min: 1150, max: null } }], noPriceCount: 0 });
+      const image = card().querySelector<HTMLImageElement>(".needs-match__media img")!;
+      expect(image.alt).toBe("Street-level photo of Hub");
+      await vi.waitFor(() => expect(image.src).toBe("https://images.example/123.jpg"));
+      expect(card().querySelector(".needs-match__badge")!.textContent).toBe("7 min to the Quad");
+      expect(card().querySelector(".needs-match__price")!.textContent).toBe("$1,150/bed");
+      expect(card().querySelector(".needs-match__name")!.textContent).toBe("Hub");
+      // The photo's license asks for its credit.
+      expect(card().querySelector(".needs-match__credit")!.textContent).toBe("Mapillary");
+    });
+
+    it("shows a building tile instead when there's no photo, or it won't load", async () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {}, photoAddress: async () => null });
+      panel.showResults({
+        fits: new Map(),
+        matches: [
+          { building: building("No Photo"), walkMinutes: 4, rentPerBed: null },
+          { building: withPhoto("Broken"), walkMinutes: 5, rentPerBed: null },
+        ],
+        noPriceCount: 0,
+      });
+      expect(card(0).querySelector(".needs-match__media")!.getAttribute("data-empty")).toBe("true");
+      expect(card(0).querySelector('.needs-match__media svg[data-icon="building"]')).not.toBeNull();
+      await vi.waitFor(() => expect(card(1).querySelector(".needs-match__media")!.getAttribute("data-empty")).toBe("true"));
+      expect(card(1).querySelector(".needs-match__media img")).toBeNull();
+      // No price: no price line, rather than a blank one.
+      expect(card(0).querySelector(".needs-match__price")).toBeNull();
+    });
+
+    it("says the minutes are to class when walks are measured to the person's classes", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {}, photoAddress: async () => null });
+      panel.setClassesAvailable(true);
+      choose("walkTo", "classes");
+      panel.showResults(result(["Close"]));
+      expect(card().querySelector(".needs-match__badge")!.textContent).toBe("3 min to class");
+    });
+  });
+
   describe("pages of matches", () => {
     const names = () => [...document.querySelectorAll("#needs-matches .needs-match__name")].map((name) => name.textContent);
     const pages = () => document.querySelector<HTMLElement>("#needs-pages")!;

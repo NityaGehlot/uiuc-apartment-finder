@@ -1,5 +1,6 @@
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import type { FloorPlan } from "./listings.ts";
+import { formatMoney } from "./format.ts";
 
 /**
  * True monthly cost: one person's rent plus their share of typical utilities, so apartments can be
@@ -158,7 +159,7 @@ export function cleanAdjustments(raw: unknown): CostAdjustments {
   };
 }
 
-export const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+export const dollars = formatMoney;
 
 /**
  * "About $1,139/month with utilities" ("From about…" for a building's cheapest floor plan, or just "$1,139" in Compare),

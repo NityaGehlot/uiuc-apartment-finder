@@ -3,6 +3,7 @@ import { type LatLng, MAIN_QUAD } from "./distance.ts";
 import { type FloorPlan, isFullyLeased, isLeased } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 import { walkingMinutes } from "./walkTimes.ts";
+import { formatMoney } from "./format.ts";
 
 /** What someone is looking for, from the "What are you looking for?" box. Null means "any". */
 export interface ApartmentNeeds {
@@ -179,7 +180,7 @@ export function parseNeeds(saved: string | null): ApartmentNeeds {
 
 /** How a chosen price range reads in the app, e.g. "$800 – $1,000", "Under $600", or "$1,500 and up". */
 export function priceRangeLabel(needs: ApartmentNeeds): string {
-  const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+  const dollars = formatMoney;
   const { minRentPerBed: min, maxRentPerBed: max } = needs;
   if (min === null && max !== null) {
     return `Under ${dollars(max)}`;

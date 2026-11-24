@@ -61,7 +61,11 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   const rent = document.createElement("div");
   rent.className = "apartment-details__rent";
   rent.textContent = startingRent(building) ?? "Price not added yet";
-  summary.append(title, rent);
+  // The name and price on a navy band under the photo, the panel's one block of color.
+  const hero = document.createElement("div");
+  hero.className = "apartment-details__hero";
+  hero.append(title, rent);
+  summary.append(hero);
   // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
   const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id));
   if (cost) {

@@ -1,5 +1,6 @@
 import type { BuildingPhoto } from "./buildingPhoto.ts";
 import type { BuildingListing } from "./listings.ts";
+import { formatMoney } from "./format.ts";
 
 /** An apartment building from OpenStreetMap (scripts/fetchApartmentBuildings.ts). */
 export interface ApartmentBuilding {
@@ -118,7 +119,7 @@ export function applyLinkCheck<T extends ApartmentBuilding>(buildings: T[], resu
 
 /** "$899 – $1,349 per person", "From $899 per person", or null when no price has been entered. */
 export function formatRentRange(details: BuildingDetails): string | null {
-  const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+  const dollars = formatMoney;
   const { rentPerPersonFrom: from, rentPerPersonTo: to } = details;
   if (from !== undefined && to !== undefined && to !== from) {
     return `${dollars(from)} – ${dollars(to)} per person`;

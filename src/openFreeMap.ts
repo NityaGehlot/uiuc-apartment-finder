@@ -50,6 +50,8 @@ const BUILDINGS_URL = `${import.meta.env.BASE_URL}data/campus-buildings.json`;
 const BUILDING_LABEL_LAYER = "campus-building-names";
 /** Buildings known only by their address appear from this zoom in, so the zoomed-out map stays readable. */
 const ADDRESS_BUILDINGS_MIN_ZOOM = 15;
+/** Pins show their prices from this zoom in; farther out, 500 prices would cover each other. */
+const PRICE_PILLS_MIN_ZOOM = 15.5;
 const RENT_SOURCE = "neighborhood-rents";
 const RENT_FILL_LAYER = "neighborhood-rent-fill";
 const RENT_OUTLINE_LAYER = "neighborhood-rent-outline";
@@ -136,8 +138,10 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     this.styleLoaded = new Promise((resolve) => this.map.once("load", () => resolve()));
     options.travel.onChange(() => void this.drawTravelLines());
     this.map.on("load", () => void this.addBuildingNames());
-    const updateAddressBuildings = () =>
+    const updateAddressBuildings = () => {
       container.classList.toggle("show-address-buildings", this.map.getZoom() >= ADDRESS_BUILDINGS_MIN_ZOOM);
+      container.classList.toggle("show-prices", this.map.getZoom() >= PRICE_PILLS_MIN_ZOOM);
+    };
     this.map.on("zoom", updateAddressBuildings);
     updateAddressBuildings();
     this.map.on("error", () => {

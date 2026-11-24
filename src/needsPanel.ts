@@ -1,4 +1,6 @@
 import { type ApartmentNeeds, describeMatchCount, type NeedsMatch, type NeedsResult, NO_NEEDS, parseNeeds } from "./apartmentNeeds.ts";
+import { type BuildingPhoto, loadPhotoAddress } from "./buildingPhoto.ts";
+import { icon } from "./icons.ts";
 import { formatPerBed } from "./listings.ts";
 
 const STORAGE_KEY = "apartmentNeeds";
@@ -19,6 +21,8 @@ export interface NeedsPanelOptions {
   onChange: (needs: ApartmentNeeds) => void;
   /** Opens a matching building on the map. */
   onPick: (buildingId: string) => void;
+  /** Where a building's photo is; tests hand in a stand-in for Mapillary. */
+  photoAddress?: (photo: BuildingPhoto) => Promise<string | null>;
 }
 
 export interface NeedsPanel {
@@ -161,7 +165,8 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     // Fewer matches than before can leave the page past the end; show the last one instead.
     page = Math.min(Math.max(page, 0), pageCount - 1);
     const first = page * MATCHES_PER_PAGE;
-    matchList.replaceChildren(...result.matches.slice(first, first + MATCHES_PER_PAGE).map((match) => buildMatchItem(match, options.onPick)));
+    const card = { onPick: options.onPick, photoAddress: options.photoAddress ?? loadPhotoAddress, walkTo: current.walkTo };
+    matchList.replaceChildren(...result.matches.slice(first, first + MATCHES_PER_PAGE).map((match) => buildMatchItem(match, card)));
     pages.hidden = pageCount === 1;
     pageLabel.textContent = `Page ${page + 1} of ${pageCount}`;
     previousButton.disabled = page === 0;
@@ -226,20 +231,58 @@ function rentRangeValue(needs: ApartmentNeeds): string {
   return `${needs.minRentPerBed ?? ""}-${needs.maxRentPerBed ?? ""}`;
 }
 
-function buildMatchItem(match: NeedsMatch, onPick: (buildingId: string) => void): HTMLLIElement {
+/**
+ * A match as a card, photo first like Airbnb's and Zillow's: the building's street-level photo (or a
+ * building tile when there's none) with the minutes on it, then the price in big type, then the name.
+ */
+function buildMatchItem(
+  match: NeedsMatch,
+  card: { onPick: (buildingId: string) => void; photoAddress: (photo: BuildingPhoto) => Promise<string | null>; walkTo: ApartmentNeeds["walkTo"] },
+): HTMLLIElement {
   const item = document.createElement("li");
   const button = document.createElement("button");
   button.type = "button";
   button.className = "needs-match";
+
+  const media = document.createElement("span");
+  media.className = "needs-match__media";
+  const showTile = () => {
+    media.dataset.empty = "true";
+    media.querySelector("img")?.remove();
+    media.querySelector(".needs-match__credit")?.remove();
+    media.prepend(icon("building"));
+  };
+  const { photo } = match.building;
+  if (photo) {
+    const image = document.createElement("img");
+    image.alt = `Street-level photo of ${match.building.name}`;
+    image.loading = "lazy";
+    image.addEventListener("error", showTile);
+    const credit = document.createElement("span");
+    credit.className = "needs-match__credit";
+    credit.textContent = "Mapillary";
+    media.append(image, credit);
+    void card.photoAddress(photo).then((address) => (address ? (image.src = address) : showTile()), showTile);
+  } else {
+    showTile();
+  }
+  const badge = document.createElement("span");
+  badge.className = "needs-match__badge";
+  badge.textContent = `${match.walkMinutes} min ${card.walkTo === "classes" ? "to class" : "to the Quad"}`;
+  media.append(badge);
+
   const name = document.createElement("span");
   name.className = "needs-match__name";
   name.textContent = match.building.name;
-  const facts = document.createElement("span");
-  facts.className = "needs-match__facts";
-  const price = match.rentPerBed === null ? null : formatPerBed(match.rentPerBed.min, match.rentPerBed.max);
-  facts.textContent = [price, `${match.walkMinutes} min walk`].filter(Boolean).join(" · ");
-  button.append(name, facts);
-  button.addEventListener("click", () => onPick(match.building.id));
+  button.append(media);
+  if (match.rentPerBed) {
+    const price = document.createElement("span");
+    price.className = "needs-match__price";
+    price.textContent = formatPerBed(match.rentPerBed.min, match.rentPerBed.max);
+    button.append(price);
+  }
+  button.append(name);
+  button.addEventListener("click", () => card.onPick(match.building.id));
   item.append(button);
   return item;
 }

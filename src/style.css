@@ -1,11 +1,9 @@
 /* Barlow Semi Condensed for headings and navigation (a street-sign feel); Atkinson Hyperlegible, made to be easy to read, for everything else. */
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap");
+@import "./tokens.css";
 
 :root {
-  --illini-blue: #13294b;
-  --illini-orange: #e84a27;
-  --listing-blue: #1d4ed8;
-  --orange-dark: #c2410c;
+  /* Colors and motion live in tokens.css; these are only for the map's own pins and layers. */
   --added-purple: #7e22ce;
   --no-price-teal: #0d9488;
   /* The person's classes on the map; no other pin uses it (also CLASS_COLOR in openFreeMap.ts). */
@@ -16,17 +14,6 @@
   --walk-red: #f23c32;
   --walk-darkred: #811f1f;
   --leased-gray: #9aa5b1;
-  /*
-   * The app's look, like a campus wayfinding sign: Illini Blue for the navigation and headings, Illini
-   * Orange only for each screen's main action and for marking where you are, on cool "map paper".
-   */
-  --text: #16202e;
-  --muted: #556273;
-  --border: #d3dae3;
-  --surface: #ffffff;
-  --background: #eef1f5;
-  --error: #b91c1c;
-  --success: #15803d;
   /* Headings and navigation: a condensed sans with a street-sign feel. Everything else: made to be easy to read. */
   --sign-font: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --nav-width: 96px;
@@ -921,7 +908,7 @@ button[type="submit"],
   font: inherit;
   font-weight: 600;
   background: var(--illini-orange);
-  color: white;
+  color: var(--color-on-orange);
   border: none;
   border-radius: 6px;
   padding: 10px 16px;
@@ -1110,6 +1097,64 @@ button[type="submit"]:disabled,
   z-index: 1;
   border-color: white;
   box-shadow: 0 0 0 3px var(--illini-orange), 0 2px 6px rgb(0 0 0 / 40%);
+}
+
+/*
+ * Zoomed in, a priced building's dot becomes a pill with its lowest rent per bed, like Airbnb's and
+ * Redfin's maps; the open one turns orange. Farther out, the price stays hidden so pins don't pile up.
+ */
+.apartment-pin__price {
+  display: none;
+}
+
+.show-prices .apartment-pin--priced {
+  width: auto;
+  height: auto;
+  padding: 2px 8px;
+  border: 1.5px solid var(--navy-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px rgb(19 41 75 / 25%);
+}
+
+.show-prices .apartment-pin--priced .apartment-pin__price {
+  display: block;
+  font-family: var(--sign-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.show-prices .apartment-pin--priced.apartment-pin--leased {
+  background: var(--navy-50);
+  border-color: var(--leased-gray);
+}
+
+.show-prices .apartment-pin--priced.apartment-pin--leased .apartment-pin__price {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+/* Colored by walk to classes: the pill keeps its color, with text that stays readable on it. */
+.show-prices .apartment-pin--priced[data-walk]:not(.apartment-pin--leased) {
+  border-color: var(--color-surface);
+}
+
+.show-prices .apartment-pin--priced:is([data-walk="red"], [data-walk="darkred"]):not(.apartment-pin--leased) .apartment-pin__price {
+  color: #ffffff;
+}
+
+.show-prices .apartment-pin--priced.apartment-pin--selected {
+  z-index: 2;
+  background: var(--orange-500);
+  border-color: var(--color-surface);
+  box-shadow: 0 0 0 2px var(--navy-800), 0 4px 12px rgb(19 41 75 / 35%);
+}
+
+.show-prices .apartment-pin--priced.apartment-pin--selected .apartment-pin__price {
+  color: var(--color-on-orange);
+  text-decoration: none;
 }
 
 .apartment-pin--manual {
@@ -1450,12 +1495,13 @@ button[type="submit"]:disabled,
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  color: white;
+  color: var(--color-on-orange);
   background: var(--illini-orange);
   border-radius: 6px;
 }
 
 .building-details__photo {
+  position: relative;
   margin: 0;
 }
 
@@ -1469,10 +1515,17 @@ button[type="submit"]:disabled,
   border-radius: 6px;
 }
 
+/* The photo's credit sits on the photo, so the navy name band can join it directly below. */
 .building-details__photo figcaption {
-  margin-top: 3px;
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgb(11 26 51 / 60%);
+  color: #ffffff;
   font-size: 0.72rem;
-  color: var(--muted);
 }
 
 .building-details__photo a {
@@ -1602,6 +1655,13 @@ button[type="submit"]:disabled,
   /* Above the map's pins and route labels; below the details panel's edge on narrow maps. */
   z-index: 6;
   width: min(380px, calc(100% - 24px));
+}
+
+/* While an apartment's panel covers the map's right side, the search bar stops 12px short of it. */
+@media (min-width: 801px) {
+  .map-layout:has(> .details-panel:not([hidden])) .apartment-search {
+    width: min(380px, calc(100% - 24px - min(340px, 45%)));
+  }
 }
 
 .apartment-search input {
@@ -1874,39 +1934,112 @@ button[type="submit"]:disabled,
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
 }
 
+/* A match: photo first, then the price in big type, then the name (src/needsPanel.ts). */
 .needs-match {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 8px 12px;
+  align-items: stretch;
+  padding: 0;
   font: inherit;
   text-align: left;
   color: inherit;
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  background: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
   cursor: pointer;
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out);
 }
 
-.needs-match:hover,
-.needs-match:focus-visible {
-  border-color: var(--listing-blue);
+.needs-match:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised);
+}
+
+.needs-match:active {
+  transform: scale(0.98);
+  transition-duration: var(--dur-instant);
+}
+
+.needs-match__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  background: var(--navy-100);
+  color: var(--navy-400);
+}
+
+.needs-match__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* No photo: a navy tile with a building, so every card still leads with a picture. */
+.needs-match__media[data-empty="true"] {
+  background: var(--navy-800);
+  color: var(--navy-400);
+}
+
+.needs-match__media[data-empty="true"] .icon {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.5;
+}
+
+.needs-match__badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--orange-500);
+  color: var(--color-on-orange);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.needs-match__credit {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgb(11 26 51 / 55%);
+  color: #ffffff;
+  font-size: 0.7rem;
+}
+
+.needs-match__price {
+  padding: 10px 12px 0;
+  font-family: var(--sign-font);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text);
 }
 
 .needs-match__name {
-  font-weight: 600;
-  font-size: 0.92rem;
+  padding: 2px 12px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
 }
 
-.needs-match__facts {
-  color: var(--muted);
-  font-size: 0.82rem;
+.needs-match__media + .needs-match__name {
+  padding-top: 10px;
 }
 
 .needs__pages {
@@ -1986,7 +2119,7 @@ button[type="submit"]:disabled,
   padding: 1px 8px;
   border-radius: 999px;
   background: var(--illini-orange);
-  color: white;
+  color: var(--color-on-orange);
   font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
@@ -2497,7 +2630,7 @@ body[data-screen="roommates"] #roommates-section h2 {
   font-size: 0.75rem;
   line-height: 18px;
   text-align: center;
-  color: white;
+  color: var(--color-on-orange);
   background: var(--illini-orange);
 }
 
@@ -2713,7 +2846,7 @@ body[data-screen="roommates"] #roommates-section h2 {
 }
 
 .week__day-name.is-today .week__date {
-  color: white;
+  color: var(--color-on-orange);
   background: var(--illini-orange);
 }
 
@@ -2880,7 +3013,7 @@ body[data-screen="roommates"] #roommates-section h2 {
 }
 
 .cal__mini-day.is-today {
-  color: white;
+  color: var(--color-on-orange);
   font-weight: 700;
   background: var(--illini-orange);
 }
@@ -3018,7 +3151,7 @@ body[data-screen="roommates"] #roommates-section h2 {
 }
 
 .cal__month-date.is-today {
-  color: white;
+  color: var(--color-on-orange);
   font-weight: 700;
   background: var(--illini-orange);
 }
@@ -3999,7 +4132,7 @@ body[data-screen="roommates"] #roommates-section h2,
   font-family: var(--sign-font);
   font-size: 1.2rem;
   font-weight: 700;
-  color: white;
+  color: var(--color-on-orange);
   border-radius: 50%;
   background: var(--illini-orange);
 }
@@ -4461,4 +4594,84 @@ body[data-screen="roommates"] #roommates-section h2,
 .cal-classes__add {
   padding: 7px 14px;
   font-size: 0.9rem;
+}
+
+/*
+ * Color blocking (redesign step 4): navy carries whole areas instead of thin lines, so the screen
+ * reads in two colors at a glance, with orange only where something is chosen.
+ */
+.sidebar__tabs {
+  background: var(--navy-800);
+  border-bottom: none;
+}
+
+.sidebar__tabs [role="tab"] {
+  color: var(--navy-200);
+  transition: color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+
+.sidebar__tabs [role="tab"]:hover {
+  color: #ffffff;
+}
+
+.sidebar__tabs [role="tab"][aria-selected="true"] {
+  color: #ffffff;
+  border-bottom-color: var(--orange-500);
+}
+
+/* An apartment's name and price on a navy band, right under its photo. */
+.apartment-details__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--navy-800);
+}
+
+.building-details__photo + .apartment-details .apartment-details__hero {
+  margin-top: -14px;
+  position: relative;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.building-details__photo img {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.apartment-details__hero h3 {
+  color: #ffffff;
+  font-size: 1.35rem;
+}
+
+.apartment-details__hero .apartment-details__rent {
+  font-family: var(--sign-font);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--orange-500);
+}
+
+/* Compare's column names on a navy row. */
+#comparison-table thead th {
+  background: var(--navy-800);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+#comparison-table thead th button {
+  color: #ffffff;
+}
+
+#comparison-table thead th:first-child {
+  border-top-left-radius: var(--radius-sm);
+}
+
+#comparison-table thead th:last-child {
+  border-top-right-radius: var(--radius-sm);
+}
+
+tbody tr:hover {
+  background: var(--navy-50);
 }

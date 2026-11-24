@@ -1,0 +1,101 @@
+/*
+ * The app's design tokens: every color and motion timing, in one place. Palette "Quad Day" from the
+ * research (reports/Rich app visuals and motion.md): Illini Blue for text, navigation, and solid color
+ * blocks; Illini Orange as the signal (main buttons, the selected pin, "minutes to class" badges), always
+ * with navy text on it, since white or small orange text on white is too faint to read; cool, lightly
+ * blue-tinted neutrals. Contrast ratios are checked in tests/tokens.test.ts.
+ */
+:root {
+  /* Illini Blue, from light tints to the darkest navy. */
+  --navy-50: #eef2f8;
+  --navy-100: #dce4f0;
+  --navy-200: #b9c7dd;
+  --navy-400: #6c82a6;
+  --navy-600: #2a4572;
+  --navy-700: #1d3560;
+  --navy-800: #13294b;
+  --navy-900: #0b1a33;
+
+  /* Illini Orange; 600 (Altgeld, from the Illinois brand guide) is the orange that small text can use. */
+  --orange-50: #fff1e8;
+  --orange-100: #ffe6d6;
+  --orange-200: #ffc4a3;
+  --orange-500: #ff5f05;
+  --orange-600: #c84113;
+  --orange-700: #b33a0b;
+
+  /* Supporting colors from the Illinois brand guide: Industrial for links and routes, Harvest for stars. */
+  --industrial: #1d58a7;
+  --industrial-50: #eaf1fb;
+  --harvest: #fcb316;
+
+  /* Surfaces and text. */
+  --color-background: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: var(--navy-50);
+  --color-text: var(--navy-800);
+  --color-text-secondary: #4a5672;
+  --color-text-tertiary: #6b7690;
+  --color-border: #d9dee8;
+  --color-border-input: #8892a6;
+  --color-link: var(--industrial);
+  --color-on-orange: var(--navy-800);
+
+  /* Meaning: never the brand orange, so a warning never looks like a button. */
+  --color-success: #1e7a4c;
+  --color-success-bg: #e7f5ec;
+  --color-warning: #9a5b00;
+  --color-warning-bg: #fff4d6;
+  --color-error: #c0262d;
+  --color-error-bg: #fdecec;
+
+  /* Shape and depth. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(19 41 75 / 6%), 0 4px 14px rgb(19 41 75 / 8%);
+  --shadow-raised: 0 2px 4px rgb(19 41 75 / 8%), 0 12px 32px rgb(19 41 75 / 14%);
+
+  /* Motion: short and quick, ease-out (Material 3, IBM Carbon, Nielsen Norman Group). */
+  --dur-instant: 100ms;
+  --dur-quick: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 350ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+  /* The names the rest of the stylesheet already uses, pointed at the palette. */
+  --illini-blue: var(--navy-800);
+  --illini-orange: var(--orange-500);
+  --orange-dark: var(--orange-600);
+  --listing-blue: var(--industrial);
+  --text: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --border: var(--color-border);
+  --surface: var(--color-surface);
+  --background: var(--color-background);
+  --error: var(--color-error);
+  --success: var(--color-success);
+}
+
+/* Someone who has asked their computer for less motion gets instant changes (1ms, so "transition ended" still fires). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-quick: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

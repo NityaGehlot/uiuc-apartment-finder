@@ -20,7 +20,10 @@ export function buildApartmentDetails(apartment: Apartment, actions: BuildingAct
   const facts = document.createElement("div");
   const bedrooms = formatBedrooms(apartment.bedrooms);
   facts.textContent = `${bedrooms === "Studio" ? "Studio" : `${bedrooms} bed`} · ${apartment.address}`;
-  summary.append(title, rent, facts);
+  const hero = document.createElement("div");
+  hero.className = "apartment-details__hero";
+  hero.append(title, rent);
+  summary.append(hero, facts);
   details.append(summary);
 
   if (apartment.listingUrl) {

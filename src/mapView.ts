@@ -2,8 +2,8 @@ import { type Apartment, MANUAL_SOURCE } from "./apartment.ts";
 import { type BuildingWithDetails, formatRentRange } from "./apartmentBuilding.ts";
 import type { NeedsFit } from "./apartmentNeeds.ts";
 import type { CampusClass } from "./myClasses.ts";
-import { formatRentPerPerson } from "./format.ts";
-import { isFullyLeased } from "./listings.ts";
+import { formatDollars, formatRentPerPerson } from "./format.ts";
+import { isFullyLeased, rentPerBedRange } from "./listings.ts";
 import { walkBand } from "./walkColors.ts";
 import { categoryLabel, type NearbyPlace } from "./nearbyPlaces.ts";
 import type { NeighborhoodRentFeature } from "./rentBenchmarks.ts";
@@ -85,7 +85,17 @@ export function buildBuildingPin(building: BuildingWithDetails): HTMLElement {
     ...(leased ? ["apartment-pin--leased"] : []),
   ].join(" ");
   const label = price ? `${building.name}: ${price}` : building.name;
-  return buildPin(className, leased ? `${label} (fully leased)` : label);
+  const pin = buildPin(className, leased ? `${label} (fully leased)` : label);
+  // The lowest rent per bed, shown as a price pill once the map is zoomed in (like Airbnb's and Redfin's maps).
+  const lowest = rentPerBedRange(building.listing)?.min ?? building.details.rentPerPersonFrom ?? null;
+  if (lowest !== null) {
+    const pill = document.createElement("span");
+    pill.className = "apartment-pin__price";
+    pill.textContent = formatDollars(lowest);
+    pin.classList.add("apartment-pin--priced");
+    pin.append(pill);
+  }
+  return pin;
 }
 
 /** Shows how a building's pin fits the person's needs: faded when it doesn't, its own color when its price is unknown. */
