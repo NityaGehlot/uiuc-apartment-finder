@@ -14,6 +14,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import type { ApartmentBuilding } from "../src/apartmentBuilding.ts";
+import { findAmenities } from "../src/amenities.ts";
 import { type BuildingListing, cleanFloorPlans } from "../src/listings.ts";
 import { bestPageFor, pagesFromUrls } from "./landlordPages.ts";
 import { parseGreenStreet, parseJsm, parseMhm, parseSeven07, parseUniversityGroup, type RawFloorPlan } from "./listingParsers.ts";
@@ -101,6 +102,8 @@ interface PlannedRead {
   names: string;
   waitForMs?: number;
   toListings: (markdown: string) => [ApartmentBuilding, RawFloorPlan[]][];
+  /** Whether the page is about its building alone, so what it says about amenities is that building's. */
+  ownPage: boolean;
 }
 
 /** Works out which pages a source needs read, skipping what robots.txt forbids or was read recently. */
@@ -126,6 +129,7 @@ async function plannedReads(
       names: source.buildingName,
       waitForMs: source.waitForMs,
       toListings: (markdown) => matches.map((building) => [building, source.parse(markdown)]),
+      ownPage: true,
     }];
   }
 
@@ -138,6 +142,8 @@ async function plannedReads(
       url: source.url,
       names: `all ${source.landlord} buildings`,
       toListings: (markdown) => plansByBuilding(source.parse(markdown), buildings),
+      // A page about all of a landlord's buildings: its amenity talk isn't about any one of them.
+      ownPage: false,
     }];
   }
 
@@ -161,6 +167,7 @@ async function plannedReads(
     names: pageBuildings.map((building) => building.name).join(", "),
     waitForMs: source.waitForMs,
     toListings: (markdown) => pageBuildings.map((building) => [building, source.parse(markdown)]),
+    ownPage: true,
   }));
 }
 
@@ -202,15 +209,22 @@ async function main(): Promise<void> {
       }
       try {
         const markdown = await readPageText(read.url, apiKey, read.waitForMs);
+        const amenities = read.ownPage ? findAmenities(markdown) : [];
         let planCount = 0;
         for (const [building, buildingPlans] of read.toListings(markdown)) {
           const floorPlans = cleanFloorPlans(buildingPlans);
           planCount += floorPlans.length;
           if (floorPlans.length) {
-            listings[building.id] = { landlord: read.landlord, url: read.url, checkedOn: today.toISOString().slice(0, 10), floorPlans };
+            listings[building.id] = {
+              landlord: read.landlord,
+              url: read.url,
+              checkedOn: today.toISOString().slice(0, 10),
+              floorPlans,
+              ...(amenities.length ? { amenities } : {}),
+            };
           }
         }
-        console.log(`  ${read.names}: ${planCount} floor plan${planCount === 1 ? "" : "s"}`);
+        console.log(`  ${read.names}: ${planCount} floor plan${planCount === 1 ? "" : "s"}${amenities.length ? `; ${amenities.join(", ")}` : ""}`);
       } catch (error) {
         if (error instanceof StopReading) {
           throw error;

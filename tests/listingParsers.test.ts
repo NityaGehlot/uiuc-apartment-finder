@@ -33,6 +33,22 @@ Beds
     });
   });
 
+  it("reads a layout with a Virtual Tour link whose hidden title has a | in it", () => {
+    // As 209 E University Ave's page came back on 2026-11-22; these rows were being skipped.
+    const withTours = `|  |  | Beds | Baths | Price | Availability |
+| --- | --- | --- | --- | --- | --- |
+| Studio | [Virtual Tour](https://my.matterport.com/show/?m=3me3ebMrHCw&brand=0 "External Link | https://my.matterport.com/show/?m=3me3ebMrHCw&brand=0") | studio | 1.0 | $1200 | August 2027 |
+| 2 Bedroom | [Virtual Tour](https://my.matterport.com/show/?m=3me3ebMrHCw&brand=0 "External Link | https://my.matterport.com/show/?m=3me3ebMrHCw&brand=0") | 2 | 1.0 | $762.50-862.50/Bed \\| $1525-1725 | August 2027 |
+| 1 Bedroom (Available Now) |  | 1 | 1.0 | $1350 | Available Now |
+`;
+    const plans = cleanFloorPlans(parseGreenStreet(withTours));
+    expect(plans.map((plan) => [plan.name, plan.rentPerBedMin, plan.available])).toEqual([
+      ["Studio", 1200, "August 2027"],
+      ["1 Bedroom (Available Now)", 1350, "Available Now"],
+      ["2 Bedroom", 762.5, "August 2027"],
+    ]);
+  });
+
   it("uses the unit price when no per-bed price is shown, and keeps Leased", () => {
     const plans = cleanFloorPlans(parseGreenStreet(page));
     expect(plans.find((plan) => plan.name === "1 Bedroom")).toMatchObject({ rentPerBedMin: 1350 });

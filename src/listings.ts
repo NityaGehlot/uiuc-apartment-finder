@@ -1,3 +1,4 @@
+import { type Amenity, cleanAmenities } from "./amenities.ts";
 /**
  * Floor plans and prices read from landlords' own pages by `npm run fetch-listings`
  * (public/data/listings.json). Web pages are messy and change without warning, so everything read
@@ -24,6 +25,8 @@ export interface BuildingListing {
   /** The day the page was read, e.g. "2026-10-24". */
   checkedOn: string;
   floorPlans: FloorPlan[];
+  /** What the building's own page says it has (src/amenities.ts); absent when the page didn't say, or covers many buildings. */
+  amenities?: Amenity[];
 }
 
 /** A number read from a page, or null when it's missing or outside what makes sense for a campus apartment. */
@@ -169,6 +172,10 @@ export function applyListings<T extends { id: string; website: string | null; la
     if (!listing) {
       return building;
     }
-    return { ...building, listing, website: building.website ?? listing.url, landlord: building.landlord ?? listing.landlord };
+    // Only known amenities make it through, whatever the data file says.
+    const { amenities: rawAmenities, ...rest } = listing;
+    const amenities = cleanAmenities(rawAmenities);
+    const cleaned: BuildingListing = amenities.length ? { ...rest, amenities } : rest;
+    return { ...building, listing: cleaned, website: building.website ?? listing.url, landlord: building.landlord ?? listing.landlord };
   });
 }

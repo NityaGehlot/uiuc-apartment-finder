@@ -41,7 +41,8 @@ function tableRows(markdown: string): string[][] {
   return markdown
     .split("\n")
     .filter((line) => line.startsWith("|") && !/^\|[\s|:-]*$/.test(line))
-    .map((line) => line.replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim()));
+    // A link's title can hold a "|" ([Virtual Tour](url "External Link | url")), so links become just their text first.
+    .map((line) => line.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim()));
 }
 
 /** Green Street: a table of Beds, Baths, Price, Availability, with square feet in a block below it. */

@@ -3,6 +3,7 @@ import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from 
 import { MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
+import { amenityLabels } from "./amenities.ts";
 import { buildTrueCost, type CostAdjustments, trueCostOfPlans } from "./trueCost.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
@@ -89,6 +90,19 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
     facts.append(item);
   }
   summary.append(facts);
+  // What the landlord's page says the building has, as tags (src/amenities.ts).
+  const amenities = building.listing?.amenities ?? [];
+  if (amenities.length) {
+    const tags = document.createElement("ul");
+    tags.className = "building-details__amenities";
+    tags.setAttribute("aria-label", "Amenities");
+    for (const label of amenityLabels(amenities)) {
+      const tag = document.createElement("li");
+      tag.textContent = label;
+      tags.append(tag);
+    }
+    summary.append(tags);
+  }
   if (classes.length) {
     summary.append(buildClassWalks(building, classes));
   }

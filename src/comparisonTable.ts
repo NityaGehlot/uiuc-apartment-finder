@@ -60,6 +60,8 @@ const COLUMNS: Column[] = [
     render: (a, classes) => formatAverageWalk(a, classes) ?? "Add classes",
   },
   { label: "Available", sortValue: (a) => a.available, render: (a) => a.available || "—" },
+  // How many amenities its landlord's page lists; unknown ones sort last.
+  { label: "Amenities", sortValue: (a) => a.amenities?.length ?? null, render: (a) => a.amenities?.join(", ") || "—" },
   { label: "Pets", sortValue: (a) => a.petPolicy, render: (a) => a.petPolicy || "—" },
   { label: "Source", sortValue: (a) => a.source, render: (a) => a.source },
 ];

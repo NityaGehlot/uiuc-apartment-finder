@@ -4596,6 +4596,26 @@ body[data-screen="roommates"] #roommates-section h2,
   font-size: 0.9rem;
 }
 
+/* An apartment's amenities from its landlord's page, as small tags under its facts. */
+.building-details__amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.building-details__amenities li {
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--illini-blue);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
 /*
  * Color blocking (redesign step 4): navy carries whole areas instead of thin lines, so the screen
  * reads in two colors at a glance, with orange only where something is chosen.
