@@ -131,13 +131,59 @@ describe("the needs results", () => {
     expect(onPick).toHaveBeenCalledWith("far");
   });
 
-  it("shows five at first, and more on request", () => {
-    const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
-    panel.showResults(result(["A", "B", "C", "D", "E", "F", "G"]));
-    expect(document.querySelectorAll("#needs-matches li")).toHaveLength(5);
-    document.querySelector<HTMLButtonElement>("#needs-more")!.click();
-    expect(document.querySelectorAll("#needs-matches li")).toHaveLength(7);
-    expect(document.querySelector<HTMLButtonElement>("#needs-more")!.hidden).toBe(true);
+  describe("pages of matches", () => {
+    const names = () => [...document.querySelectorAll("#needs-matches .needs-match__name")].map((name) => name.textContent);
+    const pages = () => document.querySelector<HTMLElement>("#needs-pages")!;
+    const previous = () => document.querySelector<HTMLButtonElement>("#needs-previous")!;
+    const next = () => document.querySelector<HTMLButtonElement>("#needs-next")!;
+    const pageLabel = () => document.querySelector("#needs-page")!.textContent;
+    const fourteen = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N"];
+
+    it("shows six at a time (three rows of two), and the arrows swap in the next or previous six", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+      panel.showResults(result(fourteen));
+      expect(names()).toEqual(["A", "B", "C", "D", "E", "F"]);
+      expect(pageLabel()).toBe("Page 1 of 3");
+      expect(previous().disabled).toBe(true);
+      next().click();
+      expect(names()).toEqual(["G", "H", "I", "J", "K", "L"]);
+      expect(pageLabel()).toBe("Page 2 of 3");
+      expect(previous().disabled).toBe(false);
+      next().click();
+      expect(names()).toEqual(["M", "N"]);
+      expect(next().disabled).toBe(true);
+      previous().click();
+      expect(names()).toEqual(["G", "H", "I", "J", "K", "L"]);
+    });
+
+    it("has no arrows when every match fits on one page", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+      panel.showResults(result(fourteen));
+      expect(pages().hidden).toBe(false);
+      panel.showResults(result(["A", "B", "C", "D", "E", "F"]));
+      expect(pages().hidden).toBe(true);
+      expect(document.querySelector("#needs-more")).toBeNull();
+    });
+
+    it("goes back to page 1 when a filter changes", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => panel.showResults(result(fourteen)), onPick: () => {} });
+      panel.showResults(result(fourteen));
+      next().click();
+      choose("bedrooms", "2");
+      expect(pageLabel()).toBe("Page 1 of 3");
+      expect(names()[0]).toBe("A");
+    });
+
+    it("stays on its page when the same results show again, unless there are now fewer pages", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+      panel.showResults(result(fourteen));
+      next().click();
+      next().click();
+      panel.showResults(result(fourteen));
+      expect(pageLabel()).toBe("Page 3 of 3");
+      panel.showResults(result(fourteen.slice(0, 8)));
+      expect(pageLabel()).toBe("Page 2 of 2");
+    });
   });
 
   it("explains the no-price pin color in the key only while needs are chosen", () => {

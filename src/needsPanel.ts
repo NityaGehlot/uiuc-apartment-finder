@@ -2,7 +2,8 @@ import { type ApartmentNeeds, describeMatchCount, type NeedsMatch, type NeedsRes
 import { formatPerBed } from "./listings.ts";
 
 const STORAGE_KEY = "apartmentNeeds";
-const MATCHES_SHOWN_AT_FIRST = 5;
+/** Matches on each page of the list: three rows of two. The arrows swap in the next six. */
+const MATCHES_PER_PAGE = 6;
 
 /** The part of the browser's saved settings the box uses, so tests can hand it a stand-in. */
 type SettingsStorage = Pick<Storage, "getItem" | "setItem">;
@@ -48,7 +49,10 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
   const results = document.querySelector<HTMLElement>("#needs-results")!;
   const count = document.querySelector<HTMLElement>("#needs-count")!;
   const matchList = document.querySelector<HTMLOListElement>("#needs-matches")!;
-  const moreButton = document.querySelector<HTMLButtonElement>("#needs-more")!;
+  const pages = document.querySelector<HTMLElement>("#needs-pages")!;
+  const previousButton = document.querySelector<HTMLButtonElement>("#needs-previous")!;
+  const nextButton = document.querySelector<HTMLButtonElement>("#needs-next")!;
+  const pageLabel = document.querySelector<HTMLElement>("#needs-page")!;
   const savedNote = document.querySelector<HTMLElement>("#needs-saved")!;
   const noPriceKeyRow = document.querySelector('#map-key .map-key__dot[data-kind="no-price"]')!.closest<HTMLElement>("li")!;
 
@@ -60,7 +64,8 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
   }
   let account: NeedsStore | null = null;
   let lastResult: NeedsResult | null = null;
-  let shownCount = MATCHES_SHOWN_AT_FIRST;
+  /** The page showing, counting from 0. */
+  let page = 0;
 
   const fill = (needs: ApartmentNeeds) => {
     fields.rentRange.value = rentRangeValue(needs);
@@ -109,7 +114,7 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
 
   const update = (needs: ApartmentNeeds) => {
     current = needs;
-    shownCount = MATCHES_SHOWN_AT_FIRST;
+    page = 0;
     try {
       storage.setItem(STORAGE_KEY, JSON.stringify(needs));
     } catch {
@@ -142,16 +147,25 @@ export function setUpNeedsPanel(options: NeedsPanelOptions): NeedsPanel {
     fill(NO_NEEDS);
     update(NO_NEEDS);
   });
-  moreButton.addEventListener("click", () => {
-    shownCount += MATCHES_SHOWN_AT_FIRST;
+  const turnPage = (step: number) => {
+    page += step;
     if (lastResult) {
       renderMatches(lastResult);
     }
-  });
+  };
+  previousButton.addEventListener("click", () => turnPage(-1));
+  nextButton.addEventListener("click", () => turnPage(1));
 
   function renderMatches(result: NeedsResult): void {
-    matchList.replaceChildren(...result.matches.slice(0, shownCount).map((match) => buildMatchItem(match, options.onPick)));
-    moreButton.hidden = result.matches.length <= shownCount;
+    const pageCount = Math.max(1, Math.ceil(result.matches.length / MATCHES_PER_PAGE));
+    // Fewer matches than before can leave the page past the end; show the last one instead.
+    page = Math.min(Math.max(page, 0), pageCount - 1);
+    const first = page * MATCHES_PER_PAGE;
+    matchList.replaceChildren(...result.matches.slice(first, first + MATCHES_PER_PAGE).map((match) => buildMatchItem(match, options.onPick)));
+    pages.hidden = pageCount === 1;
+    pageLabel.textContent = `Page ${page + 1} of ${pageCount}`;
+    previousButton.disabled = page === 0;
+    nextButton.disabled = page === pageCount - 1;
   }
 
   current = apply(current);

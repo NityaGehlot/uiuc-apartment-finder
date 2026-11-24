@@ -1872,8 +1872,35 @@ button[type="submit"]:disabled,
   font-size: 0.82rem;
 }
 
-.needs__results #needs-more {
+.needs__pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.needs__pages[hidden] {
+  display: none;
+}
+
+.needs__page-arrow {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.needs__page-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 @media (max-width: 600px) {

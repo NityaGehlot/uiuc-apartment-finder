@@ -170,7 +170,11 @@
               <div id="needs-results" class="needs__results" hidden>
                 <p id="needs-count" class="needs__count" role="status" aria-live="polite"></p>
                 <ol id="needs-matches" class="needs__matches" aria-label="Best matches, closest walk first"></ol>
-                <button type="button" id="needs-more" class="link-button" hidden>Show more</button>
+                <nav id="needs-pages" class="needs__pages" aria-label="Pages of matches" hidden>
+                  <button type="button" id="needs-previous" class="needs__page-arrow" aria-label="Previous page">‹</button>
+                  <span id="needs-page" aria-live="polite"></span>
+                  <button type="button" id="needs-next" class="needs__page-arrow" aria-label="Next page">›</button>
+                </nav>
               </div>
             </form>
             <div class="walk-colors" data-screens="apartments">
