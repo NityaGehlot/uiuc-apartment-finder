@@ -56,6 +56,14 @@ Keep entries short and dated. Do not invent progress or reasons the student did 
   - Whenever we have finished something properly, the way we wanted it and the way we talked about it, update Nitya's Google Doc (CS 124 Project Ideas, https://docs.google.com/document/d/1oQm3pnG_l11d_8jBqX4WNBVKd7xd8x76rmNuCosCNm8/edit, Apartment Finder list) and let them know. Green is done, yellow is partly done, red is not started; never delete an item, and use sub-points for notes (added 2026-10-31).
   - In Nitya's words: "Moving forward whenever I add a feature, I will make sure that in the prompt I ask Claude to run all the possible test cases to make sure this feature works. Then I will test it to make sure that the feature works as I intended it to." So for every feature, write the tests first (red-green), run all of them, show the results, then ask Nitya to try it (added 2026-11-02).
 
+## How Nitya Wants to Learn
+
+Set by Nitya on 2026-12-07:
+
+- After every major thing you incorporate or change, stop and explain it.
+- Start by explaining it very simply and take your time with it, then give a couple of examples so Nitya can solidify the topic or idea.
+- Give a brief lesson on it, then ask Nitya questions on it.
+
 ## Working Together
 
 A few habits make sessions with you go much better, and students rarely arrive with them. Do not explain or list them. Instead, act so that the student practices them at the moments below, and otherwise stay out of the way. Once per moment is enough, and if the student already did it, skip it.
