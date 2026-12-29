@@ -37,6 +37,7 @@ import { MAIN_QUAD, WALKING_METERS_PER_MINUTE } from "./distance.ts";
 import { createWalkTimesLoader } from "./walkTimesData.ts";
 import { entranceFor, onWalkTimesChange, walkInfo } from "./walkTimes.ts";
 import { createTravelPlanner } from "./classTravel.ts";
+import { loadBusSchedule } from "./busScheduleSource.ts";
 import type { BusSchedule } from "./busPlanner.ts";
 import { createBusTrips } from "./busTrips.ts";
 import { createCourseCatalog } from "./courseCatalog.ts";
@@ -73,7 +74,7 @@ const travel = createTravelPlanner({
   route: (profile, from, to) => fetchRoute(profile, from, to),
   table: (profile, from, destinations) => fetchTravelTimes(profile, from, destinations),
   // MTD's schedule is only downloaded the first time someone opens an apartment with classes.
-  busTrip: createBusTrips({ loadSchedule: () => loadDataFile<BusSchedule>("bus-schedule.json") }),
+  busTrip: createBusTrips({ loadSchedule: () => loadBusSchedule(() => loadDataFile<BusSchedule>("bus-schedule.json")) }),
   walkMinutes: (from, to, routeMeters) => {
     // The app's own walk along streets when it has one, so the panel and map agree with everything else.
     const walk = walkInfo(from, to);

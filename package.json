@@ -23,7 +23,8 @@
     "fetch-entrances": "tsx scripts/fetchBuildingEntrances.ts",
     "build-walk-times": "tsx scripts/buildWalkTimes.ts",
     "fetch-courses": "tsx scripts/fetchCourses.ts",
-    "fetch-bus-schedule": "tsx scripts/fetchBusSchedule.ts"
+    "fetch-bus-schedule": "tsx scripts/fetchBusSchedule.ts",
+    "update-bus-schedule": "tsx scripts/updateBusSchedule.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",

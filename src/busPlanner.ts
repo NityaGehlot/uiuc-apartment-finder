@@ -122,6 +122,79 @@ export function busOptions(schedule: BusSchedule, from: LatLng, to: LatLng, maxW
 const DAY_MS = 24 * 60 * 60 * 1000;
 const dayNumber = (date: string) => Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10))) / DAY_MS;
 
+/** Which day of the saved schedule to read for a class date, and, when that's an estimate, whose schedule it is. */
+export interface ScheduleDay {
+  date: string;
+  estimatedFrom: "spring" | "summer" | "fall" | null;
+}
+
+/** "fall" for a date from August on, "spring" through mid-May. */
+function semesterOf(date: string): "spring" | "summer" | "fall" {
+  const monthAndDay = date.slice(5);
+  return monthAndDay >= "08-01" ? "fall" : monthAndDay <= "05-15" ? "spring" : "summer";
+}
+
+/** Counting every bus takes a moment, so each schedule's normal days are worked out once. */
+const normalDays = new WeakMap<BusSchedule, Map<number, number>>();
+
+/**
+ * For each weekday (0 is Sunday), a day with that weekday's usual number of buses, counted from
+ * feedStart. Break weeks and holidays run fewer buses, so the most common number is a normal week's.
+ */
+function normalDayByWeekday(schedule: BusSchedule): Map<number, number> {
+  const known = normalDays.get(schedule);
+  if (known) {
+    return known;
+  }
+  const busesOn = busesPerDay(schedule);
+  const firstWeekday = new Date(dayNumber(schedule.feedStart) * DAY_MS).getUTCDay();
+  const daysByCount = new Map<number, Map<number, number[]>>();
+  for (const [day, buses] of [...busesOn].sort((a, b) => a[0] - b[0])) {
+    const weekday = (firstWeekday + day) % 7;
+    const counts = daysByCount.get(weekday) ?? daysByCount.set(weekday, new Map()).get(weekday)!;
+    counts.set(buses, [...(counts.get(buses) ?? []), day]);
+  }
+  const normal = new Map(
+    [...daysByCount].map(([weekday, counts]) => {
+      const usual = [...counts.values()].reduce((most, days) => (days.length > most.length ? days : most));
+      return [weekday, usual[usual.length - 1]] as const;
+    }),
+  );
+  normalDays.set(schedule, normal);
+  return normal;
+}
+
+/** How many buses run on each day that has any, counted from feedStart. */
+export function busesPerDay(schedule: BusSchedule): Map<number, number> {
+  const tripsPerService = new Map<number, number>();
+  for (const [, service] of schedule.patterns.flatMap((pattern) => pattern.trips)) {
+    tripsPerService.set(service, (tripsPerService.get(service) ?? 0) + 1);
+  }
+  const buses = new Map<number, number>();
+  for (const [service, trips] of tripsPerService) {
+    for (const day of schedule.services[service] ?? []) {
+      buses.set(day, (buses.get(day) ?? 0) + trips);
+    }
+  }
+  return buses;
+}
+
+/**
+ * The day to look up buses on: the class date itself when the schedule covers it, or else a normal
+ * week's same weekday as an estimate. Null when no buses run on that weekday.
+ */
+export function scheduleDayFor(schedule: BusSchedule, date: string): ScheduleDay | null {
+  if (date >= schedule.feedStart && date <= schedule.feedEnd) {
+    return { date, estimatedFrom: null };
+  }
+  const day = normalDayByWeekday(schedule).get(new Date(dayNumber(date) * DAY_MS).getUTCDay());
+  if (day === undefined) {
+    return null;
+  }
+  const normalDate = new Date((dayNumber(schedule.feedStart) + day) * DAY_MS).toISOString().slice(0, 10);
+  return { date: normalDate, estimatedFrom: semesterOf(normalDate) };
+}
+
 /** The latest bus that gets you to class by `arriveBy` (minutes after midnight) on that date, or null. */
 export function latestBusFor(schedule: BusSchedule, options: BusOption[], date: string, arriveBy: number): BusDeparture | null {
   const day = dayNumber(date) - dayNumber(schedule.feedStart);

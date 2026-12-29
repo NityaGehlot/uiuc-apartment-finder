@@ -1,4 +1,4 @@
-import { type BusOption, clockTime, latestBusFor, MAX_WALK_TO_STOP_MINUTES, nextMeeting } from "./busPlanner.ts";
+import { type BusOption, clockTime, latestBusFor, MAX_WALK_TO_STOP_MINUTES, nextMeeting, scheduleDayFor } from "./busPlanner.ts";
 import { classSpots } from "./classMarkers.ts";
 import { TRAVEL_MODES, type TravelPlanner, type Trip } from "./classTravel.ts";
 import type { LatLng } from "./distance.ts";
@@ -9,7 +9,9 @@ const NO_BUS_YET = "Bus times aren't available right now.";
 
 /**
  * Which bus, and when to leave for the class's next meeting: "22 Illini from Green & Wright to Illini Union ·
- * Leave by 7:58 AM for Mon's 8:30 AM class", ending "· Walking is faster (8 min)" when it is. The leave-by bus can be a different route from the fastest one.
+ * Leave by 7:58 AM for Mon's 8:30 AM class". For dates MTD hasn't posted, it's "Leave by about 7:58 AM …
+ * (based on fall's schedule)". It ends "· Walking is faster (8 min)" when it is. The leave-by bus can be a
+ * different route from the fastest one.
  */
 export function describeBus(trip: Trip | null | undefined, campusClass: CampusClass, now: Date, walk?: Trip | null): string {
   if (trip === undefined) {
@@ -18,17 +20,18 @@ export function describeBus(trip: Trip | null | undefined, campusClass: CampusCl
   if (trip === null || !trip.bus) {
     return NO_BUS_YET;
   }
-  const { schedule } = trip.bus;
   // Where to get on and off, and the walk from the stop when it's a long one.
   const which = (option: BusOption) =>
     `${option.routeName} from ${option.boardStop} to ${option.alightStop}${option.walkFrom > MAX_WALK_TO_STOP_MINUTES ? `, then a ${option.walkFrom}-min walk` : ""}`;
-  const { option, departure, meeting } = busChoice(trip.bus, campusClass, now);
+  const { option, departure, meeting, scheduleDay } = busChoice(trip.bus, campusClass, now);
   const classTime = meeting && `${meeting.day}'s ${clockTime(meeting.start)} class`;
   const parts = [which(option)];
-  if (meeting && meeting.date > schedule.feedEnd) {
+  if (meeting && !scheduleDay) {
     parts.push(`MTD hasn't posted the schedule for ${classTime} yet`);
-  } else if (meeting) {
-    parts.push(departure ? `Leave by ${clockTime(departure.leaveAt)} for ${classTime}` : `No bus gets there in time for ${classTime}`);
+  } else if (meeting && scheduleDay) {
+    const from = scheduleDay.estimatedFrom;
+    const leaveBy = departure && `Leave by ${from ? "about " : ""}${clockTime(departure.leaveAt)} for ${classTime}`;
+    parts.push(`${leaveBy ?? `No bus gets there in time for ${classTime}`}${from ? ` (based on ${from}'s schedule)` : ""}`);
   }
   if (trip.walkIsFaster) {
     parts.push(walk ? `Walking is faster (${walk.minutes} min)` : "Walking is faster");
@@ -40,8 +43,9 @@ export function describeBus(trip: Trip | null | undefined, campusClass: CampusCl
 function busChoice(bus: NonNullable<Trip["bus"]>, campusClass: CampusClass, now: Date) {
   const { schedule, options } = bus;
   const meeting = campusClass.schedule ? nextMeeting(campusClass.schedule, now) : null;
-  const departure = meeting && meeting.date <= schedule.feedEnd ? latestBusFor(schedule, options, meeting.date, meeting.start) : null;
-  return { option: departure?.option ?? options[0], departure, meeting };
+  const scheduleDay = meeting && scheduleDayFor(schedule, meeting.date);
+  const departure = scheduleDay ? latestBusFor(schedule, options, scheduleDay.date, meeting.start) : null;
+  return { option: departure?.option ?? options[0], departure, meeting, scheduleDay };
 }
 
 /** Dark text on a light route color, white on a dark one. */

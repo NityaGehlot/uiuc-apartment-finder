@@ -1,0 +1,61 @@
+# Checks MTD's published bus schedule every day and, when a new fall or spring one (or a correction) is
+# posted, saves it to the "bus-data" branch, where the live app reads it. No keys, no Mac, and no
+# publishing needed. If a check fails, GitHub emails Nitya and the app keeps the times it has.
+# Run it any time from the Actions tab with "Run workflow".
+name: Update bus times
+
+on:
+  schedule:
+    - cron: "23 10 * * *" # Every day, about 5 a.m. in Champaign.
+  workflow_dispatch:
+
+permissions:
+  contents: write # To save the new schedule.
+  actions: write # To keep this check switched on (last step).
+
+concurrency: update-bus-schedule
+
+jobs:
+  update:
+    # Only in the public repository, whose bus-data branch the app reads.
+    if: github.repository == 'NityaGehlot/uiuc-apartment-finder'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Open the bus-data branch, or start it from the schedule that comes with the app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin bus-data; then
+            git fetch --depth 1 origin bus-data
+            git worktree add -B bus-data "$RUNNER_TEMP/bus-data" FETCH_HEAD
+          else
+            git worktree add --orphan -b bus-data "$RUNNER_TEMP/bus-data"
+            cp public/data/bus-schedule.json "$RUNNER_TEMP/bus-data/"
+          fi
+      - name: Check MTD's schedule
+        run: npm run update-bus-schedule -- "$RUNNER_TEMP/bus-data/bus-schedule.json"
+      - name: Save it if it changed
+        working-directory: ${{ runner.temp }}/bus-data
+        run: |
+          git add bus-schedule.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+            exit 0
+          fi
+          git commit -m "Update bus times from MTD's published schedule"
+          git push origin bus-data
+      # GitHub switches off scheduled jobs after 60 days without a change to the repository; turning
+      # this one on again each day is meant to restart that count.
+      - name: Keep the daily check switched on
+        if: always()
+        run: gh workflow enable update-bus-schedule.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
