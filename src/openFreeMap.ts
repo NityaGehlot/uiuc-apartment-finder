@@ -1,5 +1,4 @@
 import * as maplibregl from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 // "?url" makes Vite copy MapLibre's background worker into the build and give us its address.
 import mapWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Apartment } from "./apartment.ts";

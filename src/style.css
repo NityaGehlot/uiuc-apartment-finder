@@ -962,10 +962,6 @@ button[type="submit"]:disabled,
   box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);
 }
 
-.quad-marker {
-  position: relative;
-}
-
 .quad-marker__dot {
   position: absolute;
   left: -7px;
@@ -1025,11 +1021,6 @@ button[type="submit"]:disabled,
   background: var(--listing-blue);
   border: 2.5px solid white;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
-  transition: transform 0.15s;
-}
-
-.apartment-pin:hover {
-  transform: scale(1.35);
 }
 
 .apartment-pin--building {
@@ -2220,7 +2211,6 @@ button[type="submit"]:disabled,
  * color (--class-color, set in src/classMarkers.ts) so it matches the route to it.
  */
 .class-marker {
-  position: relative;
   padding: 3px 8px;
   border-radius: 6px;
   background: var(--class-color, var(--class-pink));

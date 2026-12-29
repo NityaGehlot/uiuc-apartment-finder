@@ -2,10 +2,10 @@
 const SLACK_PX = 4;
 
 /**
- * Whether the page is taller than the window. While it is, scrolling over the map scrolls the page,
- * and zooming the map takes ⌘ or Ctrl (or two fingers on a phone); when everything fits, the scroll
- * wheel zooms the map as usual.
+ * Whether moving over the map should move the page instead, with two fingers to move the map. Only on
+ * a touch screen with more page below, where the map fills most of the screen and would trap a
+ * one-finger swipe. With a mouse or trackpad, a plain scroll always zooms the map.
  */
-export function pageScrolls(pageHeight: number, windowHeight: number): boolean {
-  return pageHeight > windowHeight + SLACK_PX;
+export function mapYieldsToPage({ pageHeight, windowHeight, touchScreen }: { pageHeight: number; windowHeight: number; touchScreen: boolean }): boolean {
+  return touchScreen && pageHeight > windowHeight + SLACK_PX;
 }

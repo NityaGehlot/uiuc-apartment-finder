@@ -57,7 +57,7 @@ export interface ApartmentMapView {
   highlight(selection: MapSelection | null): void;
   /** Called when the map becomes visible again, so it can resize to fit its box. */
   onShown(): void;
-  /** While the page scrolls, the scroll wheel scrolls it and zooming the map takes ⌘ or Ctrl (src/mapScrolling.ts). */
+  /** On a phone with more page below, one finger over the map moves the page, and two move the map (src/mapScrolling.ts). */
   setScrollFriendly(on: boolean): void;
 }
 

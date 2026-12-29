@@ -1,3 +1,5 @@
+// MapLibre's styles come before ours, the order the built site uses, so the app looks the same in both.
+import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
@@ -51,7 +53,7 @@ import { addPickedClasses } from "./myClassesService.ts";
 import { accountCalendarStore } from "./calendarService.ts";
 import { accountNeedsStore } from "./needsService.ts";
 import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
-import { pageScrolls } from "./mapScrolling.ts";
+import { mapYieldsToPage } from "./mapScrolling.ts";
 import { fillIcons } from "./icons.ts";
 
 // The page's own icons (navigation, close buttons), before anything else reads it.
@@ -268,11 +270,17 @@ watchAccount((state) => {
 /** Whether the map has zoomed to the classes since My classes opened, so it does once they've loaded. */
 let classesFitted = false;
 /**
- * While the page is taller than the window, scrolling over the map scrolls the page and zooming takes
- * ⌘ or Ctrl, so the map can't trap someone trying to reach what's below it (src/mapScrolling.ts).
+ * On a phone, while the page is taller than the window, one finger over the map moves the page, so the
+ * map can't trap someone trying to reach what's below it (src/mapScrolling.ts).
  */
 function updateMapScrolling(): void {
-  apartmentMap.setScrollFriendly(pageScrolls(document.documentElement.scrollHeight, window.innerHeight));
+  apartmentMap.setScrollFriendly(
+    mapYieldsToPage({
+      pageHeight: document.documentElement.scrollHeight,
+      windowHeight: window.innerHeight,
+      touchScreen: window.matchMedia("(pointer: coarse)").matches,
+    }),
+  );
 }
 window.addEventListener("resize", updateMapScrolling);
 window.addEventListener("load", updateMapScrolling);
