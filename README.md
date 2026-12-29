@@ -32,6 +32,17 @@ npm run fetch-bus-schedule  # download MTD's bus schedule (GTFS) into public/dat
 npm run fetch-listings   # read floor plans and prices from landlords' pages with Firecrawl (needs a free key, below)
 ```
 
+## Publishing
+
+The app is live at https://uiuc-apartment-finder.web.app (Firebase Hosting, free plan). Pushing to GitHub doesn't change it; deploying does:
+
+```bash
+npm run build && npm run preview  # look at the finished site on this computer first
+npm run deploy                    # build it and publish it
+```
+
+This needs the [Firebase CLI](https://firebase.google.com/docs/cli) and `firebase login` with the Google account that owns the project.
+
 ## Accounts (Firebase)
 
 Sign-in and profiles use Firebase (free Spark plan, no credit card). The project's web config is in `src/firebaseConfig.ts`; it isn't secret, because Firebase protects data with security rules. If you change `firestore.rules`, paste it into the Firebase console (Firestore Database → Rules → Publish). Sign-in methods turned on in the console: Email/Password and Google. When the app is published at a new address, add that address under Authentication → Settings → Authorized domains, or Google sign-in won't work there.

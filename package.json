@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "deploy": "npm run build && firebase deploy --only hosting",
     "test:firebase": "firebase emulators:exec --only firestore --project demo-apartment-finder \"vitest run --config vitest.emulator.config.ts\"",
     "fetch-buildings": "tsx scripts/fetchCampusBuildings.ts",
     "fetch-apartments": "tsx scripts/fetchApartmentBuildings.ts",
