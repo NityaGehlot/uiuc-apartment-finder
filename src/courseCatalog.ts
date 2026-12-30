@@ -49,15 +49,22 @@ export interface ClassSchedule {
   endDate?: string;
 }
 
-/** "MATH 231", "math231", or a CRN like "46882" / "CRN 46882"; null when it's not one yet. */
-export function parseCourseQuery(text: string): { subject: string; number: string } | { crn: string } | null {
-  const trimmed = text.trim();
+/**
+ * "MATH 231", "math-231", "MATH 231 EDE" (with its section), or a CRN like "46882" / "CRN 46882"; null when
+ * it's not one yet.
+ */
+export function parseCourseQuery(text: string): { subject: string; number: string; section?: string } | { crn: string } | null {
+  const trimmed = text.trim().replace(/[.,]+$/, "");
   const crn = /^(?:crn\s*:?\s*)?(\d{5})$/i.exec(trimmed);
   if (crn) {
     return { crn: crn[1] };
   }
-  const course = /^([a-z]{2,4})\s*(\d{3}[a-z]?)$/i.exec(trimmed);
-  return course ? { subject: course[1].toUpperCase(), number: course[2].toUpperCase() } : null;
+  const course = /^([a-z]{2,4})[\s-]*(\d{3}[a-z]?)(?:[\s,-]+(?:sec(?:tion|\.)?\s+)?([a-z0-9]{1,3}[@#!]?))?$/i.exec(trimmed);
+  if (!course) {
+    return null;
+  }
+  const [, subject, number, section] = course.map((part) => part?.toUpperCase());
+  return { subject, number, ...(section ? { section } : {}) };
 }
 
 /** "13:00" → { "1:00", "PM" }. */

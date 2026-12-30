@@ -102,6 +102,15 @@ describe("parseCourseQuery", () => {
     });
   });
 
+  it("understands dashes, stray periods, and a section after the course", () => {
+    expect(parseCourseQuery("Math-231")).toEqual({ subject: "MATH", number: "231" });
+    expect(parseCourseQuery("math 231.")).toEqual({ subject: "MATH", number: "231" });
+    expect(parseCourseQuery("MATH 231 EDE")).toEqual({ subject: "MATH", number: "231", section: "EDE" });
+    expect(parseCourseQuery("cs-124-al1")).toEqual({ subject: "CS", number: "124", section: "AL1" });
+    expect(parseCourseQuery("CS 124 section AL1")).toEqual({ subject: "CS", number: "124", section: "AL1" });
+    expect(parseCourseQuery("CS 124, 1")).toEqual({ subject: "CS", number: "124", section: "1" });
+  });
+
   it("understands a CRN", () => {
     expect(parseCourseQuery("46882")).toEqual({ crn: "46882" });
     expect(parseCourseQuery("CRN 46882")).toEqual({ crn: "46882" });
@@ -109,6 +118,8 @@ describe("parseCourseQuery", () => {
 
   it("returns nothing for something that isn't a course yet", () => {
     expect(parseCourseQuery("math")).toBeNull();
+    expect(parseCourseQuery("math 231 and cs 124")).toBeNull();
+    expect(parseCourseQuery("math 2311")).toBeNull();
     expect(parseCourseQuery("")).toBeNull();
   });
 });

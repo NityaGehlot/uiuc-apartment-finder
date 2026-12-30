@@ -32,6 +32,8 @@ interface FoundCourse {
   number: string;
   course: CatalogCourse;
   checkedCrns: Set<string>;
+  /** A section typed after the course that the course doesn't have. */
+  missingSection?: string;
   /** When each pasted section begins and ends, by CRN, as the Self-Service page said. */
   datesByCrn?: Map<string, { startDate?: string; endDate?: string }>;
 }
@@ -122,7 +124,7 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
     addButton.hidden = courses.length === 0;
   }
 
-  /** The course for what was typed, with a CRN's own section checked; or a message saying why there's none. */
+  /** The course for what was typed, with the section typed (or a CRN's own) checked; or a message saying why there's none. */
   async function lookUp(text: string): Promise<FoundCourse | string> {
     const query = parseCourseQuery(text);
     if (!query) {
@@ -137,10 +139,14 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
     if (!course) {
       return `${where.subject} ${where.number} isn't offered in ${label}. Check the number, or pick another semester.`;
     }
+    const typedSection = "crn" in query ? undefined : query.section;
+    const crn = "crn" in query ? query.crn : course.sections.find((each) => each.section.toUpperCase() === typedSection)?.crn;
     return {
-      ...where,
+      subject: where.subject,
+      number: where.number,
       course,
-      checkedCrns: new Set("crn" in query ? [query.crn] : []),
+      checkedCrns: new Set(crn ? [crn] : []),
+      ...(typedSection && !crn ? { missingSection: typedSection } : {}),
     };
   }
 
@@ -155,8 +161,12 @@ export function setUpClassFinder(root: HTMLElement, services: ClassFinderService
       return;
     }
     show([result]);
-    // A course can have dozens of sections; bring the CRN's own one into view.
+    // A course can have dozens of sections; bring the one asked for into view.
     results.querySelector<HTMLInputElement>("input:checked")?.parentElement?.scrollIntoView({ block: "nearest" });
+    if (result.missingSection) {
+      setStatus(`${result.subject} ${result.number} has no section ${result.missingSection} in ${semester().label}. Check the sections you're in.`);
+      return;
+    }
     setStatus(result.checkedCrns.size ? "Here's that section. Check any others you're in too, like its lecture or lab." : "Check the sections you're in.");
   });
 

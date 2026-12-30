@@ -68,6 +68,14 @@ describe("the search box on the map", () => {
     expect(results()).toEqual([["Campus Instructional Facility", "Campus building"]]);
   });
 
+  it("suggests apartments for a typo, but not beside a campus building that matches as typed", () => {
+    type("sevn07");
+    expect(results().map(([name]) => name)).toEqual(["Seven07"]);
+    showScreen("classes");
+    type("siebel center");
+    expect(results()).toEqual([["Siebel Center for Computer Science", "Campus building"]]);
+  });
+
   it("shows a picked campus building on the map, and a picked apartment the usual way", () => {
     showScreen("classes");
     type("siebel");

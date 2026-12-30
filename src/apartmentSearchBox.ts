@@ -74,11 +74,14 @@ export function setUpApartmentSearchBox(handlers: {
   });
 
   function findMatches(query: string): SearchMatch[] {
-    const apartments = searchBuildings(query, buildings).map((building): SearchMatch => ({ kind: "apartment", building }));
+    const campus = onClasses()
+      ? suggestBuildings(query, campusBuildings).map(({ building, abbreviation }): SearchMatch => ({ kind: "campus", building, abbreviation }))
+      : [];
+    // A campus building that matches as typed means it wasn't a typo for an apartment.
+    const apartments = searchBuildings(query, buildings, { guess: campus.length === 0 }).map((building): SearchMatch => ({ kind: "apartment", building }));
     if (!onClasses()) {
       return apartments;
     }
-    const campus = suggestBuildings(query, campusBuildings).map(({ building, abbreviation }): SearchMatch => ({ kind: "campus", building, abbreviation }));
     return [...apartments.slice(0, PER_KIND_ON_CLASSES), ...campus.slice(0, PER_KIND_ON_CLASSES)];
   }
 

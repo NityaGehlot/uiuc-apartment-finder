@@ -153,6 +153,20 @@ describe("finding a class by course", () => {
     expect(status()).toBe("No class has CRN 12345 in Fall 2026.");
   });
 
+  it("checks the section typed after the course", async () => {
+    await search("math 231 ede");
+    const checked = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:checked')].map((box) => box.value);
+    expect(checked).toEqual(["46882"]);
+    expect(status()).toBe("Here's that section. Check any others you're in too, like its lecture or lab.");
+  });
+
+  it("shows the course's sections when the one typed doesn't exist", async () => {
+    await search("MATH 231 ZZ9");
+    expect(root.querySelectorAll('input[type="checkbox"]')).toHaveLength(2);
+    expect(root.querySelectorAll('input[type="checkbox"]:checked')).toHaveLength(0);
+    expect(status()).toBe("MATH 231 has no section ZZ9 in Fall 2026. Check the sections you're in.");
+  });
+
   it("explains how to type a course", async () => {
     await search("calc");
     expect(status()).toBe('Type a course like "MATH 231" or a 5-digit CRN like 46882.');
