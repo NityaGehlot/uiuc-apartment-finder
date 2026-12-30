@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
 import { buildBuildingDetails } from "../src/buildingDetails.ts";
@@ -93,4 +94,11 @@ describe("Share in chat, in an apartment's panel", () => {
     await vi.waitFor(() => expect(button.textContent).toBe("Couldn't share it. Try again"));
     expect(button.disabled).toBe(false);
   });
+});
+
+it("draws the group icon in white, so it shows on its navy circle", () => {
+  const css = readFileSync("src/style.css", "utf8");
+  const groupBadge = css.match(/\.share-dialog__option\[data-kind="group"\] \.share-dialog__badge\s*\{([^}]*)\}/)![1];
+  expect(groupBadge).toContain("background: var(--illini-blue)");
+  expect(groupBadge).toMatch(/[^-]color: #ffffff;/);
 });

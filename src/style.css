@@ -4134,6 +4134,7 @@ body[data-screen="roommates"] #roommates-section h2,
 
 /* A group chat's badge: the people icon in Illini Blue, like the navigation bar's Roommates. */
 .share-dialog__option[data-kind="group"] .share-dialog__badge {
+  color: #ffffff;
   background: var(--illini-blue);
 }
 
