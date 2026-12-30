@@ -2071,16 +2071,11 @@ button[type="submit"]:disabled,
 }
 
 /* Compare: how each apartment does on what the person is looking for (src/needsFit.ts). */
-.fit-cell {
-  min-width: 190px;
-}
-
 .fit-checks {
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: 0.85rem;
-  white-space: nowrap;
 }
 
 .fit-checks [data-result="yes"] {
@@ -2095,18 +2090,9 @@ button[type="submit"]:disabled,
   color: var(--muted);
 }
 
-.fit-cell .link-button {
-  font-size: 0.85rem;
-  text-align: left;
-}
-
-.best-fit-row {
-  background: #fff7ed;
-}
-
-.best-fit-badge {
+.best-fit-badge,
+.best-value {
   display: inline-block;
-  margin-left: 8px;
   padding: 1px 8px;
   border-radius: 999px;
   background: var(--illini-orange);
@@ -4663,23 +4649,92 @@ body[data-screen="roommates"] #roommates-section h2,
   color: var(--orange-500);
 }
 
-/* Compare's column names on a navy row. */
-#comparison-table thead th {
+/*
+ * Compare (src/comparisonTable.ts): apartments side by side under a navy row of names, and a row for
+ * each thing to compare. The row names stay put while the apartments scroll sideways.
+ */
+.compare-differences {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 8px 0;
+}
+
+.compare-differences .hint {
+  margin: 0;
+}
+
+#comparison-table tbody tr {
+  cursor: default;
+}
+
+#comparison-table :is(td, th):not(:first-child) {
+  min-width: 125px;
+}
+
+#comparison-table :is(td, th):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 100px;
+  background: var(--color-surface);
+}
+
+#comparison-table tbody th:first-child {
+  background: var(--navy-50);
+}
+
+#comparison-table tbody th button {
+  white-space: normal;
+  text-align: left;
+}
+
+#comparison-table thead :is(td, th),
+#comparison-table thead td:first-child {
   background: var(--navy-800);
   color: #ffffff;
   border-bottom: none;
 }
 
-#comparison-table thead th button {
+#comparison-table .compare-name {
+  display: block;
+  white-space: normal;
+  text-align: left;
   color: #ffffff;
 }
 
-#comparison-table thead th:first-child {
-  border-top-left-radius: var(--radius-sm);
+#comparison-table .compare-name:hover {
+  text-decoration: underline;
 }
 
-#comparison-table thead th:last-child {
-  border-top-right-radius: var(--radius-sm);
+#comparison-table .best-fit-badge {
+  margin-top: 4px;
+}
+
+.compare-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.compare-actions a,
+#comparison-table .remove-button {
+  margin: 0;
+  color: #ffffff;
+}
+
+#comparison-table .remove-button {
+  padding: 2px 8px;
+  border-color: var(--navy-400);
+}
+
+#comparison-table .true-cost:has(+ .best-value) {
+  display: inline-block;
 }
 
 tbody tr:hover {

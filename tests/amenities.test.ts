@@ -84,19 +84,18 @@ describe("amenities in Compare", () => {
     });
     table.showApartments(buildings.map((each) => savedBuildingToApartment(each)));
   });
-  const headers = () => [...document.querySelectorAll("#comparison-table thead th")].map((header) => header.textContent);
-  const column = () => headers().findIndex((header) => header?.startsWith("Amenities"));
-  const cells = () => [...document.querySelectorAll("#comparison-table tbody tr")].map((row) => row.querySelectorAll("td")[column()].textContent);
+  const row = () => [...document.querySelectorAll("#comparison-table tbody tr")].find((each) => each.querySelector("th")!.textContent!.startsWith("Amenities"))!;
+  // Without the Best marker, which tests/comparisonTable.test.ts covers.
+  const cells = () => [...row().querySelectorAll("td")].map((cell) => cell.firstChild!.textContent);
 
-  it("has an Amenities column, with a dash where the landlord doesn't say", () => {
-    expect(column()).toBeGreaterThan(0);
+  it("has an Amenities row, with a dash where the landlord doesn't say", () => {
     expect(cells()).toEqual(["Parking", "In-unit laundry, Furnished, Gym", "—"]);
   });
 
   it("sorts by how many amenities each has", () => {
-    document.querySelectorAll("#comparison-table thead th")[column()].querySelector("button")!.click();
-    document.querySelectorAll("#comparison-table thead th")[column()].querySelector("button")!.click();
-    const names = [...document.querySelectorAll("#comparison-table tbody tr")].map((row) => row.querySelector("td")!.firstChild!.textContent);
+    row().querySelector<HTMLButtonElement>("th button")!.click();
+    row().querySelector<HTMLButtonElement>("th button")!.click();
+    const names = [...document.querySelectorAll("#comparison-table .compare-name")].map((name) => name.textContent);
     expect(names).toEqual(["Seven07", "Plain", "Mystery"]);
   });
 });

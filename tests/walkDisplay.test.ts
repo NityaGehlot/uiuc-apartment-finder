@@ -63,8 +63,8 @@ describe("walking times shown in the app", () => {
     ]);
     table.showClasses([cs124]);
     table.showApartments([savedBuildingToApartment(building)]);
-    const row = document.querySelector("#table tbody tr")!.textContent;
-    expect(row).toContain("20 min (1.0 mi)");
-    expect(row).toContain("20 min");
+    const cell = (label: string) => [...document.querySelectorAll("#table tbody tr")].find((row) => row.querySelector("th")!.textContent === label)!.querySelector("td")!.textContent;
+    expect(cell("Walk to Quad")).toBe("20 min (1.0 mi)");
+    expect(cell("Avg walk to classes")).toBe("20 min");
   });
 });

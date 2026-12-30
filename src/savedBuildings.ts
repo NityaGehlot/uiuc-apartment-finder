@@ -63,6 +63,9 @@ function lowest(values: (number | null)[]): number | null {
   return known.length ? Math.min(...known) : null;
 }
 
+/** What Compare's Available row says when every floor plan is taken. */
+export const LEASED = "Leased";
+
 /** When a building's floor plans are available, or "Leased" when none are left. */
 function availability(building: BuildingWithDetails): string {
   const plans = building.listing?.floorPlans ?? [];
@@ -70,11 +73,11 @@ function availability(building: BuildingWithDetails): string {
   if (open.length) {
     return [...new Set(open)].join(", ");
   }
-  return plans.length ? "Leased" : "";
+  return plans.length ? LEASED : "";
 }
 
 /**
- * A saved building as a row in the Compare table: one row per building, using its cheapest open
+ * A saved building as an apartment in the Compare table: one per building, using its cheapest open
  * floor plan for the rent and ranges for everything else.
  */
 export function savedBuildingToApartment(building: BuildingWithDetails, costs: CostAdjustments = NO_ADJUSTMENTS): Apartment {

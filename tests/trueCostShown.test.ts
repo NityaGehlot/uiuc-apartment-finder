@@ -65,19 +65,18 @@ describe("true monthly cost in Compare", () => {
     });
     table.showApartments(buildings.map((building) => savedBuildingToApartment(building)));
   });
-  const headers = () => [...document.querySelectorAll("#comparison-table thead th")].map((header) => header.textContent);
-  const column = () => headers().findIndex((header) => header?.startsWith("True monthly"));
-  const cells = () => [...document.querySelectorAll("#comparison-table tbody tr")].map((row) => row.querySelectorAll("td")[column()].textContent);
+  const labels = () => [...document.querySelectorAll("#comparison-table tbody th")].map((header) => header.textContent);
+  const row = () => [...document.querySelectorAll("#comparison-table tbody tr")].find((each) => each.querySelector("th")!.textContent!.startsWith("True monthly"))!;
+  const cells = () => [...row().querySelectorAll("td")].map((cell) => cell.querySelector("summary")?.textContent ?? cell.textContent);
 
-  it("has its own column right after Rent / person", () => {
-    expect(headers()[column() - 1]).toBe("Rent / person");
-    expect(headers()[column()]).toBe("True monthly / person");
-    expect(cells().map((cell) => cell!.split("Rent")[0])).toEqual(["$1,155", "$1,139", "—"]);
+  it("has its own row right after Rent / person", () => {
+    expect(labels()[labels().indexOf("True monthly / person") - 1]).toBe("Rent / person");
+    expect(cells()).toEqual(["$1,155", "$1,139", "—"]);
   });
 
   it("sorts by it, showing the 4-bedroom is cheaper than the studio once bills are counted", () => {
-    document.querySelectorAll("#comparison-table thead th")[column()].querySelector("button")!.click();
-    const names = [...document.querySelectorAll("#comparison-table tbody tr")].map((row) => row.querySelector("td")!.firstChild!.textContent);
+    row().querySelector<HTMLButtonElement>("th button")!.click();
+    const names = [...document.querySelectorAll("#comparison-table .compare-name")].map((name) => name.textContent);
     expect(names).toEqual(["Seven07", "Studio Place", "Mystery Place"]);
   });
 
@@ -87,8 +86,7 @@ describe("true monthly cost in Compare", () => {
   });
 
   it("opens its breakdown without also finding the apartment on the map", () => {
-    const cell = document.querySelectorAll("#comparison-table tbody tr")[1].querySelectorAll("td")[column()];
-    cell.querySelector("summary")!.click();
+    row().querySelector("summary")!.click();
     expect(selected).toEqual([]);
   });
 });
