@@ -1,6 +1,7 @@
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import type { FloorPlan } from "./listings.ts";
 import { formatMoney } from "./format.ts";
+import { coveredUtilities, type LandlordUtilities } from "./landlordUtilities.ts";
 
 /**
  * True monthly cost: one person's rent plus their share of typical utilities, so apartments can be
@@ -46,6 +47,8 @@ export interface CostItem {
   amount: number;
   /** Included in the rent, so it's shown but not added. */
   included?: boolean;
+  /** Paid for by the landlord's utility fee, which is an item of its own. */
+  inFee?: boolean;
   /** The person's own amount rather than the estimate. */
   yours?: boolean;
   /** Extra words after the amount, e.g. "($300 over 12 months)". */
@@ -63,6 +66,8 @@ export interface TrueCost {
   total: number;
   /** Whether the person changed anything from the estimates. */
   adjusted: boolean;
+  /** What the landlord's site says about utilities; absent for an apartment someone typed in. */
+  utilities?: LandlordUtilities;
 }
 
 /** One person's share of each typical utility, in whole dollars. */
@@ -95,16 +100,22 @@ export function startingCosts(adjustments: CostAdjustments, includedInRent: Util
   return isAdjusted(adjustments) ? adjustments : { ...adjustments, included: includedInRent };
 }
 
-function trueCost(rent: number, bedrooms: number, own: CostAdjustments, includedInRent: UtilityKey[] = []): TrueCost {
-  const adjustments = startingCosts(own, includedInRent);
-  const utilities = UTILITIES.map(({ key, label }): CostItem => {
+function trueCost(rent: number, bedrooms: number, own: CostAdjustments, landlord?: LandlordUtilities): TrueCost {
+  const adjustments = startingCosts(own, landlord ? coveredUtilities(landlord) : []);
+  const fee = landlord?.fee ?? null;
+  const utilities = UTILITIES.map(({ key, label: usualLabel }): CostItem => {
+    // Trash that's in the fee isn't also in the water bill.
+    const label = key === "water" && /trash/i.test(fee?.description ?? "") ? "Water" : usualLabel;
     if (adjustments.included.includes(key)) {
-      return { label, amount: 0, included: true };
+      return { label, amount: 0, included: true, ...(fee?.covers.includes(key) ? { inFee: true } : {}) };
     }
     const yours = adjustments.amounts[key];
     return yours === undefined ? { label, amount: utilityEstimate(key, bedrooms) } : { label, amount: yours, yours: true };
   });
   const extras: CostItem[] = [];
+  if (fee) {
+    extras.push({ label: "Landlord's utility fee", amount: fee.amount, ...(fee.description ? { detail: `(${fee.description})` } : {}) });
+  }
   if (adjustments.parking > 0) {
     extras.push({ label: "Parking", amount: adjustments.parking });
   }
@@ -119,12 +130,12 @@ function trueCost(rent: number, bedrooms: number, own: CostAdjustments, included
     });
   }
   const items = [...utilities, ...extras];
-  return { rent, bedrooms, items, total: rent + items.reduce((sum, item) => sum + item.amount, 0), adjusted: isAdjusted(own) };
+  return { rent, bedrooms, items, total: rent + items.reduce((sum, item) => sum + item.amount, 0), adjusted: isAdjusted(own), ...(landlord ? { utilities: landlord } : {}) };
 }
 
 /** The lowest true monthly cost among a building's floor plans (each with its own share of the bills), or null when none has both a rent and a bedroom count. */
-export function trueCostOfPlans(plans: FloorPlan[], adjustments: CostAdjustments = NO_ADJUSTMENTS, includedInRent: UtilityKey[] = []): TrueCost | null {
-  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms, adjustments, includedInRent)] : []));
+export function trueCostOfPlans(plans: FloorPlan[], adjustments: CostAdjustments = NO_ADJUSTMENTS, landlord?: LandlordUtilities): TrueCost | null {
+  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms, adjustments, landlord)] : []));
   return costs.reduce<TrueCost | null>((lowest, cost) => (lowest === null || cost.total < lowest.total ? cost : lowest), null);
 }
 
@@ -167,6 +178,27 @@ export function cleanAdjustments(raw: unknown): CostAdjustments {
 
 export const dollars = formatMoney;
 
+/** "electric, gas and water", for the middle of a sentence. */
+function listUtilities(keys: UtilityKey[]): string {
+  return keys.length > 1 ? `${keys.slice(0, -1).join(", ")} and ${keys.at(-1)}` : keys.join("");
+}
+
+/** Under the breakdown: who the landlord's site says pays for utilities, and that the amounts are estimates. */
+function costNote({ adjusted, items, bedrooms, utilities }: TrueCost): string {
+  if (!adjusted && items.every((item) => item.included)) {
+    return "The landlord includes utilities in the rent.";
+  }
+  const typical = `typical Champaign costs${bedrooms > 1 ? `, split ${bedrooms} ways` : " for one person"}.`;
+  if (!utilities) {
+    return `Utilities are ${typical}`;
+  }
+  if (utilities.youPay.length) {
+    return `The landlord's site says you pay for ${listUtilities(utilities.youPay)}. Amounts are ${typical}`;
+  }
+  const unsaid = coveredUtilities(utilities).length ? "who pays for the other utilities" : "which utilities you pay";
+  return `We don't know ${unsaid} here, so ask the landlord. Amounts are ${typical}`;
+}
+
 /**
  * "About $1,139/month with utilities" ("From about…" for a building's cheapest floor plan, or just "$1,139" in Compare),
  * which opens to show the rent, each utility, and any parking and fees. With the person's own costs,
@@ -184,16 +216,13 @@ export function buildTrueCost(cost: TrueCost, lead: "About" | "From about" | nul
   for (const item of [{ label: "Rent", amount: cost.rent } as CostItem, ...cost.items]) {
     const line = document.createElement("li");
     line.textContent = item.included
-      ? `${item.label}: included in rent`
+      ? `${item.label}: ${item.inFee ? "in the utility fee" : "included in rent"}`
       : [`${item.label} ${dollars(item.amount)}`, item.yours ? "(yours)" : "", item.detail ?? ""].filter(Boolean).join(" ");
     list.append(line);
   }
   const note = document.createElement("p");
   note.className = "true-cost__note";
-  const allIncluded = !cost.adjusted && cost.items.every((item) => item.included);
-  note.textContent = allIncluded
-    ? "The landlord includes utilities in the rent."
-    : `Utilities are typical Champaign costs${cost.bedrooms > 1 ? `, split ${cost.bedrooms} ways` : " for one person"}.`;
+  note.textContent = costNote(cost);
   details.append(summary, list, note);
   return details;
 }

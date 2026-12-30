@@ -6,6 +6,7 @@ import type { CampusClass } from "./myClasses.ts";
 import { amenityLabels } from "./amenities.ts";
 import { buildTrueCost, type CostAdjustments, trueCostOfPlans } from "./trueCost.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
+import { landlordUtilities } from "./landlordUtilities.ts";
 import { buildNearbySection } from "./nearbySection.ts";
 import { buildRentBar, lowestRent, type RentScale } from "./rentBar.ts";
 import { formatAverageWalk, formatWalk, walkingMinutes } from "./walkTimes.ts";
@@ -78,7 +79,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   const classes = actions.myClasses();
   summary.append(buildStatRow(building, classes));
   // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
-  const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id), building.details.utilitiesIncluded);
+  const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id), landlordUtilities(building));
   if (cost) {
     summary.append(buildTrueCost(cost, "From about"));
   }
@@ -316,7 +317,7 @@ function buildStatRow(building: BuildingWithDetails, classes: CampusClass[]): HT
   if (bedrooms.length) {
     const name = (count: number) => (count === 0 ? "Studio" : String(count));
     const [fewest, most] = [Math.min(...bedrooms), Math.max(...bedrooms)];
-    add("beds", fewest === most ? name(fewest) : `${name(fewest)}–${name(most)}`, "beds");
+    add("beds", fewest === most ? name(fewest) : `${name(fewest)}–${name(most)}`, most === 1 && fewest === 1 ? "bed" : "beds");
   }
   if (plans.length) {
     // Some landlords' pages don't say what's still open, so those layouts are only counted.

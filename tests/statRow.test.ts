@@ -82,6 +82,11 @@ describe("the stat row under an apartment's name", () => {
     expect(stats(buildBuildingDetails(silent, actions()))).toContain("3 layouts");
   });
 
+  it("says bed, not beds, for one", () => {
+    const oneBed = building({ listing: { ...withPlans.listing!, floorPlans: withPlans.listing!.floorPlans.slice(1, 2) } });
+    expect(stats(buildBuildingDetails(oneBed, actions()))).toContain("1 bed");
+  });
+
   it("draws the walk as a bar, full at 30 minutes", () => {
     rememberWalks([{ from: withPlans, to: MAIN_QUAD, meters: 1200 }]);
     const fills = (panel: HTMLElement) => [...panel.querySelectorAll<HTMLElement>(".walk-bar__fill")].map((fill) => fill.style.width);

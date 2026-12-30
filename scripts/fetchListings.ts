@@ -15,6 +15,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import type { ApartmentBuilding } from "../src/apartmentBuilding.ts";
 import { findAmenities } from "../src/amenities.ts";
+import { findUtilities, type LandlordUtilities } from "../src/landlordUtilities.ts";
 import { type BuildingListing, cleanFloorPlans } from "../src/listings.ts";
 import { bestPageFor, pagesFromUrls } from "./landlordPages.ts";
 import { parseBurnham310, parseGreenStreet, parseIlliniTower, parseJsm, parseMhm, parseOctave, parseSeven07, parseUniversityGroup, type RawFloorPlan } from "./listingParsers.ts";
@@ -26,7 +27,7 @@ import { robotsAllows } from "./robots.ts";
 const SOURCES: ListingSource[] = [
   { kind: "buildingPages", landlord: "Green Street Realty", sitemap: "https://www.greenstrealty.com/sitemap.xml", pathPrefix: "/properties/profile/", parse: parseGreenStreet },
   { kind: "buildingPages", landlord: "MHM Properties", sitemap: "https://www.mhmproperties.com/property-sitemap.xml", pathPrefix: "/property/", parse: parseMhm },
-  { kind: "buildingPages", landlord: "University Group", sitemap: "https://ugroupcu.com/sitemap.xml", pathPrefix: "/property-details/", parse: parseUniversityGroup, waitForMs: 3000 },
+  { kind: "buildingPages", landlord: "University Group", sitemap: "https://ugroupcu.com/sitemap.xml", pathPrefix: "/property-details/", parse: parseUniversityGroup, waitForMs: 3000, utilities: { included: [], youPay: ["electric", "gas", "internet", "water"], fee: null } }, // ugroupcu.com/utilities, read 2026-12-30
   { kind: "allBuildingsOnOnePage", landlord: "JSM Living", url: "https://www.jsmliving.com/search-available-units", parse: parseJsm },
   { kind: "oneBuilding", landlord: "Seven07", url: "https://liveseven07.com/floor-plans/", buildingName: "Seven07", parse: parseSeven07, waitForMs: 4000 },
   { kind: "oneBuilding", landlord: "Burnham 310", url: "https://burnham310.com/floor-plans/", buildingName: "Burnham 310", parse: parseBurnham310, waitForMs: 5000 },
@@ -105,8 +106,10 @@ interface PlannedRead {
   names: string;
   waitForMs?: number;
   toListings: (markdown: string) => [ApartmentBuilding, RawFloorPlan[]][];
-  /** Whether the page is about its building alone, so what it says about amenities is that building's. */
+  /** Whether the page is about its building alone, so what it says about amenities and utilities is that building's. */
   ownPage: boolean;
+  /** Who pays for utilities in all this landlord's buildings, when its site says so once. */
+  utilities?: LandlordUtilities;
 }
 
 /** Works out which pages a source needs read, skipping what robots.txt forbids or was read recently. */
@@ -171,6 +174,7 @@ async function plannedReads(
     waitForMs: source.waitForMs,
     toListings: (markdown) => pageBuildings.map((building) => [building, source.parse(markdown)]),
     ownPage: true,
+    utilities: source.utilities,
   }));
 }
 
@@ -213,6 +217,7 @@ async function main(): Promise<void> {
       try {
         const markdown = await readPageText(read.url, apiKey, read.waitForMs);
         const amenities = read.ownPage ? findAmenities(markdown) : [];
+        const utilities = (read.ownPage ? findUtilities(markdown) : null) ?? read.utilities;
         let planCount = 0;
         for (const [building, buildingPlans] of read.toListings(markdown)) {
           const floorPlans = cleanFloorPlans(buildingPlans);
@@ -224,6 +229,7 @@ async function main(): Promise<void> {
               checkedOn: today.toISOString().slice(0, 10),
               floorPlans,
               ...(amenities.length ? { amenities } : {}),
+              ...(utilities ? { utilities } : {}),
             };
           }
         }

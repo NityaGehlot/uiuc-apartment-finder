@@ -19,9 +19,13 @@
     },
     "Octave": {
       "website": "https://liveatoctave.com/",
-      "utilitiesIncluded": ["gas", "internet", "water"]
+      "utilitiesIncluded": ["gas", "internet", "water"],
+      "utilitiesYouPay": ["electric"]
     },
-    "Seven07": {},
+    "Seven07": {
+      "utilitiesIncluded": ["internet"],
+      "utilitiesYouPay": ["electric", "water"]
+    },
     "Illini Tower": {
       "website": "https://www.illinitoweruiuc.com/",
       "floors": null,

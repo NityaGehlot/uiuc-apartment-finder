@@ -38,6 +38,8 @@ export interface BuildingDetails {
   utilities?: string;
   /** Utilities the landlord's site says are in the rent, so the monthly cost doesn't add them. */
   utilitiesIncluded?: UtilityKey[];
+  /** Utilities the landlord's site says the tenant pays for. */
+  utilitiesYouPay?: UtilityKey[];
   /** A corrected floor count, or null when OpenStreetMap's is wrong and the real one isn't known. */
   floors?: number | null;
   pets?: string;

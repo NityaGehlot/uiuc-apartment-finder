@@ -7,6 +7,7 @@ import { type SavedBuilding, savedBuildingViews, type SavedBuildingView, type Sa
 import { clearCosts, restoreSavedBuilding, saveBuilding, saveCosts, unsaveBuilding, watchSavedBuildings } from "./savedBuildingsService.ts";
 import { showUndoToast } from "./undoToast.ts";
 import { buildCostForm, buildResetCosts } from "./costForm.ts";
+import { coveredUtilities, landlordUtilities } from "./landlordUtilities.ts";
 import { buildTrueCost, type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
 import { linkOut } from "./icons.ts";
 
@@ -116,7 +117,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     card.append(title, details);
     // Rent plus a share of typical utilities (or the person's own costs), the same as in the apartment's panel and Compare.
     const costs = entry.costs ?? NO_ADJUSTMENTS;
-    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? [], costs, entry.building.details.utilitiesIncluded) : null;
+    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? [], costs, landlordUtilities(entry.building)) : null;
     if (cost) {
       const actions = document.createElement("div");
       actions.className = "saved-card__cost-actions";
@@ -171,7 +172,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       buildCostForm(costs, bedrooms, {
         onSave: (adjusted) => saveCosts(uid, entry.buildingId, adjusted),
         onReset: () => clearCosts(uid, entry.buildingId),
-      }, entry.building?.details.utilitiesIncluded),
+      }, entry.building ? coveredUtilities(landlordUtilities(entry.building)) : []),
     );
     return box;
   }

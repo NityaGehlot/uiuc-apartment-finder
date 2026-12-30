@@ -1,4 +1,5 @@
 import { amenityLabels } from "./amenities.ts";
+import { landlordUtilities } from "./landlordUtilities.ts";
 import { type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
@@ -107,7 +108,7 @@ export function savedBuildingToApartment(building: BuildingWithDetails, costs: C
       bathrooms: rangeLabel(plans.map((plan) => plan.bathrooms)),
       squareFeet: rangeLabel(plans.flatMap((plan) => [plan.squareFeetMin, plan.squareFeetMax])),
     },
-    trueCost: trueCostOfPlans(plans, costs, building.details.utilitiesIncluded),
+    trueCost: trueCostOfPlans(plans, costs, landlordUtilities(building)),
     ...(building.listing?.amenities?.length ? { amenities: amenityLabels(building.listing.amenities) } : {}),
   };
 }

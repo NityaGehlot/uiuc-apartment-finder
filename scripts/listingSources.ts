@@ -1,5 +1,6 @@
 import type { ApartmentBuilding } from "../src/apartmentBuilding.ts";
 import { addressKey, sameAddress } from "./landlordPages.ts";
+import type { LandlordUtilities } from "../src/landlordUtilities.ts";
 import type { RawFloorPlan } from "./listingParsers.ts";
 
 /** Reads a page's text into floor plans. */
@@ -7,8 +8,8 @@ type PageReader = (markdown: string) => RawFloorPlan[];
 
 /** Where a landlord's floor plans are published, which decides how the script reads them. */
 export type ListingSource =
-  /** One page per building, found from the site's sitemap. */
-  | { kind: "buildingPages"; landlord: string; sitemap: string; pathPrefix: string; parse: PageReader; waitForMs?: number }
+  /** One page per building, found from the site's sitemap. `utilities` is for a landlord whose site says once who pays in all its buildings. */
+  | { kind: "buildingPages"; landlord: string; sitemap: string; pathPrefix: string; parse: PageReader; waitForMs?: number; utilities?: LandlordUtilities }
   /** A single page listing the floor plans of all the landlord's buildings. */
   | { kind: "allBuildingsOnOnePage"; landlord: string; url: string; parse: PageReader }
   /** A building with a website of its own. `waitForMs` gives a page time to load its prices. */
