@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 /**
  * The app's Firebase project. These values are not secrets: Firebase expects them to be visible in
@@ -16,6 +16,19 @@ const firebaseConfig = {
   appId: "1:818663526043:web:aef7dec8486cae28e2003e",
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
+/**
+ * Set only by the two-user test (npm run test:two-users), which runs the app against Firebase's
+ * practice copy on this computer. Firebase never connects a "demo-" project to its real servers.
+ */
+const isPractice = import.meta.env.VITE_PRACTICE === "yes";
+const practiceConfig = { apiKey: "practice", projectId: "demo-apartment-finder" };
+
+const firebaseApp = initializeApp(isPractice ? practiceConfig : firebaseConfig);
 export const auth = getAuth(firebaseApp);
 export const database = getFirestore(firebaseApp);
+
+if (isPractice) {
+  // The ports are in firebase.json. The warning banner would cover the tabs on a phone.
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectFirestoreEmulator(database, "127.0.0.1", 8080);
+}

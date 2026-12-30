@@ -17,6 +17,7 @@ npm run dev        # start the app at http://localhost:5173
 
 ```bash
 npm test               # run the tests
+npm run test:two-users # two made-up people use the app in two browsers (needs Java and Google Chrome)
 npm run build          # type-check and build the site into dist/
 npm run fetch-buildings  # download campus building names (map labels) into public/data/campus-buildings.json
 npm run fetch-apartments # download apartment buildings (name, address, website, landlord, floors) into public/data/apartment-buildings.json

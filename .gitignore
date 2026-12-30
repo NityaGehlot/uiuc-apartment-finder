@@ -17,3 +17,6 @@ __pycache__/
 
 # Firebase emulator logs (npm run test:firebase)
 *-debug.log
+
+# Screenshots from a failed npm run test:two-users
+two-users-screenshots/
