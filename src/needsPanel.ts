@@ -1,5 +1,5 @@
 import { type ApartmentNeeds, describeMatchCount, type NeedsMatch, type NeedsResult, NO_NEEDS, parseNeeds } from "./apartmentNeeds.ts";
-import { type BuildingPhoto, loadPhotoAddress } from "./buildingPhoto.ts";
+import { type BuildingPhoto, loadPhotoAddress, photoSource } from "./buildingPhoto.ts";
 import { icon } from "./icons.ts";
 import { formatPerBed } from "./listings.ts";
 
@@ -260,7 +260,7 @@ export function buildMatchItem(
     image.addEventListener("error", showTile);
     const credit = document.createElement("span");
     credit.className = "needs-match__credit";
-    credit.textContent = "Mapillary";
+    credit.textContent = photoSource(photo);
     media.append(image, credit);
     void card.photoAddress(photo).then((address) => (address ? (image.src = address) : showTile()), showTile);
   } else {

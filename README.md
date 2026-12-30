@@ -59,6 +59,8 @@ Sign-in and profiles use Firebase (free Spark plan, no credit card). The project
 
 `npm run fetch-photos` picks a recent street-level photo aimed at each building and saves its ID to `public/data/building-photos.json`. It needs `MAPILLARY_TOKEN` in `.env` (mapillary.com/dashboard/developers, read access only). The app also reads that token when it's built, to load each photo, so it reaches visitors' browsers; that's expected for this public, read-only token. To hide a bad photo, add `"hidePhoto": true` to the building in `building-details.json`.
 
+Photos picked by hand are in `public/photos/`, listed in `public/data/chosen-photos.json`; they show instead of a found one, and `npm run fetch-photos` never changes them. To add one, put the picture there (1200 x 750 works well), add it to that file under the building's `id`, and credit it in [CREDITS.md](public/photos/CREDITS.md).
+
 `npm run fetch-place-photos` does the same for nearby places, all but bus stops (after `npm run fetch-places`), saving to `public/data/place-photos.json`; it keeps photos already found and only searches places without one. A place without a photo shows a drawing of its kind; bus stops show neither.
 
 ## My classes
@@ -124,7 +126,7 @@ Building websites change often. `npm run check-links` opens each link once (with
 
 - Map: OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Building names, apartment buildings, and address lookup: OpenStreetMap (Overpass, Nominatim).
 - Floor plans and prices: the landlords' own websites, read with Firecrawl. Prices change; confirm with the landlord.
-- Building photos: Mapillary contributors, CC BY-SA, credited on each photo.
+- Building photos: Mapillary and Wikimedia Commons contributors, CC BY-SA, credited on each photo; `public/photos/` has its own [CREDITS.md](public/photos/CREDITS.md).
 - Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json`, `public/data/apartment-buildings.json` and `public/data/nearby-places.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
 - `public/media/` holds the Home screen's campus photos and video. They have their own licenses (mostly CC BY-SA 4.0): see [CREDITS.md](public/media/CREDITS.md).

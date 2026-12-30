@@ -149,6 +149,13 @@ describe("the needs results", () => {
       expect(card().querySelector(".needs-match__credit")!.textContent).toBe("Mapillary");
     });
 
+    it("credits Wikimedia Commons for a photo that came from there", () => {
+      const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {} });
+      const chosen = { file: "tower.jpg", source: "Wikimedia Commons" as const, page: "https://commons.wikimedia.org/", creator: "someone", year: 2020, changes: "cropped", license: "CC BY-SA 3.0" };
+      panel.showResults({ fits: new Map(), matches: [{ building: { ...building("Tower"), photo: chosen }, walkMinutes: 7, rentPerBed: null }], noPriceCount: 0 });
+      expect(card().querySelector(".needs-match__credit")!.textContent).toBe("Wikimedia Commons");
+    });
+
     it("shows a building tile instead when there's no photo, or it won't load", async () => {
       const panel = setUpNeedsPanel({ storage, onChange: () => {}, onPick: () => {}, photoAddress: async () => null });
       panel.showResults({

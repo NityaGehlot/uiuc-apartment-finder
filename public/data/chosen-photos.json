@@ -1,0 +1,112 @@
+{
+  "photos": {
+    "hub champaign daniel|812 south sixth street": {
+      "file": "hub-champaign-daniel.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=232878943036769",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped",
+      "license": "CC BY-SA 4.0"
+    },
+    "skyline tower|519 east green street": {
+      "file": "skyline-tower.jpg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Skyline_Tower_%281%29.jpg",
+      "creator": "Mahir256",
+      "year": 2020,
+      "changes": "cropped",
+      "license": "CC BY-SA 3.0"
+    },
+    "the tower at third|302 east john street": {
+      "file": "the-tower-at-third.jpg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Tower_on_Third.jpg",
+      "creator": "Mahir256",
+      "year": 2020,
+      "changes": "cropped",
+      "license": "CC BY-SA 3.0"
+    },
+    "smile student living|615 south wright street": {
+      "file": "smile-student-living.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=1294577941421921",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "the georgian|1005 south sixth street": {
+      "file": "the-georgian.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=1979026942438758",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "urbana commons|105 north busey avenue": {
+      "file": "urbana-commons.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=992479078550587",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped",
+      "license": "CC BY-SA 4.0"
+    },
+    "610 e stoughton st|610 east stoughton street": {
+      "file": "610-e-stoughton-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=740750887809997",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "707 s sixth st|707 south sixth street": {
+      "file": "707-s-sixth-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=206522658684182",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "207 s wright st|207 south wright street": {
+      "file": "207-s-wright-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=664140572234925",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "301 s wright st|301 south wright street": {
+      "file": "301-s-wright-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=664140572234925",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "303 s wright st|303 south wright street": {
+      "file": "303-s-wright-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=833241081762096",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped and brightened",
+      "license": "CC BY-SA 4.0"
+    },
+    "512 e clark st|512 east clark street": {
+      "file": "512-e-clark-st.jpg",
+      "source": "Mapillary",
+      "page": "https://www.mapillary.com/app/?pKey=598867629026420",
+      "creator": "njm2015",
+      "year": 2023,
+      "changes": "cropped",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}

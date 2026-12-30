@@ -1,5 +1,5 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
-import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoPageUrl } from "./buildingPhoto.ts";
+import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoLicense, photoPageUrl } from "./buildingPhoto.ts";
 import { MAIN_QUAD } from "./distance.ts";
 import { formatDollars } from "./format.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, isLeased, rentPerBedRange } from "./listings.ts";
@@ -183,7 +183,6 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   return details;
 }
 
-/** A street-level photo with its required credit; it removes itself if the photo can't load. */
 /** A street-level photo with its credit; when it can't load, it's removed, or handed to `onMissing` to replace. */
 export function buildPhoto(photo: BuildingPhoto, buildingName: string, onMissing: (figure: HTMLElement) => void = (figure) => figure.remove()): HTMLElement {
   const figure = document.createElement("figure");
@@ -197,7 +196,7 @@ export function buildPhoto(photo: BuildingPhoto, buildingName: string, onMissing
   credit.target = "_blank";
   credit.rel = "noopener";
   credit.textContent = photoCredit(photo);
-  caption.append(credit, " (CC BY-SA)");
+  caption.append(credit, ` (${photoLicense(photo)})`);
   figure.append(image, caption);
   void loadPhotoAddress(photo).then((address) => {
     if (address) {
