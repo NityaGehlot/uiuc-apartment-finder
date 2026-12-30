@@ -38,6 +38,16 @@ export function featuredBuildings(buildings: BuildingWithDetails[], order: Featu
   return featured;
 }
 
+/**
+ * How high a featured card rides, from 1 (highest) down toward 0. The peak moves along the row as it scrolls: it's at the
+ * first card when the row is at its start and the last at its end. Cards sit lower the further they are from it.
+ */
+export function cardLift(index: number, scrolled: number, farthest: number, count: number): number {
+  const progress = farthest > 0 ? Math.min(1, Math.max(0, scrolled / farthest)) : 0;
+  const cardsAway = index - progress * (count - 1);
+  return 1 / (1 + 2 * cardsAway ** 2);
+}
+
 export interface Home {
   setBuildings(buildings: BuildingWithDetails[]): void;
   /** The apartments couldn't load: hides the parts that need them and leaves the rest of the page. */
@@ -87,14 +97,22 @@ export function setUpHome(options: HomeOptions): Home {
     videoToggle.replaceChildren(icon(wantsVideo ? "player-pause" : "player-play"));
   }
 
+  function liftCards(): void {
+    const { scrollLeft, scrollWidth, clientWidth } = featuredList;
+    const items = [...featuredList.children] as HTMLElement[];
+    items.forEach((item, index) => item.style.setProperty("--lift", cardLift(index, scrollLeft, scrollWidth - clientWidth, items.length).toFixed(3)));
+  }
+
   function showFeatured(): void {
     const matches = featuredBuildings(buildings, order);
     featuredSection.hidden = matches.length === 0;
     featuredList.replaceChildren(
       ...matches.map((match) => buildMatchItem(match, { onPick: options.onOpenApartment, photoAddress: options.photoAddress ?? loadPhotoAddress, walkTo: "quad" })),
     );
+    liftCards();
   }
 
+  featuredList.addEventListener("scroll", liftCards, { passive: true });
   videoToggle.addEventListener("click", () => {
     wantsVideo = !wantsVideo;
     updateVideo();
@@ -105,6 +123,7 @@ export function setUpHome(options: HomeOptions): Home {
       for (const each of orderButtons) {
         each.setAttribute("aria-pressed", String(each === button));
       }
+      featuredList.scrollLeft = 0;
       showFeatured();
     });
   }

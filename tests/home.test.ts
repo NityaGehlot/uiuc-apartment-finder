@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { BuildingWithDetails } from "../src/apartmentBuilding.ts";
-import { featuredBuildings, setUpHome } from "../src/home.ts";
+import { featuredBuildings, cardLift, setUpHome } from "../src/home.ts";
 import type { FloorPlan } from "../src/listings.ts";
 
 const plan = (rent: number | null, status: string | null = null) =>
@@ -42,6 +42,36 @@ describe("featured apartments", () => {
   });
 });
 
+describe("how high a featured card rides", () => {
+  const lifts = (scrolled: number) => [0, 1, 2, 3, 4, 5].map((index) => cardLift(index, scrolled, 1000, 6));
+  const highest = (scrolled: number) => lifts(scrolled).indexOf(Math.max(...lifts(scrolled)));
+
+  it("peaks at the first card at the start of the row, the last at the end, and each in turn between", () => {
+    expect([0, 200, 400, 600, 800, 1000].map(highest)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(cardLift(2, 400, 1000, 6)).toBe(1);
+  });
+
+  it("falls away on both sides of the highest card", () => {
+    const [first, second, third, fourth, fifth] = lifts(400);
+    expect(first).toBeLessThan(second);
+    expect(second).toBeLessThan(third);
+    expect(fourth).toBeCloseTo(second);
+    expect(fifth).toBeLessThan(fourth);
+  });
+
+  it("changes a little at a time, so cards glide instead of jumping", () => {
+    for (let scrolled = 0; scrolled < 1000; scrolled += 10) {
+      expect(Math.abs(cardLift(2, scrolled + 10, 1000, 6) - cardLift(2, scrolled, 1000, 6))).toBeLessThan(0.06);
+    }
+  });
+
+  it("stays in range when the row bounces past its ends, or is too short to scroll", () => {
+    expect(cardLift(0, -40, 1000, 6)).toBe(1);
+    expect(cardLift(5, 1040, 1000, 6)).toBe(1);
+    expect(cardLift(0, 0, 0, 1)).toBe(1);
+  });
+});
+
 describe("the Home screen", () => {
   const start = (options: Partial<Parameters<typeof setUpHome>[0]> = {}) =>
     setUpHome({ onOpenApartment: vi.fn(), photoAddress: async () => null, reducedMotion: false, ...options });
@@ -64,6 +94,24 @@ describe("the Home screen", () => {
     expect(lowest.getAttribute("aria-pressed")).toBe("true");
     expect(document.querySelector('[data-featured="closest"]')!.getAttribute("aria-pressed")).toBe("false");
     expect(cards()[0].textContent).toContain("Far and cheap");
+  });
+
+  it("lifts the cards in turn as the row scrolls, and starts over when the order changes", () => {
+    start().setBuildings(places);
+    const row = document.querySelector<HTMLElement>("#home-featured")!;
+    const highest = () => {
+      const lifts = [...row.children].map((item) => Number((item as HTMLElement).style.getPropertyValue("--lift")));
+      return lifts.indexOf(Math.max(...lifts));
+    };
+    expect(highest()).toBe(0);
+    Object.defineProperty(row, "scrollWidth", { value: 1500 });
+    Object.defineProperty(row, "clientWidth", { value: 500 });
+    row.scrollLeft = 1000;
+    row.dispatchEvent(new Event("scroll"));
+    expect(highest()).toBe(2);
+    document.querySelector<HTMLButtonElement>('[data-featured="lowest"]')!.click();
+    expect(row.scrollLeft).toBe(0);
+    expect(highest()).toBe(0);
   });
 
   it("hides the featured part when the apartments couldn't load, leaving the rest of the page", () => {
@@ -106,11 +154,17 @@ describe("the Home screen", () => {
     expect(video().getAttribute("poster")).toBeTruthy();
   });
 
-  it("credits every campus photo, as its license requires", () => {
-    const credits = document.querySelector("#home-credits")!;
-    expect(credits.querySelectorAll('a[href^="https://commons.wikimedia.org/wiki/File:"]')).toHaveLength(4);
-    expect(credits.textContent).toContain("Daniel Schwen");
-    expect(credits.querySelector('a[href="https://creativecommons.org/licenses/by-sa/4.0"]')).not.toBeNull();
+  it("credits every photo on the page and in the video, as their licenses require", () => {
+    const links = [...document.querySelectorAll("#home-credits a")].map((link) => link.getAttribute("href")!);
+    const photoPages = [...readFileSync("public/media/CREDITS.md", "utf8").matchAll(/\((https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|www\.flickr\.com\/photos\/)[^)]+)\)/g)].map(([, page]) => page);
+    expect(new Set(photoPages).size).toBe(8);
+    expect(photoPages.filter((page) => !links.includes(page))).toEqual([]);
+    expect(links).toContain("https://creativecommons.org/licenses/by-sa/4.0");
+    expect(links).toContain("https://creativecommons.org/licenses/by-sa/3.0");
+  });
+
+  it("shows the video's own first picture while the video loads", () => {
+    expect(video().getAttribute("poster")).toBe("media/green-street.jpg");
   });
 
   it("keeps its pictures and video in the app, small enough for a phone", () => {

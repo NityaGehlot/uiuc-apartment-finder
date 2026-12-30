@@ -1,7 +1,7 @@
-// Makes Home's looping video (public/media/campus.mp4) from still campus photos: slow glides, cross-fades,
-// leaves in fall, and snow in winter. Runs on a Mac:
+// Makes Home's looping video (public/media/campus.mp4) from five still photos of Champaign and Urbana's
+// buildings and streets: slow glides and cross-fades. Runs on a Mac:
 //   swiftc -O scripts/makeCampusVideo.swift -o /tmp/makeCampusVideo
-//   /tmp/makeCampusVideo <folder with union.jpg, quad-wide.jpg, altgeld.jpg, quad.jpg> public/media/campus.mp4
+//   /tmp/makeCampusVideo <folder with the photos named below> public/media/campus.mp4
 // The photos and their licenses are listed in public/media/CREDITS.md.
 import AVFoundation
 import CoreGraphics
@@ -15,19 +15,18 @@ func photo(_ name: String) -> CGImage {
 }
 /// A crop of the photo: its center (0 to 1, from the top left) and its height as a share of the photo's.
 struct Shot { let x, y, size: Double }
-struct Scene { let image: CGImage; let from, to: Shot; let seconds: Double; let falling: String? }
+/// `warmth` (0 to 1) lays soft orange light over a daytime photo, so it sits beside the sunsets.
+struct Scene { let image: CGImage; let from, to: Shot; let seconds: Double; let warmth: Double }
 let scenes = [
-  Scene(image: photo("union"), from: Shot(x: 0.34, y: 0.5, size: 0.98), to: Shot(x: 0.60, y: 0.47, size: 0.86), seconds: 7, falling: "leaves"),
-  Scene(image: photo("quad-wide"), from: Shot(x: 0.24, y: 0.5, size: 0.99), to: Shot(x: 0.56, y: 0.5, size: 0.99), seconds: 6, falling: nil),
-  Scene(image: photo("altgeld"), from: Shot(x: 0.5, y: 0.55, size: 0.75), to: Shot(x: 0.42, y: 0.52, size: 0.70), seconds: 6, falling: "snow"),
-  Scene(image: photo("quad"), from: Shot(x: 0.76, y: 0.42, size: 0.44), to: Shot(x: 0.72, y: 0.42, size: 0.50), seconds: 5, falling: nil),
+  Scene(image: photo("green-street"), from: Shot(x: 0.5, y: 0.5, size: 0.84), to: Shot(x: 0.48, y: 0.55, size: 0.64), seconds: 6, warmth: 0),
+  Scene(image: photo("champaign-from-above"), from: Shot(x: 0.40, y: 0.68, size: 0.62), to: Shot(x: 0.56, y: 0.69, size: 0.60), seconds: 6, warmth: 0),
+  Scene(image: photo("scott-park"), from: Shot(x: 0.40, y: 0.42, size: 0.72), to: Shot(x: 0.56, y: 0.42, size: 0.72), seconds: 6, warmth: 0.5),
+  // Framed low so the theatre's lit sign stays above Home's headline instead of behind it.
+  Scene(image: photo("virginia-theatre"), from: Shot(x: 0.5, y: 0.57, size: 0.86), to: Shot(x: 0.5, y: 0.57, size: 0.74), seconds: 5, warmth: 0),
+  Scene(image: photo("main-street-urbana"), from: Shot(x: 0.50, y: 0.56, size: 0.86), to: Shot(x: 0.42, y: 0.60, size: 0.72), seconds: 6, warmth: 0),
 ]
 let fade = 1.2
 let total = scenes.reduce(0) { $0 + $1.seconds }
-
-var seed: UInt64 = 7
-func random() -> Double { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Double(seed >> 33) / Double(1 << 31) }
-let bits = (0..<70).map { _ in (x: random(), y: random(), speed: 0.5 + random(), size: random(), turn: random()) }
 
 func draw(_ scene: Scene, at time: Double, alpha: Double, in context: CGContext) {
   let share = min(max((time + fade) / (scene.seconds + fade), 0), 1)
@@ -40,32 +39,11 @@ func draw(_ scene: Scene, at time: Double, alpha: Double, in context: CGContext)
   context.saveGState()
   context.setAlpha(alpha)
   context.draw(scene.image, in: CGRect(x: left, y: bottom, width: w, height: h))
-  if let falling = scene.falling {
-    let leaves = falling == "leaves"
-    for (index, bit) in bits.enumerated() where !leaves || index < 22 {
-      let fall = (bit.y + (time + 3) * bit.speed * (leaves ? 0.07 : 0.05)).truncatingRemainder(dividingBy: 1)
-      let sway = sin((time + bit.turn * 6) * (1 + bit.speed)) * 0.02
-      let drift = (bit.x + time * (leaves ? 0.03 : 0.008) + sway).truncatingRemainder(dividingBy: 1)
-      context.saveGState()
-      context.translateBy(x: drift * Double(width), y: (1 - fall) * Double(height))
-      context.setAlpha(alpha * (leaves ? 0.9 : 0.75))
-      if leaves {
-        context.rotate(by: bit.turn * 6 + time * bit.speed * 1.6)
-        context.scaleBy(x: 1, y: 0.35 + 0.65 * abs(sin(time * bit.speed * 2 + bit.turn * 6)))
-        context.setFillColor([CGColor(red: 0.78, green: 0.22, blue: 0.10, alpha: 1), CGColor(red: 0.90, green: 0.45, blue: 0.10, alpha: 1), CGColor(red: 0.80, green: 0.58, blue: 0.16, alpha: 1)][index % 3])
-        let r = 5 + bit.size * 6
-        let leaf = CGMutablePath()
-        leaf.move(to: CGPoint(x: -r, y: 0))
-        leaf.addQuadCurve(to: CGPoint(x: r, y: 0), control: CGPoint(x: 0, y: r * 1.1))
-        leaf.addQuadCurve(to: CGPoint(x: -r, y: 0), control: CGPoint(x: 0, y: -r * 1.1))
-        context.addPath(leaf); context.fillPath()
-      } else {
-        let r = 1.2 + bit.size * 2.6
-        context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-        context.fillEllipse(in: CGRect(x: -r, y: -r, width: r * 2, height: r * 2))
-      }
-      context.restoreGState()
-    }
+  if scene.warmth > 0 {
+    context.setAlpha(alpha * scene.warmth)
+    context.setBlendMode(.softLight)
+    context.setFillColor(CGColor(red: 1, green: 0.55, blue: 0.2, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: width, height: height))
   }
   context.restoreGState()
 }
@@ -75,7 +53,7 @@ let writer = try! AVAssetWriter(outputURL: output, fileType: .mp4)
 writer.shouldOptimizeForNetworkUse = true
 let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
   AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height,
-  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 1_900_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel],
+  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 1_700_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel],
 ])
 let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
   kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height,
