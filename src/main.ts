@@ -29,6 +29,7 @@ import { MapSwitcher } from "./mapSwitcher.ts";
 import type { CampusBuilding } from "./myClasses.ts";
 import { setUpMyClassesPanel } from "./myClassesPanel.ts";
 import { applyPlacePhotos, type NearbyPlace } from "./nearbyPlaces.ts";
+import { rentScaleOf } from "./rentBar.ts";
 import { setUpNeedsPanel } from "./needsPanel.ts";
 import { savedBuildingToApartment } from "./savedBuildings.ts";
 import { setUpSavedBuildingsPanel } from "./savedBuildingsPanel.ts";
@@ -147,6 +148,10 @@ const detailsPanel = setUpDetailsPanel(
     reviews,
     // A saved apartment's true monthly cost uses the person's own costs from its Saved card.
     costsFor: (buildingId) => savedBuildingsPanel.costsFor(buildingId),
+    rentScale: () => {
+      const { minRentPerBed, maxRentPerBed } = needsPanel.needs();
+      return rentScale && { ...rentScale, wantedFrom: minRentPerBed, wantedTo: maxRentPerBed };
+    },
     shortlist: {
       state: (buildingId) => shortlistAccess?.state(buildingId) ?? null,
       add: async (building) => shortlistAccess?.add({ id: building.id, name: building.name, address: building.address }),
@@ -265,11 +270,14 @@ const myClassesPanel = setUpMyClassesPanel({
 });
 /** Every apartment building on the map, once loaded, for matching against the person's needs. */
 let allBuildings: BuildingWithDetails[] = [];
+/** The cheapest and most expensive apartments' prices, for the bar under an apartment's price. */
+let rentScale: ReturnType<typeof rentScaleOf> = null;
 const walkColors = setUpWalkColors({ onChange: () => applyWalkColors() });
 const needsPanel = setUpNeedsPanel({
   onChange: (needs) => {
     comparisonTable.showNeeds(needs);
     applyNeeds();
+    detailsPanel.refreshRentBar();
   },
   onPick: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
@@ -462,6 +470,7 @@ async function loadApartmentBuildings(): Promise<void> {
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails);
     allBuildings = buildingsWithDetails;
+    rentScale = rentScaleOf(buildingsWithDetails);
     home.setBuildings(buildingsWithDetails);
     void walkTimes.load("Main Quad", MAIN_QUAD, buildingsWithDetails);
     loadWalksToClasses();

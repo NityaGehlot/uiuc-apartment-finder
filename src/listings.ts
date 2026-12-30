@@ -95,25 +95,13 @@ export function isFullyLeased(listing: BuildingListing | undefined): boolean {
   return plans.length > 0 && plans.every(isLeased);
 }
 
-/**
- * "Fully leased", "2 of 3 layouts still available", or "All 3 layouts still available", with the day
- * the landlord's page was read; null when the page didn't say whether anything is leased.
- */
+/** "Checked Dec 30", the day the landlord's page was read, starting with "Fully leased" when nothing is left; null without a page. */
 export function describeLeaseStatus(listing: BuildingListing | undefined): string | null {
-  const plans = listing?.floorPlans ?? [];
-  if (!listing || !plans.some((plan) => plan.available !== null)) {
+  if (!listing) {
     return null;
   }
-  const openCount = plans.filter((plan) => !isLeased(plan)).length;
-  let status: string;
-  if (openCount === 0) {
-    status = "Fully leased";
-  } else if (openCount < plans.length) {
-    status = `${openCount} of ${plans.length} layouts still available`;
-  } else {
-    status = plans.length === 1 ? "Still available" : `All ${plans.length} layouts still available`;
-  }
-  return `${status} · checked ${formatCheckedOn(listing.checkedOn, { withYear: false })}`;
+  const checked = `Checked ${formatCheckedOn(listing.checkedOn, { withYear: false })}`;
+  return isFullyLeased(listing) ? `Fully leased · ${checked}` : checked;
 }
 
 /** "2026-10-24" -> "Oct 24, 2026", or "Oct 24" (read as a calendar date, so time zones can't shift the day). */

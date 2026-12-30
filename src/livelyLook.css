@@ -338,12 +338,17 @@ body[data-screen] .stat[data-stat="walk"] {
   background: var(--orange-50);
 }
 
-body[data-screen] .stat:nth-child(2) {
+body[data-screen] .stat[data-stat="beds"] {
   background: var(--industrial-50);
 }
 
-body[data-screen] .stat:nth-child(2) dd {
+body[data-screen] .stat[data-stat="beds"] dd {
   color: var(--industrial);
+}
+
+/* A redraw (a save, a new walk time) swaps the panel's contents without playing its entrance again. */
+body[data-screen] #details-content:not([data-entering]) :is(img, h3, .apartment-details__rent, .rent-bar__price, .walk-bar__fill) {
+  animation: none;
 }
 
 body[data-screen] .details-panel__close {

@@ -1,6 +1,7 @@
 import { buildApartmentDetails } from "./apartmentDetails.ts";
 import { type BuildingActions, buildBuildingDetails } from "./buildingDetails.ts";
 import type { MapSelection } from "./mapView.ts";
+import { buildRentBar, lowestRent } from "./rentBar.ts";
 import { buildPlaceDetails, type PlaceOrigin } from "./placeDetails.ts";
 
 /** Below this width the panel sits under the map; must match the breakpoint in style.css. */
@@ -15,6 +16,8 @@ export interface DetailsPanel {
   show(selection: MapSelection): void;
   /** Rebuilds what's showing, e.g. after a save or a new class changes it. */
   refresh(): void;
+  /** Redraws only the bar under the price, so choosing a price range can't clear a review being typed. */
+  refreshRentBar(): void;
   /** How much of the map the panel covers right now, in pixels from its right edge. */
   coveredWidth(): number;
 }
@@ -72,12 +75,26 @@ export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (
         apartment = next;
       }
       render();
+      // Its entrance (src/livelyLook.css) plays now, and not again when a redraw replaces what's showing.
+      content.dataset.entering = "true";
       panel.scrollTop = 0;
       if (isStackedLayout()) {
         panel.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     },
-    refresh: render,
+    refresh() {
+      delete content.dataset.entering;
+      render();
+    },
+    refreshRentBar() {
+      const bar = content.querySelector(".rent-bar");
+      const scale = actions.rentScale?.() ?? null;
+      const rent = selection?.kind === "building" ? lowestRent(selection.building) : null;
+      if (bar && scale && rent !== null) {
+        delete content.dataset.entering;
+        bar.replaceWith(buildRentBar(rent, scale));
+      }
+    },
     coveredWidth: () => (panel.hidden || isStackedLayout() ? 0 : panel.offsetWidth),
   };
 }

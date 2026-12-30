@@ -46,21 +46,14 @@ describe("isFullyLeased", () => {
 });
 
 describe("describeLeaseStatus", () => {
-  it("says a building is fully leased, with the day that was checked", () => {
-    expect(describeLeaseStatus(listing(["Leased", "Leased", "Leased"]))).toBe("Fully leased · checked Oct 31");
+  it("says when the landlord's page was read, and Fully leased when nothing is left", () => {
+    expect(describeLeaseStatus(listing(["Leased", "Leased", "Leased"]))).toBe("Fully leased · Checked Oct 31");
+    // How many layouts are open is one of the key numbers, so it isn't repeated.
+    expect(describeLeaseStatus(listing(["Leased", "August 2027", "Available Now"]))).toBe("Checked Oct 31");
+    expect(describeLeaseStatus(listing([undefined, undefined]))).toBe("Checked Oct 31");
   });
 
-  it("counts the layouts still open when some are leased", () => {
-    expect(describeLeaseStatus(listing(["Leased", "August 2027", "Available Now"]))).toBe("2 of 3 layouts still available · checked Oct 31");
-  });
-
-  it("says when every layout is still open", () => {
-    expect(describeLeaseStatus(listing(["August 2027", "August 2027"]))).toBe("All 2 layouts still available · checked Oct 31");
-    expect(describeLeaseStatus(listing(["August 2027"]))).toBe("Still available · checked Oct 31");
-  });
-
-  it("says nothing when the landlord's page didn't say, or there's no page", () => {
-    expect(describeLeaseStatus(listing([undefined, undefined]))).toBeNull();
+  it("says nothing without a landlord's page", () => {
     expect(describeLeaseStatus(undefined)).toBeNull();
   });
 });
@@ -80,7 +73,7 @@ describe("leased buildings in the app", () => {
   it("puts the availability near the top of the details panel", () => {
     const details = buildBuildingDetails(building(listing(["Leased", "Leased"])), noActions);
     const status = details.querySelector<HTMLElement>(".building-details__availability");
-    expect(status?.textContent).toBe("Fully leased · checked Oct 31");
+    expect(status?.textContent).toBe("Fully leased · Checked Oct 31");
     expect(status?.dataset.status).toBe("leased");
     expect(buildBuildingDetails(building(), noActions).querySelector(".building-details__availability")).toBeNull();
   });

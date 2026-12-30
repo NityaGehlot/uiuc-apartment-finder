@@ -51,22 +51,23 @@ describe("the stat row under an apartment's name", () => {
   it("shows its key numbers as big numbers with small labels, not sentences", () => {
     rememberWalks([{ from: withPlans, to: MAIN_QUAD, meters: 560 }]);
     const panel = buildBuildingDetails(withPlans, actions());
-    // Rent is the cheapest layout still open (the leased $550 one doesn't count).
-    expect(stats(panel)).toEqual(["$975 per bed", "Studio–2 beds", "7 min to the Quad", "2 of 3 layouts open"]);
+    // The price is in the name band (the leased $550 one doesn't count), so it isn't repeated here.
+    expect(panel.querySelector(".apartment-details__hero")!.textContent).toContain("From $975/bed");
+    expect(stats(panel)).toEqual(["7 min to the Quad", "Studio–2 beds", "2 of 3 layouts open"]);
     // It sits right under the navy name band.
     expect(panel.querySelector(".apartment-details__hero")!.nextElementSibling!.className).toBe("stat-row");
   });
 
   it("measures to the person's classes once they've added some, marking estimates", () => {
-    const estimated = stats(buildBuildingDetails(withPlans, actions([cs124])))[2];
+    const estimated = stats(buildBuildingDetails(withPlans, actions([cs124])))[0];
     expect(estimated).toMatch(/^≈ \d+ min to your classes$/);
     rememberWalks([{ from: withPlans, to: siebel, meters: 1600 }]);
-    expect(stats(buildBuildingDetails(withPlans, actions([cs124])))[2]).toBe("20 min to your classes");
+    expect(stats(buildBuildingDetails(withPlans, actions([cs124])))[0]).toBe("20 min to your classes");
   });
 
-  it("shows only what's known: a hand-entered price and the walk, with no floor plans", () => {
+  it("shows only the walk when there are no floor plans", () => {
     rememberWalks([{ from: withPlans, to: MAIN_QUAD, meters: 560 }]);
-    expect(stats(buildBuildingDetails(building({ details: { rentPerPersonFrom: 899 } }), actions()))).toEqual(["$899 per bed", "7 min to the Quad"]);
+    expect(stats(buildBuildingDetails(building({ details: { rentPerPersonFrom: 899 } }), actions()))).toEqual(["7 min to the Quad"]);
   });
 
   it("no longer repeats the walk as a sentence below", () => {
@@ -74,5 +75,25 @@ describe("the stat row under an apartment's name", () => {
     expect(panel.querySelector(".building-details__walks")).toBeNull();
     expect(panel.querySelector(".building-details__facts")!.textContent).not.toMatch(/walk to/);
     expect(buildBuildingDetails(withPlans, actions()).querySelector(".building-details__facts")!.textContent).not.toMatch(/walk to the Main Quad/);
+  });
+
+  it("counts layouts without calling them open when the landlord's page doesn't say", () => {
+    const silent = building({ listing: { ...withPlans.listing!, floorPlans: withPlans.listing!.floorPlans.map((plan) => ({ ...plan, available: null })) } });
+    expect(stats(buildBuildingDetails(silent, actions()))).toContain("3 layouts");
+  });
+
+  it("draws the walk as a bar, full at 30 minutes", () => {
+    rememberWalks([{ from: withPlans, to: MAIN_QUAD, meters: 1200 }]);
+    const fills = (panel: HTMLElement) => [...panel.querySelectorAll<HTMLElement>(".walk-bar__fill")].map((fill) => fill.style.width);
+    expect(fills(buildBuildingDetails(withPlans, actions()))).toEqual(["50%"]);
+    rememberWalks([{ from: withPlans, to: MAIN_QUAD, meters: 8000 }]);
+    expect(fills(buildBuildingDetails(withPlans, actions()))).toEqual(["100%"]);
+  });
+
+  it("draws a bar for each class once there are several, in the order they were added", () => {
+    const quadClass: CampusClass = { ...cs124, id: "b", name: "MATH 231", ...MAIN_QUAD, addedAt: 0 };
+    rememberWalks([{ from: withPlans, to: siebel, meters: 1600 }, { from: withPlans, to: MAIN_QUAD, meters: 560 }]);
+    const rows = [...buildBuildingDetails(withPlans, actions([cs124, quadClass])).querySelectorAll(".walk-bar")];
+    expect(rows.map((row) => row.textContent)).toEqual(["MATH 2317 min", "CS 12420 min"]);
   });
 });

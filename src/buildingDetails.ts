@@ -1,14 +1,14 @@
 import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoLicense, photoPageUrl } from "./buildingPhoto.ts";
-import { MAIN_QUAD } from "./distance.ts";
-import { formatDollars } from "./format.ts";
+import { type LatLng, MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, isLeased, rentPerBedRange } from "./listings.ts";
 import type { CampusClass } from "./myClasses.ts";
 import { amenityLabels } from "./amenities.ts";
 import { buildTrueCost, type CostAdjustments, trueCostOfPlans } from "./trueCost.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { buildNearbySection } from "./nearbySection.ts";
-import { formatAverageWalk, formatWalk } from "./walkTimes.ts";
+import { buildRentBar, lowestRent, type RentScale } from "./rentBar.ts";
+import { formatAverageWalk, formatWalk, walkingMinutes } from "./walkTimes.ts";
 import type { TravelPlanner } from "./classTravel.ts";
 import { buildClassTravel } from "./classTravelSection.ts";
 import { buildReviewsSection, type ReviewsServices } from "./reviewsSection.ts";
@@ -37,6 +37,8 @@ export interface BuildingActions {
   };
   /** The person's own costs for a saved apartment (or the estimates); left out in tests that don't need it. */
   costsFor?: (buildingId: string) => CostAdjustments;
+  /** The rents of every apartment and the range the person wants, for the bar under the price; null until they load. */
+  rentScale?: () => RentScale | null;
   /** Sharing in one of the person's chats; left out in tests that don't need it. */
   shareInChat?: {
     /** The chats it can go to (none when signed out): key, name, and whether it's a group or one-on-one chat. */
@@ -67,6 +69,11 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   const hero = document.createElement("div");
   hero.className = "apartment-details__hero";
   hero.append(title, rent);
+  const lowest = lowestRent(building);
+  const rentScale = actions.rentScale?.() ?? null;
+  if (lowest !== null && rentScale) {
+    hero.append(buildRentBar(lowest, rentScale));
+  }
   summary.append(hero);
   const classes = actions.myClasses();
   summary.append(buildStatRow(building, classes));
@@ -280,13 +287,13 @@ function buildFloorPlans(listing: BuildingListing): HTMLElement {
 /** "Avg walk to your classes: 11 min"; each class's walk, bike, drive, and bus times are in Getting to your classes. */
 /**
  * The apartment's key numbers right under its name, each a big number with a small label (like
- * Zillow's facts row): the cheapest rent per bed, the bedroom range, the walk to the person's classes
- * (or the Main Quad), and how many layouts are still open. Anything unknown is left out.
+ * Zillow's facts row): the walk to the person's classes (or the Main Quad), the bedroom range, and how
+ * many layouts are still open. The price is already in the name band. Anything unknown is left out.
  */
 function buildStatRow(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
   const row = document.createElement("dl");
   row.className = "stat-row";
-  const add = (kind: string, value: string, label: string) => {
+  const add = (kind: string, value: string, label: string): HTMLElement => {
     const stat = document.createElement("div");
     stat.className = "stat";
     stat.dataset.stat = kind;
@@ -296,27 +303,69 @@ function buildStatRow(building: BuildingWithDetails, classes: CampusClass[]): HT
     number.textContent = value;
     stat.append(number, term);
     row.append(stat);
+    return stat;
   };
   const plans = building.listing?.floorPlans ?? [];
-  const lowest = rentPerBedRange(building.listing)?.min ?? building.details.rentPerPersonFrom ?? null;
-  if (lowest !== null) {
-    add("rent", formatDollars(lowest), "per bed");
-  }
+  const walk = add(
+    "walk",
+    classes.length ? (formatAverageWalk(building, classes) ?? "—") : formatWalk(building, MAIN_QUAD),
+    classes.length ? (classes.length > 1 ? "to your classes on average" : "to your classes") : "to the Quad",
+  );
+  walk.append(buildWalkBars(building, classes));
   const bedrooms = plans.map((plan) => plan.bedrooms).filter((count): count is number => count !== null && count !== undefined);
   if (bedrooms.length) {
     const name = (count: number) => (count === 0 ? "Studio" : String(count));
     const [fewest, most] = [Math.min(...bedrooms), Math.max(...bedrooms)];
     add("beds", fewest === most ? name(fewest) : `${name(fewest)}–${name(most)}`, "beds");
   }
-  add(
-    "walk",
-    classes.length ? (formatAverageWalk(building, classes) ?? "—") : formatWalk(building, MAIN_QUAD),
-    classes.length ? "to your classes" : "to the Quad",
-  );
   if (plans.length) {
-    add("open", `${plans.filter((plan) => !isLeased(plan)).length} of ${plans.length}`, "layouts open");
+    // Some landlords' pages don't say what's still open, so those layouts are only counted.
+    if (plans.some((plan) => plan.available !== null)) {
+      add("open", `${plans.filter((plan) => !isLeased(plan)).length} of ${plans.length}`, "layouts open");
+    } else {
+      add("open", String(plans.length), plans.length === 1 ? "layout" : "layouts");
+    }
   }
   return row;
+}
+
+/** A walk that fills its whole bar, in minutes. */
+const LONGEST_WALK = 30;
+
+/** The walk as a bar: one to the Main Quad or to the person's only class, or one for each of their classes. */
+function buildWalkBars(building: BuildingWithDetails, classes: CampusClass[]): HTMLElement {
+  const bars = document.createElement("dd");
+  bars.className = "walk-bars";
+  const addBar = (place: LatLng, name: string | null) => {
+    const row = document.createElement("div");
+    row.className = "walk-bar";
+    const track = document.createElement("span");
+    track.className = "walk-bar__track";
+    const fill = document.createElement("span");
+    fill.className = "walk-bar__fill";
+    fill.style.width = `${Math.min(100, Math.round((walkingMinutes(building, place) / LONGEST_WALK) * 100))}%`;
+    track.append(fill);
+    if (name === null) {
+      row.append(track);
+    } else {
+      const label = document.createElement("span");
+      label.className = "walk-bar__name";
+      label.textContent = name;
+      const minutes = document.createElement("span");
+      minutes.className = "walk-bar__minutes";
+      minutes.textContent = formatWalk(building, place);
+      row.append(label, track, minutes);
+    }
+    bars.append(row);
+  };
+  if (classes.length > 1) {
+    for (const campusClass of [...classes].sort((a, b) => a.addedAt - b.addedAt)) {
+      addBar(campusClass, campusClass.name);
+    }
+  } else {
+    addBar(classes[0] ?? MAIN_QUAD, null);
+  }
+  return bars;
 }
 
 /**

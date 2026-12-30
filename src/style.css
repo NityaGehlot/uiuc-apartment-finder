@@ -1182,12 +1182,11 @@ button[type="submit"]:disabled,
 .building-details__availability {
   margin-top: 2px;
   font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--success);
+  color: var(--muted);
 }
 
 .building-details__availability[data-status="leased"] {
-  color: var(--muted);
+  font-weight: 600;
 }
 
 .building-details__facts {
@@ -4868,4 +4867,132 @@ tbody tr:hover {
   background: var(--navy-800);
   border-color: var(--navy-800);
   color: #ffffff;
+}
+
+/*
+ * The bar under an apartment's price (src/rentBar.ts): an orange dot where its rent falls among all
+ * the apartments, over the price range the person picked.
+ */
+.rent-bar {
+  margin-top: 10px;
+}
+
+.rent-bar__track {
+  position: relative;
+  height: 6px;
+  /* Room for the dot at either end. */
+  margin: 5px 8px;
+  background: rgb(255 255 255 / 22%);
+  border-radius: var(--radius-pill);
+}
+
+.rent-bar__wanted {
+  position: absolute;
+  inset-block: 0;
+  background: var(--navy-200);
+  border-radius: var(--radius-pill);
+}
+
+.rent-bar__price {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  background: var(--orange-500);
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: rent-slides 700ms var(--ease-enter) 250ms backwards;
+}
+
+.rent-bar__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--navy-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.rent-bar__wanted-key::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  margin-right: 6px;
+  background: var(--navy-200);
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+}
+
+@keyframes rent-slides {
+  from {
+    left: 0;
+  }
+}
+
+/* The walk as bars, full at 30 minutes, across the whole row of key numbers. */
+.stat[data-stat="walk"] {
+  grid-column: 1 / -1;
+}
+
+.stat[data-stat="walk"] .walk-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.walk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.walk-bar__name {
+  flex: 0 0 38%;
+  overflow-wrap: anywhere;
+}
+
+.walk-bar__track {
+  flex: 1;
+  height: 8px;
+  background: var(--orange-200);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.walk-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--orange-600);
+  border-radius: var(--radius-pill);
+  transform-origin: 0 50%;
+  animation: bar-grows 700ms var(--ease-enter) 250ms backwards;
+}
+
+.walk-bar__minutes {
+  flex: none;
+  min-width: 3.6em;
+  text-align: right;
+  font-weight: 700;
+}
+
+@keyframes bar-grows {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Buttons give a little when pressed. Map pins don't: the map places them, so scaling one would move it. */
+:where(button, .secondary-button, .building-details__website) {
+  transition: scale var(--dur-instant) var(--ease-out);
+}
+
+:is(button, .secondary-button, .building-details__website):active:not(:disabled, .map *) {
+  scale: 0.97;
 }
