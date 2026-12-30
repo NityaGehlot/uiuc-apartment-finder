@@ -99,7 +99,13 @@ class FakeCloud implements RoommatesServices {
   }
 
   async getGroup(groupId: string) {
-    return this.groups.get(groupId) ?? null;
+    const group = this.groups.get(groupId);
+    const uid = signedInUid;
+    // The rules refuse someone the owner removed, until they're invited again.
+    if (uid && group?.removed?.includes(uid) && !(uid in group.invited)) {
+      throw Object.assign(new Error("denied"), { code: "permission-denied" });
+    }
+    return group ?? null;
   }
 
   async createGroup(me: Me, name: string) {
@@ -127,6 +133,13 @@ class FakeCloud implements RoommatesServices {
       delete members[uid];
       this.groups.set(group.id, { ...stored, memberUids, members, ownerUid: stored.ownerUid === uid ? memberUids[0] : stored.ownerUid });
     }
+    this.notify();
+  }
+
+  async removeMember(group: RoommateGroup, uid: string) {
+    await this.leaveGroup(group, uid);
+    const stored = this.groups.get(group.id)!;
+    this.groups.set(group.id, { ...stored, removed: [...(stored.removed ?? []), uid] });
     this.notify();
   }
 
@@ -382,6 +395,16 @@ describe("joining with the invite link", () => {
     await settle();
     expect(text(".roommates__join-text")).toEqual(["This invite link isn't complete. Ask your roommate to send it again."]);
     expect(panel().querySelector<HTMLElement>(".roommates__join")!.hidden).toBe(false);
+  });
+
+  it("tells someone the owner removed that they need a new invite", async () => {
+    const group = await createTestHouse();
+    await cloud.joinGroup(group, people.alex);
+    await cloud.removeMember(cloud.groups.get(group.id)!, people.alex.uid);
+    await signIn(people.alex);
+    await openLink(group.id);
+    expect(text(".roommates__join-text")).toEqual(["You were removed from this group. To come back, ask someone in it to invite you by username."]);
+    expect(button("Join group")!.hidden).toBe(true);
   });
 
   it("says when you're already in a group, or the link doesn't work", async () => {

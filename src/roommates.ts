@@ -15,6 +15,8 @@ export interface RoommateGroup {
   /** People invited but not in yet: username by account id. */
   invited: Record<string, string>;
   createdAt: number;
+  /** Account ids of people the owner removed: they need a new invite to come back, even with the link. */
+  removed?: string[];
 }
 
 /** An invite waiting in someone's Roommates tab. */
@@ -52,13 +54,15 @@ export interface RoommatesServices {
   watchMyGroup(uid: string, onChange: (group: RoommateGroup | null) => void, onError: (error: unknown) => void): () => void;
   /** Keeps a live view of someone's waiting invites. */
   watchMyInvites(uid: string, onChange: (invites: GroupInvite[]) => void, onError: (error: unknown) => void): () => void;
-  /** A group from an invite link, or null when it no longer exists. */
+  /** A group from an invite link, or null when it no longer exists; refused for someone removed from it. */
   getGroup(groupId: string): Promise<RoommateGroup | null>;
   createGroup(me: Me, name: string): Promise<void>;
   /** Joins a group (from a link or an invite), clearing any invite to it. */
   joinGroup(group: RoommateGroup, me: Me): Promise<void>;
-  /** Takes someone out of a group: themselves leaving, or the owner removing them. */
+  /** Someone leaves a group themselves. */
   leaveGroup(group: RoommateGroup, uid: string): Promise<void>;
+  /** The owner removes someone, who then needs a new invite to come back. */
+  removeMember(group: RoommateGroup, uid: string): Promise<void>;
   sendInvite(group: RoommateGroup, me: Me, username: string): Promise<"sent" | "no-such-user">;
   cancelInvite(group: RoommateGroup, uid: string): Promise<void>;
   declineInvite(uid: string, invite: GroupInvite): Promise<void>;
@@ -79,8 +83,8 @@ export interface RoommatesServices {
 export const MAX_GROUP_SIZE = 8;
 export const MAX_GROUP_NAME_LENGTH = 40;
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
-/** Firestore's generated ids: 20 letters and numbers. */
-const GROUP_ID_PATTERN = /^([A-Za-z0-9]{20})(?:[^A-Za-z0-9].*)?$/;
+/** "g2" and 20 letters and numbers, or just the 20 for a group made before 2026-12-31. */
+const GROUP_ID_PATTERN = /^((?:g2)?[A-Za-z0-9]{20})(?:[^A-Za-z0-9].*)?$/;
 const JOIN_PREFIX = "#roommates/join/";
 
 export function validateGroupName(name: string): string | null {
@@ -135,7 +139,7 @@ export function isInviteLink(hash: string): boolean {
 /**
  * The group an invite link is for, or null when the address isn't one or the id is cut off. Chat apps
  * sometimes add a character to the end of a link (a period, slash, or bracket), so anything after the
- * 20-character id that isn't a letter or number is ignored.
+ * id that isn't a letter or number is ignored.
  */
 export function groupIdFromHash(hash: string): string | null {
   if (!isInviteLink(hash)) {

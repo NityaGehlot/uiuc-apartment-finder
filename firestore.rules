@@ -1,7 +1,7 @@
 rules_version = '2';
 
-// Security rules for the app's Firestore database. Paste into the Firebase console
-// (Firestore Database -> Rules -> Publish) whenever this file changes.
+// Security rules for the app's Firestore database. They protect the live app only once published:
+// firebase deploy --only firestore:rules (after npm run test:firebase passes).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -15,8 +15,8 @@ service cloud.firestore {
         && validName(request.resource.data.name)
         && request.resource.data.username is string
         && request.resource.data.username.matches('^[A-Za-z0-9_]{3,20}$')
-        // The matching usernames document must be created in the same batch.
-        && existsAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username.lower()));
+        // The username must be this person's own: its usernames document is made in the same batch.
+        && usernameBelongsTo(request.resource.data.username, uid);
 
       allow update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name', 'username', 'createdAt'])
@@ -91,40 +91,45 @@ service cloud.firestore {
         allow create, update: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids
           && !(uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids)
+          // The group must show the invite too, where its members can see and cancel it.
+          && uid in getAfter(/databases/$(database)/documents/groups/$(groupId)).data.invited
           && request.resource.data.keys().hasOnly(['groupName', 'fromUsername', 'sentAt'])
           && request.resource.data.groupName == get(/databases/$(database)/documents/groups/$(groupId)).data.name
           && request.resource.data.fromUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
-          && request.resource.data.sentAt is number;
+          && validTime(request.resource.data.sentAt);
       }
     }
 
     // Roommate groups. Anyone signed in with the group's id (from an invite link) can see it and join;
     // only members can find it in a search, or invite people. Each person can only add or remove
-    // themselves, except that the owner can remove others; when the owner leaves, another member
-    // becomes the owner. Up to 8 people, counting invites.
+    // themselves, except that the owner can remove others, who then need a new invite to come back;
+    // when the owner leaves, another member becomes the owner. Up to 8 people, counting invites.
     match /groups/{groupId} {
-      allow get: if request.auth != null;
+      allow get: if request.auth != null && (resource == null || mayComeIn());
       allow list: if request.auth != null && request.auth.uid in resource.data.memberUids;
 
+      // Groups made before 2026-12-31 had ids without the "g2" and were deleted when everyone left, with
+      // their chat still stored. Requiring it means nobody can remake one of those to read that chat.
       allow create: if request.auth != null
+        && groupId.matches('^g2[A-Za-z0-9]{20}$')
         && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt'])
         && validGroupName(request.resource.data.name)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.memberUids == [request.auth.uid]
         && request.resource.data.members.keys().hasOnly([request.auth.uid])
         && request.resource.data.members[request.auth.uid] == myUsername()
-        && request.resource.data.invited.size() == 0
-        && request.resource.data.createdAt is number;
+        && request.resource.data.invited == {}
+        && validTime(request.resource.data.createdAt);
 
       allow update: if request.auth != null
-        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt', 'removed'])
         && request.resource.data.name == resource.data.name
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.memberUids.size() + request.resource.data.invited.size() <= 8
         && (inviting() || joining() || leaving() || declining());
 
-      // The last member leaving removes the group.
-      allow delete: if request.auth != null && resource.data.memberUids == [request.auth.uid];
+      // A group everyone has left stays, empty, so its id can't be used again to read its old chat.
+      allow delete: if false;
 
       // The group's shared shortlist: members see it and add apartments under their own name; each
       // member can only set or take back their own vote (1 or -1); whoever added an apartment, or the
@@ -156,8 +161,9 @@ service cloud.firestore {
             && item.address is string && item.address.size() <= 300
             && item.addedBy == request.auth.uid
             && item.addedByUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
-            && item.addedAt is number
-            && item.votes.size() == 0;
+            && itemId == encoded(item.buildingId)
+            && validTime(item.addedAt)
+            && item.votes == {};
         }
 
         function voting() {
@@ -170,7 +176,7 @@ service cloud.firestore {
           return canRemove() && !isHidden(resource.data)
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['removedBy', 'removedAt'])
             && request.resource.data.removedBy == request.auth.uid
-            && request.resource.data.removedAt is number;
+            && validTime(request.resource.data.removedAt);
         }
 
         function undoing() {
@@ -200,7 +206,7 @@ service cloud.firestore {
 
         allow read: if isMember();
 
-        allow create: if isMember() && validNewMessage();
+        allow create: if isMember() && validNewMessage('groups', groupId);
 
         allow update: if false;
 
@@ -215,10 +221,24 @@ service cloud.firestore {
         return request.resource.data.diff(resource.data).affectedKeys();
       }
 
-      // A member adds or cancels invites; nothing else changes.
+      // Someone the owner removed needs a new invite, even with the link.
+      function mayComeIn() {
+        return !(request.auth.uid in resource.data.get('removed', [])) || request.auth.uid in resource.data.invited;
+      }
+
+      // A member adds or cancels one invite, for a real person under their own username.
       function inviting() {
+        let before = resource.data.invited;
+        let after = request.resource.data.invited;
+        let added = after.keys().removeAll(before.keys());
+        let change = after.diff(before);
         return request.auth.uid in resource.data.memberUids
-          && changed().hasOnly(['invited']);
+          && changed().hasOnly(['invited'])
+          && after is map
+          && change.changedKeys().size() == 0
+          && change.removedKeys().size() + added.size() <= 1
+          && (added.size() == 0
+            || (!(added[0] in resource.data.memberUids) && usernameBelongsTo(after[added[0]], added[0])));
       }
 
       // Someone joins: added at the end, under their own username, and their invite (if any) cleared.
@@ -226,7 +246,10 @@ service cloud.firestore {
         let me = request.auth.uid;
         let invitedChange = request.resource.data.invited.diff(resource.data.invited);
         return !(me in resource.data.memberUids)
-          && changed().hasOnly(['memberUids', 'members', 'invited'])
+          && resource.data.memberUids.size() > 0
+          && mayComeIn()
+          && request.resource.data.get('removed', []) == resource.data.get('removed', []).removeAll([me])
+          && changed().hasOnly(['memberUids', 'members', 'invited', 'removed'])
           && request.resource.data.memberUids == resource.data.memberUids.concat([me])
           && request.resource.data.members.diff(resource.data.members).affectedKeys().hasOnly([me])
           && request.resource.data.members[me] == myUsername()
@@ -234,8 +257,8 @@ service cloud.firestore {
           && !(me in request.resource.data.invited);
       }
 
-      // One member leaves, or the owner removes one; members and memberUids stay in step, and a new
-      // owner is a remaining member.
+      // One member leaves, or the owner removes one (and the group remembers who); members and
+      // memberUids stay in step, and a new owner is a remaining member.
       function leaving() {
         let me = request.auth.uid;
         let before = resource.data;
@@ -243,17 +266,20 @@ service cloud.firestore {
         // a.diff(b) compares a against b, so "removed" means in the old list (b) but not the new one (a).
         let membersChange = after.members.diff(before.members);
         let removed = membersChange.removedKeys();
+        let removedBefore = before.get('removed', []);
         return me in before.memberUids
-          && changed().hasOnly(['memberUids', 'members', 'ownerUid'])
+          && changed().hasOnly(['memberUids', 'members', 'ownerUid', 'removed'])
           && removed.size() == 1
           && membersChange.addedKeys().size() == 0
           && membersChange.changedKeys().size() == 0
-          && (removed.hasOnly([me]) || before.ownerUid == me)
+          && (removed.hasOnly([me])
+            ? after.get('removed', []) == removedBefore
+            : before.ownerUid == me && after.removed == removedBefore.concat(before.memberUids.removeAll(after.memberUids)))
           && after.memberUids.size() == before.memberUids.size() - 1
           && before.memberUids.hasAll(after.memberUids)
           && after.memberUids.hasAll(after.members.keys())
           && after.members.keys().hasAll(after.memberUids)
-          && (removed.hasAny([before.ownerUid]) ? after.ownerUid in after.memberUids : after.ownerUid == before.ownerUid);
+          && (removed.hasAny([before.ownerUid]) && after.memberUids.size() > 0 ? after.ownerUid in after.memberUids : after.ownerUid == before.ownerUid);
       }
 
       // Someone invited (not a member) declines, clearing only their own invite.
@@ -276,8 +302,9 @@ service cloud.firestore {
           && request.resource.data.members[uid].lower() == get(/databases/$(database)/documents/users/$(uid)).data.username.lower();
       }
 
-      // Checking whether a chat exists yet is allowed; reading one is only for its two people.
-      allow get: if request.auth != null && (resource == null || request.auth.uid in resource.data.memberUids);
+      // Only its two people can read a chat, or check whether they have one yet.
+      allow get: if request.auth != null
+        && (resource == null ? request.auth.uid in chatId.split('_') : request.auth.uid in resource.data.memberUids);
       allow list: if request.auth != null && request.auth.uid in resource.data.memberUids;
 
       allow create: if request.auth != null
@@ -290,7 +317,7 @@ service cloud.firestore {
         && request.resource.data.members.keys().hasOnly(request.resource.data.memberUids)
         && nameIsTheirs(request.resource.data.memberUids[0])
         && nameIsTheirs(request.resource.data.memberUids[1])
-        && request.resource.data.createdAt is number;
+        && validTime(request.resource.data.createdAt);
 
       allow update: if request.auth != null
         && request.auth.uid in resource.data.memberUids
@@ -308,7 +335,7 @@ service cloud.firestore {
 
         allow read: if isMember();
 
-        allow create: if isMember() && validNewMessage();
+        allow create: if isMember() && validNewMessage('directChats', chatId);
 
         allow update: if false;
 
@@ -317,11 +344,12 @@ service cloud.firestore {
     }
 
     // A chat message, in a group chat or a one-on-one chat: sent as yourself, stamped with the server's
-    // time, either text or an apartment shared from the map (with empty text).
-    function validNewMessage() {
+    // time, either text or an apartment shared from the map (with empty text). `kind` and `chatId` say
+    // where the chat is stored, to check a reply against the message it quotes.
+    function validNewMessage(kind, chatId) {
       let message = request.resource.data;
       return message.keys().hasOnly(['senderUid', 'senderUsername', 'text', 'apartment', 'replyTo', 'sentAt'])
-        && (!('replyTo' in message) || validReplyQuote(message.replyTo))
+        && (!('replyTo' in message) || validReplyQuote(message.replyTo, get(/databases/$(database)/documents/$(kind)/$(chatId)/messages/$(message.replyTo.id)).data))
         && message.senderUid == request.auth.uid
         && message.senderUsername == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
         && message.text is string
@@ -331,13 +359,20 @@ service cloud.firestore {
         && message.sentAt == request.time;
     }
 
-    // A reply's quote of the original: its id, who sent it, and its first 80 characters (or the apartment's name).
-    function validReplyQuote(quote) {
+    // A reply's quote of the original: its id, who sent it, and its first 80 characters (or the
+    // apartment's name). It must match the original, and a longer message can't be cut too short, which
+    // could change its meaning. (At least 40, because rules count some emoji as one character, not two.)
+    function validReplyQuote(quote, original) {
       return quote is map
         && quote.keys().hasOnly(['id', 'senderUsername', 'preview'])
-        && quote.id is string && quote.id.size() > 0 && quote.id.size() <= 100
-        && quote.senderUsername is string && quote.senderUsername.size() <= 20
-        && quote.preview is string && quote.preview.size() <= 200;
+        && quote.senderUsername == original.senderUsername
+        && quote.preview is string && quote.preview.size() <= 200
+        && ('apartment' in original
+          ? quote.preview == original.apartment.name
+          : quote.preview == original.text
+            || (quote.preview.size() >= 40
+              && quote.preview.size() < original.text.size()
+              && original.text[0:quote.preview.size()] == quote.preview));
     }
 
     function validSharedApartment(apartment) {
@@ -363,7 +398,8 @@ service cloud.firestore {
     // One document per taken username (lowercase), so two people can't share one.
     // Anyone may check whether a username exists; only its owner can claim it, and only once.
     match /usernames/{username} {
-      allow read: if true;
+      // One at a time: the whole list would show everyone's account id.
+      allow get: if true;
 
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['uid'])
@@ -374,18 +410,39 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Whether this username is really this person's.
+    function usernameBelongsTo(username, uid) {
+      return username is string
+        && username.matches('^[A-Za-z0-9_]{3,20}$')
+        && getAfter(/databases/$(database)/documents/usernames/$(username.lower())).data.uid == uid;
+    }
+
+    // A time from someone's own clock: a day's leeway for a wrong one, but not far in the future, where
+    // it would stay at the top of a list.
+    function validTime(time) {
+      return time is number && time >= 0 && time <= request.time.toMillis() + 86400000;
+    }
+
+    // An apartment's id the way the app writes it in a document id (JavaScript's encodeURIComponent),
+    // for the characters apartment ids use.
+    function encoded(id) {
+      return id.replace('%', '%25').replace(' ', '%20').replace('[|]', '%7C').replace(';', '%3B').replace('/', '%2F')
+        .replace(':', '%3A').replace('&', '%26').replace(',', '%2C').replace('#', '%23').replace('[+]', '%2B');
+    }
+
     function validReview(reviewId) {
       let data = request.resource.data;
       return request.auth != null
         && data.keys().hasOnly(['buildingId', 'buildingKey', 'uid', 'username', 'rating', 'text', 'createdAt', 'updatedAt'])
         && data.uid == request.auth.uid
         && data.buildingId is string && data.buildingId.size() > 0 && data.buildingId.size() <= 300
-        && data.buildingKey is string && data.buildingKey.size() <= 1000
+        // So nobody can review the same apartment twice under made-up keys.
+        && data.buildingKey == encoded(data.buildingId)
         && reviewId == data.buildingKey + '__' + request.auth.uid
         && data.username == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
         && data.rating is int && data.rating >= 1 && data.rating <= 5
         && data.text is string && data.text.size() >= 10 && data.text.size() <= 1000
-        && data.createdAt is number && data.updatedAt is number;
+        && validTime(data.createdAt) && validTime(data.updatedAt);
     }
 
     function validSchedule(schedule) {

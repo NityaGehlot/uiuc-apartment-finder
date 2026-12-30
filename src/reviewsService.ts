@@ -8,7 +8,7 @@ const reviewsCollection = () => collection(database, "reviews");
 /** Keeps an apartment's reviews live, as people post, edit, or delete them. Returns a function that stops. */
 export function watchReviews(buildingId: string, onChange: (reviews: Review[]) => void, onError: (error: FirestoreError) => void): Unsubscribe {
   return onSnapshot(
-    query(reviewsCollection(), where("buildingId", "==", buildingId)),
+    query(reviewsCollection(), where("buildingKey", "==", buildingKey(buildingId))),
     (snapshot) => onChange(snapshot.docs.map((document) => document.data() as Review)),
     onError,
   );

@@ -1,11 +1,11 @@
 import {
-  addDoc,
   arrayRemove,
   arrayUnion,
   collection,
   deleteDoc,
   deleteField,
   doc,
+  FieldPath,
   type Firestore,
   getDoc,
   onSnapshot,
@@ -27,7 +27,9 @@ import { type GroupInvite, type RoommateGroup, type RoommatesServices, type Shor
  * local one.
  */
 function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
-  return {   ...data, id, invited: data.invited ?? {} };
+  // Only names: a broken invite list saved by someone skipping the app mustn't break the tab.
+  const invited = Object.entries(data.invited ?? {}).filter(([, username]) => typeof username === "string");
+  return { ...data, id, invited: Object.fromEntries(invited) };
   }
 
   export function createRoommatesService(database: Firestore): RoommatesServices {
@@ -60,11 +62,14 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
 
     async getGroup(groupId) {
       const snapshot = await getDoc(doc(groups, groupId));
-      return snapshot.exists() ? toGroup(snapshot.id, snapshot.data() as Omit<RoommateGroup, "id">) : null;
+      const group = snapshot.exists() ? toGroup(snapshot.id, snapshot.data() as Omit<RoommateGroup, "id">) : null;
+      // One everyone has left is kept empty so its id can't be reused, but it's gone as far as anyone can tell.
+      return group && group.memberUids.length > 0 ? group : null;
     },
 
     async createGroup(me, name) {
-      await addDoc(groups, { name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: Date.now() });
+      // firestore.rules explains the "g2".
+      await setDoc(doc(groups, `g2${doc(groups).id}`), { name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: Date.now() });
     },
 
     async joinGroup(group, me) {
@@ -73,6 +78,8 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
         memberUids: arrayUnion(me.uid),
         [`members.${me.uid}`]: me.username,
         [`invited.${me.uid}`]: deleteField(),
+        // Back with a new invite after being removed.
+        ...(group.removed?.includes(me.uid) ? { removed: arrayRemove(me.uid) } : {}),
       });
       batch.delete(inviteDoc(me.uid, group.id));
       await batch.commit();
@@ -80,18 +87,18 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
 
     async leaveGroup(group, uid) {
       const others = group.memberUids.filter((member) => member !== uid);
-      if (others.length === 0) {
-        await deleteDoc(doc(groups, group.id));
-        return;
-      }
       await writeBatch(database)
         .update(doc(groups, group.id), {
           memberUids: arrayRemove(uid),
           [`members.${uid}`]: deleteField(),
           // The owner leaving hands the group to whoever has been in it longest.
-          ownerUid: group.ownerUid === uid ? others[0] : group.ownerUid,
+          ownerUid: group.ownerUid === uid && others.length > 0 ? others[0] : group.ownerUid,
         })
         .commit();
+    },
+
+    async removeMember(group, uid) {
+      await updateDoc(doc(groups, group.id), { memberUids: arrayRemove(uid), [`members.${uid}`]: deleteField(), removed: arrayUnion(uid) });
     },
 
     async sendInvite(group, me, username) {
@@ -110,7 +117,8 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
     async cancelInvite(group, uid) {
       const batch = writeBatch(database);
       batch.delete(inviteDoc(uid, group.id));
-      batch.update(doc(groups, group.id), { [`invited.${uid}`]: deleteField() });
+      // A path, so it works even for a made-up id with a period in it.
+      batch.update(doc(groups, group.id), new FieldPath("invited", uid), deleteField());
       await batch.commit();
     },
 
@@ -129,7 +137,14 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
       return onSnapshot(
         shortlist(groupId),
         // Apartments with an Undo still open are hidden from everyone.
-        (snapshot) => onChange(snapshot.docs.map((item) => item.data() as ShortlistItem).filter((item) => item.removedAt === undefined)),
+        (snapshot) =>
+          onChange(
+            snapshot.docs
+              // One saved under the wrong id, by someone skipping the app, couldn't be voted on or removed.
+              .filter((item) => item.id === shortlistDocId((item.data() as ShortlistItem).buildingId))
+              .map((item) => item.data() as ShortlistItem)
+              .filter((item) => item.removedAt === undefined),
+          ),
         onError,
       );
     },

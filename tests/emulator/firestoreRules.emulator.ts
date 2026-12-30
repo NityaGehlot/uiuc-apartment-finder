@@ -3,67 +3,31 @@
  * of Firestore on this computer, with made-up accounts; nothing touches the real project). Run with
  * `npm run test:firebase`, which starts the emulator first.
  */
-import { deleteApp, type FirebaseApp, initializeApp } from "firebase/app";
 import {
   addDoc,
   arrayUnion,
   collection,
-  connectFirestoreEmulator,
   deleteDoc,
   doc,
   type Firestore,
   getDoc,
   getDocs,
-  getFirestore,
   query,
   serverTimestamp,
   setDoc,
   updateDoc,
   where,
-  writeBatch,
 } from "firebase/firestore";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { NO_NEEDS } from "../../src/apartmentNeeds.ts";
 import { accountCalendarStore } from "../../src/calendarService.ts";
 import type { ImportedCalendar } from "../../src/weekCalendar.ts";
 import { accountNeedsStore } from "../../src/needsService.ts";
+import { alex, closeBrowsers, databaseFor, denied, emptyDatabase, nitya, sam, signUp } from "./people.ts";
 import type { Me, RoommateGroup } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
 import { type ChatMessage, type ChatRef, type DirectChat } from "../../src/chat.ts";
 import { createChatService } from "../../src/chatService.ts";
-
-const PROJECT = "demo-apartment-finder";
-const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST ?? "127.0.0.1:8080").split(":");
-
-const nitya: Me = { uid: "u1", username: "Nitya" };
-const alex: Me = { uid: "u2", username: "alex" };
-const sam: Me = { uid: "u3", username: "sam" };
-
-const apps: FirebaseApp[] = [];
-
-/** A browser signed in as this person (or signed out), talking to the emulator. */
-function databaseFor(person: Me | null): Firestore {
-  const app = initializeApp({ projectId: PROJECT, apiKey: "emulator" }, `app-${apps.length}`);
-  apps.push(app);
-  const database = getFirestore(app);
-  connectFirestoreEmulator(database, host, Number(port), person ? { mockUserToken: { sub: person.uid, user_id: person.uid } } : undefined);
-  return database;
-}
-
-/** Makes an account's profile and username, the way signing up does (one batch, as the rules require). */
-async function signUp(person: Me): Promise<Firestore> {
-  const database = databaseFor(person);
-  const batch = writeBatch(database);
-  batch.set(doc(database, "users", person.uid), { name: person.username, username: person.username, createdAt: serverTimestamp() });
-  batch.set(doc(database, "usernames", person.username.toLowerCase()), { uid: person.uid });
-  await batch.commit();
-  return database;
-}
-
-/** The rules must refuse this. */
-async function denied(attempt: Promise<unknown>): Promise<void> {
-  await expect(attempt).rejects.toMatchObject({ code: "permission-denied" });
-}
 
 async function groupOf(database: Firestore, person: Me): Promise<RoommateGroup | null> {
   const snapshot = await getDocs(query(collection(database, "groups"), where("memberUids", "array-contains", person.uid)));
@@ -77,13 +41,11 @@ let asSam: Firestore;
 
 beforeEach(async () => {
   // Start every test with an empty database.
-  await fetch(`http://${host}:${port}/emulator/v1/projects/${PROJECT}/databases/(default)/documents`, { method: "DELETE" });
+  await emptyDatabase();
   [asNitya, asAlex, asSam] = await Promise.all([signUp(nitya), signUp(alex), signUp(sam)]);
 });
 
-afterAll(async () => {
-  await Promise.all(apps.map((app) => deleteApp(app)));
-});
+afterAll(closeBrowsers);
 
 describe("needs saved in your account", () => {
   const needs = { ...NO_NEEDS, minRentPerBed: 800, maxRentPerBed: 900, bedrooms: 2, maxWalkMinutes: 10 };
@@ -223,8 +185,8 @@ describe("roommate groups, with the app's own code", () => {
     const group = await testHouse();
     await alexApp().joinGroup(group, alex);
     await samApp().joinGroup((await samApp().getGroup(group.id))!, sam);
-    await denied(alexApp().leaveGroup((await groupOf(asAlex, alex))!, sam.uid));
-    await nityaApp().leaveGroup((await groupOf(asNitya, nitya))!, sam.uid);
+    await denied(alexApp().removeMember((await groupOf(asAlex, alex))!, sam.uid));
+    await nityaApp().removeMember((await groupOf(asNitya, nitya))!, sam.uid);
     expect((await groupOf(asNitya, nitya))!.memberUids).toEqual([nitya.uid, alex.uid]);
   });
 });
@@ -320,8 +282,8 @@ describe("roommate groups refuse anything else", () => {
 
   it("can't be made with someone else as owner, or under a fake username", async () => {
     const fields = { name: "Fake", memberUids: [alex.uid], members: { u2: "alex" }, invited: {}, createdAt: 1 };
-    await denied(setDoc(doc(asNitya, "groups", "fake1"), { ...fields, ownerUid: alex.uid }));
-    await denied(setDoc(doc(asNitya, "groups", "fake2"), { ...fields, ownerUid: nitya.uid, memberUids: [nitya.uid], members: { u1: "SomeoneElse" } }));
+    await denied(setDoc(doc(asNitya, "groups", `g2${"a".repeat(20)}`), { ...fields, ownerUid: alex.uid }));
+    await denied(setDoc(doc(asNitya, "groups", `g2${"b".repeat(20)}`), { ...fields, ownerUid: nitya.uid, memberUids: [nitya.uid], members: { u1: "SomeoneElse" } }));
   });
 
   it("can't be joined under someone else's name, or for someone else", async () => {

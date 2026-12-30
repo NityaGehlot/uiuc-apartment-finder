@@ -114,6 +114,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   let joinGroup: RoommateGroup | null | "loading" = "loading";
   /** An invite link whose group id is cut off, so there's nothing to look up. */
   let brokenLink = false;
+  /** An invite link to a group the person was removed from. */
+  let wasRemoved = false;
   let stopWatching: (() => void)[] = [];
   let shortlist: ShortlistItem[] = [];
   /** The group whose shortlist is being watched, and how to stop watching it. */
@@ -291,7 +293,9 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     if (joinBox.hidden || joinGroup === "loading") {
       return;
     }
-    if (!joinGroup) {
+    if (wasRemoved) {
+      joinText.textContent = "You were removed from this group. To come back, ask someone in it to invite you by username.";
+    } else if (!joinGroup) {
       joinText.textContent = "This invite link doesn't work anymore. The group may have been deleted.";
     } else if (group && group.id !== joinGroup.id) {
       joinText.textContent = `You're in “${group.name}”. Leave it first to join “${joinGroup.name}”.`;
@@ -353,9 +357,9 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
           remove.className = "remove-button";
           remove.textContent = "Remove";
           remove.addEventListener("click", () => {
-            if (confirm(`Remove ${member.username} from “${current.name}”?`)) {
+            if (confirm(`Remove ${member.username} from “${current.name}”? They'll need a new invite to come back.`)) {
               void attempt(async () => {
-                await services.leaveGroup(current, member.uid);
+                await services.removeMember(current, member.uid);
                 setStatus(`Removed ${member.username} from the group.`);
               });
             }
@@ -413,6 +417,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     joinId = groupIdFromHash(location.hash);
     joinGroup = "loading";
     brokenLink = !joinId && isInviteLink(location.hash);
+    wasRemoved = false;
     if (!joinId) {
       render();
       return;
@@ -433,8 +438,9 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         closeJoin(); // Already in it.
         return;
       }
-    } catch {
+    } catch (error) {
       joinGroup = null;
+      wasRemoved = (error as { code?: string }).code === "permission-denied";
     }
     render();
   }

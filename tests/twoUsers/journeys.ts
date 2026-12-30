@@ -158,4 +158,22 @@ export const JOURNEYS: Journey[] = [
       }
     },
   },
+  {
+    name: "Removing: Sam comes back with the link, Alex removes them, and the link stops working for Sam",
+    async run({ alex, sam }) {
+      const inviteAddress = await alex.page.locator(".roommates__link input").inputValue();
+      const openLink = () => sam.page.evaluate((address) => { location.hash = new URL(address).hash; }, inviteAddress);
+      await openLink();
+      await sam.page.locator(".roommates__join-button").click();
+      const samsRow = alex.page.locator(".roommates__members li").filter({ hasText: sam.username });
+      await samsRow.locator(".remove-button").click();
+      await sam.sees(sam.page.locator(".roommates__create"));
+      await openLink();
+      await sam.sees(sam.page.locator(".roommates__join-text"), "You were removed from this group");
+      await alex.page.locator('.roommates__invite [name="username"]').fill(sam.username);
+      await alex.page.locator('.roommates__invite button[type="submit"]').click();
+      await sam.page.locator(".roommates__accept").click();
+      await alex.sees(samsRow);
+    },
+  },
 ];

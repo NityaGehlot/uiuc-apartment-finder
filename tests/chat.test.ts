@@ -73,6 +73,8 @@ describe("directChatId", () => {
 describe("replyQuote", () => {
   it("keeps who sent the original and its start, or a shared apartment's name", () => {
     expect(replyQuote(message("u2", 5, "x".repeat(120)))).toEqual({ id: "m5", senderUsername: "alex", preview: "x".repeat(80) });
+    // Not half an emoji, which can't be saved.
+    expect(replyQuote(message("u2", 5, `a${"🎉".repeat(60)}`)).preview).toBe(`a${"🎉".repeat(39)}`);
     expect(replyQuote({ ...message("u2", 6, ""), apartment: { id: "hub", name: "Hub on Campus", address: "" } })).toEqual({ id: "m6", senderUsername: "alex", preview: "Hub on Campus" });
   });
 });

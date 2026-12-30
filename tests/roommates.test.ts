@@ -70,6 +70,8 @@ describe("invite links", () => {
 
   it("reads the group back out of the link, and ignores anything else", () => {
     expect(groupIdFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("AbCdEfGhIjKlMnOpQrSt");
+    // Groups made since 2026-12-31 start with "g2".
+    expect(groupIdFromHash("#roommates/join/g2AbCdEfGhIjKlMnOpQrSt.")).toBe("g2AbCdEfGhIjKlMnOpQrSt");
     expect(groupIdFromHash("#roommates")).toBeNull();
     expect(groupIdFromHash("#roommates/join/../../users")).toBeNull();
     expect(groupIdFromHash("#classes")).toBeNull();

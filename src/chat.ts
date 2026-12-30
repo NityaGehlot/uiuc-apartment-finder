@@ -31,12 +31,14 @@ export interface ReplyQuote {
 
 /** How much of the original a reply quotes. */
 export const QUOTE_LENGTH = 80;
+/** What's left when cutting text in the middle of an emoji; it can't be saved as text. */
+const HALF_AN_EMOJI = /[\uD800-\uDBFF]$/;
 
 export function replyQuote(original: ChatMessage): ReplyQuote {
   return {
     id: original.id,
     senderUsername: original.senderUsername,
-    preview: original.apartment ? original.apartment.name : original.text.slice(0, QUOTE_LENGTH),
+    preview: original.apartment ? original.apartment.name : original.text.slice(0, QUOTE_LENGTH).replace(HALF_AN_EMOJI, ""),
   };
 }
 
