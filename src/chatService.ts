@@ -17,6 +17,7 @@ import {
 } from "firebase/firestore";
 import { usernameKey } from "./accounts.ts";
 import { type ChatMessage, type ChatRef, type ChatServices, type DirectChat, directChatId } from "./chat.ts";
+import { holdUntilSaved } from "./confirmedDocs.ts";
 
 /** Enough history to scroll back through, without loading a whole semester of messages. */
 const MESSAGES_SHOWN = 200;
@@ -89,9 +90,11 @@ export function createChatService(database: Firestore): ChatServices {
     },
 
     watchMyDirectChats(uid, onChange, onError) {
+      const savedOnly = holdUntilSaved();
       return onSnapshot(
         query(directChats, where("memberUids", "array-contains", uid)),
-        (snapshot) => onChange(snapshot.docs.map((chat) => ({ ...(chat.data() as Omit<DirectChat, "id">), id: chat.id }))),
+        { includeMetadataChanges: true },
+        (snapshot) => onChange(savedOnly(snapshot).map((chat) => ({ ...(chat.data() as Omit<DirectChat, "id">), id: chat.id }))),
         onError,
       );
     },

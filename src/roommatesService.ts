@@ -17,6 +17,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { usernameKey } from "./accounts.ts";
+import { holdUntilSaved } from "./confirmedDocs.ts";
 import { type GroupInvite, type RoommateGroup, type RoommatesServices, type ShortlistItem, shortlistDocId } from "./roommates.ts";
 
 /**
@@ -36,11 +37,13 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
 
     return {
     watchMyGroup(uid, onChange, onError) {
+      const savedOnly = holdUntilSaved();
       // One group per person, so the first is the only one.
       return onSnapshot(
         query(groups, where("memberUids", "array-contains", uid)),
+        { includeMetadataChanges: true },
         (snapshot) => {
-          const first = snapshot.docs[0];
+          const first = savedOnly(snapshot)[0];
           onChange(first ? toGroup(first.id, first.data() as Omit<RoommateGroup, "id">) : null);
         },
         onError,
