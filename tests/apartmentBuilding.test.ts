@@ -20,6 +20,12 @@ describe("mergeBuildingDetails", () => {
     expect(merged.details).toEqual({ rentPerPersonFrom: 899, bedrooms: "Studio – 4 bed" });
   });
 
+  it("lets a typed-in floor count, or none, replace a wrong one from OpenStreetMap", () => {
+    expect(mergeBuildingDetails([seven07], { Seven07: { floors: 14 } })[0].floors).toBe(14);
+    expect(mergeBuildingDetails([seven07], { Seven07: { floors: null } })[0].floors).toBeNull();
+    expect(mergeBuildingDetails([seven07], { Seven07: {} })[0].floors).toBe(13);
+  });
+
   it("lets a typed-in website and landlord replace OpenStreetMap's", () => {
     const [merged] = mergeBuildingDetails([seven07], { Seven07: { website: "https://example.com/seven07", landlord: "Acme" } });
     expect(merged).toMatchObject({ website: "https://example.com/seven07", landlord: "Acme" });

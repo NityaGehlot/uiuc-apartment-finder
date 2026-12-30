@@ -153,3 +153,68 @@ export function parseSeven07(markdown: string): RawFloorPlan[] {
     rentPerBedMin: toNumber(price),
   }));
 }
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Burnham 310: cards like "E1 / _Studio_ / _/ 1 Bath_ / _461_ / Total Monthly Leasing Price $1,664.45+", per person. */
+export function parseBurnham310(markdown: string): RawFloorPlan[] {
+  // Each card starts with its picture, so splitting there keeps a card from borrowing the next one's price.
+  return markdown.split(/^!\[/m).slice(1).flatMap((card) => {
+    const layout = card.match(/^_(Studio|\d+ Bed)_$/m)?.[1];
+    if (!layout) {
+      return [];
+    }
+    const start = card.match(/Lease term:[^(\n]*\((\d{2})\/\d{2}\/(\d{4})/);
+    return [{
+      name: card.slice(0, card.indexOf("]")),
+      bedrooms: bedroomsFrom(layout),
+      bathrooms: toNumber(card.match(/^_\/ ([\d.]+) Bath_$/m)?.[1]),
+      squareFeetMin: toNumber(card.match(/^_([\d,]+)_\s+_sq\. ft_$/m)?.[1]),
+      rentPerBedMin: toNumber(card.match(/Total Monthly Leasing Price \$([\d,]+(?:\.\d+)?)/)?.[1]),
+      available: start ? `${MONTHS[Number(start[1]) - 1]} ${start[2]}` : undefined,
+    }];
+  });
+}
+
+/** Octave: cards like "### C1 / 3 Bed / 3 Bath / 1,111 SQ FT / **$1,219** / ONE SPACE REMAINING", per person. */
+export function parseOctave(markdown: string): RawFloorPlan[] {
+  return markdown.split(/^### /m).slice(1).flatMap((card) => {
+    const layout = card.match(/^(\d+) Bed \/ ([\d.]+) Bath$/m);
+    if (!layout) {
+      return [];
+    }
+    // A lowered price is "~~$1,109~~" then "**$999**"; a sold-out one has only the crossed-out price.
+    const price = card.match(/\*\*\$([\d,]+)\*\*/)?.[1] ?? card.match(/~~\$([\d,]+)~~/)?.[1];
+    return [{
+      name: card.split("\n")[0].trim(),
+      bedrooms: toNumber(layout[1]),
+      bathrooms: toNumber(layout[2]),
+      squareFeetMin: toNumber(card.match(/^([\d,]+) SQ FT$/m)?.[1]),
+      rentPerBedMin: toNumber(price),
+      // "One space remaining" is left out: prices are read monthly, so it would soon be untrue.
+      available: /^SOLD OUT/m.test(card) ? "Leased" : undefined,
+    }];
+  });
+}
+
+/**
+ * Illini Tower: cards like "## [B1 Shared](…) / - 2 Beds / - 1 Bath / - 630 Sqft / ### Shared / **$1,315**",
+ * per person. A card can list a second way to rent it that is sold out, so it's leased only when no price is left.
+ */
+export function parseIlliniTower(markdown: string): RawFloorPlan[] {
+  return markdown.split(/^## /m).slice(1).flatMap((card) => {
+    const layout = card.match(/^- (Studio|\d+ Beds?)$/m)?.[1];
+    if (!layout) {
+      return [];
+    }
+    const price = card.match(/\*\*\$([\d,]+)\*\*/)?.[1];
+    return [{
+      name: card.match(/^\[([^\]]+)\]/)?.[1],
+      bedrooms: bedroomsFrom(layout),
+      bathrooms: toNumber(card.match(/^- ([\d.]+) Baths?$/m)?.[1]),
+      squareFeetMin: toNumber(card.match(/^- ([\d,]+) Sqft$/m)?.[1]),
+      rentPerBedMin: toNumber(price),
+      available: !price && /Sold Out/i.test(card) ? "Leased" : undefined,
+    }];
+  });
+}

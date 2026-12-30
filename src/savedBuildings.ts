@@ -2,7 +2,7 @@ import { amenityLabels } from "./amenities.ts";
 import { type CostAdjustments, NO_ADJUSTMENTS, trueCostOfPlans } from "./trueCost.ts";
 import { type Apartment, rentPerPerson } from "./apartment.ts";
 import { type BuildingWithDetails, buildingLink } from "./apartmentBuilding.ts";
-import { formatPerBed, isLeased, rentPerBedRange } from "./listings.ts";
+import { formatPerBed, isFullyLeased, isLeased, rentPerBedRange } from "./listings.ts";
 import { averageWalkMinutes, type CampusClass } from "./myClasses.ts";
 
 /**
@@ -66,14 +66,14 @@ function lowest(values: (number | null)[]): number | null {
 /** What Compare's Available row says when every floor plan is taken. */
 export const LEASED = "Leased";
 
-/** When a building's floor plans are available, or "Leased" when none are left. */
+/** When a building's floor plans are available, "Leased" when none are left, or "" when its page doesn't say. */
 function availability(building: BuildingWithDetails): string {
   const plans = building.listing?.floorPlans ?? [];
   const open = plans.filter((plan) => !isLeased(plan)).map((plan) => plan.available).filter((term) => term !== null);
   if (open.length) {
     return [...new Set(open)].join(", ");
   }
-  return plans.length ? LEASED : "";
+  return isFullyLeased(building.listing) ? LEASED : "";
 }
 
 /**
@@ -107,7 +107,7 @@ export function savedBuildingToApartment(building: BuildingWithDetails, costs: C
       bathrooms: rangeLabel(plans.map((plan) => plan.bathrooms)),
       squareFeet: rangeLabel(plans.flatMap((plan) => [plan.squareFeetMin, plan.squareFeetMax])),
     },
-    trueCost: trueCostOfPlans(plans, costs),
+    trueCost: trueCostOfPlans(plans, costs, building.details.utilitiesIncluded),
     ...(building.listing?.amenities?.length ? { amenities: amenityLabels(building.listing.amenities) } : {}),
   };
 }

@@ -82,6 +82,9 @@ describe("savedBuildingToApartment", () => {
   it("says Leased when every floor plan is taken", () => {
     const allLeased = { ...building.listing!, floorPlans: building.listing!.floorPlans.filter((plan) => plan.available === "Leased") };
     expect(savedBuildingToApartment({ ...building, listing: allLeased }).available).toBe("Leased");
+    // A page that says nothing about availability isn't saying it's leased (as with Seven07 and Illini Tower).
+    const silent = { ...building.listing!, floorPlans: building.listing!.floorPlans.map((plan) => ({ ...plan, available: null })) };
+    expect(savedBuildingToApartment({ ...building, listing: silent }).available).toBe("");
   });
 });
 

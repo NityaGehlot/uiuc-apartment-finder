@@ -1,4 +1,4 @@
-import { type CostAdjustments, isAdjusted, MAX_COST, MAX_LEASE_MONTHS, MAX_ONE_TIME_FEES, UTILITIES, type UtilityKey, utilityEstimate } from "./trueCost.ts";
+import { type CostAdjustments, isAdjusted, MAX_COST, MAX_LEASE_MONTHS, MAX_ONE_TIME_FEES, startingCosts, UTILITIES, type UtilityKey, utilityEstimate } from "./trueCost.ts";
 
 export interface CostFormActions {
   onSave(adjustments: CostAdjustments): Promise<void>;
@@ -18,7 +18,8 @@ const FIELDS: { name: "parking" | "monthlyFees" | "oneTimeFees" | "leaseMonths";
  * estimate, or included in rent), parking, other monthly fees, one-time fees, and the lease length
  * they're spread over. Saving checks every number first; "Reset costs" goes back to the estimates.
  */
-export function buildCostForm(initial: CostAdjustments, bedrooms: number, actions: CostFormActions): HTMLFormElement {
+export function buildCostForm(own: CostAdjustments, bedrooms: number, actions: CostFormActions, includedInRent: UtilityKey[] = []): HTMLFormElement {
+  const initial = startingCosts(own, includedInRent);
   const form = document.createElement("form");
   form.className = "cost-form";
   form.noValidate = true;
@@ -81,7 +82,7 @@ export function buildCostForm(initial: CostAdjustments, bedrooms: number, action
   reset.className = "secondary-button cost-form__reset";
   reset.textContent = "Reset costs";
   // Only when there's something to reset.
-  reset.hidden = !isAdjusted(initial);
+  reset.hidden = !isAdjusted(own);
   buttons.append(save, reset);
   const status = document.createElement("p");
   status.className = "cost-form__status";

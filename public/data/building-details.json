@@ -18,11 +18,15 @@
       "landlord": "Green Street Realty"
     },
     "Octave": {
-      "website": "https://liveatoctave.com/"
+      "website": "https://liveatoctave.com/",
+      "utilitiesIncluded": ["gas", "internet", "water"]
     },
     "Seven07": {},
     "Illini Tower": {
-      "website": "https://www.illinitoweruiuc.com/"
+      "website": "https://www.illinitoweruiuc.com/",
+      "floors": null,
+      "utilitiesIncluded": ["electric", "gas", "internet", "water"],
+      "notes": "The lowest price is for a shared bedroom. You must also buy a meal plan (billed separately) and pay a $16.50 monthly damage waiver. Leases run August to May."
     },
     "Latitude Apartments": {
       "website": "https://latitude-champaign.com/"

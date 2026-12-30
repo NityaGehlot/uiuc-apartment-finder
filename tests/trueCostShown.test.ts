@@ -46,6 +46,23 @@ describe("true monthly cost in an apartment's panel", () => {
     expect(panel.querySelector(".true-cost summary")!.textContent).toBe("From about $1,199/month with your costs");
   });
 
+  it("doesn't add utilities the landlord includes in rent, and says so", () => {
+    const allIncluded = { ...fourBed, details: { utilitiesIncluded: ["electric", "gas", "internet", "water"] } } as BuildingWithDetails;
+    const cost = buildBuildingDetails(allIncluded, actions).querySelector(".true-cost")!;
+    expect(cost.querySelector("summary")!.textContent).toBe("From about $1,085/month with utilities");
+    expect(cost.textContent).toContain("Electric: included in rent");
+    expect(cost.querySelector(".true-cost__note")!.textContent).toBe("The landlord includes utilities in the rent.");
+    const mostIncluded = { ...fourBed, details: { utilitiesIncluded: ["gas", "internet", "water"] } } as BuildingWithDetails;
+    expect(buildBuildingDetails(mostIncluded, actions).querySelector(".true-cost summary")!.textContent).toBe("From about $1,100/month with utilities");
+    expect(savedBuildingToApartment(allIncluded).trueCost?.total).toBe(1085);
+  });
+
+  it("goes by your own costs, once you set them, over what the landlord includes", () => {
+    const allIncluded = { ...fourBed, details: { utilitiesIncluded: ["electric", "gas", "internet", "water"] } } as BuildingWithDetails;
+    const panel = buildBuildingDetails(allIncluded, { ...actions, costsFor: () => ({ ...NO_ADJUSTMENTS, included: ["water"], parking: 60 }) });
+    expect(panel.querySelector(".true-cost summary")!.textContent).toBe("From about $1,179/month with your costs");
+  });
+
   it("isn't shown when we don't know the rent and bedrooms", () => {
     expect(buildBuildingDetails(unknown, actions).querySelector(".true-cost")).toBeNull();
   });

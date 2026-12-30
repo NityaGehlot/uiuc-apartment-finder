@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseGreenStreet, parseJsm, parseMhm, parseSeven07, parseUniversityGroup } from "../scripts/listingParsers.ts";
+import { parseBurnham310, parseGreenStreet, parseIlliniTower, parseJsm, parseMhm, parseOctave, parseSeven07, parseUniversityGroup } from "../scripts/listingParsers.ts";
 import { cleanFloorPlans } from "../src/listings.ts";
 
 // Short pieces of each site's real page text, as Firecrawl returns it.
@@ -164,5 +164,145 @@ $1,085](https://liveseven07.com/floorplan/4br/)
       { name: "Studio – Type 1", bedrooms: 0, bathrooms: 1, squareFeetMin: 539, rentPerBedMin: 1990 },
       { name: "4BR/2BA", bedrooms: 4, bathrooms: 2, squareFeetMin: 1228, rentPerBedMin: 1085 },
     ]);
+  });
+});
+
+describe("parseBurnham310", () => {
+  const card = (name: string, layout: string, baths: string, squareFeet: string, price: string) => `![${name}](https://example.com/${name}.jpg)
+
+${name}
+
+_${layout}_
+_/ ${baths} Bath_
+_—_
+_${squareFeet}_
+_sq. ft_
+
+See More Details
+
+Private
+
+${price}
+
+N/A
+
+### Specials
+
+Look & Lease Within 48 Hours & Score A $50 Gift Card
+`;
+  const term = "Lease term: Annual (08/19/2027 - 07/31/2028)";
+
+  it("reads each card's layout, size, monthly price, and move-in month", () => {
+    const page = card("E1", "Studio", "1", "461", `Total Monthly Leasing Price $1,664.45+\n\n${term}`) + card("C1", "3 Bed", "3", "1,046", `Total Monthly Leasing Price $1,104.45\n\n${term}`);
+    expect(parseBurnham310(page)).toEqual([
+      { name: "E1", bedrooms: 0, bathrooms: 1, squareFeetMin: 461, rentPerBedMin: 1664.45, available: "August 2027" },
+      { name: "C1", bedrooms: 3, bathrooms: 3, squareFeetMin: 1046, rentPerBedMin: 1104.45, available: "August 2027" },
+    ]);
+  });
+
+  it("never takes the $50 gift card, or the next card's price, for a missing price", () => {
+    const page = card("B1", "2 Bed", "1", "689", "Call for pricing") + card("B2", "2 Bed", "2", "809", `Total Monthly Leasing Price $1,099.45+\n\n${term}`);
+    const plans = parseBurnham310(page);
+    expect(plans.map(({ name, rentPerBedMin }) => [name, rentPerBedMin])).toEqual([["B1", undefined], ["B2", 1099.45]]);
+  });
+});
+
+describe("parseOctave", () => {
+  it("reads the price now, not a crossed-out one, and marks sold-out layouts as leased", () => {
+    const page = `### A1
+
+1 Bed / 1 Bath
+
+547 SQ FT
+
+**~~$1,899~~**
+
+SOLD OUT!
+
+![fp_C1](https://example.com/c1.jpg)
+
+### C1
+
+3 Bed / 3 Bath
+
+1,111 SQ FT
+
+**$1,219**
+
+ONE SPACE REMAINING
+
+[Lease Now](https://example.com/)
+
+### D1
+
+4 Bed / 4 Bath
+
+1,423 SQ FT
+
+**$1,079**
+
+GROUP RATE AVAILABLE
+
+### D4
+
+4 Bed / 4 Bath
+
+1,506 SQ FT
+
+~~$1,109~~
+
+**$999**
+
+LIMITED AVAILABILITY
+
+THE FEATURES
+
+## Make your mark.
+`;
+    expect(parseOctave(page)).toEqual([
+      { name: "A1", bedrooms: 1, bathrooms: 1, squareFeetMin: 547, rentPerBedMin: 1899, available: "Leased" },
+      { name: "C1", bedrooms: 3, bathrooms: 3, squareFeetMin: 1111, rentPerBedMin: 1219, available: undefined },
+      { name: "D1", bedrooms: 4, bathrooms: 4, squareFeetMin: 1423, rentPerBedMin: 1079, available: undefined },
+      { name: "D4", bedrooms: 4, bathrooms: 4, squareFeetMin: 1506, rentPerBedMin: 999, available: undefined },
+    ]);
+  });
+});
+
+describe("parseIlliniTower", () => {
+  const card = (name: string, layout: string, options: string) => `- ![${name} floor plan](https://example.com/plan.webp)
+
+## [${name}](https://www.illinitoweruiuc.com/apartments/x)
+
+${layout}
+
+A short line about it.
+
+${options}
+
+[Learn More](https://www.illinitoweruiuc.com/apartments/x)
+
+`;
+
+  it("reads studios, private rooms, and shared rooms, each per person", () => {
+    const page =
+      card("S1", "- Studio\n- 1 Bath\n- 465 Sqft", "### Private\n\n~~~~**$2,715**") +
+      card("B1 Private", "- 2 Beds\n- 1 Bath\n- 630 Sqft", "### Private Bedroom - 2-Bed\n\n~~~~**$2,630**") +
+      card("B1 Shared", "- 2 Beds\n- 1 Bath\n- 630 Sqft", "### Shared\n\n~~~~**$1,315**\n\n### Private Bedroom - 2-Bed\n\n~~~~**Sold Out**");
+    expect(parseIlliniTower(page)).toEqual([
+      { name: "S1", bedrooms: 0, bathrooms: 1, squareFeetMin: 465, rentPerBedMin: 2715, available: undefined },
+      { name: "B1 Private", bedrooms: 2, bathrooms: 1, squareFeetMin: 630, rentPerBedMin: 2630, available: undefined },
+      { name: "B1 Shared", bedrooms: 2, bathrooms: 1, squareFeetMin: 630, rentPerBedMin: 1315, available: undefined },
+    ]);
+  });
+
+  it("marks a layout as leased when every option is sold out, and skips headings that aren't layouts", () => {
+    const page = card("C1", "- 3 Beds\n- 1 Bath\n- 760 Sqft", "### Private\n\n~~~~**Sold Out**") + "## Real Student experiences\n\n- $500 off\n";
+    expect(parseIlliniTower(page)).toEqual([{ name: "C1", bedrooms: 3, bathrooms: 1, squareFeetMin: 760, rentPerBedMin: undefined, available: "Leased" }]);
+  });
+});
+
+describe("a page that changed its layout", () => {
+  it.each([parseBurnham310, parseOctave, parseIlliniTower])("gives no plans rather than wrong ones", (parse) => {
+    expect(parse("# Floor plans\n\nNew look! Rent from $1,000. Call us at 217-555-0100.")).toEqual([]);
   });
 });

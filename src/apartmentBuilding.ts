@@ -1,6 +1,7 @@
 import type { BuildingPhoto } from "./buildingPhoto.ts";
 import type { BuildingListing } from "./listings.ts";
 import { formatMoney } from "./format.ts";
+import type { UtilityKey } from "./trueCost.ts";
 
 /** An apartment building from OpenStreetMap (scripts/fetchApartmentBuildings.ts). */
 export interface ApartmentBuilding {
@@ -35,6 +36,10 @@ export interface BuildingDetails {
   bedrooms?: string;
   furnished?: string;
   utilities?: string;
+  /** Utilities the landlord's site says are in the rent, so the monthly cost doesn't add them. */
+  utilitiesIncluded?: UtilityKey[];
+  /** A corrected floor count, or null when OpenStreetMap's is wrong and the real one isn't known. */
+  floors?: number | null;
   pets?: string;
   notes?: string;
   /** True hides a street-level photo a person found to be bad (wrong building, all trees). */
@@ -79,6 +84,7 @@ export function mergeBuildingDetails(
       ...building,
       website: details.website === undefined ? building.website : details.website,
       landlord: details.landlord ?? building.landlord,
+      floors: details.floors === undefined ? building.floors : details.floors,
       details,
     };
   });

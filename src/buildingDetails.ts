@@ -71,7 +71,7 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   const classes = actions.myClasses();
   summary.append(buildStatRow(building, classes));
   // Rent plus a share of typical utilities, for comparing fairly (src/trueCost.ts).
-  const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id));
+  const cost = trueCostOfPlans(building.listing?.floorPlans ?? [], actions.costsFor?.(building.id), building.details.utilitiesIncluded);
   if (cost) {
     summary.append(buildTrueCost(cost, "From about"));
   }

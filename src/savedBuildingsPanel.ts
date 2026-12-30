@@ -116,7 +116,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
     card.append(title, details);
     // Rent plus a share of typical utilities (or the person's own costs), the same as in the apartment's panel and Compare.
     const costs = entry.costs ?? NO_ADJUSTMENTS;
-    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? [], costs) : null;
+    const cost = entry.building ? trueCostOfPlans(entry.building.listing?.floorPlans ?? [], costs, entry.building.details.utilitiesIncluded) : null;
     if (cost) {
       const actions = document.createElement("div");
       actions.className = "saved-card__cost-actions";
@@ -171,7 +171,7 @@ export function setUpSavedBuildingsPanel({ showOnMap, askToSignIn, classes }: Pa
       buildCostForm(costs, bedrooms, {
         onSave: (adjusted) => saveCosts(uid, entry.buildingId, adjusted),
         onReset: () => clearCosts(uid, entry.buildingId),
-      }),
+      }, entry.building?.details.utilitiesIncluded),
     );
     return box;
   }

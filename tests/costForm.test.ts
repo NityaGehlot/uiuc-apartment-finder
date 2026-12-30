@@ -22,6 +22,13 @@ describe("adjusting an apartment's costs", () => {
     expect(form.querySelector("h4")!.textContent).toBe("Your costs, per person");
   });
 
+  it("starts with the landlord's included utilities ticked, and nothing to reset yet", () => {
+    const form = buildCostForm(NO_ADJUSTMENTS, 4, { onSave: async () => {}, onReset: async () => {} }, ["water"]);
+    expect(form.querySelector<HTMLInputElement>('[name="water-included"]')!.checked).toBe(true);
+    expect(form.querySelector<HTMLInputElement>('[name="electric-included"]')!.checked).toBe(false);
+    expect(form.querySelector<HTMLButtonElement>(".cost-form__reset")!.hidden).toBe(true);
+  });
+
   it("saves what you change: a utility included in rent and parking", async () => {
     const { form, onSave, field } = setUp();
     field("internet-included").checked = true;

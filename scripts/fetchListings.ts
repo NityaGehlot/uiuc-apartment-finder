@@ -17,7 +17,7 @@ import type { ApartmentBuilding } from "../src/apartmentBuilding.ts";
 import { findAmenities } from "../src/amenities.ts";
 import { type BuildingListing, cleanFloorPlans } from "../src/listings.ts";
 import { bestPageFor, pagesFromUrls } from "./landlordPages.ts";
-import { parseGreenStreet, parseJsm, parseMhm, parseSeven07, parseUniversityGroup, type RawFloorPlan } from "./listingParsers.ts";
+import { parseBurnham310, parseGreenStreet, parseIlliniTower, parseJsm, parseMhm, parseOctave, parseSeven07, parseUniversityGroup, type RawFloorPlan } from "./listingParsers.ts";
 import { plansByBuilding, type ListingSource, sourceOrigin } from "./listingSources.ts";
 import { saveDataFile } from "./overpass.ts";
 import { robotsAllows } from "./robots.ts";
@@ -29,6 +29,9 @@ const SOURCES: ListingSource[] = [
   { kind: "buildingPages", landlord: "University Group", sitemap: "https://ugroupcu.com/sitemap.xml", pathPrefix: "/property-details/", parse: parseUniversityGroup, waitForMs: 3000 },
   { kind: "allBuildingsOnOnePage", landlord: "JSM Living", url: "https://www.jsmliving.com/search-available-units", parse: parseJsm },
   { kind: "oneBuilding", landlord: "Seven07", url: "https://liveseven07.com/floor-plans/", buildingName: "Seven07", parse: parseSeven07, waitForMs: 4000 },
+  { kind: "oneBuilding", landlord: "Burnham 310", url: "https://burnham310.com/floor-plans/", buildingName: "Burnham 310", parse: parseBurnham310, waitForMs: 5000 },
+  { kind: "oneBuilding", landlord: "Octave", url: "https://liveatoctave.com/floor-plans/", buildingName: "Octave", parse: parseOctave, waitForMs: 5000 },
+  { kind: "oneBuilding", landlord: "Illini Tower", url: "https://www.illinitoweruiuc.com/apartments", buildingName: "Illini Tower", parse: parseIlliniTower, waitForMs: 5000 },
 ];
 
 const PAUSE_BETWEEN_PAGES_MS = 10_000;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyListings, type BuildingListing, cleanFloorPlans, formatPerBed, formatSquareFeet, rentPerBedRange } from "../src/listings.ts";
+import { applyListings, type BuildingListing, cleanFloorPlans, formatLayout, formatPerBed, formatSquareFeet, rentPerBedRange } from "../src/listings.ts";
 import { plansByBuilding } from "../scripts/listingSources.ts";
 
 describe("cleanFloorPlans", () => {
@@ -111,5 +111,16 @@ describe("a page listing many buildings", () => {
 
   it("finds nothing on a page with no plans", () => {
     expect(plansByBuilding([], [sixth])).toEqual([]);
+  });
+});
+
+describe("a layout with shared bedrooms", () => {
+  it("says so, since its price is for half a room", () => {
+    const [privateRooms, shared] = cleanFloorPlans([
+      { name: "B1 Private", bedrooms: 2, bathrooms: 1, rentPerBedMin: 2630 },
+      { name: "B1 Shared", bedrooms: 2, bathrooms: 1, rentPerBedMin: 1315 },
+    ]);
+    expect(formatLayout(privateRooms)).toBe("2 bed · 1 bath");
+    expect(formatLayout(shared)).toBe("2 bed · 1 bath · shared bedroom");
   });
 });

@@ -143,11 +143,12 @@ export function formatPerBed(min: number | null, max: number | null): string {
   return max === null || max === min ? `${dollars.format(min)}/bed` : `${dollars.format(min)}–${dollars.format(max)}/bed`;
 }
 
-/** "2 bed · 2 bath", "Studio · 1 bath". */
+/** "2 bed · 2 bath", "Studio · 1 bath", or "2 bed · 1 bath · shared bedroom" when its price is for a bed in a shared one. */
 export function formatLayout(plan: FloorPlan): string {
   const beds = plan.bedrooms === null ? null : plan.bedrooms === 0 ? "Studio" : `${plan.bedrooms} bed`;
   const baths = plan.bathrooms === null ? null : `${plan.bathrooms} bath`;
-  return [beds, baths].filter(Boolean).join(" · ") || plan.name;
+  const shared = beds && /\bshared\b/i.test(plan.name) ? "shared bedroom" : null;
+  return [beds, baths, shared].filter(Boolean).join(" · ") || plan.name;
 }
 
 /** "1,024–1,028", or "—" when the page didn't say. */

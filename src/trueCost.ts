@@ -90,7 +90,13 @@ export function isAdjusted(adjustments: CostAdjustments): boolean {
   );
 }
 
-function trueCost(rent: number, bedrooms: number, adjustments: CostAdjustments): TrueCost {
+/** Where an apartment's costs start: the person's own once they've set any, or else what the landlord includes in the rent. */
+export function startingCosts(adjustments: CostAdjustments, includedInRent: UtilityKey[]): CostAdjustments {
+  return isAdjusted(adjustments) ? adjustments : { ...adjustments, included: includedInRent };
+}
+
+function trueCost(rent: number, bedrooms: number, own: CostAdjustments, includedInRent: UtilityKey[] = []): TrueCost {
+  const adjustments = startingCosts(own, includedInRent);
   const utilities = UTILITIES.map(({ key, label }): CostItem => {
     if (adjustments.included.includes(key)) {
       return { label, amount: 0, included: true };
@@ -113,12 +119,12 @@ function trueCost(rent: number, bedrooms: number, adjustments: CostAdjustments):
     });
   }
   const items = [...utilities, ...extras];
-  return { rent, bedrooms, items, total: rent + items.reduce((sum, item) => sum + item.amount, 0), adjusted: isAdjusted(adjustments) };
+  return { rent, bedrooms, items, total: rent + items.reduce((sum, item) => sum + item.amount, 0), adjusted: isAdjusted(own) };
 }
 
 /** The lowest true monthly cost among a building's floor plans (each with its own share of the bills), or null when none has both a rent and a bedroom count. */
-export function trueCostOfPlans(plans: FloorPlan[], adjustments: CostAdjustments = NO_ADJUSTMENTS): TrueCost | null {
-  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms, adjustments)] : []));
+export function trueCostOfPlans(plans: FloorPlan[], adjustments: CostAdjustments = NO_ADJUSTMENTS, includedInRent: UtilityKey[] = []): TrueCost | null {
+  const costs = plans.flatMap((plan) => (plan.rentPerBedMin !== null && plan.bedrooms !== null ? [trueCost(plan.rentPerBedMin, plan.bedrooms, adjustments, includedInRent)] : []));
   return costs.reduce<TrueCost | null>((lowest, cost) => (lowest === null || cost.total < lowest.total ? cost : lowest), null);
 }
 
@@ -184,7 +190,10 @@ export function buildTrueCost(cost: TrueCost, lead: "About" | "From about" | nul
   }
   const note = document.createElement("p");
   note.className = "true-cost__note";
-  note.textContent = `Utilities are typical Champaign costs${cost.bedrooms > 1 ? `, split ${cost.bedrooms} ways` : " for one person"}.`;
+  const allIncluded = !cost.adjusted && cost.items.every((item) => item.included);
+  note.textContent = allIncluded
+    ? "The landlord includes utilities in the rent."
+    : `Utilities are typical Champaign costs${cost.bedrooms > 1 ? `, split ${cost.bedrooms} ways` : " for one person"}.`;
   details.append(summary, list, note);
   return details;
 }
