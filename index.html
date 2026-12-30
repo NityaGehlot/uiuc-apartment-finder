@@ -11,11 +11,15 @@
   </head>
   <body>
     <!--
-      The app's navigation, like a campus wayfinding sign: down the left side on a computer, along the
-      bottom on a phone. The orange stripe marks the screen you're on.
+      The app's navigation, like a campus wayfinding sign: tabs across the top on a computer; on a phone the
+      name and account are on top and the tabs along the bottom. The orange stripe marks the screen you're on.
     -->
     <nav class="app-nav" aria-label="Screens">
       <h1 class="app-nav__title"><span class="app-nav__uiuc">UIUC</span> <span class="app-nav__name">Apartment Finder</span></h1>
+      <a href="#home" data-screen-tab="home">
+        <span data-icon="home"></span>
+        <span class="app-nav__label">Home</span>
+      </a>
       <a href="#apartments" data-screen-tab="apartments">
         <span data-icon="building"></span>
         <span class="app-nav__label">Apartments</span>
@@ -102,7 +106,75 @@
       </div>
     </dialog>
 
-    <main>
+    <!-- Home: the page people land on (src/home.ts, src/home.css). The video is made from the campus photos credited below. -->
+    <section id="home-section" class="home" aria-labelledby="home-heading" data-screens="home">
+      <div class="home-hero">
+        <video id="home-video" class="home-hero__video" src="media/campus.mp4" poster="media/illini-union.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <div class="home-hero__words">
+          <h2 id="home-heading" class="home-hero__title">
+            <span class="home-hero__line"><span>Find home,</span></span>
+            <span class="home-hero__line"><span>near class.</span></span>
+          </h2>
+          <a href="#apartments" data-screen-tab="apartments" class="home-button">Find apartments</a>
+        </div>
+        <button type="button" id="home-video-toggle" class="home-hero__toggle" aria-label="Pause video"></button>
+      </div>
+
+      <dl id="home-numbers" class="home-numbers">
+        <div><dt>places near campus</dt><dd id="home-count-places">–</dd></div>
+        <div><dt>with rent listed</dt><dd id="home-count-prices">–</dd></div>
+        <div><dt>ways to get to class</dt><dd>4</dd></div>
+      </dl>
+
+      <section id="home-featured-section" class="home-featured" aria-labelledby="home-featured-heading">
+        <div class="home-featured__top">
+          <h2 id="home-featured-heading">Featured <em>apartments</em></h2>
+          <div class="home-featured__order" role="group" aria-label="Show">
+            <button type="button" data-featured="closest" aria-pressed="true">Closest</button>
+            <button type="button" data-featured="lowest" aria-pressed="false">Lowest rent</button>
+          </div>
+        </div>
+        <ul id="home-featured" class="home-featured__list"></ul>
+        <a href="#apartments" data-screen-tab="apartments" class="home-link">See all on the map</a>
+      </section>
+
+      <section class="home-story" aria-labelledby="home-classes-heading">
+        <div class="home-story__photo"><img src="media/altgeld-hall.jpg" alt="Alma Mater statue in front of Altgeld Hall in snow" width="1100" height="848" loading="lazy" /></div>
+        <div class="home-story__words">
+          <h2 id="home-classes-heading">Know your <em>walk</em></h2>
+          <p>Add your classes. See every trip from your door.</p>
+          <a href="#classes" data-screen-tab="classes" class="home-link">Add my classes</a>
+        </div>
+      </section>
+
+      <section class="home-story" aria-labelledby="home-roommates-heading">
+        <div class="home-story__photo"><img src="media/main-quad.jpg" alt="Trees and people on the Main Quad in summer" width="960" height="786" loading="lazy" /></div>
+        <div class="home-story__words">
+          <h2 id="home-roommates-heading">Decide <em>together</em></h2>
+          <p>Build a shortlist with roommates and vote on it.</p>
+          <a href="#roommates" data-screen-tab="roommates" class="home-link">Start a group</a>
+        </div>
+      </section>
+
+      <section class="home-finish" aria-labelledby="home-chat-heading">
+        <img src="media/main-quad-wide.jpg" alt="The Main Quad with the Illini Union behind it" width="2400" height="369" loading="lazy" />
+        <div class="home-finish__words">
+          <h2 id="home-chat-heading">Talk it <em>over</em></h2>
+          <a href="#chat" data-screen-tab="chat" class="home-button">Open chat</a>
+        </div>
+      </section>
+
+      <footer id="home-credits" class="home-credits">
+        Campus photos, resized and animated in the video:
+        <a href="https://commons.wikimedia.org/wiki/File:UIUC_Illini_Union_and_Main_Quad.jpg">Illini Union</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:UIUC_Main_Quad.jpg">Main Quad in spring</a>, and
+        <a href="https://commons.wikimedia.org/wiki/File:Altgeld_Hall.jpg">Altgeld Hall</a> by Daniel Schwen
+        (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, and so is the video);
+        <a href="https://commons.wikimedia.org/wiki/File:Main_Quad_-_UIUC_-_DSC09116.JPG">Main Quad in summer</a> by Daderot (public domain).
+      </footer>
+    </section>
+
+    <main data-screens="apartments classes roommates">
 
       <!-- Apartments: one panel beside the map, with a tab for each job (src/apartmentsSidebar.ts). -->
       <aside id="apartments-sidebar" class="sidebar" aria-label="Find apartments" data-screens="apartments">
@@ -189,6 +261,17 @@
               <p id="rent-overlay-source" class="hint" hidden></p>
             </div>
             <p id="buildings-status" class="hint" role="status" data-screens="apartments">Loading apartment buildings…</p>
+            <!-- Fills the tab until a filter is picked; then the matches take its place (src/livelyLook.css). -->
+            <div class="welcome">
+              <p class="welcome__title"><span class="welcome__line"><span>What do</span></span> <span class="welcome__line"><span>you need?</span></span></p>
+              <p class="welcome__hint">Pick your rent or beds to see matches.</p>
+              <svg class="welcome__skyline" viewBox="0 0 400 172" aria-hidden="true">
+                <path class="welcome__outline" pathLength="1" d="M0 149V96H38V60H82V96H96V34H118V22H132V34H154V149M154 88H178L206 62L234 88H250V149M194 149V116H218V149M250 149V48H306V149M264 48V36H292V48M306 104H330L352 78L374 104H400V149" />
+                <path class="welcome__trail" pathLength="1" d="M0 158H400" />
+                <path class="welcome__trail welcome__trail--away" pathLength="1" d="M400 165H0" />
+                <path class="welcome__windows" d="M50 72h7v9h-7zM64 72h7v9h-7zM50 90h7v9h-7zM108 48h7v9h-7zM122 48h7v9h-7zM136 66h7v9h-7zM108 84h7v9h-7zM122 102h7v9h-7zM202 82h8v10h-8zM264 62h7v9h-7zM285 62h7v9h-7zM264 98h7v9h-7zM285 80h7v9h-7zM348 96h8v10h-8z" />
+              </svg>
+            </div>
         </div>
         <div id="sidebar-saved" class="sidebar__panel" role="tabpanel" aria-labelledby="sidebar-tab-saved" hidden>
           <section id="saved-section" aria-labelledby="saved-heading" data-screens="apartments">
@@ -384,11 +467,22 @@
           <button type="button" id="classes-sign-in" class="secondary-button" hidden>Sign in to add your classes</button>
         </div>
         <ul id="classes-list" class="saved-list"></ul>
+        <!-- Each screen's scene shows only while signed out (src/livelyLook.css). -->
+        <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="scene__star" d="M60 30h2v2h-2zM140 14h2v2h-2zM250 24h2v2h-2zM340 10h2v2h-2z" />
+          <path class="scene__line" pathLength="1" d="M0 239H70V130H330V239H400M110 130L200 88L290 130M150 106C150 40 250 40 250 106M200 56V36M110 145V225M140 145V225M170 145V225M230 145V225M260 145V225M290 145V225M185 239V170H215V239" />
+          <path class="scene__light" d="M190 112h20v10h-20zM82 150h14v20h-14zM304 150h14v20h-14zM82 190h14v20h-14zM304 190h14v20h-14zM191 178h18v50h-18z" />
+        </svg>
       </section>
 
       <section id="roommates-section" aria-labelledby="roommates-heading" data-screens="roommates">
         <h2 id="roommates-heading">Roommates</h2>
         <div id="roommates-panel"></div>
+        <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="scene__star" d="M60 30h2v2h-2zM140 14h2v2h-2zM250 24h2v2h-2zM340 10h2v2h-2z" />
+          <path class="scene__line" pathLength="1" d="M0 239H80V120L200 50L320 120V239H400M56 134L200 50L344 134M260 85V52H284V99M178 239V180H222V239M80 160H320" />
+          <path class="scene__light" d="M104 126h30v24h-30zM185 100h30v30h-30zM266 126h30v24h-30zM104 180h40v32h-40zM256 180h40v32h-40z" />
+        </svg>
       </section>
 
       <section id="add-classes-section" aria-labelledby="add-classes-heading" data-screens="classes">
@@ -414,6 +508,12 @@
     <section id="chat-section" aria-labelledby="chat-heading" data-screens="chat">
       <h2 id="chat-heading">Chat</h2>
       <div id="chat-panel"></div>
+      <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path class="scene__star" d="M60 30h2v2h-2zM140 14h2v2h-2zM250 24h2v2h-2zM340 10h2v2h-2z" />
+        <path class="scene__bubble" d="M76 40H190A16 16 0 0 1 206 56V76A16 16 0 0 1 190 92H84L62 106V56A14 16 0 0 1 76 40ZM86 60H180M86 74H150" />
+        <path class="scene__bubble scene__bubble--reply" d="M212 104H324A16 16 0 0 1 340 120V170L318 156H212A16 16 0 0 1 196 140V120A16 16 0 0 1 212 104Z" />
+        <path class="scene__bubble scene__bubble--last" d="M76 168H160A16 16 0 0 1 176 184V204A16 16 0 0 1 160 220H84L62 234V184A14 16 0 0 1 76 168ZM86 194H150" />
+      </svg>
     </section>
 
     <!-- Below the sidebar and map on My Classes, so they keep the full window above it. -->

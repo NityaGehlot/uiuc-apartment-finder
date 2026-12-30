@@ -1,0 +1,644 @@
+/*
+ * The lively look, on top of src/style.css on every screen: the app's own Illini navy and orange, with
+ * serif names, picture scenes where a screen would be empty, and motion that answers what the person does
+ * (pointing, opening, scrolling). "body[data-screen]" matches every screen (src/screens.ts sets it).
+ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@0;1&display=swap");
+
+body[data-screen] {
+  --radius-md: 16px;
+  --sign-font: "DM Sans", system-ui, sans-serif;
+  --name-font: "Instrument Serif", Georgia, serif;
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Dusk over campus, from the navy sky down to an orange glow at the street. */
+  --dusk: radial-gradient(90% 45% at 70% 100%, rgb(255 95 5 / 0.8), transparent), linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 45%, var(--navy-600) 100%);
+
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- Navigation: light passes over the name, and the mark by the open screen draws itself. ---------- */
+body[data-screen] .app-nav {
+  background: linear-gradient(90deg, var(--navy-900), var(--navy-800));
+}
+
+/* A band of light passes over the name once when the app opens, and again when it's pointed at. */
+body[data-screen] .app-nav__uiuc {
+  font-family: var(--name-font);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(105deg, var(--orange-500) 40%, #ffffff 50%, var(--orange-500) 60%) 100% 0 / 300% 100%;
+  background-clip: text;
+  animation: light-sweep 1600ms var(--ease-glide) 300ms both;
+}
+
+body[data-screen] .app-nav a svg {
+  transition: transform var(--dur-slow) var(--ease-glide);
+}
+
+body[data-screen] .app-nav a:hover svg {
+  transform: translateY(-3px);
+}
+
+body[data-screen] .app-nav a[aria-current="page"]::before {
+  animation: draw-across 500ms var(--ease-glide) both;
+  transform-origin: left;
+}
+
+/* ---------- Tabs: the orange line draws itself in under the chosen one. ---------- */
+body[data-screen] .sidebar {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  timeline-scope: --list-scroll;
+}
+
+body[data-screen] .sidebar__tabs {
+  position: relative;
+  background: linear-gradient(100deg, var(--navy-800), var(--navy-700));
+}
+
+body[data-screen] .sidebar__tabs [role="tab"] {
+  position: relative;
+  border-bottom: none;
+}
+
+body[data-screen] .sidebar__tabs [role="tab"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 6px;
+  height: 2.5px;
+  background: var(--orange-500);
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-glide);
+}
+
+body[data-screen] .sidebar__tabs [role="tab"][aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* How far down the list you are: a thin light line along the bottom of the tabs. */
+body[data-screen] .sidebar__tabs::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--navy-200);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- Names in the serif, everything else in DM Sans. ---------- */
+body[data-screen] :is(.sidebar__panel h2, .apartment-details__hero h3, .place-details h3, .account-dialog h2, .share-dialog h2) {
+  font-family: var(--name-font);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+body[data-screen] .sidebar__panel h2 {
+  font-size: 1.9rem;
+}
+
+body[data-screen] :is(input:not([type="checkbox"], [type="radio"]), select) {
+  border-color: var(--color-border-input);
+  border-radius: 10px;
+  transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
+}
+
+body[data-screen] :is(input:not([type="checkbox"], [type="radio"]), select):is(:hover, :focus) {
+  border-color: var(--navy-800);
+}
+
+/* ---------- Search tab before any filter: an evening on campus. ---------- */
+body[data-screen] #sidebar-search:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  scroll-timeline: --list-scroll block;
+}
+
+body[data-screen] #sidebar-search > * {
+  flex-shrink: 0;
+}
+
+body[data-screen] .welcome {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  min-height: 300px;
+  flex-direction: column;
+  margin-top: 8px;
+  padding: 26px 24px 0;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--dusk);
+  border-radius: var(--radius-md);
+}
+
+/* Four tall window panels cover the scene, then slide up one after another. */
+body[data-screen] .welcome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--navy-900) 0 0) 0 0 / 26% 0, linear-gradient(var(--navy-900) 0 0) 33.3% 0 / 26% 0, linear-gradient(var(--navy-900) 0 0) 66.6% 0 / 26% 0, linear-gradient(var(--navy-900) 0 0) 100% 0 / 26% 0;
+  background-repeat: no-repeat;
+  animation: panels-open 1100ms var(--ease-standard) both;
+}
+
+body[data-screen] #sidebar-search:has(#needs-results:not([hidden])) .welcome {
+  display: none;
+}
+
+body[data-screen] .welcome__title {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+}
+
+/* The second line sits on the right, a step below the first. */
+body[data-screen] .welcome__line + .welcome__line {
+  text-align: right;
+}
+
+/* Each line rises out from behind an edge, one after the other. */
+body[data-screen] .welcome__line {
+  display: block;
+  padding-bottom: 0.12em;
+  overflow: hidden;
+}
+
+body[data-screen] .welcome__line > span {
+  display: inline-block;
+  animation: line-rise 1000ms var(--ease-glide) 150ms both;
+}
+
+body[data-screen] .welcome__line + .welcome__line > span {
+  font-style: italic;
+  color: var(--orange-200);
+  animation-delay: 300ms;
+}
+
+body[data-screen] .welcome__hint {
+  margin: 10px 0 0;
+  color: #ffffff;
+  animation: fade-up 800ms var(--ease-glide) 550ms both;
+}
+
+/* The skyline: its outline draws itself, then its windows light up. */
+body[data-screen] .welcome__skyline {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% + 48px);
+  margin: auto -24px 0;
+  padding-top: 20px;
+  fill: none;
+  stroke: var(--orange-200);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+body[data-screen] .welcome__outline {
+  stroke-dasharray: 1;
+  animation: draw-line 2400ms var(--ease-standard) 400ms both;
+}
+
+body[data-screen] .welcome__windows {
+  fill: var(--orange-500);
+  stroke: none;
+  animation: fade-in 900ms var(--ease-out) 2000ms both;
+}
+
+/* Headlights and tail lights pass along the road twice, then the street is quiet. */
+body[data-screen] .welcome__trail {
+  stroke: var(--orange-200);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.22 2;
+  stroke-dashoffset: 0.23;
+  animation: drive 1900ms var(--ease-standard) 1800ms 2;
+}
+
+body[data-screen] .welcome__trail--away {
+  stroke: var(--orange-500);
+  animation-delay: 2300ms;
+}
+
+/* ---------- Cards: they arrive one after another, and their photos slowly zoom when pointed at. ---------- */
+body[data-screen] .needs-match {
+  border-radius: var(--radius-md);
+  transition: transform 400ms var(--ease-glide), box-shadow 400ms var(--ease-glide);
+}
+
+body[data-screen] .needs-match:hover {
+  transform: translateY(-4px);
+}
+
+body[data-screen] .needs__matches > li {
+  animation: fade-up 600ms var(--ease-glide) both;
+}
+
+body[data-screen] .needs__matches > li:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+body[data-screen] .needs__matches > li:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+body[data-screen] .needs__matches > li:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+body[data-screen] .needs__matches > li:nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+body[data-screen] .needs-match__media {
+  overflow: hidden;
+}
+
+body[data-screen] .needs-match__media img {
+  transition: scale 900ms var(--ease-glide);
+}
+
+body[data-screen] .needs-match:is(:hover, :focus-visible) .needs-match__media img {
+  scale: 1.09;
+}
+
+body[data-screen] .needs-match__price {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+body[data-screen] .needs-match__name {
+  font-family: var(--name-font);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+/* ---------- An apartment's panel: it slides in, its photo settles, and its name rises. ---------- */
+body[data-screen] .details-panel:not([hidden]) {
+  animation: slide-in 550ms var(--ease-glide) both;
+}
+
+/* On a phone it comes up from below: sliding in sideways would push the whole page over. */
+@media (max-width: 800px) {
+  body[data-screen] .details-panel:not([hidden]) {
+    animation-name: fade-up;
+  }
+}
+
+body[data-screen] .building-details__photo {
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+body[data-screen] .building-details__photo img {
+  animation: photo-settle 1400ms var(--ease-glide) both;
+}
+
+body[data-screen] .apartment-details__hero {
+  background: linear-gradient(110deg, var(--navy-900), var(--navy-800) 60%);
+}
+
+body[data-screen] .apartment-details__hero h3 {
+  font-size: 1.9rem;
+  line-height: 1.05;
+  color: #ffffff;
+  animation: fade-up 700ms var(--ease-glide) 150ms both;
+}
+
+body[data-screen] .apartment-details__hero .apartment-details__rent {
+  color: var(--orange-500);
+  animation: fade-up 700ms var(--ease-glide) 230ms both;
+}
+
+/* The key numbers, two by two, each on its own tint. */
+body[data-screen] .stat-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: none;
+}
+
+body[data-screen] .stat {
+  padding: 12px 14px;
+  background: var(--navy-50);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+body[data-screen] .stat[data-stat="walk"] {
+  background: var(--orange-50);
+}
+
+body[data-screen] .stat:nth-child(2) {
+  background: var(--industrial-50);
+}
+
+body[data-screen] .stat:nth-child(2) dd {
+  color: var(--industrial);
+}
+
+body[data-screen] .details-panel__close {
+  width: 40px;
+  height: 40px;
+  margin: 4px 4px -44px 0;
+  border-radius: 50%;
+}
+
+/* The main button: a lighter orange fills it from the left when it's pointed at. */
+body[data-screen] :is(.building-details__website, #add-apartment-form button[type="submit"], .account-form button[type="submit"]) {
+  color: var(--color-on-orange);
+  background: linear-gradient(90deg, var(--orange-200) 50%, var(--orange-500) 50%) 100% 0 / 200% 100%;
+  border-radius: var(--radius-pill);
+  transition: background-position 450ms var(--ease-glide);
+}
+
+body[data-screen] :is(.building-details__website, #add-apartment-form button[type="submit"], .account-form button[type="submit"]):is(:hover, :focus-visible) {
+  background-position: 0 0;
+}
+
+body[data-screen] :is(.secondary-button, .building-details__save, .remove-button) {
+  border-radius: var(--radius-pill);
+}
+
+@keyframes light-sweep {
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- The other screens: rounded cards that rise in one after another, with serif headings. ---------- */
+body[data-screen] :is(#classes-section, #add-classes-section, #roommates-section, #chat-section, #week-section) {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  animation: fade-up 700ms var(--ease-glide) both;
+}
+
+body[data-screen] #classes-section {
+  animation-delay: 80ms;
+}
+
+body[data-screen] :is(#classes-section, #add-classes-section, #roommates-section, #chat-section, #week-section) h2 {
+  font-family: var(--name-font);
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+
+body[data-screen] :is(.saved-card, .shortlist__item, .roommates__members li, .chat__item) {
+  border-radius: 12px;
+  transition: transform 400ms var(--ease-glide), box-shadow 400ms var(--ease-glide);
+}
+
+body[data-screen] :is(.saved-card, .shortlist__item):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised);
+}
+
+/* A new message grows out of its own corner. */
+body[data-screen] .chat__message {
+  transform-origin: left bottom;
+  animation: message-pop 350ms var(--ease-glide) both;
+}
+
+body[data-screen] .chat__message--mine {
+  transform-origin: right bottom;
+}
+
+body[data-screen] dialog[open] {
+  border-radius: var(--radius-lg);
+  animation: fade-up 450ms var(--ease-glide) both;
+}
+
+/* ---------- Signed out: the screen's own scene fills its card, with the way in on top of it. ---------- */
+body[data-screen] .scene {
+  display: none;
+}
+
+body[data-screen] :is(#classes-section:has(#classes-sign-in:not([hidden])), #roommates-section:has(.roommates__sign-in:not([hidden])), #chat-section:has(.chat__sign-in:not([hidden]))) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 420px;
+  padding: 28px 24px;
+  overflow: hidden;
+  background: var(--dusk);
+  border: none;
+}
+
+body[data-screen] :is(#classes-section:has(#classes-sign-in:not([hidden])), #roommates-section:has(.roommates__sign-in:not([hidden])), #chat-section:has(.chat__sign-in:not([hidden]))) .scene {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: 62%;
+  fill: none;
+  stroke: var(--orange-200);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+body[data-screen] :is(#classes-section:has(#classes-sign-in:not([hidden])), #roommates-section:has(.roommates__sign-in:not([hidden])), #chat-section:has(.chat__sign-in:not([hidden]))) h2 {
+  font-size: 3rem;
+  line-height: 1;
+  color: #ffffff;
+  animation: fade-up 900ms var(--ease-glide) 150ms both;
+}
+
+body[data-screen] :is(#classes-status:has(+ #classes-sign-in:not([hidden])), .roommates__status:has(+ .roommates__sign-in:not([hidden])), .chat__status:has(+ .chat__sign-in:not([hidden]))) {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: #ffffff;
+  animation: fade-up 900ms var(--ease-glide) 280ms both;
+}
+
+body[data-screen] :is(.classes-intro, #roommates-panel, #chat-panel) {
+  z-index: 1;
+}
+
+body[data-screen] :is(#classes-sign-in, .roommates__sign-in, .chat__sign-in):not([hidden]) {
+  padding: 11px 22px;
+  color: var(--color-on-orange);
+  background: linear-gradient(90deg, var(--orange-200) 50%, var(--orange-500) 50%) 100% 0 / 200% 100%;
+  border: none;
+  transition: background-position 450ms var(--ease-glide);
+}
+
+body[data-screen] :is(#classes-sign-in, .roommates__sign-in, .chat__sign-in):is(:hover, :focus-visible) {
+  background-position: 0 0;
+}
+
+/* The way in stays together at the top, and the scene stands in for the "will show here" line. */
+body[data-screen] #chat-section:has(.chat__sign-in:not([hidden])) #chat-panel {
+  display: block;
+  flex: none;
+  text-align: left;
+}
+
+body[data-screen] #classes-section:has(#classes-sign-in:not([hidden])) #classes-list {
+  display: none;
+}
+
+/* Nothing to add until someone signs in, so the scene takes that space too. */
+body[data-screen] #add-classes-section:has(#class-finder[hidden]):has(#add-class-form[hidden]) {
+  display: none;
+}
+
+@media (min-width: 801px) {
+  body[data-screen="classes"] #classes-section:has(#classes-sign-in:not([hidden])) {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* What a scene is drawn with: lines that draw themselves, lights that come on, and bubbles that pop up. */
+body[data-screen] .scene__line {
+  stroke-dasharray: 1;
+  animation: draw-line 2400ms var(--ease-standard) 300ms both;
+}
+
+body[data-screen] .scene__light {
+  fill: var(--orange-500);
+  stroke: none;
+  animation: fade-in 900ms var(--ease-out) 1900ms both;
+}
+
+body[data-screen] .scene__star {
+  fill: #ffffff;
+  stroke: none;
+  animation: twinkle 1500ms ease-in-out 3;
+}
+
+body[data-screen] .scene__bubble {
+  fill: rgb(255 255 255 / 0.1);
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: message-pop 700ms var(--ease-glide) 400ms both;
+}
+
+body[data-screen] .scene__bubble--reply {
+  fill: var(--orange-500);
+  stroke: none;
+  transform-origin: 100% 100%;
+  animation-delay: 1200ms;
+}
+
+body[data-screen] .scene__bubble--last {
+  animation-delay: 2000ms;
+}
+
+@keyframes message-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes panels-open {
+  0% {
+    background-size: 26% 100%, 26% 100%, 26% 100%, 26% 100%;
+  }
+
+  40% {
+    background-size: 26% 60%, 26% 80%, 26% 95%, 26% 100%;
+  }
+
+  70% {
+    background-size: 26% 0, 26% 25%, 26% 55%, 26% 80%;
+  }
+}
+
+@keyframes drive {
+  to {
+    stroke-dashoffset: -1.01;
+  }
+}
+
+@keyframes draw-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    scale: 1.14;
+  }
+}
+
+@keyframes grow-across {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    object-position: 50% 0%;
+  }
+
+  to {
+    object-position: 50% 100%;
+  }
+}
+
+/* Tied to scrolling: photos drift inside their frames, and the line grows (browsers without this just skip it). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body[data-screen] .needs-match__media img {
+      animation: photo-drift linear both;
+      animation-timeline: view(block);
+    }
+
+    body[data-screen] .sidebar__tabs::after {
+      animation: grow-across linear both;
+      animation-timeline: --list-scroll;
+    }
+  }
+}

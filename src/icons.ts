@@ -24,7 +24,10 @@ import coffee from "@tabler/icons/outline/coffee.svg?raw";
 import externalLink from "@tabler/icons/outline/external-link.svg?raw";
 import eyeOff from "@tabler/icons/outline/eye-off.svg?raw";
 import eye from "@tabler/icons/outline/eye.svg?raw";
+import home from "@tabler/icons/outline/home.svg?raw";
 import message from "@tabler/icons/outline/message.svg?raw";
+import playerPause from "@tabler/icons/outline/player-pause.svg?raw";
+import playerPlay from "@tabler/icons/outline/player-play.svg?raw";
 import pill from "@tabler/icons/outline/pill.svg?raw";
 import questionMark from "@tabler/icons/outline/question-mark.svg?raw";
 import shoppingCart from "@tabler/icons/outline/shopping-cart.svg?raw";
@@ -54,7 +57,10 @@ const OUTLINE = {
   "external-link": externalLink,
   eye,
   "eye-off": eyeOff,
+  home,
   message,
+  "player-pause": playerPause,
+  "player-play": playerPlay,
   pill,
   "question-mark": questionMark,
   "shopping-cart": shoppingCart,

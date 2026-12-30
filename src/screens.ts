@@ -1,13 +1,16 @@
 /**
- * The app's screens: Apartments (search, map, needs, saved, Compare, Add), My classes (finding and
- * adding classes, beside the same map showing just your classes and saved apartments), and Roommates
+ * The app's screens: Home (the page people land on), Apartments (search, map, needs, saved, Compare, Add), My classes (finding and
+ * adding classes, beside the same map showing just your classes and saved apartments), Roommates
  * (a group's shared shortlist), and Chat (the group chat). Each part of the page says which screens it's on with
  * data-screens="apartments classes"; parts without it are on every screen. The address ends in
- * #classes or #roommates, so Back and shared links open the right screen.
+ * #apartments, #classes, and so on, so Back and shared links open the right screen.
  */
-export type Screen = "apartments" | "classes" | "roommates" | "chat";
+export type Screen = "home" | "apartments" | "classes" | "roommates" | "chat";
 
 export function screenFromHash(hash: string): Screen {
+  if (hash === "" || hash === "#home") {
+    return "home";
+  }
   if (hash === "#classes") {
     return "classes";
   }
@@ -18,7 +21,7 @@ export function screenFromHash(hash: string): Screen {
   return hash === "#roommates" || hash.startsWith("#roommates/") ? "roommates" : "apartments";
 }
 
-let screen: Screen = "apartments";
+let screen: Screen = "home";
 const listeners: ((screen: Screen) => void)[] = [];
 
 export function currentScreen(): Screen {
@@ -32,7 +35,7 @@ export function onScreenChange(listener: (screen: Screen) => void): void {
 
 /** Switches screens, adding it to the browser's history so Back returns to the screen before. */
 export function showScreen(next: Screen): void {
-  if (location.hash !== `#${next}` && !(next === "apartments" && location.hash === "")) {
+  if (location.hash !== `#${next}` && !(next === "home" && location.hash === "")) {
     history.pushState(null, "", `#${next}`);
   }
   apply(next);

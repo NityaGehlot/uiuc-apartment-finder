@@ -1,6 +1,8 @@
 // MapLibre's styles come before ours, the order the built site uses, so the app looks the same in both.
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
+import "./livelyLook.css";
+import "./home.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
 import type { ReviewsServices } from "./reviewsSection.ts";
@@ -56,6 +58,7 @@ import { accountNeedsStore } from "./needsService.ts";
 import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
 import { mapYieldsToPage } from "./mapScrolling.ts";
 import { fillIcons } from "./icons.ts";
+import { setUpHome } from "./home.ts";
 
 // The page's own icons (navigation, close buttons), before anything else reads it.
 fillIcons(document);
@@ -117,6 +120,17 @@ function chooseNeeds(): void {
   apartmentsSidebar.reveal(needsForm);
   needsForm.querySelector<HTMLElement>("select, input")?.focus({ preventScroll: true });
 }
+
+const home = setUpHome({
+  onOpenApartment: (buildingId) => {
+    showScreen("apartments");
+    window.scrollTo({ top: 0 });
+    apartmentMap.focusBuilding(buildingId);
+    revealMap();
+  },
+});
+home.setShowing(currentScreen() === "home");
+onScreenChange((screen) => home.setShowing(screen === "home"));
 
 /** The roommate group's shortlist, set once the Roommates panel is set up below. */
 let shortlistAccess: ShortlistAccess | null = null;
@@ -447,6 +461,7 @@ async function loadApartmentBuildings(): Promise<void> {
     apartmentSearchBox.setBuildings(buildingsWithDetails);
     apartmentMap.showBuildings(buildingsWithDetails);
     allBuildings = buildingsWithDetails;
+    home.setBuildings(buildingsWithDetails);
     void walkTimes.load("Main Quad", MAIN_QUAD, buildingsWithDetails);
     loadWalksToClasses();
     applyWalkColors();
@@ -454,6 +469,7 @@ async function loadApartmentBuildings(): Promise<void> {
   } catch {
     buildingsStatus.textContent = "Couldn't load apartments. Reload to try again.";
     buildingsStatus.dataset.kind = "error";
+    home.showError();
   }
 }
 

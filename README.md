@@ -127,3 +127,4 @@ Building websites change often. `npm run check-links` opens each link once (with
 - Building photos: Mapillary contributors, CC BY-SA, credited on each photo.
 - Neighborhood rents: U.S. Census Bureau (American Community Survey table B25064, TIGERweb tract boundaries).
 - `public/data/campus-buildings.json`, `public/data/apartment-buildings.json` and `public/data/nearby-places.json` contain data © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
+- `public/media/` holds the Home screen's campus photos and video. They have their own licenses (mostly CC BY-SA 4.0): see [CREDITS.md](public/media/CREDITS.md).

@@ -16,7 +16,7 @@
   --leased-gray: #9aa5b1;
   /* Headings and navigation: a condensed sans with a street-sign feel. Everything else: made to be easy to read. */
   --sign-font: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-  --nav-width: 96px;
+  --top-height: 64px;
   --nav-height: 64px;
   font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
@@ -48,10 +48,14 @@ h4 {
   display: none !important;
 }
 
-/* The navigation bar sits down the left side, so the page starts to its right. */
+/* The navigation bar runs across the top, so the page starts below it, also when it scrolls to something. */
+html {
+  scroll-padding-top: var(--top-height);
+}
+
 body {
   margin: 0;
-  padding-left: var(--nav-width);
+  padding-top: var(--top-height);
   background: var(--background);
 }
 
@@ -108,32 +112,31 @@ section {
 }
 
 /*
- * The navigation bar (index.html): the app's name, the four screens, and your account, in Illini Blue
- * down the left side. The screen you're on is marked with an orange stripe, like a campus sign.
+ * The navigation bar (index.html): the app's name, the screens as tabs, and your account, in Illini Blue
+ * across the top. The screen you're on is marked with an orange line, like a campus sign.
  */
 .app-nav {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 0 auto;
   z-index: 20;
-  width: var(--nav-width);
+  height: var(--top-height);
   display: flex;
-  flex-direction: column;
   align-items: stretch;
-  gap: 2px;
-  padding: 14px 0;
+  gap: 4px;
+  padding: 0 20px;
   background: var(--illini-blue);
   font-family: var(--sign-font);
 }
 
 .app-nav__title {
   display: flex;
-  flex-direction: column;
-  margin: 0 0 18px;
-  padding: 0 10px;
-  font-size: 1rem;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  font-size: 1.05rem;
   line-height: 1.05;
-  text-align: center;
   color: white;
+  white-space: nowrap;
 }
 
 .app-nav__uiuc {
@@ -151,23 +154,23 @@ section {
 .app-nav .account-button {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 10px 4px;
+  gap: 7px;
+  padding: 0 14px;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(255 255 255 / 0.8);
   text-decoration: none;
+  white-space: nowrap;
   background: none;
   border: none;
   cursor: pointer;
 }
 
 .app-nav svg {
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -176,73 +179,83 @@ section {
 }
 
 .app-nav a:hover,
-.app-nav .account-button:hover {
-  color: white;
-  background: rgb(255 255 255 / 0.06);
-}
-
+.app-nav .account-button:hover,
 .app-nav a[aria-current="page"] {
   color: white;
-  background: rgb(255 255 255 / 0.1);
 }
 
 .app-nav a[aria-current="page"]::before {
   content: "";
   position: absolute;
-  inset: 6px auto 6px 0;
-  width: 5px;
-  border-radius: 0 3px 3px 0;
+  inset: auto 14px 0;
+  height: 4px;
+  border-radius: 3px 3px 0 0;
   background: var(--illini-orange);
 }
 
 /* Unread messages and waiting invites: a count on the icon's corner. */
 .app-nav .tab-badge {
   position: absolute;
-  top: 4px;
-  left: calc(50% + 6px);
+  top: 8px;
+  left: 26px;
   margin: 0;
 }
 
-/* Your account sits at the bottom of the bar. */
-.app-nav .account-button {
-  margin-top: auto;
-}
-
 .account-button__label {
-  max-width: calc(var(--nav-width) - 12px);
+  max-width: 130px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* On a phone the bar runs along the bottom, like an app's tab bar; the app's name stays for screen readers. */
+/* Between a phone and a computer: the tabs' names say enough without their icons. */
+@media (min-width: 701px) and (max-width: 980px) {
+  .app-nav {
+    padding: 0 12px;
+    gap: 0;
+  }
+
+  .app-nav__name,
+  .app-nav a svg {
+    display: none;
+  }
+
+  .app-nav .tab-badge {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* On a phone the name and account stay on top, and the tabs run along the bottom, like an app's tab bar. */
 @media (max-width: 700px) {
+  :root {
+    --top-height: 52px;
+  }
+
   body {
-    padding-left: 0;
     padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
   }
 
   .app-nav {
     inset: auto 0 0;
-    width: auto;
     height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-    flex-direction: row;
     gap: 0;
     padding: 0 0 env(safe-area-inset-bottom);
   }
 
   .app-nav__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--top-height);
+    padding: 0 16px;
+    background: var(--illini-blue);
   }
 
-  .app-nav a,
-  .app-nav .account-button {
+  .app-nav a {
     flex: 1;
+    flex-direction: column;
     justify-content: center;
+    gap: 4px;
     padding: 6px 2px;
     font-size: 0.78rem;
   }
@@ -253,18 +266,24 @@ section {
   }
 
   .app-nav .account-button {
-    margin-top: 0;
+    position: fixed;
+    inset: 0 4px auto auto;
+    height: var(--top-height);
+    padding: 0 12px;
   }
 
   .app-nav a[aria-current="page"]::before {
     inset: 0 10px auto;
-    width: auto;
-    height: 4px;
     border-radius: 0 0 3px 3px;
   }
 
+  .app-nav .tab-badge {
+    top: 4px;
+    left: calc(50% + 6px);
+  }
+
   .account-button__label {
-    max-width: 18vw;
+    max-width: 30vw;
   }
 }
 
@@ -300,7 +319,7 @@ body[data-screen="classes"] #class-finder {
     grid-template-columns: minmax(360px, 460px) 1fr;
     grid-template-rows: minmax(0, auto) minmax(200px, 1fr);
     gap: 16px 24px;
-    height: max(560px, calc(100vh - 32px));
+    height: max(560px, calc(100vh - var(--top-height) - 32px));
     padding-top: 16px;
     padding-bottom: 16px;
     /* Use the whole window, with the same small margin on each side: the extra width goes to the map. */
@@ -3600,7 +3619,7 @@ body[data-screen="chat"] main {
     display: grid;
     grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
     gap: 16px 20px;
-    height: max(600px, 100vh);
+    height: max(600px, calc(100vh - var(--top-height)));
     max-width: none;
     padding: 16px 20px;
   }
@@ -3640,7 +3659,7 @@ body[data-screen="chat"] main {
 
   /* The page fills the window exactly. */
   body:is([data-screen="apartments"], [data-screen="roommates"]) main {
-    height: max(600px, 100vh);
+    height: max(600px, calc(100vh - var(--top-height)));
     padding-bottom: 0;
   }
 
@@ -3756,7 +3775,7 @@ body[data-screen="roommates"] #roommates-section h2,
 /* My Classes: the map stops short of the window's bottom, so "Your week" peeks out below it. */
 @media (min-width: 801px) {
   body[data-screen="classes"] main {
-    height: max(560px, calc(100vh - 96px));
+    height: max(560px, calc(100vh - var(--top-height) - 96px));
   }
 }
 
@@ -3768,7 +3787,7 @@ body[data-screen="roommates"] #roommates-section h2,
 #chat-section {
   display: flex;
   flex-direction: column;
-  height: max(480px, calc(100vh - 16px));
+  height: max(480px, calc(100vh - var(--top-height) - 16px));
   margin: 16px 20px 0;
 }
 
@@ -3896,7 +3915,7 @@ body[data-screen="roommates"] #roommates-section h2,
 
 @media (max-width: 700px) {
   #chat-section {
-    height: max(420px, calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom) - 12px));
+    height: max(420px, calc(100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom) - 12px));
     margin: 12px 12px 0;
   }
 

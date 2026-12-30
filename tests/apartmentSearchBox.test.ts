@@ -20,7 +20,7 @@ let pickedCampus: Mock<(building: CampusBuilding) => void>;
 
 beforeEach(() => {
   document.documentElement.innerHTML = readFileSync("index.html", "utf8");
-  history.replaceState(null, "", "/");
+  history.replaceState(null, "", "/#apartments");
   setUpScreens();
   pickedApartment = vi.fn<(building: BuildingWithDetails) => void>();
   pickedCampus = vi.fn<(building: CampusBuilding) => void>();

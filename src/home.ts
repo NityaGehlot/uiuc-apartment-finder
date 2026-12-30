@@ -1,0 +1,137 @@
+import type { BuildingWithDetails } from "./apartmentBuilding.ts";
+import type { NeedsMatch } from "./apartmentNeeds.ts";
+import { type BuildingPhoto, loadPhotoAddress } from "./buildingPhoto.ts";
+import { MAIN_QUAD, straightLineMeters } from "./distance.ts";
+import { icon } from "./icons.ts";
+import { isFullyLeased, rentPerBedRange } from "./listings.ts";
+import { buildMatchItem } from "./needsPanel.ts";
+import { onWalkTimesChange, walkingMinutes } from "./walkTimes.ts";
+
+/** What the featured apartments are sorted by: the walk to the Main Quad, or the rent per bed. */
+export type FeaturedOrder = "closest" | "lowest";
+
+const FEATURED_COUNT = 6;
+const FEATURED_SPACING_METERS = 100;
+
+/** The best few apartments to show on Home: only ones with a photo, a price, and something still open. */
+export function featuredBuildings(buildings: BuildingWithDetails[], order: FeaturedOrder, count = FEATURED_COUNT): NeedsMatch[] {
+  const candidates = buildings.flatMap((building) => {
+    const rentPerBed = rentPerBedRange(building.listing);
+    if (!building.photo || !rentPerBed || isFullyLeased(building.listing)) {
+      return [];
+    }
+    return [{ building, rentPerBed, walkMinutes: walkingMinutes(building, MAIN_QUAD) }];
+  });
+  candidates.sort((a, b) =>
+    order === "closest" ? a.walkMinutes - b.walkMinutes || a.rentPerBed.min - b.rentPerBed.min : a.rentPerBed.min - b.rentPerBed.min || a.walkMinutes - b.walkMinutes,
+  );
+  // Next-door places have nearly the same street photo, so showing both would look like a mistake.
+  const featured: NeedsMatch[] = [];
+  for (const candidate of candidates) {
+    if (featured.length === count) {
+      break;
+    }
+    if (featured.every(({ building }) => straightLineMeters(building, candidate.building) >= FEATURED_SPACING_METERS)) {
+      featured.push(candidate);
+    }
+  }
+  return featured;
+}
+
+export interface Home {
+  setBuildings(buildings: BuildingWithDetails[]): void;
+  /** The apartments couldn't load: hides the parts that need them and leaves the rest of the page. */
+  showError(): void;
+  /** Whether Home is the open screen, so the video only plays while someone can see it. */
+  setShowing(showing: boolean): void;
+}
+
+interface HomeOptions {
+  onOpenApartment: (buildingId: string) => void;
+  photoAddress?: (photo: BuildingPhoto) => Promise<string | null>;
+  reducedMotion?: boolean;
+}
+
+/** The page people land on (index.html, #home-section): the campus video, featured apartments, and what the app does. */
+export function setUpHome(options: HomeOptions): Home {
+  const video = document.querySelector<HTMLVideoElement>("#home-video")!;
+  const videoToggle = document.querySelector<HTMLButtonElement>("#home-video-toggle")!;
+  const numbers = document.querySelector<HTMLElement>("#home-numbers")!;
+  const featuredSection = document.querySelector<HTMLElement>("#home-featured-section")!;
+  const featuredList = document.querySelector<HTMLElement>("#home-featured")!;
+  const orderButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-featured]")];
+
+  let buildings: BuildingWithDetails[] = [];
+  let order: FeaturedOrder = "closest";
+  let showing = false;
+  /** What the person wants; someone who turned motion off in their settings starts with the still picture. */
+  let wantsVideo = !(options.reducedMotion ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function updateVideo(): void {
+    if (showing && wantsVideo) {
+      // A browser saving power may refuse to play; the still picture stays, and the button offers to try again.
+      video.play().catch(() => {
+        if (showing) {
+          wantsVideo = false;
+          labelToggle();
+        }
+      });
+    } else {
+      video.pause();
+    }
+    labelToggle();
+  }
+
+  function labelToggle(): void {
+    videoToggle.setAttribute("aria-label", wantsVideo ? "Pause video" : "Play video");
+    videoToggle.replaceChildren(icon(wantsVideo ? "player-pause" : "player-play"));
+  }
+
+  function showFeatured(): void {
+    const matches = featuredBuildings(buildings, order);
+    featuredSection.hidden = matches.length === 0;
+    featuredList.replaceChildren(
+      ...matches.map((match) => buildMatchItem(match, { onPick: options.onOpenApartment, photoAddress: options.photoAddress ?? loadPhotoAddress, walkTo: "quad" })),
+    );
+  }
+
+  videoToggle.addEventListener("click", () => {
+    wantsVideo = !wantsVideo;
+    updateVideo();
+  });
+  for (const button of orderButtons) {
+    button.addEventListener("click", () => {
+      order = button.dataset.featured as FeaturedOrder;
+      for (const each of orderButtons) {
+        each.setAttribute("aria-pressed", String(each === button));
+      }
+      showFeatured();
+    });
+  }
+  // Measured walks replace the first estimates once they load, which can change who's closest.
+  onWalkTimesChange(() => {
+    if (buildings.length > 0) {
+      showFeatured();
+    }
+  });
+  labelToggle();
+
+  return {
+    setBuildings(loaded) {
+      buildings = loaded;
+      document.querySelector("#home-count-places")!.textContent = String(loaded.length);
+      document.querySelector("#home-count-prices")!.textContent = String(loaded.filter((building) => rentPerBedRange(building.listing)).length);
+      showFeatured();
+    },
+    showError() {
+      featuredSection.hidden = true;
+      numbers.hidden = true;
+    },
+    setShowing(next) {
+      if (next !== showing) {
+        showing = next;
+        updateVideo();
+      }
+    },
+  };
+}

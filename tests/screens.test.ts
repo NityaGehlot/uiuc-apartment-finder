@@ -14,10 +14,11 @@ const tab = (screen: string) => document.querySelector<HTMLAnchorElement>(`[data
 const shown = (selector: string) => !document.querySelector(selector)!.closest(".off-screen");
 
 describe("screenFromHash", () => {
-  it("opens My classes from #classes and Apartments from anything else", () => {
+  it("opens Home from a plain address, My classes from #classes, and Apartments from anything else", () => {
     expect(screenFromHash("#classes")).toBe("classes");
     expect(screenFromHash("#apartments")).toBe("apartments");
-    expect(screenFromHash("")).toBe("apartments");
+    expect(screenFromHash("")).toBe("home");
+    expect(screenFromHash("#home")).toBe("home");
     expect(screenFromHash("#something-else")).toBe("apartments");
   });
 
@@ -58,13 +59,13 @@ describe("the navigation bar", () => {
     fillIcons(document);
     const nav = document.querySelector<HTMLElement>("nav.app-nav")!;
     const tabs = [...nav.querySelectorAll<HTMLAnchorElement>("[data-screen-tab]")];
-    expect(tabs.map((each) => each.dataset.screenTab)).toEqual(["apartments", "classes", "roommates", "chat"]);
-    expect(tabs.map((each) => each.querySelector(".app-nav__label")?.textContent)).toEqual(["Apartments", "My Classes", "Roommates", "Chat"]);
+    expect(tabs.map((each) => each.dataset.screenTab)).toEqual(["home", "apartments", "classes", "roommates", "chat"]);
+    expect(tabs.map((each) => each.querySelector(".app-nav__label")?.textContent)).toEqual(["Home", "Apartments", "My Classes", "Roommates", "Chat"]);
     for (const each of tabs) {
       expect(each.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     }
     expect(nav.querySelector("#account-button")).not.toBeNull();
-    expect(document.querySelectorAll("[data-screen-tab]")).toHaveLength(4);
+    expect(document.querySelectorAll("nav.app-nav [data-screen-tab]")).toHaveLength(5);
   });
 
   it("names the app at the top of the bar", () => {
@@ -73,7 +74,25 @@ describe("the navigation bar", () => {
 });
 
 describe("the two screens", () => {
-  it("opens on Apartments, with that tab marked as the current page", () => {
+  it("opens on Home, which has the window to itself", () => {
+    setUpScreens();
+    expect(currentScreen()).toBe("home");
+    expect(tab("home").getAttribute("aria-current")).toBe("page");
+    expect(shown("#home-section")).toBe(true);
+    for (const selector of ["main", "#chat-section", "#week-section"]) {
+      expect(shown(selector), selector).toBe(false);
+    }
+  });
+
+  it("goes from Home to a screen from any of its links, and leaves Home behind", () => {
+    setUpScreens();
+    document.querySelector<HTMLElement>('#home-section [data-screen-tab="apartments"]')!.click();
+    expect(currentScreen()).toBe("apartments");
+    expect(shown("#home-section")).toBe(false);
+  });
+
+  it("opens on Apartments from #apartments, with that tab marked as the current page", () => {
+    history.replaceState(null, "", "/#apartments");
     setUpScreens();
     expect(currentScreen()).toBe("apartments");
     expect(document.body.dataset.screen).toBe("apartments");
@@ -89,6 +108,7 @@ describe("the two screens", () => {
   });
 
   it("shows the apartment parts on Apartments, with the map and its class tags, but not My classes", () => {
+    history.replaceState(null, "", "/#apartments");
     setUpScreens();
     for (const selector of ["#apartment-search", "#map-section", "#needs-form", ".walk-colors", "#saved-section", "#compare-section", "#add-section"]) {
       expect(shown(selector), selector).toBe(true);

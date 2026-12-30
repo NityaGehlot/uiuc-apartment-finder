@@ -235,7 +235,7 @@ function rentRangeValue(needs: ApartmentNeeds): string {
  * A match as a card, photo first like Airbnb's and Zillow's: the building's street-level photo (or a
  * building tile when there's none) with the minutes on it, then the price in big type, then the name.
  */
-function buildMatchItem(
+export function buildMatchItem(
   match: NeedsMatch,
   card: { onPick: (buildingId: string) => void; photoAddress: (photo: BuildingPhoto) => Promise<string | null>; walkTo: ApartmentNeeds["walkTo"] },
 ): HTMLLIElement {

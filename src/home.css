@@ -1,0 +1,412 @@
+/*
+ * Home (index.html, #home-section; src/home.ts): the page people land on, laid out like a property site.
+ * A campus video fills the window under the navigation, then numbers, featured apartments, and a photo
+ * for each thing the app does. Parts rise in as they're scrolled to, unless motion is turned off.
+ */
+body[data-screen="home"] {
+  padding-top: 0;
+  background: var(--color-surface);
+}
+
+/* Over the video the bar is see-through, and it turns solid as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+    body[data-screen="home"] .app-nav {
+      animation: bar-fills linear both;
+      animation-timeline: scroll();
+      animation-range: 0 60vh;
+    }
+  }
+}
+
+.home,
+.home section {
+  margin: 0;
+}
+
+.home h2 {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: clamp(2.6rem, 6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home em {
+  color: var(--orange-600);
+}
+
+/* ---------- The video, with the headline on it. ---------- */
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--navy-900);
+}
+
+.home-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navy over the top and bottom of the picture, so the white words stay readable on a bright sky. */
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(11 26 51 / 0.92) 0%, rgb(11 26 51 / 0.6) 8%, rgb(11 26 51 / 0.1) 24%, rgb(11 26 51 / 0.2) 42%, rgb(11 26 51 / 0.88) 100%);
+}
+
+.home-hero__words {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 clamp(20px, 4vw, 64px) clamp(32px, 7vh, 72px);
+}
+
+.home .home-hero__title {
+  margin-bottom: 28px;
+  font-size: clamp(3.8rem, 12.5vw, 11rem);
+  line-height: 0.92;
+  color: white;
+}
+
+.home-hero__line {
+  display: block;
+  padding-bottom: 0.1em;
+  overflow: hidden;
+}
+
+.home-hero__line > span {
+  display: inline-block;
+  animation: line-rise 1200ms var(--ease-glide) 250ms both;
+}
+
+.home-hero__line + .home-hero__line {
+  text-align: right;
+}
+
+.home-hero__line + .home-hero__line > span {
+  padding-right: 0.05em;
+  font-style: italic;
+  color: var(--orange-200);
+  animation-delay: 450ms;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 15px 30px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-on-orange);
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--orange-200) 50%, var(--orange-500) 50%) 100% 0 / 200% 100%;
+  border-radius: 999px;
+  transition: background-position 450ms var(--ease-glide);
+}
+
+.home-button:is(:hover, :focus-visible) {
+  background-position: 0 0;
+}
+
+.home-hero .home-button {
+  animation: fade-up 900ms var(--ease-glide) 800ms both;
+}
+
+.home-hero__toggle {
+  position: absolute;
+  right: clamp(20px, 4vw, 64px);
+  bottom: clamp(32px, 7vh, 72px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  color: white;
+  background: rgb(11 26 51 / 0.5);
+  border: 1.5px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.home-hero__toggle:hover {
+  background: var(--navy-800);
+}
+
+/* ---------- The numbers. ---------- */
+.home-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 4vw, 64px);
+  color: white;
+  background: var(--navy-800);
+}
+
+.home-numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+
+.home-numbers dt {
+  color: var(--navy-100);
+}
+
+.home-numbers dd {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1;
+  color: var(--orange-200);
+}
+
+/* ---------- Featured apartments: a row to swipe or scroll through. ---------- */
+.home-featured {
+  padding: clamp(48px, 8vw, 110px) 0 clamp(40px, 6vw, 80px);
+}
+
+.home-featured__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(20px, 4vw, 64px);
+}
+
+.home-featured__order {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--navy-50);
+  border-radius: 999px;
+}
+
+.home-featured__order button {
+  min-height: 40px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.home-featured__order button[aria-pressed="true"] {
+  color: white;
+  background: var(--navy-800);
+}
+
+.home-featured__list {
+  display: grid;
+  grid-auto-columns: clamp(250px, 27vw, 400px);
+  grid-auto-flow: column;
+  gap: 20px;
+  margin: 0;
+  padding: 28px clamp(20px, 4vw, 64px) 32px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: clamp(20px, 4vw, 64px);
+  scroll-snap-type: x mandatory;
+}
+
+.home-featured__list > li {
+  scroll-snap-align: start;
+}
+
+.home-featured__list .needs-match__media {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.home-featured > .home-link {
+  margin-left: clamp(20px, 4vw, 64px);
+}
+
+/* A link whose underline draws itself again when pointed at. */
+.home-link {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 700;
+  color: var(--navy-800);
+  text-decoration: none;
+  background: linear-gradient(var(--orange-500) 0 0) 0 calc(100% - 6px) / 100% 2px no-repeat;
+  transition: background-size 450ms var(--ease-glide);
+}
+
+.home-link:is(:hover, :focus-visible) {
+  background-size: 35% 2px;
+}
+
+/* ---------- What the app does: a big photo beside a few words, swapping sides each time. ---------- */
+.home-story {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  background: var(--navy-50);
+}
+
+.home-story + .home-story {
+  grid-template-columns: 1fr 1.35fr;
+}
+
+.home-story + .home-story .home-story__photo {
+  order: 1;
+}
+
+.home-story__photo {
+  height: clamp(300px, 46vw, 680px);
+  overflow: hidden;
+}
+
+.home-story__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-story__words {
+  padding: 40px clamp(20px, 5vw, 88px);
+}
+
+.home-story__words p {
+  margin: 18px 0 12px;
+  font-size: 1.15rem;
+  color: var(--color-text-secondary);
+}
+
+.home-finish {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--navy-900);
+}
+
+.home-finish img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.home-finish__words {
+  position: relative;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.home .home-finish h2 {
+  margin-bottom: 28px;
+  font-size: clamp(3.4rem, 9vw, 7.5rem);
+  color: white;
+}
+
+.home-finish em {
+  color: var(--orange-200);
+}
+
+.home-credits {
+  padding: 20px clamp(20px, 4vw, 64px) 28px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.home-credits a {
+  color: inherit;
+}
+
+@media (max-width: 700px) {
+  .home-hero {
+    height: calc(100svh - var(--nav-height) - env(safe-area-inset-bottom));
+  }
+
+  .home-numbers dt {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .home-story,
+  .home-story + .home-story {
+    grid-template-columns: 1fr;
+  }
+
+  .home-story + .home-story .home-story__photo {
+    order: 0;
+  }
+
+  .home-featured__list {
+    grid-auto-columns: 76%;
+    gap: 14px;
+  }
+}
+
+/* As the page scrolls: words and cards rise in, and photos move a little slower than the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-numbers > div,
+    .home-featured__top,
+    .home-story__words,
+    .home-finish__words {
+      animation: rise-in linear both;
+      animation-timeline: view(block);
+      animation-range: entry 10% cover 28%;
+    }
+
+    .home-story__photo img {
+      animation: photo-glide linear both;
+      animation-timeline: view(block);
+    }
+
+    .home-finish img {
+      animation: slow-zoom linear both;
+      animation-timeline: view(block);
+    }
+  }
+}
+
+@keyframes bar-fills {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+@keyframes photo-glide {
+  from {
+    transform: scale(1.16) translateY(-5%);
+  }
+
+  to {
+    transform: scale(1.16) translateY(5%);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.3);
+  }
+}
