@@ -1,3 +1,5 @@
+import { countCharacters, isTooLong } from "./characters.ts";
+
 /**
  * Reviews people write about apartments in the app, shown with their username. Anyone can read them;
  * only someone signed in can write one, one per apartment, and only they can change or delete it.
@@ -24,11 +26,11 @@ export function validateReview(rating: number, text: string): string | null {
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return "Pick a star rating from 1 to 5.";
   }
-  const length = text.trim().length;
-  if (length < MIN_REVIEW_LENGTH) {
+  const trimmed = text.trim();
+  if (countCharacters(trimmed) < MIN_REVIEW_LENGTH) {
     return `Write at least ${MIN_REVIEW_LENGTH} characters about living there.`;
   }
-  if (length > MAX_REVIEW_LENGTH) {
+  if (isTooLong(trimmed, MAX_REVIEW_LENGTH)) {
     return `Reviews can be at most ${MAX_REVIEW_LENGTH.toLocaleString("en-US")} characters.`;
   }
   return null;

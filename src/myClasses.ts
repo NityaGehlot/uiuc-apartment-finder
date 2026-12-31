@@ -1,3 +1,4 @@
+import { isTooLong } from "./characters.ts";
 import { type ClassSchedule, describeSchedule } from "./courseCatalog.ts";
 import type { LatLng } from "./distance.ts";
 import { walkingMinutes } from "./walkTimes.ts";
@@ -138,7 +139,7 @@ export function validateClass(name: string, building: CampusBuilding | null): st
   if (!name.trim()) {
     return "Enter the class name, e.g. CS 124.";
   }
-  if (name.trim().length > MAX_CLASS_NAME_LENGTH) {
+  if (isTooLong(name.trim(), MAX_CLASS_NAME_LENGTH)) {
     return `Class names can be at most ${MAX_CLASS_NAME_LENGTH} characters.`;
   }
   if (!building) {

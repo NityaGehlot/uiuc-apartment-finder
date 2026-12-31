@@ -2,7 +2,6 @@ import {
   averageRating,
   formatReviewDate,
   googleReviewsUrl,
-  MAX_REVIEW_LENGTH,
   redditSearches,
   type Review,
   sortReviews,
@@ -114,7 +113,6 @@ export function buildReviewsSection(
     const textArea = document.createElement("textarea");
     textArea.name = "text";
     textArea.rows = 3;
-    textArea.maxLength = MAX_REVIEW_LENGTH;
     textArea.placeholder = "What's it like to live there? Landlord, noise, repairs, neighbors…";
     textArea.value = mine?.text ?? "";
     const buttons = document.createElement("div");

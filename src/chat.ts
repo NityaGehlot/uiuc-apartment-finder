@@ -1,3 +1,4 @@
+import { isTooLong } from "./characters.ts";
 import type { Me } from "./roommates.ts";
 
 /**
@@ -92,7 +93,7 @@ export function validateMessage(text: string): string | null {
   if (!trimmed) {
     return "Type a message first.";
   }
-  if (trimmed.length > MAX_MESSAGE_LENGTH) {
+  if (isTooLong(trimmed, MAX_MESSAGE_LENGTH)) {
     return `Messages can be at most ${MAX_MESSAGE_LENGTH} characters.`;
   }
   return null;

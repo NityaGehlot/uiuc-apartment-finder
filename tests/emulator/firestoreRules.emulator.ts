@@ -23,7 +23,7 @@ import { NO_NEEDS } from "../../src/apartmentNeeds.ts";
 import { accountCalendarStore } from "../../src/calendarService.ts";
 import type { ImportedCalendar } from "../../src/weekCalendar.ts";
 import { accountNeedsStore } from "../../src/needsService.ts";
-import { alex, closeBrowsers, databaseFor, denied, emptyDatabase, nitya, sam, signUp } from "./people.ts";
+import { alex, closeBrowsers, databaseFor, denied, emptyDatabase, joinWithLink, nitya, sam, signUp } from "./people.ts";
 import type { Me, RoommateGroup } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
 import { type ChatMessage, type ChatRef, type DirectChat } from "../../src/chat.ts";
@@ -129,7 +129,6 @@ describe("classes with their schedule", () => {
 describe("roommate groups, with the app's own code", () => {
   const nityaApp = () => createRoommatesService(asNitya);
   const alexApp = () => createRoommatesService(asAlex);
-  const samApp = () => createRoommatesService(asSam);
 
   async function testHouse(): Promise<RoommateGroup> {
     await nityaApp().createGroup(nitya, "Test house");
@@ -167,13 +166,13 @@ describe("roommate groups, with the app's own code", () => {
 
   it("let anyone signed in join with the invite link", async () => {
     const group = await testHouse();
-    await samApp().joinGroup((await samApp().getGroup(group.id))!, sam);
+    await joinWithLink(asSam, group, sam);
     expect((await groupOf(asNitya, nitya))!.memberUids).toEqual([nitya.uid, sam.uid]);
   });
 
   it("hand the group to someone else when its owner leaves, and delete it when the last person leaves", async () => {
     const group = await testHouse();
-    await alexApp().joinGroup(group, alex);
+    await joinWithLink(asAlex, group, alex);
     await nityaApp().leaveGroup((await groupOf(asNitya, nitya))!, nitya.uid);
     expect(await groupOf(asAlex, alex)).toMatchObject({ ownerUid: alex.uid, memberUids: [alex.uid], members: { u2: "alex" } });
 
@@ -183,8 +182,8 @@ describe("roommate groups, with the app's own code", () => {
 
   it("let only the owner remove someone else", async () => {
     const group = await testHouse();
-    await alexApp().joinGroup(group, alex);
-    await samApp().joinGroup((await samApp().getGroup(group.id))!, sam);
+    await joinWithLink(asAlex, group, alex);
+    await joinWithLink(asSam, group, sam);
     await denied(alexApp().removeMember((await groupOf(asAlex, alex))!, sam.uid));
     await nityaApp().removeMember((await groupOf(asNitya, nitya))!, sam.uid);
     expect((await groupOf(asNitya, nitya))!.memberUids).toEqual([nitya.uid, alex.uid]);
@@ -197,7 +196,7 @@ describe("a group's shared shortlist", () => {
   async function testHouseWithAlex(): Promise<RoommateGroup> {
     await createRoommatesService(asNitya).createGroup(nitya, "Test house");
     const group = (await groupOf(asNitya, nitya))!;
-    await createRoommatesService(asAlex).joinGroup(group, alex);
+    await joinWithLink(asAlex, group, alex);
     return (await groupOf(asNitya, nitya))!;
   }
 
@@ -281,7 +280,7 @@ describe("roommate groups refuse anything else", () => {
   }
 
   it("can't be made with someone else as owner, or under a fake username", async () => {
-    const fields = { name: "Fake", memberUids: [alex.uid], members: { u2: "alex" }, invited: {}, createdAt: 1 };
+    const fields = { name: "Fake", memberUids: [alex.uid], members: { u2: "alex" }, invited: {}, createdAt: 1, linkCode: "C".repeat(20) };
     await denied(setDoc(doc(asNitya, "groups", `g2${"a".repeat(20)}`), { ...fields, ownerUid: alex.uid }));
     await denied(setDoc(doc(asNitya, "groups", `g2${"b".repeat(20)}`), { ...fields, ownerUid: nitya.uid, memberUids: [nitya.uid], members: { u1: "SomeoneElse" } }));
   });
@@ -289,13 +288,14 @@ describe("roommate groups refuse anything else", () => {
   it("can't be joined under someone else's name, or for someone else", async () => {
     const group = await testHouse();
     const groupDoc = doc(asAlex, "groups", group.id);
+    await createRoommatesService(asAlex).openLink({ groupId: group.id, code: group.linkCode! }, alex.uid);
     await denied(updateDoc(groupDoc, { memberUids: arrayUnion(alex.uid), [`members.${alex.uid}`]: "Nitya" }));
     await denied(updateDoc(groupDoc, { memberUids: arrayUnion(sam.uid), [`members.${sam.uid}`]: "sam" }));
   });
 
   it("can't be renamed or have its owner changed by a member", async () => {
     const group = await testHouse();
-    await createRoommatesService(asAlex).joinGroup(group, alex);
+    await joinWithLink(asAlex, group, alex);
     await denied(updateDoc(doc(asAlex, "groups", group.id), { name: "Alex's place" }));
     await denied(updateDoc(doc(asAlex, "groups", group.id), { ownerUid: alex.uid }));
   });
@@ -332,7 +332,7 @@ describe("a group's chat", () => {
   async function testHouseWithAlex(): Promise<{ group: RoommateGroup; chat: ChatRef }> {
     await createRoommatesService(asNitya).createGroup(nitya, "Test house");
     const group = (await groupOf(asNitya, nitya))!;
-    await createRoommatesService(asAlex).joinGroup(group, alex);
+    await joinWithLink(asAlex, group, alex);
     return { group, chat: { kind: "group", id: group.id } };
   }
 

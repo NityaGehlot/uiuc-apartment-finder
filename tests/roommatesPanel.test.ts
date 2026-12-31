@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
 import { type BlockList, createBlockList } from "../src/blockList.ts";
-import type { GroupInvite, Me, RoommateGroup, RoommatesServices, ShortlistItem } from "../src/roommates.ts";
+import { type GroupInvite, inviteLink, type JoinLink, type Me, type RoommateGroup, type RoommatesServices, type ShortlistItem } from "../src/roommates.ts";
 import { type ShortlistAccess, setUpRoommatesPanel } from "../src/roommatesPanel.ts";
 import { FakeBlocking } from "./fakeBlocking.ts";
 
@@ -106,15 +106,33 @@ class FakeCloud implements RoommatesServices {
     const group = this.groups.get(groupId);
     const uid = signedInUid;
     // The rules refuse someone the owner removed, until they're invited again.
-    if (uid && group?.removed?.includes(uid) && !(uid in group.invited)) {
+    const hasLink = group?.linkCode ? this.opened.get(`${uid}/${groupId}`) === group.linkCode : !group?.removed?.length;
+    if (uid && group && !group.memberUids.includes(uid) && !(uid in group.invited) && (group.removed?.includes(uid) || !hasLink)) {
       throw Object.assign(new Error("denied"), { code: "permission-denied" });
     }
     return group ?? null;
   }
 
+  /** The link code each person last opened for a group, by "uid/group id". */
+  private opened = new Map<string, string>();
+
+  async openLink(link: JoinLink, uid: string) {
+    if (link.code && this.groups.get(link.groupId)?.linkCode === link.code) {
+      this.opened.set(`${uid}/${link.groupId}`, link.code);
+    }
+    return this.getGroup(link.groupId);
+  }
+
+  private codes = 0;
+
+  async renewLink(group: RoommateGroup) {
+    this.groups.set(group.id, { ...this.groups.get(group.id)!, linkCode: `Code${String(this.codes++).padStart(16, "0")}` });
+    this.notify();
+  }
+
   async createGroup(me: Me, name: string) {
     const id = `Group${String(nextGroupId++).padStart(15, "0")}`;
-    this.groups.set(id, { id, name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: 1 });
+    this.groups.set(id, { id, name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: 1, linkCode: "FirstCode00000000000" });
     this.notify();
   }
 
@@ -144,7 +162,7 @@ class FakeCloud implements RoommatesServices {
     await this.leaveGroup(group, uid);
     const stored = this.groups.get(group.id)!;
     this.groups.set(group.id, { ...stored, removed: [...(stored.removed ?? []), uid] });
-    this.notify();
+    await this.renewLink(group);
   }
 
   async sendInvite(group: RoommateGroup, me: Me, username: string) {
@@ -192,6 +210,10 @@ let accountListeners: ((state: AccountState) => void)[];
 let signedInUid: string | null;
 let shortlistIds: string[] = [];
 let shownOnMap: string[] = [];
+/** The apartments that got confetti, and whether the Roommates screen is open. */
+let celebrated: string[] = [];
+let showing = true;
+let screenChanged: () => void = () => {};
 let shortlistAccess: ShortlistAccess;
 let blockList: BlockList;
 let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
@@ -242,6 +264,9 @@ async function createTestHouse(): Promise<RoommateGroup> {
 beforeEach(() => {
   document.body.innerHTML = `<a data-screen-tab="roommates">Roommates <span class="tab-badge" hidden></span></a><div id="roommates-panel"></div>`;
   history.replaceState(null, "", "/");
+  localStorage.clear();
+  celebrated = [];
+  showing = true;
   cloud = new FakeCloud();
   accountListeners = [];
   signedInUid = null;
@@ -258,6 +283,9 @@ beforeEach(() => {
     pageAddress: () => "https://example.com/app/",
     onShortlistChange: (ids) => (shortlistIds = ids),
     onShowApartment: (buildingId) => shownOnMap.push(buildingId),
+    isShowing: () => showing,
+    onScreenChange: (listener) => (screenChanged = listener),
+    celebrate: (row) => celebrated.push(row.querySelector(".shortlist__name")!.textContent!),
   });
 });
 
@@ -279,7 +307,7 @@ describe("making a group", () => {
     const group = await createTestHouse();
     expect(text(".roommates__name")).toEqual(["Test house"]);
     expect(text(".roommates__member")).toEqual(["Nitya (you) · owner"]);
-    expect(panel().querySelector<HTMLInputElement>(".roommates__link input")!.value).toBe(`https://example.com/app/#roommates/join/${group.id}`);
+    expect(panel().querySelector<HTMLInputElement>(".roommates__link input")!.value).toBe(`https://example.com/app/#roommates/join/${group.id}/${group.linkCode}`);
     expect(status()).toBe("Made “Test house”. Invite your roommates by username below.");
   });
 });
@@ -380,10 +408,14 @@ describe("joining with the invite link", () => {
     await settle();
   }
 
+  /** What follows #roommates/join/ in the group's link. */
+  const linkTo = (group: RoommateGroup) => inviteLink("", group).replace("#roommates/join/", "");
+  const DEAD_LINK = "This invite link doesn't work anymore. Ask someone in the group to invite you by username.";
+
   it("shows who's in the group and joins it", async () => {
     const group = await createTestHouse();
     await signIn(people.alex);
-    await openLink(group.id);
+    await openLink(linkTo(group));
     expect(text(".roommates__join-text")).toEqual(["Join “Test house”? Nitya is in it."]);
     await click("Join group");
     expect(text(".roommates__member")).toEqual(["Nitya · owner", "alex (you)"]);
@@ -393,7 +425,7 @@ describe("joining with the invite link", () => {
   it("asks you to sign in first when signed out", async () => {
     const group = await createTestHouse();
     await signOut();
-    await openLink(group.id);
+    await openLink(linkTo(group));
     expect(status()).toBe("Sign in to join your roommates' group.");
   });
 
@@ -412,21 +444,50 @@ describe("joining with the invite link", () => {
     await cloud.joinGroup(group, people.alex);
     await cloud.removeMember(cloud.groups.get(group.id)!, people.alex.uid);
     await signIn(people.alex);
-    await openLink(group.id);
-    expect(text(".roommates__join-text")).toEqual(["You were removed from this group. To come back, ask someone in it to invite you by username."]);
+    await openLink(linkTo(group));
+    expect(text(".roommates__join-text")).toEqual([DEAD_LINK]);
     expect(button("Join group")!.hidden).toBe(true);
+  });
+
+  it("stops working for everyone, even a new account, once someone is removed, and a new one takes its place", async () => {
+    const group = await createTestHouse();
+    await cloud.joinGroup(group, people.alex);
+    await settle();
+    const shownLink = () => panel().querySelector<HTMLInputElement>(".roommates__link input")!.value;
+    const oldLink = shownLink();
+    await click("Remove");
+    expect(shownLink()).not.toBe(oldLink);
+
+    const newAccount = { uid: "u9", username: "alex_again" };
+    await signIn(newAccount);
+    await openLink(linkTo(group));
+    expect(text(".roommates__join-text")).toEqual([DEAD_LINK]);
+    expect(button("Join group")!.hidden).toBe(true);
+    await openLink(linkTo(cloud.groups.get(group.id)!));
+    expect(button("Join group")!.hidden).toBe(false);
+  });
+
+  it("gets a code when a group from before codes has already removed someone", async () => {
+    const group = await createTestHouse();
+    const { linkCode: _, ...old } = group;
+    cloud.groups.set(group.id, old);
+    await signIn(people.nitya);
+    expect(cloud.groups.get(group.id)!.linkCode).toBeUndefined();
+    cloud.groups.set(group.id, { ...old, removed: ["u2"] });
+    await signIn(people.nitya);
+    expect(cloud.groups.get(group.id)!.linkCode).toHaveLength(20);
   });
 
   it("says when you're already in a group, or the link doesn't work", async () => {
     const group = await createTestHouse();
     await signIn(people.alex);
     await submit(".roommates__create", "Other place");
-    await openLink(group.id);
+    await openLink(linkTo(group));
     expect(text(".roommates__join-text")).toEqual(["You're in “Other place”. Leave it first to join “Test house”."]);
     expect(button("Join group")!.hidden).toBe(true);
 
     await openLink("NoSuchGroup123456789");
-    expect(text(".roommates__join-text")).toEqual(["This invite link doesn't work anymore. The group may have been deleted."]);
+    expect(text(".roommates__join-text")).toEqual([DEAD_LINK]);
   });
 });
 
@@ -460,7 +521,7 @@ describe("leaving and removing", () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     await click("Remove");
     expect(text(".roommates__member")).toEqual(["Nitya (you) · owner"]);
-    expect(status()).toBe("Removed alex from the group.");
+    expect(status()).toBe("Removed alex from the group. The old invite link doesn't work anymore.");
   });
 
   it("hands the group to someone else when its owner leaves", async () => {
@@ -523,6 +584,33 @@ describe("the shared shortlist", () => {
     // Your own vote shows as a filled thumb.
     expect(row("Seven07").querySelector(".shortlist__up svg")!.getAttribute("data-filled")).toBe("true");
     expect(row("Seven07").querySelector(".shortlist__up")!.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("celebrates once when everyone gives an apartment a thumbs up", async () => {
+    const group = await groupWithAlex();
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await settle();
+    await clickIn("Seven07", ".shortlist__up");
+    expect(celebrated).toEqual([]);
+    await cloud.vote(group, "seven07", "u1", 1);
+    expect(celebrated).toEqual(["Seven07"]);
+    expect(status()).toBe("Everyone likes Seven07!");
+    // Taking the vote back and giving it again doesn't play it again.
+    await clickIn("Seven07", ".shortlist__up");
+    await clickIn("Seven07", ".shortlist__up");
+    expect(celebrated).toEqual(["Seven07"]);
+  });
+
+  it("saves the celebration until the Roommates screen is open", async () => {
+    const group = await groupWithAlex();
+    showing = false;
+    await cloud.addToShortlist(group, people.nitya, seven07);
+    await cloud.vote(group, "seven07", "u1", 1);
+    await cloud.vote(group, "seven07", "u2", 1);
+    expect(celebrated).toEqual([]);
+    showing = true;
+    screenChanged();
+    expect(celebrated).toEqual(["Seven07"]);
   });
 
   it("takes back a vote when it's clicked again, and switches it the other way", async () => {

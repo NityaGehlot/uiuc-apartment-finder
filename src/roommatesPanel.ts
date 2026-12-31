@@ -3,10 +3,11 @@ import type { AccountState } from "./accountService.ts";
 import { type BlockList, blockedMessage, blockQuestion } from "./blockList.ts";
 import {
   type GroupInvite,
-  groupIdFromHash,
+  everyoneLikes,
   inviteLink,
   isInviteLink,
   inviteProblem,
+  joinLinkFromHash,
   type Me,
   type RoommateGroup,
   type RoommatesServices,
@@ -23,6 +24,9 @@ import { icon, withIcon } from "./icons.ts";
 const COPIED_MS = 1500;
 /** How long Undo stays after removing an apartment from the shortlist. */
 const UNDO_MS = 15_000;
+const CELEBRATED_KEY = "celebrated-apartments";
+/** Used when the browser won't store them. */
+let celebratedThisVisit: string[] = [];
 
 export interface RoommatesPanelOptions {
   services: RoommatesServices;
@@ -37,6 +41,11 @@ export interface RoommatesPanelOptions {
   onShortlistChange?: (buildingIds: string[]) => void;
   /** Shows a shortlisted apartment on the map. */
   onShowApartment?: (buildingId: string) => void;
+  /** Whether the Roommates screen is open; a celebration waits until it is. */
+  isShowing: () => boolean;
+  onScreenChange: (listener: () => void) => void;
+  /** Celebrates an apartment everyone in the group likes, from its row in the shortlist. */
+  celebrate: (row: HTMLElement) => void;
 }
 
 /** What the rest of the app can ask about the person's group shortlist (the apartment panel's button). */
@@ -64,7 +73,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     </div>
     <ul class="roommates__invites" aria-label="Invites to groups"></ul>
     <form class="roommates__create" novalidate hidden>
-      <label>Group name <input name="groupName" maxlength="40" autocomplete="off" placeholder="e.g. Fall 2027 apartment" /></label>
+      <label>Group name <input name="groupName" autocomplete="off" placeholder="e.g. Fall 2027 apartment" /></label>
       <button type="submit">Make group</button>
       <p class="hint">Then invite roommates by username or link.</p>
     </form>
@@ -117,8 +126,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   let joinGroup: RoommateGroup | null | "loading" = "loading";
   /** An invite link whose group id is cut off, so there's nothing to look up. */
   let brokenLink = false;
-  /** An invite link to a group the person was removed from. */
-  let wasRemoved = false;
+  /** The group being given its first link code, so it's only asked for once. */
+  let renewingLinkOf: string | null = null;
   let stopWatching: (() => void)[] = [];
   let shortlist: ShortlistItem[] = [];
   /** The group whose shortlist is being watched, and how to stop watching it. */
@@ -283,6 +292,23 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         return row;
       }),
     );
+    celebrateAgreement(current);
+  }
+
+  /** Celebrates apartments the whole group likes, once each in this browser, when the person can see it. */
+  function celebrateAgreement(current: RoommateGroup): void {
+    if (!options.isShowing()) {
+      return;
+    }
+    const celebrated = loadCelebrated();
+    const key = (item: ShortlistItem) => `${current.id}/${item.buildingId}`;
+    const liked = sortShortlist(shortlist).filter((item) => everyoneLikes(item, current) && !celebrated.includes(key(item)));
+    if (liked.length === 0) {
+      return;
+    }
+    saveCelebrated([...celebrated, ...liked.map(key)]);
+    setStatus(`Everyone likes ${listNames(liked.map((item) => item.name))}!`);
+    options.celebrate([...shortlistBox.children][sortShortlist(shortlist).indexOf(liked[0])] as HTMLElement);
   }
 
   function renderJoin(): void {
@@ -296,10 +322,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     if (joinBox.hidden || joinGroup === "loading") {
       return;
     }
-    if (wasRemoved) {
-      joinText.textContent = "You were removed from this group. To come back, ask someone in it to invite you by username.";
-    } else if (!joinGroup) {
-      joinText.textContent = "This invite link doesn't work anymore. The group may have been deleted.";
+    if (!joinGroup) {
+      joinText.textContent = "This invite link doesn't work anymore. Ask someone in the group to invite you by username.";
     } else if (group && group.id !== joinGroup.id) {
       joinText.textContent = `You're in “${group.name}”. Leave it first to join “${joinGroup.name}”.`;
     } else {
@@ -373,10 +397,10 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
           remove.className = "remove-button";
           remove.textContent = "Remove";
           remove.addEventListener("click", () => {
-            if (confirm(`Remove ${member.username} from “${current.name}”? They'll need a new invite to come back.`)) {
+            if (confirm(`Remove ${member.username} from “${current.name}”? They'll need a new invite to come back, and the group's invite link will change.`)) {
               void attempt(async () => {
                 await services.removeMember(current, member.uid);
-                setStatus(`Removed ${member.username} from the group.`);
+                setStatus(`Removed ${member.username} from the group. The old invite link doesn't work anymore.`);
               });
             }
           });
@@ -408,7 +432,12 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         return item;
       }),
     );
-    linkInput.value = inviteLink(options.pageAddress(), current.id);
+    linkInput.value = inviteLink(options.pageAddress(), current);
+    if (current.removed?.length && !current.linkCode && renewingLinkOf !== current.id) {
+      // From before links had codes: its old link stopped working, since whoever was removed has it.
+      renewingLinkOf = current.id;
+      void services.renewLink(current).catch(() => (renewingLinkOf = null));
+    }
   }
 
   async function acceptInvite(invite: GroupInvite): Promise<void> {
@@ -430,11 +459,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
 
   /** Reads an invite link from the address and looks up its group (once signed in). */
   async function readJoinLink(): Promise<void> {
-    joinId = groupIdFromHash(location.hash);
+    const link = joinLinkFromHash(location.hash);
+    joinId = link?.groupId ?? null;
     joinGroup = "loading";
-    brokenLink = !joinId && isInviteLink(location.hash);
-    wasRemoved = false;
-    if (!joinId) {
+    brokenLink = !link && isInviteLink(location.hash);
+    if (!link) {
       render();
       return;
     }
@@ -443,10 +472,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       render();
       return;
     }
-    const id = joinId;
+    const hash = location.hash;
+    render(); // Nothing left over from a link opened before.
     try {
-      const found = await services.getGroup(id);
-      if (joinId !== id) {
+      const found = await services.openLink(link, me.uid);
+      if (location.hash !== hash) {
         return; // Another link was opened meanwhile.
       }
       joinGroup = found;
@@ -455,8 +485,14 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         return;
       }
     } catch (error) {
+      if (location.hash !== hash) {
+        return;
+      }
+      if (!wasRefused(error)) {
+        setStatus(`Couldn't open the invite link: ${friendlyError(error)}`, "error");
+        return;
+      }
       joinGroup = null;
-      wasRemoved = wasRefused(error);
     }
     render();
   }
@@ -559,6 +595,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   });
 
   window.addEventListener("hashchange", () => void readJoinLink());
+  options.onScreenChange(renderShortlist);
 
   const access: ShortlistAccess = {
     state(buildingId) {
@@ -620,6 +657,25 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     void readJoinLink();
   });
   return access;
+}
+
+/** The apartments already celebrated in this browser, as "group id/building id"; none when storage is off or damaged. */
+function loadCelebrated(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(CELEBRATED_KEY) ?? "[]");
+    return Array.isArray(saved) ? saved : celebratedThisVisit;
+  } catch {
+    return celebratedThisVisit;
+  }
+}
+
+function saveCelebrated(celebrated: string[]): void {
+  celebratedThisVisit = celebrated;
+  try {
+    localStorage.setItem(CELEBRATED_KEY, JSON.stringify(celebrated));
+  } catch {
+    // Private browsing may block storage; it's still remembered until the page closes.
+  }
 }
 
 /** "Nitya", "Nitya and alex", "Nitya, alex, and sam". */

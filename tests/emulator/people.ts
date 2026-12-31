@@ -1,7 +1,8 @@
 import { deleteApp, type FirebaseApp, initializeApp } from "firebase/app";
 import { connectFirestoreEmulator, doc, type Firestore, getFirestore, serverTimestamp, writeBatch } from "firebase/firestore";
 import { expect } from "vitest";
-import type { Me } from "../../src/roommates.ts";
+import type { Me, RoommateGroup } from "../../src/roommates.ts";
+import { createRoommatesService } from "../../src/roommatesService.ts";
 
 /** Made-up people and their browsers, for the tests that run in Firebase's local emulator. */
 const PROJECT = "demo-apartment-finder";
@@ -34,6 +35,31 @@ export async function signUp(person: Me): Promise<Firestore> {
 
 export async function emptyDatabase(): Promise<void> {
   await fetch(`http://${host}:${port}/emulator/v1/projects/${PROJECT}/databases/(default)/documents`, { method: "DELETE" });
+}
+
+/** Saves a document as Firebase itself would, ignoring the rules: for data from before a rule existed. */
+export async function writePastRules(path: string, data: object): Promise<void> {
+  const encode = (value: unknown): object =>
+    Array.isArray(value)
+      ? { arrayValue: { values: value.map(encode) } }
+      : typeof value === "object"
+        ? { mapValue: { fields: encodeFields(value!) } }
+        : typeof value === "number"
+          ? { integerValue: String(value) }
+          : { stringValue: value };
+  const encodeFields = (fields: object) => Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, encode(value)]));
+  const response = await fetch(`http://${host}:${port}/v1/projects/${PROJECT}/databases/(default)/documents/${path}`, {
+    method: "PATCH",
+    headers: { Authorization: "Bearer owner", "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: encodeFields(data) }),
+  });
+  expect(response.status).toBe(200);
+}
+
+/** Joins the group the way the app does with its invite link. */
+export async function joinWithLink(database: Firestore, group: RoommateGroup, person: Me): Promise<void> {
+  const service = createRoommatesService(database);
+  await service.joinGroup((await service.openLink({ groupId: group.id, code: group.linkCode ?? null }, person.uid))!, person);
 }
 
 export async function closeBrowsers(): Promise<void> {

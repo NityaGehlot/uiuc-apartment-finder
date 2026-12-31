@@ -1,4 +1,5 @@
 // MapLibre's styles come before ours, the order the built site uses, so the app looks the same in both.
+import { burstConfetti } from "./confetti.ts";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 import "./livelyLook.css";
@@ -224,6 +225,9 @@ shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#room
     // The open apartment's "Add to group shortlist" button follows the list.
     detailsPanel.refresh();
   },
+  isShowing: () => currentScreen() === "roommates",
+  onScreenChange: (listener) => onScreenChange(() => listener()),
+  celebrate: burstConfetti,
   onShowApartment: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
     document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });

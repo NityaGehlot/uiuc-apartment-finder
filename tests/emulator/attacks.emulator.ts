@@ -26,9 +26,10 @@ import { createBlockingService } from "../../src/blockingService.ts";
 import { createChatService } from "../../src/chatService.ts";
 import type { Me } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
-import { alex, closeBrowsers, databaseFor, denied, emptyDatabase, nitya, sam, signUp } from "./people.ts";
+import { alex, closeBrowsers, databaseFor, denied, emptyDatabase, nitya, sam, signUp, writePastRules } from "./people.ts";
 
 const GROUP = `g2${"A".repeat(20)}`;
+const CODE = "C".repeat(20);
 const DAY = 24 * 60 * 60 * 1000;
 
 let asNitya: Firestore;
@@ -36,7 +37,9 @@ let asAlex: Firestore;
 let asSam: Firestore;
 let signedOut: Firestore;
 
-const newGroup = (owner: Me, name = "Test house") => ({ name, ownerUid: owner.uid, memberUids: [owner.uid], members: { [owner.uid]: owner.username }, invited: {}, createdAt: 1 });
+const newGroup = (owner: Me, name = "Test house") => ({ name, ownerUid: owner.uid, memberUids: [owner.uid], members: { [owner.uid]: owner.username }, invited: {}, createdAt: 1, linkCode: CODE });
+/** Opens the invite link with this code, which has to be the group's current one. */
+const open = (database: Firestore, person: Me, code: string) => setDoc(doc(database, "users", person.uid, "openedLinks", GROUP), { code });
 const join = (database: Firestore, person: Me) =>
   updateDoc(doc(database, "groups", GROUP), { memberUids: arrayUnion(person.uid), [`members.${person.uid}`]: person.username, [`invited.${person.uid}`]: deleteField() });
 const message = (sender: Me, text = "hi") => ({ senderUid: sender.uid, senderUsername: sender.username, text, sentAt: serverTimestamp() });
@@ -50,6 +53,7 @@ beforeEach(async () => {
   [asNitya, asAlex, asSam] = await Promise.all([signUp(nitya), signUp(alex), signUp(sam)]);
   signedOut = databaseFor(null);
   await setDoc(doc(asNitya, "groups", GROUP), newGroup(nitya));
+  await open(asAlex, alex, CODE);
   await join(asAlex, alex);
   await addDoc(groupMessages(asNitya), message(nitya, "the door code is private"));
 });
@@ -108,6 +112,33 @@ describe("nobody can use someone else's username", () => {
 describe("someone removed from a group stays out", () => {
   beforeEach(async () => createRoommatesService(asNitya).removeMember(await load(asNitya), alex.uid));
 
+  it("even with a brand-new account and the old link, or the group's new link on their old account", async () => {
+    const newCode = (await load(asNitya)).linkCode!;
+    expect(newCode).toMatch(/^[A-Za-z0-9]{20}$/);
+    expect(newCode).not.toBe(CODE);
+    // Sam stands in for the new account.
+    await denied(open(asSam, sam, CODE));
+    await denied(getDoc(doc(asSam, "groups", GROUP)));
+    await denied(join(asSam, sam));
+    await denied(open(asAlex, alex, newCode));
+    await denied(join(asAlex, alex));
+    // The new link works for anyone else.
+    await open(asSam, sam, newCode);
+    await join(asSam, sam);
+    expect((await load(asNitya)).memberUids).toEqual([nitya.uid, sam.uid]);
+  });
+
+  it("even if they opened the old link on another account before being removed", async () => {
+    const newCode = (await load(asNitya)).linkCode!;
+    await open(asSam, sam, newCode);
+    await getDoc(doc(asSam, "groups", GROUP));
+    await createRoommatesService(asNitya).sendInvite(await load(asNitya), nitya, "alex");
+    await createRoommatesService(asAlex).joinGroup(await load(asAlex), alex);
+    await createRoommatesService(asNitya).removeMember(await load(asNitya), alex.uid);
+    await denied(getDoc(doc(asSam, "groups", GROUP)));
+    await denied(join(asSam, sam));
+  });
+
   it("even with the old invite link, and can't see who's in it", async () => {
     await denied(join(asAlex, alex));
     await denied(getDoc(doc(asAlex, "groups", GROUP)));
@@ -119,14 +150,78 @@ describe("someone removed from a group stays out", () => {
     await createRoommatesService(asAlex).joinGroup(await load(asAlex), alex);
     expect((await load(asNitya)).memberUids).toEqual([nitya.uid, alex.uid]);
     // Leaving on their own is different from being removed: the link still works.
+    const link = { groupId: GROUP, code: (await load(asAlex)).linkCode! };
     await createRoommatesService(asAlex).leaveGroup(await load(asAlex), alex.uid);
-    await createRoommatesService(asAlex).joinGroup(await load(asAlex), alex);
+    await createRoommatesService(asAlex).joinGroup((await createRoommatesService(asAlex).openLink(link, alex.uid))!, alex);
     expect((await load(asNitya)).memberUids).toEqual([nitya.uid, alex.uid]);
   });
 
-  it("and the owner can't skip writing down who was removed", async () => {
-    await createRoommatesService(asSam).joinGroup(await load(asSam), sam);
-    await denied(updateDoc(doc(asNitya, "groups", GROUP), { memberUids: [nitya.uid], members: { u1: "Nitya" } }));
+  it("and the owner can't skip writing down who was removed, or changing the link", async () => {
+    const group = await load(asNitya);
+    await open(asSam, sam, group.linkCode!);
+    await join(asSam, sam);
+    const removal = { memberUids: [nitya.uid], members: { u1: "Nitya" }, removed: ["u2", "u3"], linkCode: "N".repeat(20) };
+    const { removed: _, ...unlisted } = removal;
+    const { linkCode: __, ...sameLink } = removal;
+    for (const changes of [unlisted, sameLink, { ...removal, linkCode: "short" }, { ...removal, linkCode: 5 }]) {
+      await denied(updateDoc(doc(asNitya, "groups", GROUP), changes));
+    }
+    await updateDoc(doc(asNitya, "groups", GROUP), removal);
+  });
+});
+
+describe("a stranger who only knows a group's id", () => {
+  it("can't see it or join it, and can't guess its code", async () => {
+    await denied(getDoc(doc(asSam, "groups", GROUP)));
+    await denied(join(asSam, sam));
+    await denied(open(asSam, sam, "D".repeat(20)));
+    await denied(setDoc(doc(asSam, "users", sam.uid, "openedLinks", GROUP), { code: CODE, extra: 1 }));
+    await denied(setDoc(doc(asSam, "users", alex.uid, "openedLinks", GROUP), { code: CODE }));
+    await denied(getDoc(doc(asSam, "users", alex.uid, "openedLinks", GROUP)));
+  });
+});
+
+describe("a group from before links had codes", () => {
+  const group = (database: Firestore) => doc(database, "groups", GROUP);
+  /** The rules don't let anyone make one now, so this writes it past them. */
+  const makeOld = (extra: object = {}) => {
+    const { linkCode: _, ...old } = newGroup(nitya);
+    return writePastRules(`groups/${GROUP}`, { ...old, ...extra });
+  };
+
+  it("keeps its old link until someone is removed", async () => {
+    await makeOld();
+    await join(asSam, sam);
+    await createRoommatesService(asNitya).removeMember(await load(asNitya), sam.uid);
+    expect((await load(asNitya)).linkCode).toMatch(/^[A-Za-z0-9]{20}$/);
+    await denied(getDoc(group(asAlex)));
+    await denied(join(asAlex, alex));
+  });
+
+  it("has a dead link if it already removed someone, until a member's app gives it a code", async () => {
+    await makeOld({ removed: ["u2"] });
+    await denied(getDoc(group(asSam)));
+    await denied(join(asSam, sam));
+    await denied(updateDoc(group(asSam), { linkCode: CODE }));
+    await denied(updateDoc(group(asNitya), { linkCode: "short" }));
+    await createRoommatesService(asNitya).renewLink(await load(asNitya));
+    await open(asSam, sam, (await load(asNitya)).linkCode!);
+    await join(asSam, sam);
+  });
+});
+
+describe("long text, counted like the app does", () => {
+  const FAMILY = "👨‍👩‍👧‍👦";
+
+  it("allows a full message or group name of emoji, but no more plain letters than before", async () => {
+    await addDoc(groupMessages(asNitya), message(nitya, FAMILY.repeat(1000)));
+    await addDoc(groupMessages(asNitya), message(nitya, "x".repeat(1000)));
+    await denied(addDoc(groupMessages(asNitya), message(nitya, "x".repeat(1001))));
+    await denied(addDoc(groupMessages(asNitya), message(nitya, "é".repeat(14_001))));
+    const other = (letter: string) => doc(asSam, "groups", `g2${letter.repeat(20)}`);
+    await setDoc(other("S"), newGroup(sam, FAMILY.repeat(40)));
+    await denied(setDoc(other("T"), newGroup(sam, "x".repeat(41))));
+    await denied(setDoc(other("T"), newGroup(sam, "🏠".repeat(561))));
   });
 });
 
@@ -166,6 +261,8 @@ describe("a member can't break the group for everyone", () => {
     await denied(updateDoc(group, { memberUids: ["u2"], members: { u2: "alex" }, ownerUid: "u2" }));
     await denied(updateDoc(group, { memberUids: arrayUnion("u3"), "members.u3": "sam" }));
     await denied(updateDoc(group, { removed: ["u1"] }));
+    await denied(updateDoc(group, { linkCode: "N".repeat(20) }));
+    await denied(updateDoc(group, { linkCode: deleteField() }));
     await denied(deleteDoc(group));
   });
 

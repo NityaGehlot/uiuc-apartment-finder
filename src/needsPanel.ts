@@ -1,3 +1,4 @@
+import { growPhoto } from "./growingPhoto.ts";
 import { type ApartmentNeeds, describeMatchCount, type NeedsMatch, type NeedsResult, NO_NEEDS, parseNeeds } from "./apartmentNeeds.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoSource } from "./buildingPhoto.ts";
 import { icon } from "./icons.ts";
@@ -282,7 +283,11 @@ export function buildMatchItem(
     button.append(price);
   }
   button.append(name);
-  button.addEventListener("click", () => card.onPick(match.building.id));
+  button.addEventListener("click", () => {
+    // First, since opening the panel can move or hide the card.
+    growPhoto(media.querySelector("img"));
+    card.onPick(match.building.id);
+  });
   item.append(button);
   return item;
 }

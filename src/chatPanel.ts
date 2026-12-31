@@ -122,7 +122,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         </div>
         <form class="chat__compose" novalidate>
           <label class="visually-hidden" for="chat-message">Message</label>
-          <textarea id="chat-message" rows="2" maxlength="1000" placeholder="Message" title="Enter sends; Shift+Enter starts a new line"></textarea>
+          <textarea id="chat-message" rows="2" placeholder="Message" title="Enter sends; Shift+Enter starts a new line"></textarea>
           <button type="submit">Send</button>
         </form>
       </section>

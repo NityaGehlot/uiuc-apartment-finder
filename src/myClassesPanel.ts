@@ -10,7 +10,6 @@ import {
   classesStatus,
   classMeeting,
   findBuilding,
-  MAX_CLASS_NAME_LENGTH,
   suggestBuildings,
   validateClass,
 } from "./myClasses.ts";
@@ -214,7 +213,6 @@ export function setUpMyClassesPanel({
     editForm.className = "class-form class-form--edit";
     editForm.noValidate = true;
     const name = labeledInput("Class", "name", campusClass.name);
-    name.input.maxLength = MAX_CLASS_NAME_LENGTH;
     const building = labeledInput("Building", "building", campusClass.buildingName);
 
     const buttons = document.createElement("div");

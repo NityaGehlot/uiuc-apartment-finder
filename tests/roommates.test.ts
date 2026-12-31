@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  groupIdFromHash,
+  everyoneLikes,
   inviteLink,
   inviteProblem,
+  joinLinkFromHash,
   MAX_GROUP_SIZE,
   type RoommateGroup,
   type ShortlistItem,
@@ -57,24 +58,44 @@ describe("inviteProblem", () => {
 });
 
 describe("invite links", () => {
-  it("opens the Roommates tab ready to join the group", () => {
-    expect(inviteLink("https://example.com/app/", group.id)).toBe("https://example.com/app/#roommates/join/AbCdEfGhIjKlMnOpQrSt");
+  const CODE = "ZyXwVuTsRqPoNmLkJiHg";
+
+  it("open the Roommates tab ready to join the group, with its secret code", () => {
+    expect(inviteLink("https://example.com/app/", { ...group, linkCode: CODE })).toBe(`https://example.com/app/#roommates/join/AbCdEfGhIjKlMnOpQrSt/${CODE}`);
+    expect(joinLinkFromHash(`#roommates/join/g2AbCdEfGhIjKlMnOpQrSt/${CODE}`)).toEqual({ groupId: "g2AbCdEfGhIjKlMnOpQrSt", code: CODE });
   });
 
-  it("still reads a link that a chat app added characters to the end of", () => {
+  it("have no code for a group made before 2027 that never removed anyone", () => {
+    expect(inviteLink("https://example.com/app/", group)).toBe("https://example.com/app/#roommates/join/AbCdEfGhIjKlMnOpQrSt");
+    expect(joinLinkFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toEqual({ groupId: "AbCdEfGhIjKlMnOpQrSt", code: null });
+  });
+
+  it("still work when a chat app added characters to the end", () => {
     for (const ending of [".", "/", ")", "?x=1", "!", ","]) {
-      expect(groupIdFromHash(`#roommates/join/AbCdEfGhIjKlMnOpQrSt${ending}`)).toBe("AbCdEfGhIjKlMnOpQrSt");
+      expect(joinLinkFromHash(`#roommates/join/AbCdEfGhIjKlMnOpQrSt${ending}`)).toEqual({ groupId: "AbCdEfGhIjKlMnOpQrSt", code: null });
+      expect(joinLinkFromHash(`#roommates/join/AbCdEfGhIjKlMnOpQrSt/${CODE}${ending}`)).toEqual({ groupId: "AbCdEfGhIjKlMnOpQrSt", code: CODE });
     }
-    expect(groupIdFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrStX")).toBeNull();
   });
 
-  it("reads the group back out of the link, and ignores anything else", () => {
-    expect(groupIdFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("AbCdEfGhIjKlMnOpQrSt");
-    // Groups made since 2026-12-31 start with "g2".
-    expect(groupIdFromHash("#roommates/join/g2AbCdEfGhIjKlMnOpQrSt.")).toBe("g2AbCdEfGhIjKlMnOpQrSt");
-    expect(groupIdFromHash("#roommates")).toBeNull();
-    expect(groupIdFromHash("#roommates/join/../../users")).toBeNull();
-    expect(groupIdFromHash("#classes")).toBeNull();
+  it("are incomplete when the group or its code is cut off or too long", () => {
+    for (const rest of ["AbCdEfGhIjKlMnOpQrStX", "AbCdEf", "../../users", `AbCdEfGhIjKlMnOpQrSt/${CODE.slice(1)}`, `AbCdEfGhIjKlMnOpQrSt/${CODE}X`]) {
+      expect(joinLinkFromHash(`#roommates/join/${rest}`)).toBeNull();
+    }
+    expect(joinLinkFromHash("#roommates")).toBeNull();
+    expect(joinLinkFromHash("#classes")).toBeNull();
+  });
+});
+
+describe("everyoneLikes", () => {
+  const item = (votes: ShortlistItem["votes"]): ShortlistItem => ({ buildingId: "hub", name: "Hub", address: "", addedBy: "u1", addedByUsername: "Nitya", addedAt: 1, votes });
+
+  it("needs a thumbs up from every member, and more than one member", () => {
+    expect(everyoneLikes(item({ u1: 1, u2: 1 }), group)).toBe(true);
+    expect(everyoneLikes(item({ u1: 1 }), group)).toBe(false);
+    expect(everyoneLikes(item({ u1: 1, u2: -1 }), group)).toBe(false);
+    // Someone who left doesn't count, either way.
+    expect(everyoneLikes(item({ u1: 1, u2: 1, u9: -1 }), group)).toBe(true);
+    expect(everyoneLikes(item({ u1: 1 }), { ...group, memberUids: ["u1"] })).toBe(false);
   });
 });
 

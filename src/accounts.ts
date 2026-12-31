@@ -1,3 +1,5 @@
+import { isTooLong } from "./characters.ts";
+
 /** What a person types to create an account. */
 export interface SignUpInput {
   name: string;
@@ -48,7 +50,7 @@ export function validateProfile(nameInput: string, username: string): string | n
   if (!name) {
     return "Enter your name.";
   }
-  if (name.length > MAX_NAME_LENGTH) {
+  if (isTooLong(name, MAX_NAME_LENGTH)) {
     return `Your name can be at most ${MAX_NAME_LENGTH} characters.`;
   }
   if (!USERNAME_PATTERN.test(username.trim())) {

@@ -136,7 +136,7 @@ export const JOURNEYS: Journey[] = [
     async run({ alex, sam }) {
       await alex.goTo("roommates");
       const inviteAddress = await alex.page.locator(".roommates__link input").inputValue();
-      const groupId = inviteAddress.match(/([A-Za-z0-9]+)$/)?.[1] ?? "";
+      const groupId = inviteAddress.match(/join\/([A-Za-z0-9]+)/)?.[1] ?? "";
       const groupOnly = [`groups/${groupId}/shortlist`, `groups/${groupId}/messages`];
       for (const path of groupOnly) {
         check((await sam.asksDatabaseFor(path)) === 200, `Sam is in the group but the database refused ${path}, so the check after leaving would prove nothing.`);
@@ -155,17 +155,21 @@ export const JOURNEYS: Journey[] = [
     },
   },
   {
-    name: "Removing: Sam comes back with the link, Alex removes them, and the link stops working for Sam",
+    name: "Removing: Sam comes back with the link, Alex removes them, and that link stops working for everyone",
     async run({ alex, sam }) {
-      const inviteAddress = await alex.page.locator(".roommates__link input").inputValue();
-      const openLink = () => sam.page.evaluate((address) => { location.hash = new URL(address).hash; }, inviteAddress);
+      const linkNow = () => alex.page.locator(".roommates__link input").inputValue();
+      const oldLink = await linkNow();
+      const openLink = () => sam.page.evaluate((address) => { location.hash = new URL(address).hash; }, oldLink);
       await openLink();
       await sam.page.locator(".roommates__join-button").click();
       const samsRow = alex.page.locator(".roommates__members li").filter({ hasText: sam.username });
       await samsRow.locator(".remove-button").click();
       await sam.sees(sam.page.locator(".roommates__create"));
       await openLink();
-      await sam.sees(sam.page.locator(".roommates__join-text"), "You were removed from this group");
+      await sam.sees(sam.page.locator(".roommates__join-text"), "This invite link doesn't work anymore");
+      const groupId = oldLink.match(/join\/([A-Za-z0-9]+)/)?.[1] ?? "";
+      check((await sam.asksDatabaseFor(`groups/${groupId}`)) === 403, "Sam was removed but can still see who's in the group.");
+      check((await linkNow()) !== oldLink, "Removing Sam didn't change the invite link.");
       await alex.page.locator('.roommates__invite [name="username"]').fill(sam.username);
       await alex.page.locator('.roommates__invite button[type="submit"]').click();
       await sam.page.locator(".roommates__accept").click();

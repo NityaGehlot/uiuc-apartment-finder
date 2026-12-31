@@ -82,6 +82,16 @@ service cloud.firestore {
           && request.resource.data.readAt is number;
       }
 
+      // The code in an invite link this person opened, which lets them see and join its group. It has to
+      // be the group's current one, and nobody can read it back.
+      match /openedLinks/{groupId} {
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['code'])
+          && request.resource.data.code is string
+          && request.resource.data.code == get(/databases/$(database)/documents/groups/$(groupId)).data.linkCode
+          && !(uid in get(/databases/$(database)/documents/groups/$(groupId)).data.get('removed', []));
+      }
+
       // People this person blocked, by account id: only they can see or change the list. The rules read
       // it to refuse messages, new chats, and invites.
       match /blocked/{blockedUid} {
@@ -117,14 +127,15 @@ service cloud.firestore {
     // themselves, except that the owner can remove others, who then need a new invite to come back;
     // when the owner leaves, another member becomes the owner. Up to 8 people, counting invites.
     match /groups/{groupId} {
-      allow get: if request.auth != null && (resource == null || mayComeIn());
+      allow get: if request.auth != null && (resource == null || request.auth.uid in resource.data.memberUids || mayComeIn());
       allow list: if request.auth != null && request.auth.uid in resource.data.memberUids;
 
       // Groups made before 2026-12-31 had ids without the "g2" and were deleted when everyone left, with
       // their chat still stored. Requiring it means nobody can remake one of those to read that chat.
       allow create: if request.auth != null
         && groupId.matches('^g2[A-Za-z0-9]{20}$')
-        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt', 'linkCode'])
+        && validLinkCode(request.resource.data.linkCode)
         && validGroupName(request.resource.data.name)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.memberUids == [request.auth.uid]
@@ -134,11 +145,11 @@ service cloud.firestore {
         && validTime(request.resource.data.createdAt);
 
       allow update: if request.auth != null
-        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt', 'removed'])
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'memberUids', 'members', 'invited', 'createdAt', 'removed', 'linkCode'])
         && request.resource.data.name == resource.data.name
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.memberUids.size() + request.resource.data.invited.size() <= 8
-        && (inviting() || joining() || leaving() || declining());
+        && (inviting() || joining() || leaving() || declining() || startingLinkCode());
 
       // A group everyone has left stays, empty, so its id can't be used again to read its old chat.
       allow delete: if false;
@@ -233,9 +244,32 @@ service cloud.firestore {
         return request.resource.data.diff(resource.data).affectedKeys();
       }
 
-      // Someone the owner removed needs a new invite, even with the link.
+      // Someone who isn't a member may see and join the group with an invite, or with its current link
+      // unless the owner removed them.
       function mayComeIn() {
-        return !(request.auth.uid in resource.data.get('removed', [])) || request.auth.uid in resource.data.invited;
+        return request.auth.uid in resource.data.invited
+          || (!(request.auth.uid in resource.data.get('removed', [])) && hasCurrentLink());
+      }
+
+      // They showed the link's code (users/{uid}/openedLinks), and it hasn't changed since. A group from
+      // before codes keeps its plain link until it removes someone.
+      function hasCurrentLink() {
+        let opened = /databases/$(database)/documents/users/$(request.auth.uid)/openedLinks/$(groupId);
+        return 'linkCode' in resource.data
+          ? exists(opened) && get(opened).data.code == resource.data.linkCode
+          : resource.data.get('removed', []).size() == 0;
+      }
+
+      function validLinkCode(code) {
+        return code is string && code.matches('^[A-Za-z0-9]{20}$');
+      }
+
+      // A member's app gives a group from before codes its first one.
+      function startingLinkCode() {
+        return request.auth.uid in resource.data.memberUids
+          && changed().hasOnly(['linkCode'])
+          && !('linkCode' in resource.data)
+          && validLinkCode(request.resource.data.linkCode);
       }
 
       // A member adds or cancels one invite, for a real person under their own username.
@@ -269,8 +303,8 @@ service cloud.firestore {
           && !(me in request.resource.data.invited);
       }
 
-      // One member leaves, or the owner removes one (and the group remembers who); members and
-      // memberUids stay in step, and a new owner is a remaining member.
+      // One member leaves, or the owner removes one (the group remembers who, and its link changes);
+      // members and memberUids stay in step, and a new owner is a remaining member.
       function leaving() {
         let me = request.auth.uid;
         let before = resource.data;
@@ -280,13 +314,14 @@ service cloud.firestore {
         let removed = membersChange.removedKeys();
         let removedBefore = before.get('removed', []);
         return me in before.memberUids
-          && changed().hasOnly(['memberUids', 'members', 'ownerUid', 'removed'])
+          && changed().hasOnly(['memberUids', 'members', 'ownerUid', 'removed', 'linkCode'])
           && removed.size() == 1
           && membersChange.addedKeys().size() == 0
           && membersChange.changedKeys().size() == 0
           && (removed.hasOnly([me])
-            ? after.get('removed', []) == removedBefore
-            : before.ownerUid == me && after.removed == removedBefore.concat(before.memberUids.removeAll(after.memberUids)))
+            ? after.get('removed', []) == removedBefore && !changed().hasAny(['linkCode'])
+            : before.ownerUid == me && after.removed == removedBefore.concat(before.memberUids.removeAll(after.memberUids))
+              && validLinkCode(after.linkCode) && after.linkCode != before.get('linkCode', ''))
           && after.memberUids.size() == before.memberUids.size() - 1
           && before.memberUids.hasAll(after.memberUids)
           && after.memberUids.hasAll(after.members.keys())
@@ -369,7 +404,7 @@ service cloud.firestore {
         && message.text is string
         && ('apartment' in message
           ? validSharedApartment(message.apartment) && message.text == ''
-          : message.text.size() > 0 && message.text.size() <= 1000)
+          : message.text.size() > 0 && atMost(message.text, 1000))
         && message.sentAt == request.time;
     }
 
@@ -465,7 +500,7 @@ service cloud.firestore {
         && reviewId == data.buildingKey + '__' + request.auth.uid
         && data.username == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
         && data.rating is int && data.rating >= 1 && data.rating <= 5
-        && data.text is string && data.text.size() >= 10 && data.text.size() <= 1000
+        && data.text is string && data.text.size() >= 10 && atMost(data.text, 1000)
         && validTime(data.createdAt) && validTime(data.updatedAt);
     }
 
@@ -501,18 +536,24 @@ service cloud.firestore {
     }
 
     function validGroupName(name) {
-      return name is string && name.size() > 0 && name.size() <= 40;
+      return name is string && name.size() > 0 && atMost(name, 40);
     }
 
     function validName(name) {
-      return name is string && name.size() > 0 && name.size() <= 50;
+      return name is string && name.size() > 0 && atMost(name, 50);
+    }
+
+    // The app counts each emoji as one character (src/characters.ts), but rules can't, and the longest
+    // emoji is stored as 14. So this allows room for that many emoji, and counts plain letters exactly.
+    function atMost(text, limit) {
+      return text.size() <= limit * 14 && text.replace('[^ -~]', '').size() <= limit;
     }
 
     // A class: a short name and a building in Champaign-Urbana, and its schedule when picked from Course Explorer.
     function validClass(data) {
       return data.keys().hasOnly(['name', 'buildingName', 'latitude', 'longitude', 'addedAt', 'schedule'])
         && (!('schedule' in data) || validSchedule(data.schedule))
-        && data.name is string && data.name.size() > 0 && data.name.size() <= 40
+        && data.name is string && data.name.size() > 0 && atMost(data.name, 40)
         && data.buildingName is string && data.buildingName.size() > 0 && data.buildingName.size() <= 200
         && data.latitude is number && data.latitude > 40.03 && data.latitude < 40.2
         && data.longitude is number && data.longitude > -88.4 && data.longitude < -88.08;

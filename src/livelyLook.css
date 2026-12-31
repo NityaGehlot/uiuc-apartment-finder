@@ -647,3 +647,27 @@ body[data-screen] .scene__bubble--last {
     }
   }
 }
+
+/* A card's photo on its way to the panel (src/growingPhoto.ts). */
+body[data-screen] .growing-photo {
+  position: fixed;
+  z-index: 60;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgb(11 26 51 / 28%);
+  pointer-events: none;
+}
+
+/* When everyone in a group likes an apartment (src/confetti.ts). */
+body[data-screen] .confetti {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+body[data-screen] .confetti span {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+}

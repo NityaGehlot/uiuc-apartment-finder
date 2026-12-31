@@ -16,7 +16,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { usernameKey } from "./accounts.ts";
+import { usernameKey, wasRefused } from "./accounts.ts";
 import { holdUntilSaved } from "./confirmedDocs.ts";
 import { type GroupInvite, type RoommateGroup, type RoommatesServices, type ShortlistItem, shortlistDocId } from "./roommates.ts";
 
@@ -30,14 +30,24 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
   // Only names: a broken invite list saved by someone skipping the app mustn't break the tab.
   const invited = Object.entries(data.invited ?? {}).filter(([, username]) => typeof username === "string");
   return { ...data, id, invited: Object.fromEntries(invited) };
-  }
+}
 
-  export function createRoommatesService(database: Firestore): RoommatesServices {
-    const groups = collection(database, "groups");
-    const inviteDoc = (uid: string, groupId: string) => doc(database, "users", uid, "invites", groupId);
+export function createRoommatesService(database: Firestore): RoommatesServices {
+  const groups = collection(database, "groups");
+  const inviteDoc = (uid: string, groupId: string) => doc(database, "users", uid, "invites", groupId);
   const shortlist = (groupId: string) => collection(database, "groups", groupId, "shortlist");
 
-    return {
+  /** A new secret for a group's invite link: Firebase's own random ids, 20 letters and numbers. */
+  const newLinkCode = () => doc(groups).id;
+
+  async function getGroup(groupId: string): Promise<RoommateGroup | null> {
+    const snapshot = await getDoc(doc(groups, groupId));
+    const group = snapshot.exists() ? toGroup(snapshot.id, snapshot.data() as Omit<RoommateGroup, "id">) : null;
+    // One everyone has left is kept empty so its id can't be reused, but it's gone as far as anyone can tell.
+    return group && group.memberUids.length > 0 ? group : null;
+  }
+
+  return {
     watchMyGroup(uid, onChange, onError) {
       const savedOnly = holdUntilSaved();
       // One group per person, so the first is the only one.
@@ -60,16 +70,25 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
       );
     },
 
-    async getGroup(groupId) {
-      const snapshot = await getDoc(doc(groups, groupId));
-      const group = snapshot.exists() ? toGroup(snapshot.id, snapshot.data() as Omit<RoommateGroup, "id">) : null;
-      // One everyone has left is kept empty so its id can't be reused, but it's gone as far as anyone can tell.
-      return group && group.memberUids.length > 0 ? group : null;
+    async openLink({ groupId, code }, uid) {
+      if (code) {
+        try {
+          await setDoc(doc(database, "users", uid, "openedLinks", groupId), { code });
+        } catch (error) {
+          // An out-of-date code; someone already in the group or invited can still see it.
+          if (!wasRefused(error)) {
+            throw error;
+          }
+        }
+      }
+      return getGroup(groupId);
     },
+
+    getGroup,
 
     async createGroup(me, name) {
       // firestore.rules explains the "g2".
-      await setDoc(doc(groups, `g2${doc(groups).id}`), { name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: Date.now() });
+      await setDoc(doc(groups, `g2${doc(groups).id}`), { name: name.trim(), ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, invited: {}, createdAt: Date.now(), linkCode: newLinkCode() });
     },
 
     async joinGroup(group, me) {
@@ -98,7 +117,11 @@ function toGroup(id: string, data: Omit<RoommateGroup, "id">): RoommateGroup {
     },
 
     async removeMember(group, uid) {
-      await updateDoc(doc(groups, group.id), { memberUids: arrayRemove(uid), [`members.${uid}`]: deleteField(), removed: arrayUnion(uid) });
+      await updateDoc(doc(groups, group.id), { memberUids: arrayRemove(uid), [`members.${uid}`]: deleteField(), removed: arrayUnion(uid), linkCode: newLinkCode() });
+    },
+
+    async renewLink(group) {
+      await updateDoc(doc(groups, group.id), { linkCode: newLinkCode() });
     },
 
     async sendInvite(group, me, username) {

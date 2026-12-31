@@ -1,3 +1,5 @@
+import { isTooLong } from "./characters.ts";
+
 /**
  * Roommate groups: a few people who are looking for an apartment together. Someone makes a group and
  * invites the others by username or with a link; together they keep a shortlist and vote on it.
@@ -17,6 +19,14 @@ export interface RoommateGroup {
   createdAt: number;
   /** Account ids of people the owner removed: they need a new invite to come back, even with the link. */
   removed?: string[];
+  /** The secret in the group's invite link, changed whenever someone is removed. Missing in a group from before 2026-12-31 that never removed anyone. */
+  linkCode?: string;
+}
+
+/** What an invite link says: the group, and its secret code (null in a link from before codes). */
+export interface JoinLink {
+  groupId: string;
+  code: string | null;
 }
 
 /** An invite waiting in someone's Roommates tab. */
@@ -54,15 +64,19 @@ export interface RoommatesServices {
   watchMyGroup(uid: string, onChange: (group: RoommateGroup | null) => void, onError: (error: unknown) => void): () => void;
   /** Keeps a live view of someone's waiting invites. */
   watchMyInvites(uid: string, onChange: (invites: GroupInvite[]) => void, onError: (error: unknown) => void): () => void;
-  /** A group from an invite link, or null when it no longer exists; refused for someone removed from it. */
+  /** Shows the database an invite link's code, then returns its group, or null when it no longer exists; refused when the link is out of date or they were removed. */
+  openLink(link: JoinLink, uid: string): Promise<RoommateGroup | null>;
+  /** A group someone is invited to or in, or null when it no longer exists. */
   getGroup(groupId: string): Promise<RoommateGroup | null>;
   createGroup(me: Me, name: string): Promise<void>;
   /** Joins a group (from a link or an invite), clearing any invite to it. */
   joinGroup(group: RoommateGroup, me: Me): Promise<void>;
   /** Someone leaves a group themselves. */
   leaveGroup(group: RoommateGroup, uid: string): Promise<void>;
-  /** The owner removes someone, who then needs a new invite to come back. */
+  /** The owner removes someone, who then needs a new invite to come back; the group's link changes. */
   removeMember(group: RoommateGroup, uid: string): Promise<void>;
+  /** Gives a group from before link codes its first one. */
+  renewLink(group: RoommateGroup): Promise<void>;
   sendInvite(group: RoommateGroup, me: Me, username: string): Promise<"sent" | "no-such-user">;
   cancelInvite(group: RoommateGroup, uid: string): Promise<void>;
   declineInvite(uid: string, invite: GroupInvite): Promise<void>;
@@ -83,8 +97,12 @@ export interface RoommatesServices {
 export const MAX_GROUP_SIZE = 8;
 export const MAX_GROUP_NAME_LENGTH = 40;
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
-/** "g2" and 20 letters and numbers, or just the 20 for a group made before 2026-12-31. */
-const GROUP_ID_PATTERN = /^((?:g2)?[A-Za-z0-9]{20})(?:[^A-Za-z0-9].*)?$/;
+/**
+ * A group's id ("g2" and 20 letters and numbers, or just the 20 for a group made before 2026-12-31),
+ * then "/" and its 20-character code, if it has one. Chat apps sometimes add a character to the end of
+ * a link (a period, slash, or bracket), so anything after that isn't a letter or number is ignored.
+ */
+const JOIN_PATTERN = /^((?:g2)?[A-Za-z0-9]{20})(?:\/([A-Za-z0-9]{20}))?(?:(?:[^A-Za-z0-9/]|\/(?![A-Za-z0-9])).*)?$/;
 const JOIN_PREFIX = "#roommates/join/";
 
 export function validateGroupName(name: string): string | null {
@@ -92,7 +110,7 @@ export function validateGroupName(name: string): string | null {
   if (!trimmed) {
     return "Give your group a name, like “Fall 2027 apartment”.";
   }
-  if (trimmed.length > MAX_GROUP_NAME_LENGTH) {
+  if (isTooLong(trimmed, MAX_GROUP_NAME_LENGTH)) {
     return `Group names can be at most ${MAX_GROUP_NAME_LENGTH} characters.`;
   }
   return null;
@@ -127,8 +145,8 @@ export function inviteProblem(typed: string, group: RoommateGroup, myUid: string
 }
 
 /** The link that opens the Roommates tab ready to join the group. */
-export function inviteLink(pageAddress: string, groupId: string): string {
-  return `${pageAddress}${JOIN_PREFIX}${groupId}`;
+export function inviteLink(pageAddress: string, group: Pick<RoommateGroup, "id" | "linkCode">): string {
+  return `${pageAddress}${JOIN_PREFIX}${group.id}${group.linkCode ? `/${group.linkCode}` : ""}`;
 }
 
 /** Whether the address is an invite link, even a damaged one. */
@@ -136,16 +154,10 @@ export function isInviteLink(hash: string): boolean {
   return hash.startsWith(JOIN_PREFIX);
 }
 
-/**
- * The group an invite link is for, or null when the address isn't one or the id is cut off. Chat apps
- * sometimes add a character to the end of a link (a period, slash, or bracket), so anything after the
- * id that isn't a letter or number is ignored.
- */
-export function groupIdFromHash(hash: string): string | null {
-  if (!isInviteLink(hash)) {
-    return null;
-  }
-  return GROUP_ID_PATTERN.exec(hash.slice(JOIN_PREFIX.length))?.[1] ?? null;
+/** What an invite link says, or null when the address isn't one or part of it is cut off. */
+export function joinLinkFromHash(hash: string): JoinLink | null {
+  const match = isInviteLink(hash) ? JOIN_PATTERN.exec(hash.slice(JOIN_PREFIX.length)) : null;
+  return match && { groupId: match[1], code: match[2] ?? null };
 }
 
 /** The group's members with its owner first, then alphabetically. */
@@ -163,6 +175,11 @@ export function shortlistScore(item: ShortlistItem): number {
 /** The group's favorite first, then, among equals, the ones added earliest. */
 export function sortShortlist(items: ShortlistItem[]): ShortlistItem[] {
   return [...items].sort((a, b) => shortlistScore(b) - shortlistScore(a) || a.addedAt - b.addedAt);
+}
+
+/** Whether everyone in the group gave it a thumbs up (a group of one doesn't count). */
+export function everyoneLikes(item: ShortlistItem, group: RoommateGroup): boolean {
+  return group.memberUids.length > 1 && group.memberUids.every((uid) => item.votes[uid] === 1);
 }
 
 /** Who voted 👍 and 👎, by username, alphabetically; someone no longer in the group is "someone who left". */
