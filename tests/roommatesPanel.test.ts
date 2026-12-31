@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
+import { type BlockList, createBlockList } from "../src/blockList.ts";
 import type { GroupInvite, Me, RoommateGroup, RoommatesServices, ShortlistItem } from "../src/roommates.ts";
 import { type ShortlistAccess, setUpRoommatesPanel } from "../src/roommatesPanel.ts";
+import { FakeBlocking } from "./fakeBlocking.ts";
 
 /**
  * Group ids are unique across tests: panels from earlier tests still listen for invite links, and
@@ -14,6 +16,8 @@ let nextGroupId = 0;
 class FakeCloud implements RoommatesServices {
   groups = new Map<string, RoommateGroup>();
   invites = new Map<string, Map<string, GroupInvite>>();
+  /** Set to have the database refuse invites, as it does for someone who was blocked. */
+  refuses = false;
   usernames: Record<string, string> = { nitya: "u1", alex: "u2", sam: "u3" };
   private groupWatchers: { uid: string; onChange: (group: RoommateGroup | null) => void }[] = [];
   private inviteWatchers: { uid: string; onChange: (invites: GroupInvite[]) => void }[] = [];
@@ -148,6 +152,9 @@ class FakeCloud implements RoommatesServices {
     if (!uid) {
       return "no-such-user" as const;
     }
+    if (this.refuses) {
+      throw Object.assign(new Error("denied"), { code: "permission-denied" });
+    }
     const stored = this.groups.get(group.id)!;
     this.groups.set(group.id, { ...stored, invited: { ...stored.invited, [uid]: username.trim() } });
     const inbox = this.invites.get(uid) ?? new Map<string, GroupInvite>();
@@ -186,6 +193,7 @@ let signedInUid: string | null;
 let shortlistIds: string[] = [];
 let shownOnMap: string[] = [];
 let shortlistAccess: ShortlistAccess;
+let blockList: BlockList;
 let askToSignIn: ReturnType<typeof vi.fn<(reason: string) => void>>;
 
 function signIn(person: Me): Promise<void> {
@@ -240,8 +248,10 @@ beforeEach(() => {
   askToSignIn = vi.fn<(reason: string) => void>();
   // happy-dom has no confirm dialog; each test says how the person answers.
   window.confirm = () => true;
+  blockList = createBlockList({ services: new FakeBlocking(), watchAccount: (listener) => accountListeners.push(listener), currentUserId: () => signedInUid });
   shortlistAccess = setUpRoommatesPanel(panel(), {
     services: cloud,
+    blockList,
     watchAccount: (listener) => accountListeners.push(listener),
     currentUserId: () => signedInUid,
     askToSignIn,
@@ -616,5 +626,30 @@ describe("the shared shortlist", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("blocking someone from an invite", () => {
+  it("takes away every invite from them and the count on the tab, until you unblock them", async () => {
+    const group = await createTestHouse();
+    await submit(".roommates__invite", "alex");
+    await signIn(people.alex);
+    expect(badge().textContent).toBe("1");
+    const asked = vi.spyOn(window, "confirm").mockReturnValue(true);
+    await click("Block Nitya");
+    expect(asked).toHaveBeenLastCalledWith("Block Nitya? They won't be able to message you or invite you to groups.");
+    expect(text(".roommates__invite-card")).toEqual([]);
+    expect(badge().hidden).toBe(true);
+    expect(status()).toBe("Blocked Nitya. To unblock them, open your profile.");
+    await blockList.unblock("u1");
+    await settle();
+    expect(text(".roommates__invite-text")).toEqual([`Nitya invited you to “${group.name}”`]);
+  });
+
+  it("only tells the blocked person the invite didn't go through", async () => {
+    await createTestHouse();
+    cloud.refuses = true;
+    await submit(".roommates__invite", "alex");
+    expect(status()).toBe("Couldn't invite alex.");
   });
 });

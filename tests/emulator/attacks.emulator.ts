@@ -22,6 +22,7 @@ import {
 } from "firebase/firestore";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { replyQuote } from "../../src/chat.ts";
+import { createBlockingService } from "../../src/blockingService.ts";
 import { createChatService } from "../../src/chatService.ts";
 import type { Me } from "../../src/roommates.ts";
 import { createRoommatesService } from "../../src/roommatesService.ts";
@@ -255,5 +256,50 @@ describe("reviews", () => {
     await denied(updateDoc(place("seven07", asAlex), { text: "changed by alex" }));
     await denied(deleteDoc(place("seven07", asAlex)));
     await denied(setDoc(place("seven07", signedOut), review("seven07")));
+  });
+});
+
+describe("someone you blocked", () => {
+  const block = () => createBlockingService(asNitya).block(nitya.uid, { username: "sam" });
+  const directChat = { kind: "direct", id: "u1_u3" } as const;
+
+  it("can't message you or be messaged in a chat you had, until you unblock them", async () => {
+    await createChatService(asSam).startDirectChat(sam, "nitya");
+    await createChatService(asSam).send(directChat, sam, "before");
+    await block();
+    await denied(createChatService(asSam).send(directChat, sam, "let me in"));
+    await denied(createChatService(asSam).shareApartment(directChat, sam, { id: "hub", name: "Hub", address: "" }));
+    await denied(createChatService(asNitya).send(directChat, nitya, "hi"));
+    await createBlockingService(asNitya).unblock(nitya.uid, sam.uid);
+    await createChatService(asSam).send(directChat, sam, "after");
+    expect((await getDocs(collection(asNitya, "directChats", "u1_u3", "messages"))).size).toBe(2);
+  });
+
+  it("can't start a chat with you or invite you to a group", async () => {
+    await block();
+    await denied(createChatService(asSam).startDirectChat(sam, "nitya"));
+    const samsGroup = `g2${"S".repeat(20)}`;
+    await setDoc(doc(asSam, "groups", samsGroup), newGroup(sam, "Sam's"));
+    const group = (await createRoommatesService(asSam).getGroup(samsGroup))!;
+    await denied(createRoommatesService(asSam).sendInvite(group, sam, "nitya"));
+    // Everyone else still can.
+    await createChatService(asAlex).startDirectChat(alex, "nitya");
+  });
+
+  it("can't see or undo it, and nobody can block in your name", async () => {
+    await block();
+    const entry = "users/u1/blocked/u3";
+    expect((await getDoc(doc(asNitya, entry))).data()).toMatchObject({ username: "sam" });
+    await denied(getDoc(doc(asSam, entry)));
+    await denied(getDocs(collection(asSam, "users/u1/blocked")));
+    await denied(getDocs(collectionGroup(asSam, "blocked")));
+    await denied(deleteDoc(doc(asSam, entry)));
+    await denied(setDoc(doc(asSam, "users/u1/blocked/u2"), { username: "alex", blockedAt: 1 }));
+  });
+
+  it("must be a real person, and not you", async () => {
+    await denied(setDoc(doc(asNitya, "users/u1/blocked/u3"), { username: "alex", blockedAt: 1 }));
+    await denied(setDoc(doc(asNitya, "users/u1/blocked/u1"), { username: "Nitya", blockedAt: 1 }));
+    await denied(setDoc(doc(asNitya, "users/u1/blocked/u3"), { username: "sam", blockedAt: 1, note: "x" }));
   });
 });

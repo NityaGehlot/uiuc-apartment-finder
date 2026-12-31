@@ -82,6 +82,17 @@ service cloud.firestore {
           && request.resource.data.readAt is number;
       }
 
+      // People this person blocked, by account id: only they can see or change the list. The rules read
+      // it to refuse messages, new chats, and invites.
+      match /blocked/{blockedUid} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && blockedUid != uid
+          && request.resource.data.keys().hasOnly(['username', 'blockedAt'])
+          && usernameBelongsTo(request.resource.data.username, blockedUid)
+          && validTime(request.resource.data.blockedAt);
+      }
+
       // Invites to roommate groups, one per group: only this person can see them, accept (delete), or
       // decline them. A member of the group sends (writes) one, and may cancel (delete) it.
       match /invites/{groupId} {
@@ -91,6 +102,7 @@ service cloud.firestore {
         allow create, update: if request.auth != null
           && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids
           && !(uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids)
+          && !hasBlocked(uid, request.auth.uid)
           // The group must show the invite too, where its members can see and cancel it.
           && uid in getAfter(/databases/$(database)/documents/groups/$(groupId)).data.invited
           && request.resource.data.keys().hasOnly(['groupName', 'fromUsername', 'sentAt'])
@@ -315,6 +327,7 @@ service cloud.firestore {
         && request.resource.data.memberUids[0] < request.resource.data.memberUids[1]
         && chatId == request.resource.data.memberUids[0] + '_' + request.resource.data.memberUids[1]
         && request.resource.data.members.keys().hasOnly(request.resource.data.memberUids)
+        && !eitherBlocked(chatId)
         && nameIsTheirs(request.resource.data.memberUids[0])
         && nameIsTheirs(request.resource.data.memberUids[1])
         && validTime(request.resource.data.createdAt);
@@ -335,7 +348,8 @@ service cloud.firestore {
 
         allow read: if isMember();
 
-        allow create: if isMember() && validNewMessage('directChats', chatId);
+        // Neither can write while either has blocked the other.
+        allow create: if isMember() && !eitherBlocked(chatId) && validNewMessage('directChats', chatId);
 
         allow update: if false;
 
@@ -415,6 +429,16 @@ service cloud.firestore {
       return username is string
         && username.matches('^[A-Za-z0-9_]{3,20}$')
         && getAfter(/databases/$(database)/documents/usernames/$(username.lower())).data.uid == uid;
+    }
+
+    function hasBlocked(uid, otherUid) {
+      return exists(/databases/$(database)/documents/users/$(uid)/blocked/$(otherUid));
+    }
+
+    // Whether one of a one-on-one chat's two people has blocked the other.
+    function eitherBlocked(chatId) {
+      let people = chatId.split('_');
+      return hasBlocked(people[0], people[1]) || hasBlocked(people[1], people[0]);
     }
 
     // A time from someone's own clock: a day's leeway for a wrong one, but not far in the future, where

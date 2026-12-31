@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountState } from "../src/accountService.ts";
+import { type BlockList, createBlockList } from "../src/blockList.ts";
 import { type ChatMessage, type ChatRef, type ChatServices, chatKey, type DirectChat, directChatId, type ReplyQuote } from "../src/chat.ts";
 import { type ChatAccess, setUpChatPanel } from "../src/chatPanel.ts";
 import type { Me, RoommateGroup } from "../src/roommates.ts";
+import { FakeBlocking } from "./fakeBlocking.ts";
 
 /** A stand-in for Firestore: messages by chat, and when each person last read each chat. */
 class FakeChat implements ChatServices {
@@ -15,6 +17,8 @@ class FakeChat implements ChatServices {
   /** One-on-one chats by id, and who can be found by username. */
   directChats = new Map<string, DirectChat>();
   usernames: Record<string, Me> = { nitya: { uid: "u1", username: "Nitya" }, alex: { uid: "u2", username: "alex" }, sam: { uid: "u3", username: "sam" } };
+  /** Set to have the database refuse new messages and chats, as it does for someone who was blocked. */
+  refuses = false;
   private directWatchers: { uid: string; onChange: (chats: DirectChat[]) => void }[] = [];
 
   private notify(): void {
@@ -46,6 +50,7 @@ class FakeChat implements ChatServices {
     if (existing) {
       return existing;
     }
+    this.refuseIfBlocked();
     const created: DirectChat = { id, memberUids: [me.uid, other.uid].sort() as [string, string], members: { [me.uid]: me.username, [other.uid]: other.username }, createdAt: 1 };
     this.directChats.set(id, created);
     this.notify();
@@ -64,7 +69,14 @@ class FakeChat implements ChatServices {
     return () => (this.messageWatchers = this.messageWatchers.filter((each) => each !== watcher));
   }
 
+  private refuseIfBlocked(): void {
+    if (this.refuses) {
+      throw Object.assign(new Error("denied"), { code: "permission-denied" });
+    }
+  }
+
   async send(chat: ChatRef, me: Me, text: string, replyTo?: ReplyQuote) {
+    this.refuseIfBlocked();
     const list = this.messages.get(chatKey(chat)) ?? [];
     this.clock += 1_000;
     list.push({ id: `m${this.clock}`, senderUid: me.uid, senderUsername: me.username, text, sentAt: this.clock, ...(replyTo ? { replyTo } : {}) });
@@ -124,6 +136,7 @@ let openedRoommates: number;
 let shownOnMap: string[];
 let canShareChanges: number;
 let access: ChatAccess;
+let blockList: BlockList;
 
 /** Lets the fake database's updates and the panel's awaits finish. */
 const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -177,8 +190,10 @@ beforeEach(() => {
   canShareChanges = 0;
   askToSignIn = vi.fn<(reason: string) => void>();
   window.confirm = () => true;
+  blockList = createBlockList({ services: new FakeBlocking(), watchAccount: (listener) => accountListeners.push(listener), currentUserId: () => signedInUid });
   access = setUpChatPanel(panel(), {
     services: chat,
+    blockList,
     watchMyGroup: (uid, onChange) => {
       queueMicrotask(() => onChange(groupOf[uid] ?? null));
       return () => {};
@@ -576,5 +591,87 @@ describe("unread messages", () => {
     await goToScreen(false);
     await signIn(people.alex);
     expect(tabBadge().hidden).toBe(true);
+  });
+});
+
+describe("blocking someone", () => {
+  const names = () => [...panel().querySelectorAll(".chat__item-name")].map((each) => each.textContent);
+  const blockButton = () => panel().querySelector<HTMLButtonElement>(".chat__block")!;
+  const openChatWith = async (name: string) => {
+    [...panel().querySelectorAll<HTMLButtonElement>(".chat__item")].find((item) => item.querySelector(".chat__item-name")!.textContent === name)!.click();
+    await settle();
+  };
+
+  beforeEach(async () => {
+    const started = await chat.startDirectChat(people.sam, "nitya");
+    await chat.send({ kind: "direct", id: (started as DirectChat).id }, people.sam, "hey");
+    onChatScreen = false;
+    await signIn(people.nitya);
+  });
+
+  it("is offered in a one-on-one chat, not a group chat", async () => {
+    expect(blockButton().hidden).toBe(true);
+    await openChatWith("sam");
+    expect(blockButton().hidden).toBe(false);
+  });
+
+  it("asks first, then takes the chat, its unread count, and sharing into it away", async () => {
+    expect(tabBadge().textContent).toBe("1");
+    await openChatWith("sam");
+    let asked = "";
+    window.confirm = (question) => {
+      asked = question ?? "";
+      return false;
+    };
+    blockButton().click();
+    await settle();
+    expect(asked).toBe("Block sam? They won't be able to message you or invite you to groups.");
+    expect(names()).toEqual(["Test house", "sam"]);
+
+    window.confirm = () => true;
+    blockButton().click();
+    await settle();
+    expect(names()).toEqual(["Test house"]);
+    expect(tabBadge().hidden).toBe(true);
+    expect(access.shareTargets().map((each) => each.name)).toEqual(["Test house"]);
+    expect(status()).toBe("Blocked sam. To unblock them, open your profile.");
+  });
+
+  it("brings the chat back with its messages when you unblock them", async () => {
+    await blockList.block({ uid: "u3", username: "sam" });
+    await blockList.unblock("u3");
+    await settle();
+    await openChatWith("sam");
+    expect(texts()).toEqual(["hey"]);
+  });
+
+  it("says why you can't start a chat with someone you blocked", async () => {
+    await blockList.block({ uid: "u3", username: "sam" });
+    const form = panel().querySelector<HTMLFormElement>(".chat__new")!;
+    form.querySelector("input")!.value = "Sam";
+    form.requestSubmit();
+    await settle();
+    expect(status()).toBe("You blocked Sam. To chat, unblock them in your profile.");
+  });
+
+  it("says it worked even when there are no other chats", async () => {
+    groupOf = { u1: null };
+    await signIn(people.nitya);
+    blockButton().click();
+    await settle();
+    expect(status()).toBe("Blocked sam. To unblock them, open your profile.");
+  });
+
+  it("only tells the blocked person their message or chat didn't go through, and keeps what they typed", async () => {
+    await openChatWith("sam");
+    chat.refuses = true;
+    await type("hello?");
+    expect(status()).toBe("Your message couldn't be sent.");
+    expect(box().value).toBe("hello?");
+    const form = panel().querySelector<HTMLFormElement>(".chat__new")!;
+    form.querySelector("input")!.value = "alex";
+    form.requestSubmit();
+    await settle();
+    expect(status()).toBe("Couldn't start a chat with alex.");
   });
 });

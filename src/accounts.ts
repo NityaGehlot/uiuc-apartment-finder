@@ -80,6 +80,11 @@ export function friendlyError(error: unknown): string {
   return (code && FRIENDLY_ERRORS[code]) ?? "Something went wrong. Please try again.";
 }
 
+/** Whether the database's rules refused something, such as a message to someone who blocked the sender. */
+export function wasRefused(error: unknown): boolean {
+  return (error as { code?: string } | null)?.code === "permission-denied";
+}
+
 /** Explains why a list from someone's account (saved apartments, classes) couldn't load, from Firebase's error code. */
 export function listLoadError(code: string | undefined, listName: string): string {
   if (code === "permission-denied") {

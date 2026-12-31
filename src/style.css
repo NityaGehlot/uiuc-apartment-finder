@@ -1356,6 +1356,40 @@ button[type="submit"]:disabled,
   font-weight: 600;
 }
 
+.blocked-people {
+  margin: 0 0 16px;
+}
+
+.blocked-people h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.blocked-people ul {
+  max-height: 200px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.blocked-people li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.blocked-people .form-status {
+  min-height: 0;
+}
+
+.blocked-people__name {
+  overflow-wrap: anywhere;
+}
+
 .secondary-button {
   font: inherit;
   font-weight: 600;
@@ -3867,11 +3901,13 @@ body[data-screen="roommates"] #roommates-section h2,
 .chat__conversation {
   height: auto;
   min-height: 0;
+  margin-top: 0;
   gap: 0;
   background: var(--surface);
 }
 
 .chat__header {
+  position: relative;
   flex-shrink: 0;
   padding: 12px 18px;
   border-bottom: 1px solid var(--border);
@@ -3879,6 +3915,20 @@ body[data-screen="roommates"] #roommates-section h2,
 
 .chat__title {
   font-size: 1.2rem;
+}
+
+/* Beside the name of a one-on-one chat; group chats have no Block. */
+.chat__block {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  min-height: 32px;
+  padding: 4px 12px;
+  transform: translateY(-50%);
+}
+
+.chat__header:has(.chat__block:not([hidden])) .chat__title {
+  padding-right: 80px;
 }
 
 .chat__members {

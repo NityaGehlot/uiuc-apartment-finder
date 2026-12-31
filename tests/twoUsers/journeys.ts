@@ -101,19 +101,15 @@ export const JOURNEYS: Journey[] = [
   {
     name: "Chat: messages and a shared apartment arrive live, with unread counts",
     async run({ alex, sam }) {
-      const send = async (person: Person, text: string) => {
-        await person.page.locator("#chat-message").fill(text);
-        await person.page.locator("#chat-message").press("Enter");
-      };
       // Sam is on Roommates, so Alex's messages wait as unread.
       await alex.goTo("chat");
-      await send(alex, "Hi Sam!");
-      await send(alex, "Seen this one?");
+      await alex.sendMessage("Hi Sam!");
+      await alex.sendMessage("Seen this one?");
       await sam.sees(sam.tabBadge("chat"), "2");
       await sam.goTo("chat");
       await sam.sees(sam.page.locator(".chat__text"), "Hi Sam!");
       await sam.doesNotSee(sam.tabBadge("chat"));
-      await send(sam, "Yes, love it");
+      await sam.sendMessage("Yes, love it");
       await alex.sees(alex.page.locator(".chat__text"), "Yes, love it");
 
       const panel = await alex.openApartment(SECOND_APARTMENT);
@@ -125,13 +121,13 @@ export const JOURNEYS: Journey[] = [
       await alex.page.locator("#chat-new-username").fill(sam.username);
       await alex.page.locator('.chat__new button[type="submit"]').click();
       await alex.sees(alex.page.locator("#chat-title"), sam.username);
-      await send(alex, "Just between us");
+      await alex.sendMessage("Just between us");
       const direct = sam.chatNamed(alex.username);
       await sam.sees(direct.locator(".chat__item-unread"), "1");
       check((await sam.page.locator(".chat__text").filter({ hasText: "Just between us" }).count()) === 0, "A one-on-one message showed up in the group chat.");
       await direct.click();
       await sam.sees(sam.page.locator(".chat__text"), "Just between us");
-      await send(sam, "Got it");
+      await sam.sendMessage("Got it");
       await alex.sees(alex.page.locator(".chat__text"), "Got it");
     },
   },
@@ -174,6 +170,55 @@ export const JOURNEYS: Journey[] = [
       await alex.page.locator('.roommates__invite button[type="submit"]').click();
       await sam.page.locator(".roommates__accept").click();
       await alex.sees(samsRow);
+    },
+  },
+  {
+    name: "Blocking in a chat: Alex's messages stop reaching Sam until Sam unblocks them",
+    async run({ alex, sam }) {
+      await sam.goTo("chat");
+      await sam.chatNamed(alex.username).click();
+      await sam.page.locator(".chat__block").click();
+      await sam.doesNotSee(sam.chatNamed(alex.username));
+      await sam.sees(sam.page.locator(".chat__status"), `Blocked ${alex.username}`);
+      await sam.sees(sam.chatNamed(GROUP));
+
+      await alex.goTo("chat");
+      await alex.chatNamed(sam.username).click();
+      await alex.sendMessage("Are you there?");
+      await alex.sees(alex.page.locator(".chat__status"), "Your message couldn't be sent.");
+      check((await alex.page.locator("#chat-message").inputValue()) === "Are you there?", "Alex lost the message they typed.");
+      check((await alex.asksDatabaseFor(`users/${await sam.accountId()}/blocked`)) === 403, "Alex can read Sam's blocked list.");
+
+      await sam.unblockInProfile(alex.username);
+      await sam.chatNamed(alex.username).click();
+      await sam.sees(sam.page.locator(".chat__text"), "Just between us");
+      check((await sam.page.locator(".chat__text").filter({ hasText: "Are you there?" }).count()) === 0, "A blocked message arrived.");
+      await alex.sendMessage("Hello again");
+      await sam.sees(sam.page.locator(".chat__text"), "Hello again");
+    },
+  },
+  {
+    name: "Blocking from an invite: it disappears, and Alex can't send another",
+    async run({ alex, sam }) {
+      await sam.goTo("roommates");
+      await sam.page.locator(".roommates__leave").click();
+      await sam.sees(sam.page.locator(".roommates__create"));
+      await alex.goTo("roommates");
+      const invite = async () => {
+        await alex.page.locator('.roommates__invite [name="username"]').fill(sam.username);
+        await alex.page.locator('.roommates__invite button[type="submit"]').click();
+      };
+      await invite();
+      await sam.page.getByRole("button", { name: `Block ${alex.username}` }).click();
+      await sam.doesNotSee(sam.page.locator(".roommates__invite-card"));
+      await sam.doesNotSee(sam.tabBadge("roommates"));
+      await alex.page.locator(".roommates__pending button").click();
+      await alex.sees(alex.page.locator(".roommates__status"), "Canceled");
+      await invite();
+      await alex.sees(alex.page.locator(".roommates__status"), `Couldn't invite ${sam.username}.`);
+      await sam.unblockInProfile(alex.username);
+      await invite();
+      await sam.sees(sam.page.locator(".roommates__invite-card"));
     },
   },
 ];

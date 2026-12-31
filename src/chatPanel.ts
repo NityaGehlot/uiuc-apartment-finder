@@ -1,5 +1,6 @@
-import { friendlyError, listLoadError } from "./accounts.ts";
+import { friendlyError, listLoadError, wasRefused } from "./accounts.ts";
 import type { AccountState } from "./accountService.ts";
+import { type BlockList, blockedMessage, blockQuestion } from "./blockList.ts";
 import {
   type ChatMessage,
   type ChatRef,
@@ -20,6 +21,8 @@ import { fillIcons } from "./icons.ts";
 
 export interface ChatPanelOptions {
   services: ChatServices;
+  /** Who the person blocked: their one-on-one chats are hidden. */
+  blockList: BlockList;
   /** The group the person is in, live (the Roommates service's watchMyGroup). */
   watchMyGroup: (uid: string, onChange: (group: RoommateGroup | null) => void, onError: (error: unknown) => void) => () => void;
   watchAccount: (onChange: (state: AccountState) => void) => void;
@@ -65,6 +68,8 @@ interface ChatEntry {
   name: string;
   /** Who's in it, under its name when it's open (nothing for a one-on-one chat, whose name says it). */
   people: string;
+  /** The other person in a one-on-one chat. */
+  otherUid?: string;
   /** When it was started, for ordering one-on-one chats with no messages yet. */
   startedAt: number;
 }
@@ -84,7 +89,7 @@ const FOUND_MS = 1500;
  * cards, sending with Enter, deleting their own messages, and unread counts on each chat and the tab.
  */
 export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): ChatAccess {
-  const { services } = options;
+  const { services, blockList } = options;
   root.innerHTML = `
     <p class="chat__status" role="status" aria-live="polite"></p>
     <button type="button" class="secondary-button chat__sign-in" hidden>Sign in</button>
@@ -104,6 +109,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         <header class="chat__header">
           <h3 id="chat-title" class="chat__title"></h3>
           <p class="chat__members"></p>
+          <button type="button" class="remove-button chat__block" hidden>Block</button>
         </header>
         <p class="chat__empty hint">No messages yet. Say hi!</p>
         <ol class="chat__messages" aria-label="Messages (press and hold, right-click, or press Enter on one for Reply and Delete)"></ol>
@@ -133,6 +139,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const conversation = root.querySelector<HTMLElement>(".chat__conversation")!;
   const title = root.querySelector<HTMLElement>(".chat__title")!;
   const people = root.querySelector<HTMLElement>(".chat__members")!;
+  const blockButton = root.querySelector<HTMLButtonElement>(".chat__block")!;
   const empty = root.querySelector<HTMLElement>(".chat__empty")!;
   const messageList = root.querySelector<HTMLOListElement>(".chat__messages")!;
   const form = root.querySelector<HTMLFormElement>(".chat__compose")!;
@@ -165,12 +172,13 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     status.dataset.kind = kind;
   };
 
-  async function attempt(action: () => Promise<void>): Promise<boolean> {
+  /** Runs a database change, showing what went wrong if it fails; `refused` says so when the rules don't allow it. */
+  async function attempt(action: () => Promise<void>, refused?: string): Promise<boolean> {
     try {
       await action();
       return true;
     } catch (error) {
-      setStatus(`That didn't work: ${friendlyError(error)}`, "error");
+      setStatus(refused && wasRefused(error) ? refused : `That didn't work: ${friendlyError(error)}`, "error");
       return false;
     }
   }
@@ -178,7 +186,9 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
   const messagesOf = (key: string) => messagesByKey.get(key) ?? [];
   const latestAt = (entry: ChatEntry) => messagesOf(entry.key).at(-1)?.sentAt ?? entry.startedAt;
 
-  /** The group chat first, then one-on-one chats, most recent first. */
+  const otherIn = (chat: DirectChat, self: Me) => chat.memberUids.find((uid) => uid !== self.uid) ?? "";
+
+  /** The group chat first, then one-on-one chats, most recent first; none with people they blocked. */
   function chats(): ChatEntry[] {
     if (!me) {
       return [];
@@ -197,11 +207,12 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         startedAt: group.createdAt,
       });
     }
-    const directs = directChats.map((chat): ChatEntry => {
+    const allowed = blockList.isReady() ? directChats.filter((chat) => !blockList.isBlocked({ uid: otherIn(chat, self) })) : [];
+    const directs = allowed.map((chat): ChatEntry => {
       const ref: ChatRef = { kind: "direct", id: chat.id };
-      const otherUid = chat.memberUids.find((uid) => uid !== self.uid) ?? "";
+      const otherUid = otherIn(chat, self);
       const other = chat.members[otherUid] ?? "someone";
-      return { ref, key: chatKey(ref), name: other, people: "", startedAt: chat.createdAt };
+      return { ref, key: chatKey(ref), name: other, people: "", otherUid, startedAt: chat.createdAt };
     });
     return [...entries, ...directs.sort((a, b) => latestAt(b) - latestAt(a))];
   }
@@ -261,7 +272,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     if (!me) {
       setStatus(SIGN_IN_REASON);
     } else if (groupLoaded && !group && all.length === 0) {
-      setStatus(NO_GROUP);
+      // Don't cover up what just happened, such as blocking the only person they chatted with.
+      if (!status.textContent || status.textContent === SIGN_IN_REASON) {
+        setStatus(NO_GROUP);
+      }
     } else if (status.textContent === SIGN_IN_REASON || status.textContent === NO_GROUP) {
       setStatus("");
     }
@@ -342,6 +356,8 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     title.textContent = open.name;
     people.textContent = open.people;
     people.hidden = !open.people;
+    blockButton.hidden = !open.otherUid;
+    blockButton.setAttribute("aria-label", `Block ${open.name}`);
     empty.hidden = messages.length > 0;
     const following = messageList.scrollHeight - messageList.scrollTop - messageList.clientHeight < FOLLOW_PX;
     const now = Date.now();
@@ -561,7 +577,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     const quote = replyingTo ?? undefined;
     replyingTo = null;
     renderReplying();
-    void attempt(() => services.send(open.ref, me!, text.trim(), quote)).then((sent) => {
+    void attempt(() => services.send(open.ref, me!, text.trim(), quote), "Your message couldn't be sent.").then((sent) => {
       // Give the text back so nothing typed is lost.
       if (!sent && !box.value) {
         box.value = text;
@@ -590,6 +606,10 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
       setStatus(problem, "error");
       return;
     }
+    if (blockList.isBlocked({ username: typed })) {
+      setStatus(`You blocked ${typed}. To chat, unblock them in your profile.`, "error");
+      return;
+    }
     void attempt(async () => {
       const result = await services.startDirectChat(self, typed);
       if (result === "no-such-user") {
@@ -606,7 +626,18 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
       render();
       options.onCanShareChange();
       box.focus();
-    });
+    }, `Couldn't start a chat with ${typed}.`);
+  });
+
+  blockButton.addEventListener("click", () => {
+    const open = openChat();
+    if (open?.otherUid && confirm(blockQuestion(open.name))) {
+      const { otherUid, name } = open;
+      void attempt(async () => {
+        await blockList.block({ uid: otherUid, username: name });
+        setStatus(blockedMessage(name));
+      });
+    }
   });
 
   for (const { filter: each, label } of FILTERS) {
@@ -650,6 +681,8 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
     markReadIfShowing();
     options.onCanShareChange();
   }
+
+  blockList.onChange(chatsChanged);
 
   options.watchAccount((state) => {
     for (const stop of stopWatching) {

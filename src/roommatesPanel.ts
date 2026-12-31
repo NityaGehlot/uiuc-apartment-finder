@@ -1,5 +1,6 @@
-import { friendlyError, listLoadError } from "./accounts.ts";
+import { friendlyError, listLoadError, wasRefused } from "./accounts.ts";
 import type { AccountState } from "./accountService.ts";
+import { type BlockList, blockedMessage, blockQuestion } from "./blockList.ts";
 import {
   type GroupInvite,
   groupIdFromHash,
@@ -25,6 +26,8 @@ const UNDO_MS = 15_000;
 
 export interface RoommatesPanelOptions {
   services: RoommatesServices;
+  /** Who the person blocked: their invites are hidden. */
+  blockList: BlockList;
   watchAccount: (onChange: (state: AccountState) => void) => void;
   currentUserId: () => string | null;
   askToSignIn: (reason: string) => void;
@@ -48,7 +51,7 @@ export interface ShortlistAccess {
  * invites (counted on the tab), join from a link, and leave or (as its owner) remove someone.
  */
 export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOptions): ShortlistAccess {
-  const { services } = options;
+  const { services, blockList } = options;
   root.innerHTML = `
     <p class="roommates__status" role="status" aria-live="polite"></p>
     <button type="button" class="secondary-button roommates__sign-in" hidden>Sign in</button>
@@ -168,12 +171,12 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     status.dataset.kind = kind;
   };
 
-  /** Runs a database change, showing what went wrong if it fails. */
-  async function attempt(action: () => Promise<void>): Promise<void> {
+  /** Runs a database change, showing what went wrong if it fails; `refused` says so when the rules don't allow it. */
+  async function attempt(action: () => Promise<void>, refused?: string): Promise<void> {
     try {
       await action();
     } catch (error) {
-      setStatus(`That didn't work: ${friendlyError(error)}`, "error");
+      setStatus(refused && wasRefused(error) ? refused : `That didn't work: ${friendlyError(error)}`, "error");
     }
   }
 
@@ -306,12 +309,13 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   }
 
   function renderInvites(): void {
+    const shown = blockList.isReady() ? invites.filter((invite) => !blockList.isBlocked({ username: invite.fromUsername })) : [];
     if (badge) {
-      badge.hidden = invites.length === 0;
-      badge.textContent = String(invites.length);
+      badge.hidden = shown.length === 0;
+      badge.textContent = String(shown.length);
     }
     invitesList.replaceChildren(
-      ...(me ? invites : []).map((invite) => {
+      ...(me ? shown : []).map((invite) => {
         const card = document.createElement("li");
         card.className = "roommates__invite-card";
         const message = document.createElement("p");
@@ -334,7 +338,19 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         );
         const buttons = document.createElement("div");
         buttons.className = "roommates__buttons";
-        buttons.append(accept, decline);
+        const block = document.createElement("button");
+        block.type = "button";
+        block.className = "secondary-button";
+        block.textContent = `Block ${invite.fromUsername}`;
+        block.addEventListener("click", () => {
+          if (confirm(blockQuestion(invite.fromUsername))) {
+            void attempt(async () => {
+              await blockList.block({ username: invite.fromUsername });
+              setStatus(blockedMessage(invite.fromUsername));
+            });
+          }
+        });
+        buttons.append(accept, decline, block);
         card.append(message, buttons);
         return card;
       }),
@@ -440,7 +456,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       }
     } catch (error) {
       joinGroup = null;
-      wasRemoved = (error as { code?: string }).code === "permission-denied";
+      wasRemoved = wasRefused(error);
     }
     render();
   }
@@ -504,7 +520,7 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       }
       input.value = "";
       setStatus(`Invited ${username}. They'll see it on their Roommates tab.`);
-    });
+    }, `Couldn't invite ${username}.`);
   });
 
   const copyButton = root.querySelector<HTMLButtonElement>(".roommates__copy")!;
@@ -561,6 +577,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       }
     },
   };
+
+  blockList.onChange(renderInvites);
 
   options.watchAccount((state) => {
     finishPendingRemoval();

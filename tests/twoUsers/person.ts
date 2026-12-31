@@ -114,6 +114,28 @@ export class Person {
     }, path);
   }
 
+  /** This person's account id, as the database knows them. */
+  async accountId(): Promise<string> {
+    return this.page.evaluate(async () => {
+      const configAddress = "/src/firebaseConfig.ts";
+      const { auth } = (await import(/* @vite-ignore */ configAddress)) as { auth: { currentUser: { uid: string } } };
+      return auth.currentUser.uid;
+    });
+  }
+
+  async sendMessage(text: string): Promise<void> {
+    await this.page.locator("#chat-message").fill(text);
+    await this.page.locator("#chat-message").press("Enter");
+  }
+
+  /** Unblocks the only person on the blocked list, in the profile. */
+  async unblockInProfile(username: string): Promise<void> {
+    await this.page.locator("#account-button").click();
+    await this.page.getByRole("button", { name: `Unblock ${username}` }).click();
+    await this.doesNotSee(this.page.locator("#blocked-people"));
+    await this.page.locator("#account-dialog [data-close]").click();
+  }
+
   private get email(): string {
     return `${this.username}@example.com`;
   }

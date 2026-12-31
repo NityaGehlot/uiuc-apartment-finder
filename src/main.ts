@@ -5,6 +5,9 @@ import "./livelyLook.css";
 import "./home.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
 import { currentUserId, watchAccount } from "./accountService.ts";
+import { setUpBlockedPeople } from "./blockedPeoplePanel.ts";
+import { createBlockingService } from "./blockingService.ts";
+import { createBlockList } from "./blockList.ts";
 import type { ReviewsServices } from "./reviewsSection.ts";
 import { deleteReview, saveReview, watchReviews } from "./reviewsService.ts";
 import { setUpAddApartmentForm } from "./addApartmentForm.ts";
@@ -206,9 +209,12 @@ watchAccount((state) => {
   reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
   detailsPanel.refresh();
 });
+const blockList = createBlockList({ services: createBlockingService(database), watchAccount, currentUserId });
+setUpBlockedPeople(document.querySelector<HTMLElement>("#blocked-people")!, blockList);
 const roommatesService = createRoommatesService(database);
 shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
   services: roommatesService,
+  blockList,
   watchAccount,
   currentUserId,
   askToSignIn: (reason) => accountPanel.open(reason),
@@ -225,6 +231,7 @@ shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#room
 });
 chatAccess = setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
   services: createChatService(database),
+  blockList,
   watchMyGroup: (uid, onChange, onError) => roommatesService.watchMyGroup(uid, onChange, onError),
   watchAccount,
   currentUserId,
