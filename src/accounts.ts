@@ -44,14 +44,19 @@ export function validateSignUp(input: SignUpInput): string | null {
   return null;
 }
 
-/** Checks a name and username (used for email sign-up and when a Google user picks a username). */
-export function validateProfile(nameInput: string, username: string): string | null {
+export function validateName(nameInput: string): string | null {
   const name = nameInput.trim();
   if (!name) {
     return "Enter your name.";
   }
-  if (isTooLong(name, MAX_NAME_LENGTH)) {
-    return `Your name can be at most ${MAX_NAME_LENGTH} characters.`;
+  return isTooLong(name, MAX_NAME_LENGTH) ? `Your name can be at most ${MAX_NAME_LENGTH} characters.` : null;
+}
+
+/** Checks a name and username (used for email sign-up and when a Google user picks a username). */
+export function validateProfile(nameInput: string, username: string): string | null {
+  const nameProblem = validateName(nameInput);
+  if (nameProblem) {
+    return nameProblem;
   }
   if (!USERNAME_PATTERN.test(username.trim())) {
     return "Usernames are 3–20 characters: letters, numbers, and underscores only.";

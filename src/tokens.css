@@ -99,3 +99,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The same, for someone who turned animations off in the app's Settings (src/appSettings.ts). */
+:root[data-motion="off"] {
+  --dur-instant: 1ms;
+  --dur-quick: 1ms;
+  --dur-base: 1ms;
+  --dur-slow: 1ms;
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  animation-timeline: auto !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Photos that move as the page scrolls stay as they'd be without it. */
+:root[data-motion="off"] :is(.home-story__photo, .home-finish, .needs-match__media) img {
+  animation: none !important;
+}
+
+:root[data-motion="off"] .home-featured__list > li {
+  transform: none !important;
+}

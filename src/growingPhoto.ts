@@ -1,3 +1,5 @@
+import { prefersLessMotion } from "./motion.ts";
+
 const DURATION_MS = 480;
 /** How long to wait for the apartment's panel, and then for its own photo to load. */
 const PANEL_WAIT_MS = 1500;
@@ -12,7 +14,7 @@ let stopLast: () => void = () => {};
  * Flies a copy of a card's photo to where that apartment's panel shows it, so it looks like the card
  * opens up. Call it before opening the panel. It never gets in the way of clicks.
  */
-export function growPhoto(photo: HTMLImageElement | null, options = { reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches }): void {
+export function growPhoto(photo: HTMLImageElement | null, options = { reducedMotion: prefersLessMotion() }): void {
   stopLast();
   if (!photo?.complete || !photo.naturalWidth || options.reducedMotion) {
     return;

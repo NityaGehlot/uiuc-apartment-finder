@@ -42,7 +42,78 @@
         <span data-icon="user"></span>
         <span id="account-button-label" class="account-button__label app-nav__label">Sign in</span>
       </button>
+      <button type="button" id="settings-button" class="account-button settings-button" aria-haspopup="dialog" aria-label="Settings">
+        <span data-icon="settings"></span>
+      </button>
     </nav>
+
+    <!-- Settings (src/settingsPanel.ts): the account's, then this device's. -->
+    <dialog id="settings-dialog" class="account-dialog settings" aria-labelledby="settings-title">
+      <div class="account-dialog__header">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" class="account-dialog__close" data-close aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+
+      <section class="settings__group" aria-labelledby="settings-account-heading">
+        <h3 id="settings-account-heading">Account</h3>
+        <div id="settings-signed-out" class="settings__row">
+          <span>You're not signed in.</span>
+          <button type="button" id="settings-sign-in" class="secondary-button">Sign in</button>
+        </div>
+        <div id="settings-account" hidden>
+          <form id="settings-name-form" class="settings__row" novalidate>
+            <label for="settings-name">Name</label>
+            <input id="settings-name" name="name" autocomplete="name" />
+            <button type="submit">Save name</button>
+          </form>
+          <div class="settings__row">
+            <span>Password</span>
+            <button type="button" id="settings-password" class="secondary-button">Email me a reset link</button>
+            <span id="settings-google-note" class="hint" hidden>You sign in with Google</span>
+          </div>
+          <section id="blocked-people" class="blocked-people" aria-labelledby="blocked-people-heading" hidden>
+            <h3 id="blocked-people-heading">Blocked people</h3>
+            <ul></ul>
+            <p class="form-status" data-kind="error" role="status" aria-live="polite"></p>
+          </section>
+          <div class="settings__row">
+            <span>This account</span>
+            <button type="button" id="settings-sign-out" class="secondary-button">Sign out</button>
+          </div>
+          <p class="form-status" id="settings-account-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="settings__group" aria-labelledby="settings-device-heading">
+        <h3 id="settings-device-heading">This device</h3>
+        <div class="settings__row">
+          <label for="settings-sky">Sky</label>
+          <select id="settings-sky">
+            <option value="auto">Champaign time</option>
+            <option value="sunrise">Sunrise</option>
+            <option value="day">Day</option>
+            <option value="sunset">Sunset</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="settings__row">
+          <label for="settings-motion">Animations</label>
+          <select id="settings-motion">
+            <option value="auto">Match my device</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+        <div class="settings__row">
+          <label for="settings-start-map">Map opens in</label>
+          <select id="settings-start-map">
+            <option value="last">Last one I used</option>
+            <option value="flat">Flat map</option>
+            <option value="threeD">3D map</option>
+          </select>
+        </div>
+        <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
+      </section>
+    </dialog>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
       <div class="account-dialog__header">
@@ -101,11 +172,6 @@
           <div><dt>Username</dt><dd id="profile-username"></dd></div>
           <div><dt>Email</dt><dd id="profile-email"></dd></div>
         </dl>
-        <section id="blocked-people" class="blocked-people" aria-labelledby="blocked-people-heading" hidden>
-          <h3 id="blocked-people-heading">Blocked people</h3>
-          <ul></ul>
-          <p class="form-status" data-kind="error" role="status" aria-live="polite"></p>
-        </section>
         <button type="button" id="sign-out-button" class="secondary-button">Sign out</button>
         <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
       </div>

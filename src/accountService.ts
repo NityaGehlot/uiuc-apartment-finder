@@ -9,7 +9,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { doc, getDoc, serverTimestamp, writeBatch } from "firebase/firestore";
+import { doc, getDoc, serverTimestamp, updateDoc, writeBatch } from "firebase/firestore";
 import { type Profile, type SignUpInput, usernameKey } from "./accounts.ts";
 import { auth, database } from "./firebaseConfig.ts";
 
@@ -103,6 +103,26 @@ export async function completeProfile(name: string, username: string): Promise<v
   }
   await createProfile(user, name, username);
   await reportState(user);
+}
+
+/**
+ * Changes the signed-in person's name. Nobody is told the account changed, since that would reload their
+ * group and chats, and a name shows only in their own profile.
+ */
+export async function changeName(name: string): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) {
+    throw Object.assign(new Error("Not signed in"), { code: "auth/user-not-found" });
+  }
+  await updateDoc(doc(database, "users", user.uid), { name: name.trim() });
+  if (currentState?.status === "signed-in") {
+    currentState = { ...currentState, profile: { ...currentState.profile, name: name.trim() } };
+  }
+}
+
+/** Whether the signed-in person has a password here, rather than only signing in with Google. */
+export function usesPassword(): boolean {
+  return auth.currentUser?.providerData.some((provider) => provider.providerId === "password") ?? false;
 }
 
 export async function signOutOfAccount(): Promise<void> {

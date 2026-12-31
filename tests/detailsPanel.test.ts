@@ -37,6 +37,28 @@ describe("the details panel's motion", () => {
   });
 });
 
+describe("an apartment left open", () => {
+  const panelBox = () => document.querySelector<HTMLElement>("#details-panel")!;
+
+  it("is put away on screens it isn't part of, and comes back with nothing typed lost", () => {
+    const panel = setUp();
+    panel.show({ kind: "building", building });
+    const name = content().querySelector("h3");
+    panel.setAside(true);
+    expect(panelBox().classList.contains("off-screen")).toBe(true);
+    panel.setAside(false);
+    expect(panelBox().classList.contains("off-screen")).toBe(false);
+    expect(content().querySelector("h3")).toBe(name);
+  });
+
+  it("shows on those screens once one is picked there", () => {
+    const panel = setUp();
+    panel.setAside(true);
+    panel.show({ kind: "building", building });
+    expect(panelBox().classList.contains("off-screen")).toBe(false);
+  });
+});
+
 describe("changing the price range while an apartment is open", () => {
   it("moves the range on its rent bar without redrawing the rest, so nothing typed is lost", () => {
     const panel = setUp();

@@ -29,7 +29,9 @@ import message from "@tabler/icons/outline/message.svg?raw";
 import playerPause from "@tabler/icons/outline/player-pause.svg?raw";
 import playerPlay from "@tabler/icons/outline/player-play.svg?raw";
 import pill from "@tabler/icons/outline/pill.svg?raw";
+import plus from "@tabler/icons/outline/plus.svg?raw";
 import questionMark from "@tabler/icons/outline/question-mark.svg?raw";
+import settings from "@tabler/icons/outline/settings.svg?raw";
 import shoppingCart from "@tabler/icons/outline/shopping-cart.svg?raw";
 import star from "@tabler/icons/outline/star.svg?raw";
 import thumbDown from "@tabler/icons/outline/thumb-down.svg?raw";
@@ -62,7 +64,9 @@ const OUTLINE = {
   "player-pause": playerPause,
   "player-play": playerPlay,
   pill,
+  plus,
   "question-mark": questionMark,
+  settings,
   "shopping-cart": shoppingCart,
   star,
   "thumb-down": thumbDown,

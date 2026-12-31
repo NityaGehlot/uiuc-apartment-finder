@@ -741,3 +741,66 @@ describe("blocking someone from an invite", () => {
     expect(status()).toBe("Couldn't invite alex.");
   });
 });
+
+describe("the group's building", () => {
+  const home = () => panel().querySelector<HTMLElement>(".group-home")!;
+  const lit = () => text(".group-home .roommates__member");
+  const spare = () => [...panel().querySelectorAll<HTMLButtonElement>(".group-home__invite")];
+
+  it("isn't there until someone signs in", async () => {
+    await signOut();
+    expect(home().hidden).toBe(true);
+    await signIn(people.nitya);
+    expect(home().hidden).toBe(false);
+  });
+
+  it("puts the name being typed on the building's sign, before there's a group", async () => {
+    await signIn(people.nitya);
+    const sign = home().querySelector(".group-home__preview")!;
+    expect(sign.textContent).toBe("Your group");
+    const input = panel().querySelector<HTMLInputElement>(".roommates__create input")!;
+    input.value = "Fall 2027 apartment";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    expect(sign.textContent).toBe("Fall 2027 apartment");
+    expect(spare()).toHaveLength(0);
+  });
+
+  it("lights a window for everyone who joined, and leaves one dark for someone invited", async () => {
+    await createTestHouse();
+    expect(lit()).toEqual(["Nitya (you) · owner"]);
+    expect(spare()).toHaveLength(3);
+    await submit(".roommates__invite", "alex");
+    expect(lit()).toHaveLength(1);
+    expect(text(".group-home .roommates__pending-name")).toEqual(["alex"]);
+    expect(spare()).toHaveLength(2);
+  });
+
+  it("switches a window on when a roommate joins, but not for people already there", async () => {
+    const group = await createTestHouse();
+    expect(panel().querySelectorAll(".is-new")).toHaveLength(0);
+    await cloud.joinGroup(group, people.alex);
+    await settle();
+    expect(text(".is-new .roommates__member")).toEqual(["alex"]);
+    expect(status()).toBe("alex joined your group.");
+  });
+
+  it("always has a window to spare until the group is full, and grows with the group", async () => {
+    let group = await createTestHouse();
+    for (let count = 2; count <= 8; count++) {
+      await cloud.joinGroup(group, { uid: `extra${count}`, username: `roommate_${count}` });
+      group = cloud.groups.get(group.id)!;
+    }
+    await settle();
+    expect(lit()).toHaveLength(8);
+    expect(spare()).toHaveLength(0);
+    await cloud.leaveGroup(group, "extra8");
+    await settle();
+    expect(spare()).toHaveLength(1);
+  });
+
+  it("opens the invite box from an empty window", async () => {
+    await createTestHouse();
+    spare()[0].click();
+    expect(document.activeElement).toBe(panel().querySelector(".roommates__invite input"));
+  });
+});

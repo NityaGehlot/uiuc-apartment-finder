@@ -26,6 +26,7 @@ import {
 } from "./mapView.ts";
 import type { NearbyPlace } from "./nearbyPlaces.ts";
 import { NO_DATA_SHADE, type NeighborhoodRentFeature, RENT_SHADES } from "./rentBenchmarks.ts";
+import { prefersLessMotion } from "./motion.ts";
 
 maplibregl.setWorkerUrl(mapWorkerUrl);
 
@@ -236,7 +237,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     for (const marker of this.classMarkers) {
       bounds.extend(marker.getLngLat());
     }
-    this.map.fitBounds(bounds, { padding: 80, maxZoom: 16, duration: 800 });
+    this.map.fitBounds(bounds, { padding: 80, maxZoom: 16, duration: prefersLessMotion() ? 0 : 800 });
   }
 
   markWalkColors(minutes: Map<string, number> | null): void {
@@ -530,7 +531,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
       center: [place.longitude, place.latitude],
       zoom: Math.max(this.map.getZoom(), 16),
       offset: [-this.options.coveredWidth() / 2, 0],
-      duration: 800,
+      duration: prefersLessMotion() ? 0 : 800,
     });
   }
 
@@ -540,7 +541,7 @@ export class OpenFreeMapApartmentMap implements ApartmentMapView {
     const clearEdge = this.map.getContainer().clientWidth - this.options.coveredWidth() - margin;
     const pinX = this.map.project([place.longitude, place.latitude]).x;
     if (pinX > clearEdge) {
-      this.map.panBy([pinX - clearEdge, 0], { duration: 300 });
+      this.map.panBy([pinX - clearEdge, 0], { duration: prefersLessMotion() ? 0 : 300 });
     }
   }
 }

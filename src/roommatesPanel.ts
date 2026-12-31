@@ -3,6 +3,7 @@ import type { AccountState } from "./accountService.ts";
 import { type BlockList, blockedMessage, blockQuestion } from "./blockList.ts";
 import {
   type GroupInvite,
+  MAX_GROUP_SIZE,
   everyoneLikes,
   inviteLink,
   isInviteLink,
@@ -18,12 +19,16 @@ import {
   validateGroupName,
   voters,
 } from "./roommates.ts";
+import { scrollBehavior } from "./motion.ts";
+import { buildSkyline } from "./skyline.ts";
 import { icon, withIcon } from "./icons.ts";
 
 /** How long the Copy link button shows "Copied ✓". */
 const COPIED_MS = 1500;
 /** How long Undo stays after removing an apartment from the shortlist. */
 const UNDO_MS = 15_000;
+/** The building never looks smaller than this, two windows to a floor. */
+const FEWEST_WINDOWS = 4;
 const CELEBRATED_KEY = "celebrated-apartments";
 /** Used when the browser won't store them. */
 let celebratedThisVisit: string[] = [];
@@ -62,6 +67,18 @@ export interface ShortlistAccess {
 export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOptions): ShortlistAccess {
   const { services, blockList } = options;
   root.innerHTML = `
+    <div class="group-home" hidden>
+      <div class="group-home__building">
+        <h3 class="roommates__name"></h3>
+        <p class="group-home__preview" aria-hidden="true"></p>
+        <div class="group-home__windows">
+          <ul class="roommates__members" aria-label="Members"></ul>
+          <ul class="roommates__pending" aria-label="Invited, not joined yet"></ul>
+          <div class="group-home__spare"></div>
+        </div>
+        <span class="group-home__door" aria-hidden="true"></span>
+      </div>
+    </div>
     <p class="roommates__status" role="status" aria-live="polite"></p>
     <button type="button" class="secondary-button roommates__sign-in" hidden>Sign in</button>
     <div class="roommates__join" hidden>
@@ -78,13 +95,10 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       <p class="hint">Then invite roommates by username or link.</p>
     </form>
     <div class="roommates__group" hidden>
-      <h3 class="roommates__name"></h3>
-      <ul class="roommates__members" aria-label="Members"></ul>
       <form class="roommates__invite" novalidate>
         <label>Invite a roommate by username <input name="username" maxlength="20" autocomplete="off" placeholder="e.g. alex_k" /></label>
         <button type="submit">Invite</button>
       </form>
-      <ul class="roommates__pending" aria-label="Invited, not joined yet"></ul>
       <div class="roommates__link">
         <label>Or send this invite link <input readonly /></label>
         <button type="button" class="secondary-button roommates__copy">Copy link</button>
@@ -109,6 +123,11 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   const invitesList = root.querySelector<HTMLUListElement>(".roommates__invites")!;
   const createForm = root.querySelector<HTMLFormElement>(".roommates__create")!;
   const groupBox = root.querySelector<HTMLElement>(".roommates__group")!;
+  const home = root.querySelector<HTMLElement>(".group-home")!;
+  home.prepend(buildSkyline());
+  const namePreview = root.querySelector<HTMLElement>(".group-home__preview")!;
+  const spareWindows = root.querySelector<HTMLElement>(".group-home__spare")!;
+  const groupNameInput = createForm.querySelector<HTMLInputElement>("input")!;
   const groupName = root.querySelector<HTMLElement>(".roommates__name")!;
   const membersList = root.querySelector<HTMLUListElement>(".roommates__members")!;
   const inviteForm = root.querySelector<HTMLFormElement>(".roommates__invite")!;
@@ -128,6 +147,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
   let brokenLink = false;
   /** The group being given its first link code, so it's only asked for once. */
   let renewingLinkOf: string | null = null;
+  /** The people in the building's windows as last drawn, so only a change redraws them (and lights new ones up). */
+  let drawnWindows: { groupId: string; memberUids: string[]; people: string } | null = null;
   let stopWatching: (() => void)[] = [];
   let shortlist: ShortlistItem[] = [];
   /** The group whose shortlist is being watched, and how to stop watching it. */
@@ -195,8 +216,13 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
     renderInvites();
     createForm.hidden = !me || !groupLoaded || group !== null;
     groupBox.hidden = !me || !group;
+    home.hidden = !me || !groupLoaded;
+    groupName.hidden = !group;
+    namePreview.hidden = group !== null;
     if (me && group) {
       renderGroup(me, group);
+    } else {
+      renderEmptyBuilding();
     }
     watchShortlistOf(me && group ? group.id : null);
     renderShortlist();
@@ -383,10 +409,42 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
 
   function renderGroup(self: Me, current: RoommateGroup): void {
     groupName.textContent = current.name;
+    renderWindows(self, current);
+    linkInput.value = inviteLink(options.pageAddress(), current);
+    if (current.removed?.length && !current.linkCode && renewingLinkOf !== current.id) {
+      // From before links had codes: its old link stopped working, since whoever was removed has it.
+      renewingLinkOf = current.id;
+      void services.renewLink(current).catch(() => (renewingLinkOf = null));
+    }
+  }
+
+  /** Before there's a group: every window dark, and the name being typed on the sign. */
+  function renderEmptyBuilding(): void {
+    drawnWindows = null;
+    groupName.textContent = "";
+    namePreview.textContent = groupNameInput.value.trim() || "Your group";
+    membersList.replaceChildren();
+    pendingList.replaceChildren();
+    spareWindows.replaceChildren(...Array.from({ length: FEWEST_WINDOWS }, () => document.createElement("span")));
+  }
+
+  /** The group's building: a lit window for each roommate, a dark one for each invite, and spares to invite from. */
+  function renderWindows(self: Me, current: RoommateGroup): void {
+    const people = JSON.stringify([self.uid, current.ownerUid, sortedMembers(current), current.invited]);
+    if (drawnWindows?.groupId === current.id && drawnWindows.people === people) {
+      return;
+    }
+    const livedHere = drawnWindows?.groupId === current.id ? drawnWindows.memberUids : current.memberUids;
+    drawnWindows = { groupId: current.id, memberUids: current.memberUids, people };
+    const newcomers = sortedMembers(current).filter((member) => !livedHere.includes(member.uid));
+    if (newcomers.length > 0) {
+      setStatus(`${listNames(newcomers.map((member) => member.username))} joined your group.`);
+    }
     const iAmOwner = current.ownerUid === self.uid;
     membersList.replaceChildren(
       ...sortedMembers(current).map((member) => {
         const item = document.createElement("li");
+        item.classList.toggle("is-new", !livedHere.includes(member.uid));
         const label = document.createElement("span");
         label.className = "roommates__member";
         label.textContent = `${member.username}${member.uid === self.uid ? " (you)" : ""}${member.isOwner ? " · owner" : ""}`;
@@ -432,12 +490,20 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
         return item;
       }),
     );
-    linkInput.value = inviteLink(options.pageAddress(), current);
-    if (current.removed?.length && !current.linkCode && renewingLinkOf !== current.id) {
-      // From before links had codes: its old link stopped working, since whoever was removed has it.
-      renewingLinkOf = current.id;
-      void services.renewLink(current).catch(() => (renewingLinkOf = null));
-    }
+    spareWindows.replaceChildren(
+      ...Array.from({ length: spareWindowCount(current) }, () => {
+        const invite = document.createElement("button");
+        invite.type = "button";
+        invite.className = "group-home__invite";
+        withIcon(invite, "plus", "Invite");
+        invite.addEventListener("click", () => {
+          const input = inviteForm.querySelector<HTMLInputElement>("input")!;
+          input.focus({ preventScroll: true });
+          input.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+        });
+        return invite;
+      }),
+    );
   }
 
   async function acceptInvite(invite: GroupInvite): Promise<void> {
@@ -518,6 +584,8 @@ export function setUpRoommatesPanel(root: HTMLElement, options: RoommatesPanelOp
       closeJoin();
     });
   });
+
+  groupNameInput.addEventListener("input", () => (namePreview.textContent = groupNameInput.value.trim() || "Your group"));
 
   createForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -676,6 +744,13 @@ function saveCelebrated(celebrated: string[]): void {
   } catch {
     // Private browsing may block storage; it's still remembered until the page closes.
   }
+}
+
+/** Dark windows left to invite someone to: at least one until the group is full, filling out whole floors. */
+function spareWindowCount(group: RoommateGroup): number {
+  const taken = group.memberUids.length + Object.keys(group.invited).length;
+  const windows = Math.max(FEWEST_WINDOWS, 2 * Math.ceil((taken + 1) / 2));
+  return Math.max(0, Math.min(windows, MAX_GROUP_SIZE) - taken);
 }
 
 /** "Nitya", "Nitya and alex", "Nitya, alex, and sam". */

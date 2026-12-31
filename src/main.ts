@@ -4,8 +4,12 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 import "./livelyLook.css";
 import "./home.css";
+import "./skyline.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
-import { currentUserId, watchAccount } from "./accountService.ts";
+import { createSettings } from "./appSettings.ts";
+import { followSky } from "./champaignSky.ts";
+import { setUpSettingsPanel } from "./settingsPanel.ts";
+import { changeName, currentUserId, sendPasswordReset, signOutOfAccount, usesPassword, watchAccount } from "./accountService.ts";
 import { setUpBlockedPeople } from "./blockedPeoplePanel.ts";
 import { createBlockingService } from "./blockingService.ts";
 import { createBlockList } from "./blockList.ts";
@@ -64,9 +68,12 @@ import { setUpApartmentsSidebar } from "./apartmentsSidebar.ts";
 import { mapYieldsToPage } from "./mapScrolling.ts";
 import { fillIcons } from "./icons.ts";
 import { setUpHome } from "./home.ts";
+import { prefersLessMotion, scrollBehavior } from "./motion.ts";
 
 // The page's own icons (navigation, close buttons), before anything else reads it.
 fillIcons(document);
+const settings = createSettings();
+followSky(settings);
 setUpScreens();
 /** The Apartments screen's side panel: Search, Saved, Compare, and Add beside the map. */
 const apartmentsSidebar = setUpApartmentsSidebar();
@@ -99,6 +106,7 @@ const apartmentMap = new MapSwitcher({
   threeDButton: document.querySelector<HTMLButtonElement>("#three-d-map-button")!,
   onSelect: (selection) => detailsPanel.show(selection),
   coveredWidth: () => detailsPanel.coveredWidth(),
+  startMap: settings.all().startMap,
   travel,
 });
 /** Who's signed in, for writing reviews under their username; null when signed out. */
@@ -136,6 +144,13 @@ const home = setUpHome({
 });
 home.setShowing(currentScreen() === "home");
 onScreenChange((screen) => home.setShowing(screen === "home"));
+let lessMotion = prefersLessMotion();
+settings.onChange(() => {
+  if (prefersLessMotion() !== lessMotion) {
+    lessMotion = !lessMotion;
+    home.setReducedMotion(lessMotion);
+  }
+});
 
 /** The roommate group's shortlist, set once the Roommates panel is set up below. */
 let shortlistAccess: ShortlistAccess | null = null;
@@ -175,7 +190,7 @@ const detailsPanel = setUpDetailsPanel(
 /** Brings the map into view; on phones the details panel scrolls itself into view instead. */
 function revealMap(): void {
   if (!isStackedLayout()) {
-    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   }
 }
 
@@ -204,6 +219,20 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
 });
 
 const accountPanel = setUpAccountPanel();
+setUpSettingsPanel({
+  settings,
+  account: {
+    watch: watchAccount,
+    changeName: async (name) => {
+      await changeName(name);
+      accountPanel.showName(name);
+    },
+    sendPasswordReset,
+    usesPassword,
+    signOut: signOutOfAccount,
+    askToSignIn: () => accountPanel.open(),
+  },
+});
 watchAccount((state) => {
   // Signing in or out changes whether the open apartment's Reviews show a form or a sign-in button.
   const uid = currentUserId();
@@ -230,7 +259,7 @@ shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#room
   celebrate: burstConfetti,
   onShowApartment: (buildingId) => {
     apartmentMap.focusBuilding(buildingId);
-    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   },
 });
 chatAccess = setUpChatPanel(document.querySelector<HTMLElement>("#chat-panel")!, {
@@ -276,7 +305,7 @@ const myClassesPanel = setUpMyClassesPanel({
   onViewOnMap: (classId) => {
     apartmentMap.focusClass(classId);
     // On My classes the map sits beside the list; on a phone it's above it, so bring it into view.
-    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   },
 });
 /** Every apartment building on the map, once loaded, for matching against the person's needs. */
@@ -321,6 +350,8 @@ window.addEventListener("load", updateMapScrolling);
 // The page's height changes as panels open, lists load, and screens switch.
 new ResizeObserver(updateMapScrolling).observe(document.body);
 // Reading the page's height lays out the new screen first, so this sees its real height.
+// An apartment left open on Apartments isn't part of these screens until one is picked there.
+onScreenChange((screen) => detailsPanel.setAside(screen === "classes" || screen === "roommates"));
 onScreenChange(() => updateMapScrolling());
 onScreenChange((screen) => {
   // A campus building found on My classes isn't something to look for on Apartments.
@@ -336,7 +367,7 @@ const weekCalendar = setUpWeekCalendar(
   document.querySelector<HTMLElement>("#week-calendar")!,
   (classId) => {
     apartmentMap.focusClass(classId);
-    document.querySelector("#map-section")!.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.querySelector("#map-section")!.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
   },
   {
     askToSignIn: (reason) => accountPanel.open(reason),

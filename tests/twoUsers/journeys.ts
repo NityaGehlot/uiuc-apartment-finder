@@ -193,7 +193,7 @@ export const JOURNEYS: Journey[] = [
       check((await alex.page.locator("#chat-message").inputValue()) === "Are you there?", "Alex lost the message they typed.");
       check((await alex.asksDatabaseFor(`users/${await sam.accountId()}/blocked`)) === 403, "Alex can read Sam's blocked list.");
 
-      await sam.unblockInProfile(alex.username);
+      await sam.unblockInSettings(alex.username);
       await sam.chatNamed(alex.username).click();
       await sam.sees(sam.page.locator(".chat__text"), "Just between us");
       check((await sam.page.locator(".chat__text").filter({ hasText: "Are you there?" }).count()) === 0, "A blocked message arrived.");
@@ -220,9 +220,35 @@ export const JOURNEYS: Journey[] = [
       await alex.sees(alex.page.locator(".roommates__status"), "Canceled");
       await invite();
       await alex.sees(alex.page.locator(".roommates__status"), `Couldn't invite ${sam.username}.`);
-      await sam.unblockInProfile(alex.username);
+      await sam.unblockInSettings(alex.username);
       await invite();
       await sam.sees(sam.page.locator(".roommates__invite-card"));
+    },
+  },
+  {
+    name: "Settings: Alex's name follows the account, and the sky and animations stay on this device",
+    async run({ alex, sam, openFreshBrowser }) {
+      const name = `Alex at ${alex.username}`;
+      await alex.page.locator("#settings-button").click();
+      await alex.page.locator("#settings-name").fill(name);
+      await alex.page.locator('#settings-name-form button[type="submit"]').click();
+      await alex.sees(alex.page.locator("#settings-account-status"), "Name saved.");
+      await alex.page.locator("#settings-sky").selectOption("night");
+      await alex.page.locator("#settings-motion").selectOption("off");
+      await alex.page.reload();
+      await alex.page.waitForFunction(() => document.body.dataset.sky === "night" && document.documentElement.dataset.motion === "off");
+      await alex.page.locator("#settings-button").click();
+      await alex.page.waitForFunction((saved) => document.querySelector<HTMLInputElement>("#settings-name")!.value === saved, name);
+      await alex.page.locator("#settings-dialog [data-close]").click();
+
+      const fresh = await openFreshBrowser(alex);
+      await fresh.signIn();
+      await fresh.page.locator("#settings-button").click();
+      check((await fresh.page.locator("#settings-name").inputValue()) === name, "Alex's new name didn't follow the account.");
+      check((await fresh.page.locator("#settings-sky").inputValue()) === "auto", "Alex's sky followed them to another device.");
+      await sam.page.locator("#settings-button").click();
+      check((await sam.page.locator("#settings-name").inputValue()) === sam.username, "Sam's name changed too.");
+      await sam.page.locator("#settings-dialog [data-close]").click();
     },
   },
 ];

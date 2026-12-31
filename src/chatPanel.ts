@@ -18,6 +18,7 @@ import {
 } from "./chat.ts";
 import { type Me, type RoommateGroup, sortedMembers } from "./roommates.ts";
 import { fillIcons } from "./icons.ts";
+import { scrollBehavior } from "./motion.ts";
 
 export interface ChatPanelOptions {
   services: ChatServices;
@@ -495,7 +496,7 @@ export function setUpChatPanel(root: HTMLElement, options: ChatPanelOptions): Ch
         setStatus("That message was deleted.");
         return;
       }
-      original.scrollIntoView({ behavior: "smooth", block: "center" });
+      original.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
       original.classList.add("chat__message--found");
       setTimeout(() => original.classList.remove("chat__message--found"), FOUND_MS);
     });

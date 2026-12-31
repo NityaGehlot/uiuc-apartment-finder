@@ -1,3 +1,5 @@
+import { scrollBehavior } from "./motion.ts";
+
 /** The Apartments side panel's tabs, as named on the body for the layout (style.css widens Compare). */
 export type ApartmentsPanel = "search" | "saved" | "compare" | "add";
 
@@ -48,7 +50,7 @@ export function setUpApartmentsSidebar(): ApartmentsSidebar {
     const tab = tabs.find((each) => panelFor(each).contains(element));
     if (tab) {
       select(tab);
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      element.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     }
   }
 

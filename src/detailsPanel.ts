@@ -3,6 +3,7 @@ import { type BuildingActions, buildBuildingDetails } from "./buildingDetails.ts
 import type { MapSelection } from "./mapView.ts";
 import { buildRentBar, lowestRent } from "./rentBar.ts";
 import { buildPlaceDetails, type PlaceOrigin } from "./placeDetails.ts";
+import { scrollBehavior } from "./motion.ts";
 
 /** Below this width the panel sits under the map; must match the breakpoint in style.css. */
 const STACKED_LAYOUT = "(max-width: 800px)";
@@ -20,6 +21,8 @@ export interface DetailsPanel {
   refreshRentBar(): void;
   /** How much of the map the panel covers right now, in pixels from its right edge. */
   coveredWidth(): number;
+  /** Puts an open apartment away on screens it isn't part of, and brings it back as it was. */
+  setAside(aside: boolean): void;
 }
 
 /** The panel inside the map's frame: hidden until a pin is chosen, then that apartment's details. */
@@ -70,6 +73,7 @@ export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (
 
   return {
     show(next) {
+      panel.classList.remove("off-screen");
       selection = next;
       if (next.kind !== "place") {
         apartment = next;
@@ -79,7 +83,7 @@ export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (
       content.dataset.entering = "true";
       panel.scrollTop = 0;
       if (isStackedLayout()) {
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        panel.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       }
     },
     refresh() {
@@ -95,6 +99,7 @@ export function setUpDetailsPanel(actions: BuildingActions, onSelectionChange: (
         bar.replaceWith(buildRentBar(rent, scale));
       }
     },
+    setAside: (aside) => void panel.classList.toggle("off-screen", aside),
     coveredWidth: () => (panel.hidden || isStackedLayout() ? 0 : panel.offsetWidth),
   };
 }

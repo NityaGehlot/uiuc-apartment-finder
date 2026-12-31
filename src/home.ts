@@ -6,6 +6,7 @@ import { icon } from "./icons.ts";
 import { isFullyLeased, rentPerBedRange } from "./listings.ts";
 import { buildMatchItem } from "./needsPanel.ts";
 import { onWalkTimesChange, walkingMinutes } from "./walkTimes.ts";
+import { prefersLessMotion } from "./motion.ts";
 
 /** What the featured apartments are sorted by: the walk to the Main Quad, or the rent per bed. */
 export type FeaturedOrder = "closest" | "lowest";
@@ -54,6 +55,8 @@ export interface Home {
   showError(): void;
   /** Whether Home is the open screen, so the video only plays while someone can see it. */
   setShowing(showing: boolean): void;
+  /** Stops the video when animations are turned off in Settings, and starts it when they're back on. */
+  setReducedMotion(reduced: boolean): void;
 }
 
 interface HomeOptions {
@@ -75,7 +78,7 @@ export function setUpHome(options: HomeOptions): Home {
   let order: FeaturedOrder = "closest";
   let showing = false;
   /** What the person wants; someone who turned motion off in their settings starts with the still picture. */
-  let wantsVideo = !(options.reducedMotion ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let wantsVideo = !(options.reducedMotion ?? prefersLessMotion());
 
   function updateVideo(): void {
     if (showing && wantsVideo) {
@@ -151,6 +154,10 @@ export function setUpHome(options: HomeOptions): Home {
         showing = next;
         updateVideo();
       }
+    },
+    setReducedMotion(reduced) {
+      wantsVideo = !reduced;
+      updateVideo();
     },
   };
 }

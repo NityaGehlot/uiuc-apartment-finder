@@ -128,12 +128,12 @@ export class Person {
     await this.page.locator("#chat-message").press("Enter");
   }
 
-  /** Unblocks the only person on the blocked list, in the profile. */
-  async unblockInProfile(username: string): Promise<void> {
-    await this.page.locator("#account-button").click();
+  /** Unblocks the only person on the blocked list, in Settings. */
+  async unblockInSettings(username: string): Promise<void> {
+    await this.page.locator("#settings-button").click();
     await this.page.getByRole("button", { name: `Unblock ${username}` }).click();
     await this.doesNotSee(this.page.locator("#blocked-people"));
-    await this.page.locator("#account-dialog [data-close]").click();
+    await this.page.locator("#settings-dialog [data-close]").click();
   }
 
   private get email(): string {

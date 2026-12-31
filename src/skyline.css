@@ -1,0 +1,427 @@
+/*
+ * The living skyline (src/skyline.ts): a sky that matches the time in Champaign, set on <body> as
+ * data-sky by src/champaignSky.ts. On Roommates it surrounds the group's building, which has a window
+ * for each person: lit once they've joined, dark while they're invited.
+ */
+@property --sky-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1d58a7;
+}
+
+@property --sky-middle {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6c82a6;
+}
+
+@property --sky-low {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dce4f0;
+}
+
+.group-home {
+  --sky-top: var(--industrial);
+  --sky-middle: color-mix(in oklab, var(--industrial) 55%, white);
+  --sky-low: var(--navy-100);
+  --far: color-mix(in oklab, var(--navy-400) 70%, white);
+  --near: var(--navy-600);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 -16px 4px;
+  padding: 84px 16px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-middle) 58%, var(--sky-low));
+  transition: --sky-top 1200ms ease, --sky-middle 1200ms ease, --sky-low 1200ms ease;
+}
+
+.group-home[hidden] {
+  display: none;
+}
+
+body[data-sky="sunrise"] .group-home {
+  --sky-top: var(--navy-600);
+  --sky-middle: var(--navy-400);
+  --sky-low: var(--orange-200);
+  --far: var(--navy-400);
+  --near: var(--navy-700);
+}
+
+body[data-sky="sunset"] .group-home {
+  --sky-top: var(--navy-700);
+  --sky-middle: var(--orange-700);
+  --sky-low: var(--orange-500);
+  --far: color-mix(in oklab, var(--navy-600) 60%, var(--orange-700));
+  --near: var(--navy-800);
+}
+
+body[data-sky="night"] .group-home {
+  --sky-top: var(--navy-900);
+  --sky-middle: var(--navy-800);
+  --sky-low: var(--navy-600);
+  --far: var(--navy-700);
+  --near: var(--navy-900);
+}
+
+/* ---------- The view behind the building ---------- */
+.skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.skyline__far {
+  fill: var(--far);
+  transition: fill 1200ms ease;
+}
+
+.skyline__near {
+  fill: var(--near);
+  transition: fill 1200ms ease;
+}
+
+.skyline__stars {
+  fill: white;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.skyline__clouds {
+  fill: white;
+  opacity: 0.85;
+  transition: opacity 1200ms ease;
+}
+
+.skyline__lights {
+  fill: var(--orange-200);
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+/* The sun crosses from low on one side to low on the other, and comes back as the moon. */
+.skyline__sun {
+  fill: white;
+  transform: translate(-10px, -152px);
+  transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1), fill 1200ms ease;
+}
+
+body[data-sky="sunrise"] .skyline__sun {
+  fill: var(--orange-100);
+  transform: translate(-300px, -10px);
+}
+
+body[data-sky="sunset"] .skyline__sun {
+  fill: var(--orange-200);
+  transform: translate(14px, -56px);
+}
+
+body[data-sky="night"] .skyline__sun {
+  fill: var(--navy-100);
+  transform: translate(-10px, -152px);
+}
+
+body[data-sky="night"] :is(.skyline__stars, .skyline__lights),
+body[data-sky="sunset"] .skyline__lights {
+  opacity: 1;
+}
+
+body[data-sky="night"] .skyline__clouds {
+  opacity: 0.08;
+}
+
+body:is([data-sky="sunrise"], [data-sky="sunset"]) .skyline__clouds {
+  opacity: 0.35;
+}
+
+/* ---------- The group's building ---------- */
+.group-home__building {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: clamp(236px, 72%, 300px);
+  padding: 14px 12px 0;
+  color: white;
+  background: var(--navy-800);
+}
+
+/* The roof's edge, a little wider than the walls. */
+.group-home__building::before {
+  content: "";
+  position: absolute;
+  inset: -8px -8px auto;
+  height: 8px;
+  background: var(--navy-900);
+}
+
+.group-home :is(.roommates__name, .group-home__preview) {
+  margin: 0;
+  max-width: 100%;
+  color: white;
+  font-family: var(--name-font);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.group-home__preview {
+  opacity: 0.85;
+}
+
+.group-home :is(.roommates__name, .group-home__preview)[hidden] {
+  display: none;
+}
+
+.group-home__windows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+/* Everyone's windows share one grid, whichever list they're in. */
+.group-home :is(.roommates__members, .roommates__pending, .group-home__spare) {
+  display: contents;
+}
+
+body[data-screen] .group-home :is(li, .group-home__invite, .group-home__spare > span) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 8px;
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--navy-100);
+  background: var(--navy-600);
+  border: 2px solid var(--navy-900);
+  border-radius: 4px;
+}
+
+body[data-screen] .group-home .roommates__members li {
+  color: var(--navy-800);
+  background: var(--orange-200);
+}
+
+body[data-sky="night"] .group-home .roommates__members li {
+  box-shadow: 0 0 22px rgb(255 196 163 / 45%);
+}
+
+.group-home :is(.roommates__member, .roommates__pending-name) {
+  flex: none;
+  max-width: 100%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.group-home .roommates__pending .hint {
+  flex: none;
+  color: inherit;
+}
+
+body[data-screen] .group-home li button {
+  min-height: 28px;
+  padding: 3px 10px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+body[data-screen] .group-home .group-home__invite {
+  flex-direction: row;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-quick) ease;
+}
+
+body[data-screen] .group-home .group-home__invite:is(:hover, :focus-visible) {
+  background: var(--navy-400);
+  color: white;
+}
+
+.group-home :is(button):focus-visible {
+  outline: 3px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+/* A roommate just joined: their light flickers on. */
+.group-home li.is-new {
+  animation: light-on 1100ms both;
+}
+
+@keyframes light-on {
+  0%,
+  18%,
+  30% {
+    background: var(--navy-600);
+  }
+
+  22%,
+  26% {
+    background: var(--orange-200);
+  }
+}
+
+.group-home__door {
+  width: 44px;
+  height: 46px;
+  background: var(--orange-500);
+  border-radius: 4px 4px 0 0;
+}
+
+/* The heading sits in the sky, at the top of the card. */
+body[data-screen="roommates"] #roommates-section:has(.group-home:not([hidden])) {
+  position: relative;
+  padding-top: 0;
+}
+
+body[data-screen="roommates"] #roommates-section:has(.group-home:not([hidden])) h2 {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  margin: 0;
+  color: white;
+}
+
+body[data-screen="roommates"] #roommates-panel button[type="submit"] {
+  border-radius: var(--radius-pill);
+}
+
+/* On a phone your group comes first, then the map. */
+@media (max-width: 800px) {
+  body[data-screen="roommates"] #roommates-section {
+    order: -1;
+    overflow: hidden;
+  }
+}
+
+/* ---------- Settings ---------- */
+.settings {
+  width: min(480px, calc(100vw - 32px));
+  box-sizing: border-box;
+}
+
+.settings__group + .settings__group {
+  margin-top: 20px;
+}
+
+.settings__group h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.settings form.settings__row,
+.settings__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.settings__row[hidden] {
+  display: none;
+}
+
+.settings__row > :first-child {
+  flex: 1 0 92px;
+  font-weight: 600;
+}
+
+.settings__row :is(select, input) {
+  flex: 1 1 130px;
+  min-width: 0;
+  max-width: 230px;
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* The name and its button share a line on a phone too. */
+@media (max-width: 480px) {
+  .settings form.settings__row > label {
+    flex-basis: 100%;
+  }
+
+  .settings form.settings__row > input {
+    max-width: none;
+  }
+}
+
+.settings__row button {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+.settings .blocked-people {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.settings .form-status:empty {
+  min-height: 0;
+}
+
+/* The gear, at the end of the bar. */
+.app-nav .settings-button {
+  padding: 0 12px;
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  .account-button__label {
+    max-width: 76px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 860px) {
+  .app-nav a,
+  .app-nav .account-button {
+    padding: 0 8px;
+  }
+
+  .account-button[data-signed-in] .account-button__label {
+    display: none;
+  }
+}
+
+/* On a phone there's room for the person icon or "Sign in" beside the gear, not a username too. */
+@media (max-width: 700px) {
+  .app-nav .settings-button {
+    right: 0;
+  }
+
+  .app-nav .account-button:not(.settings-button) {
+    right: 44px;
+    padding: 0 8px;
+  }
+
+  .account-button[data-signed-in] .account-button__label,
+  .account-button:not([data-signed-in]) > [data-icon="user"] {
+    display: none;
+  }
+}

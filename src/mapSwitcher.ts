@@ -12,8 +12,11 @@ export type MapChoice = "flat" | "threeD";
 
 const STORAGE_KEY = "uiuc-apartment-finder:map-choice";
 
-/** The flat map is the default; the 3D map opens only if the user picked it last time. */
-export function chooseInitialMap(savedChoice: string | null): MapChoice {
+/** The map picked in Settings, or the last one used; the flat map when there's neither. */
+export function chooseInitialMap(savedChoice: string | null, startMap: "last" | MapChoice = "last"): MapChoice {
+  if (startMap !== "last") {
+    return startMap;
+  }
   return savedChoice === "threeD" ? "threeD" : "flat";
 }
 
@@ -23,6 +26,8 @@ interface MapElements {
   flatButton: HTMLButtonElement;
   threeDButton: HTMLButtonElement;
   onSelect: (selection: MapSelection) => void;
+  /** Which map to open in (Settings). */
+  startMap: "last" | MapChoice;
   /** How much of the map the details panel covers, in pixels from its right edge. */
   coveredWidth: () => number;
   /** Routes to the person's classes by every way of travel, drawn by whichever map is showing. */
@@ -53,7 +58,7 @@ export class MapSwitcher {
   constructor(private readonly elements: MapElements) {
     elements.flatButton.addEventListener("click", () => this.switchTo("flat"));
     elements.threeDButton.addEventListener("click", () => this.switchTo("threeD"));
-    this.current = chooseInitialMap(readSavedChoice());
+    this.current = chooseInitialMap(readSavedChoice(), elements.startMap);
     this.switchTo(this.current);
   }
 

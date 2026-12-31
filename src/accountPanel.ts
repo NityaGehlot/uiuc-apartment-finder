@@ -18,6 +18,8 @@ import { addShowPasswordButtons, setUpPasswordReset } from "./passwordHelp.ts";
 export interface AccountPanel {
   /** Opens the account dialog, optionally with a note saying why (e.g. "Sign in to save apartments"). */
   open(reason?: string): void;
+  /** Shows a name changed in Settings. */
+  showName(name: string): void;
 }
 
 export function setUpAccountPanel(): AccountPanel {
@@ -108,6 +110,7 @@ export function setUpAccountPanel(): AccountPanel {
     if (state.status === "signed-in") {
       const { profile } = state;
       buttonLabel.textContent = profile.username;
+      button.dataset.signedIn = "true";
       button.setAttribute("aria-label", `Your profile (${profile.username})`);
       document.querySelector("#profile-name")!.textContent = profile.name;
       document.querySelector("#profile-username")!.textContent = profile.username;
@@ -120,6 +123,7 @@ export function setUpAccountPanel(): AccountPanel {
       return;
     }
     buttonLabel.textContent = "Sign in";
+    delete button.dataset.signedIn;
     button.setAttribute("aria-label", "Sign in or create an account");
     if (state.status === "needs-username") {
       // Pre-fill the name from Google, and make sure the person sees this step.
@@ -139,7 +143,7 @@ export function setUpAccountPanel(): AccountPanel {
     }
   }
 
-  return { open };
+  return { open, showName: (name) => (document.querySelector("#profile-name")!.textContent = name) };
 }
 
 /** Stops a form action with a message shown to the person, e.g. a username that's too short. */

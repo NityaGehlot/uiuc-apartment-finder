@@ -176,3 +176,17 @@ describe("the Home screen", () => {
     }
   });
 });
+
+it("pauses the video when animations are turned off in Settings, and plays it again when they're back on", () => {
+  const video = document.querySelector<HTMLVideoElement>("#home-video")!;
+  const play = vi.spyOn(video, "play").mockResolvedValue();
+  const pause = vi.spyOn(video, "pause").mockReturnValue();
+  const home = setUpHome({ onOpenApartment: () => {}, reducedMotion: false });
+  home.setShowing(true);
+  play.mockClear();
+  home.setReducedMotion(true);
+  expect(pause).toHaveBeenCalled();
+  expect(play).not.toHaveBeenCalled();
+  home.setReducedMotion(false);
+  expect(play).toHaveBeenCalledOnce();
+});

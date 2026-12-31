@@ -1,9 +1,11 @@
+import { prefersLessMotion } from "./motion.ts";
+
 const PIECES = 48;
 const COLORS = ["var(--orange-500)", "var(--orange-200)", "var(--navy-800)", "var(--industrial)"];
 
 /** A short burst of confetti from the middle of something on the page; nothing with reduce motion on. */
 export function burstConfetti(from: Element): void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (prefersLessMotion()) {
     return;
   }
   const { left, top, width, height } = from.getBoundingClientRect();
