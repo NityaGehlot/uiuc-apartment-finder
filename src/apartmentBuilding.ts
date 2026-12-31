@@ -43,7 +43,10 @@ export interface BuildingDetails {
   /** A corrected floor count, or null when OpenStreetMap's is wrong and the real one isn't known. */
   floors?: number | null;
   pets?: string;
+  /** Shown in the building's panel. */
   notes?: string;
+  /** How we checked the building's link; never shown. */
+  ourNotes?: string;
   /** True hides a street-level photo a person found to be bad (wrong building, all trees). */
   hidePhoto?: boolean;
   /** When the details were last checked on the building's website, e.g. "2026-10-08". */
@@ -138,12 +141,18 @@ export function formatRentRange(details: BuildingDetails): string | null {
   return to !== undefined ? `Up to ${dollars(to)} per person` : null;
 }
 
+/** Whether we know a website for a building: its own, or its landlord's. */
+export function hasWebsite<T extends ApartmentBuilding>(building: T): building is T & { website: string } {
+  return building.website !== null && isWebLink(building.website);
+}
+
 /** Where clicking a building goes: its website, or a web search for it when no website is known. */
 export function buildingLink(building: ApartmentBuilding): { url: string; label: string } {
-  if (building.website && isWebLink(building.website)) {
+  if (hasWebsite(building)) {
     return { url: building.website, label: building.websiteIsLandlordHome ? "Landlord's website" : "Visit website" };
   }
-  const query = `${building.name} apartments Champaign IL`;
+  const what = building.addressOnly ? "apartments" : `${building.name} apartments`;
+  const query = `${what}, ${building.address || "Champaign-Urbana"}, IL`;
   return { url: `https://www.google.com/search?q=${encodeURIComponent(query)}`, label: "Search for this building" };
 }
 

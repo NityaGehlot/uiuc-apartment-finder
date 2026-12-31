@@ -49,3 +49,22 @@ describe("changing the price range while an apartment is open", () => {
     expect(content().querySelector("h3")).toBe(name);
   });
 });
+
+describe("an apartment's website", () => {
+  const show = (website: string | null) => {
+    setUp().show({ kind: "building", building: { ...building, website } });
+    return { note: content().querySelector(".building-details__no-website"), button: content().querySelector(".building-details__website")!.textContent };
+  };
+
+  it("says when there isn't one, above a button to search for the building", () => {
+    const { note, button } = show(null);
+    expect(note!.textContent).toBe("No website found");
+    expect(button).toContain("Search for this building");
+  });
+
+  it("says nothing extra when there is one", () => {
+    const { note, button } = show("https://example.com/");
+    expect(note).toBeNull();
+    expect(button).toContain("Visit website");
+  });
+});

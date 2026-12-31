@@ -92,6 +92,22 @@ describe("parseApartmentBuildings with address-only buildings", () => {
   });
 });
 
+describe("the city in an apartment's address", () => {
+  const addressAt = (lon: number, tags: Record<string, string> = {}) =>
+    parseApartmentBuildings({
+      elements: [{ center: { lat: 40.11, lon }, tags: { building: "apartments", "addr:housenumber": "202", "addr:street": "North Race Street", ...tags } }],
+    })[0].address;
+
+  it("goes by which side of Wright Street it's on when OpenStreetMap doesn't say", () => {
+    expect(addressAt(-88.2087)).toBe("202 North Race Street, Urbana");
+    expect(addressAt(-88.2353)).toBe("202 North Race Street, Champaign");
+  });
+
+  it("is OpenStreetMap's when it says", () => {
+    expect(addressAt(-88.2353, { "addr:city": "Urbana" })).toBe("202 North Race Street, Urbana");
+  });
+});
+
 describe("shortAddress", () => {
   it("abbreviates directions and street types", () => {
     expect(shortAddress("1107", "West Green Street")).toBe("1107 W Green St");

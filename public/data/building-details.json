@@ -1,5 +1,5 @@
 {
-  "instructions": "Details typed in by a person from each building's own website. Key each entry by the building's exact name on the map. Every field is optional: website, landlord, rentPerPersonFrom, rentPerPersonTo (numbers, dollars per month), bedrooms, furnished, utilities, pets, notes, checkedOn (YYYY-MM-DD). Never copy descriptions or photos; just the facts.",
+  "instructions": "Details typed in by a person from each building's own website. Key each entry by the building's exact name on the map. Every field is optional: website, landlord, rentPerPersonFrom, rentPerPersonTo (numbers, dollars per month), bedrooms, furnished, utilities, pets, notes (shown to visitors), ourNotes (never shown: how a link was checked), checkedOn (YYYY-MM-DD). Never copy descriptions or photos; just the facts.",
   "buildings": {
     "309 Green": {
       "website": "https://www.americancampus.com/student-apartments/il/champaign/309-green",
@@ -19,17 +19,33 @@
     },
     "Octave": {
       "website": "https://liveatoctave.com/",
-      "utilitiesIncluded": ["gas", "internet", "water"],
-      "utilitiesYouPay": ["electric"]
+      "utilitiesIncluded": [
+        "gas",
+        "internet",
+        "water"
+      ],
+      "utilitiesYouPay": [
+        "electric"
+      ]
     },
     "Seven07": {
-      "utilitiesIncluded": ["internet"],
-      "utilitiesYouPay": ["electric", "water"]
+      "utilitiesIncluded": [
+        "internet"
+      ],
+      "utilitiesYouPay": [
+        "electric",
+        "water"
+      ]
     },
     "Illini Tower": {
       "website": "https://www.illinitoweruiuc.com/",
       "floors": null,
-      "utilitiesIncluded": ["electric", "gas", "internet", "water"],
+      "utilitiesIncluded": [
+        "electric",
+        "gas",
+        "internet",
+        "water"
+      ],
       "notes": "The lowest price is for a shared bedroom. You must also buy a meal plan (billed separately) and pay a $16.50 monthly damage waiver. Leases run August to May."
     },
     "Latitude Apartments": {
@@ -52,48 +68,159 @@
     },
     "Carriage Lane": {
       "website": null,
-      "notes": "Old website is a parked domain (checked 2026-10-09)"
+      "ourNotes": "Old website is a parked domain (checked 2026-10-09)"
     },
     "Carriage Way": {
       "website": null,
-      "notes": "Old website is a parked domain (checked 2026-10-09)"
+      "ourNotes": "Old website is a parked domain (checked 2026-10-09)"
     },
     "410 W Green St": {
       "website": null,
-      "notes": "Old link goes to a resident login page (checked 2026-10-09)"
+      "ourNotes": "Old link goes to a resident login page (checked 2026-10-09)"
     },
     "HERE Champaign": {
       "website": "https://herechampaign.com/",
-      "notes": "Official site confirmed in a browser 2026-10-13"
+      "ourNotes": "Official site confirmed in a browser 2026-10-13"
     },
     "Icon": {
       "website": "https://www.iconchampaign.com/",
-      "notes": "Official site confirmed in a browser 2026-10-13"
+      "ourNotes": "Official site confirmed in a browser 2026-10-13"
     },
     "Park Place Tower": {
       "website": "https://bankierapartments.com/",
       "landlord": "Bankier Apartments",
-      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+      "ourNotes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
     },
     "The Den on University": {
       "website": "https://www.greenstrealty.com/",
       "landlord": "Green Street Realty",
-      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+      "ourNotes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
     },
     "1103 Euclid Apartments": {
       "website": "https://www.jsmliving.com/buildings",
       "landlord": "JSM Living",
-      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+      "ourNotes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
     },
     "Arbor Apartments: Maple": {
       "website": "https://www.ugroupcu.com/",
       "landlord": "University Group",
-      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+      "ourNotes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
     },
     "Whitehall Apartments": {
       "website": "https://www.weinercompanies.com/",
       "landlord": "The Weiner Companies",
-      "notes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+      "ourNotes": "Landlord's site (landlord known; confirmed in a browser 2026-10-13)"
+    },
+    "Opera House": {
+      "website": "https://ramshaw.com/properties/312-springfield-urbana/",
+      "landlord": "Ramshaw"
+    },
+    "Stratford Residences": {
+      "website": "https://ramshaw.com/properties/stratford-residence/",
+      "landlord": "Ramshaw"
+    },
+    "Gregory Schoolhouse Lofts": {
+      "website": "https://ramshaw.com/properties/202-columbia-champaign/",
+      "landlord": "Ramshaw"
+    },
+    "Stoughton Place": {
+      "website": "https://ramshaw.com/properties/704-stoughton-urbana/",
+      "landlord": "Ramshaw"
+    },
+    "Yugo Urbana Illinois": {
+      "website": "https://yugo.com/en-us/global/united-states-of-america/urbana-il/yugo-urbana-illinois",
+      "landlord": "Yugo"
+    },
+    "Washington Square": {
+      "website": "https://www.hacc.net/communities/washington-square-apartments",
+      "landlord": "Housing Authority of Champaign County",
+      "notes": "For people 55 and older"
+    },
+    "Skyline Tower": {
+      "website": "https://bankierapartments.com/",
+      "landlord": "Bankier Apartments"
+    },
+    "Bankier Apartments": {
+      "website": "https://bankierapartments.com/",
+      "landlord": "Bankier Apartments"
+    },
+    "Legacy202": {
+      "website": "https://legacy202il.prospectportal.com/"
+    },
+    "Maywood": {
+      "website": "https://maywoodapartmentsil.prospectportal.com/"
+    },
+    "1801;1802 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1803;1804 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1805;1806 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1807;1808 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1809;1812 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1813;1814 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1815;1816;1817;1818 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1821;1822;1823;1824 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1825;1826 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1827;1828 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1829;1830 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1831;1832 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1833;1834 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1835;1836 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "1837;1838 Orchard Pl": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "2040 Orchard St": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "2085": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
+    },
+    "2116": {
+      "website": "https://housing.illinois.edu/orchard-downs",
+      "landlord": "University Housing (Orchard Downs)"
     }
   }
 }

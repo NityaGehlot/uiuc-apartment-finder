@@ -86,6 +86,13 @@ export function shortAddress(houseNumber: string, street: string): string {
   return STREET_ABBREVIATIONS.reduce((text, [pattern, short]) => text.replace(pattern, short), `${houseNumber} ${street}`);
 }
 
+/** Wright Street, which divides Champaign (west) from Urbana (east) around campus. */
+const WRIGHT_STREET_LONGITUDE = -88.2288;
+
+function cityAt(longitude: number): string {
+  return longitude > WRIGHT_STREET_LONGITUDE ? "Urbana" : "Champaign";
+}
+
 /**
  * Turns an Overpass response into apartment buildings with whatever details OpenStreetMap has.
  * Named buildings come in as they are; unnamed ones tagged "apartments" with a full street address
@@ -115,7 +122,7 @@ export function parseApartmentBuildings(response: OverpassResponse): ApartmentBu
       id,
       name,
       addressOnly: !givenName,
-      address: address ? `${address}, ${tags["addr:city"] ?? "Champaign"}` : "",
+      address: address ? `${address}, ${tags["addr:city"] ?? cityAt(element.center.lon)}` : "",
       latitude: round(element.center.lat),
       longitude: round(element.center.lon),
       website: tags.website ?? tags["contact:website"] ?? null,

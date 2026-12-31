@@ -52,6 +52,8 @@ describe("formatRentRange", () => {
 });
 
 describe("buildingLink", () => {
+  const searched = (url: string) => new URL(url).searchParams.get("q");
+
   it("opens the building's website when it has one", () => {
     expect(buildingLink(seven07)).toEqual({ url: "https://liveseven07.com", label: "Visit website" });
   });
@@ -59,9 +61,17 @@ describe("buildingLink", () => {
   it("falls back to a web search when there is no website or the link isn't a web address", () => {
     for (const website of [null, "javascript:alert(1)"]) {
       const link = buildingLink({ ...seven07, website });
-      expect(link.url).toBe("https://www.google.com/search?q=Seven07%20apartments%20Champaign%20IL");
+      expect(searched(link.url)).toBe("Seven07 apartments, 707 South Fourth Street, Champaign, IL");
       expect(link.label).toBe("Search for this building");
     }
+  });
+
+  it("searches the building's own city, and just the address when that's all it has", () => {
+    const carriageWay = { ...seven07, website: null, name: "Carriage Way", address: "302 South Busey Avenue, Urbana" };
+    expect(searched(buildingLink(carriageWay).url)).toBe("Carriage Way apartments, 302 South Busey Avenue, Urbana, IL");
+    const noName = { ...seven07, website: null, name: "1003 W Clark St", addressOnly: true, address: "1003 West Clark Street, Urbana" };
+    expect(searched(buildingLink(noName).url)).toBe("apartments, 1003 West Clark Street, Urbana, IL");
+    expect(searched(buildingLink({ ...seven07, website: null, name: "Campus Centre", address: "" }).url)).toBe("Campus Centre apartments, Champaign-Urbana, IL");
   });
 });
 

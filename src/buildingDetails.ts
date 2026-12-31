@@ -1,4 +1,4 @@
-import { type BuildingWithDetails, buildingLink, formatRentRange, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
+import { type BuildingWithDetails, buildingLink, formatRentRange, hasWebsite, isWebLink, streetViewUrl } from "./apartmentBuilding.ts";
 import { type BuildingPhoto, loadPhotoAddress, photoCredit, photoLicense, photoPageUrl } from "./buildingPhoto.ts";
 import { type LatLng, MAIN_QUAD } from "./distance.ts";
 import { type BuildingListing, describeLeaseStatus, formatCheckedOn, formatLayout, formatPerBed, formatSquareFeet, isFullyLeased, isLeased, rentPerBedRange } from "./listings.ts";
@@ -140,6 +140,12 @@ export function buildBuildingDetails(building: BuildingWithDetails, actions: Bui
   websiteButton.target = "_blank";
   websiteButton.rel = "noopener";
   linkOut(websiteButton, link.label);
+  if (!hasWebsite(building)) {
+    const noWebsite = document.createElement("p");
+    noWebsite.className = "building-details__no-website";
+    noWebsite.textContent = "No website found";
+    buttons.append(noWebsite);
+  }
   buttons.append(websiteButton, saveButton);
   const shortlistState = actions.shortlist?.state(building.id) ?? null;
   if (actions.shortlist && shortlistState) {
