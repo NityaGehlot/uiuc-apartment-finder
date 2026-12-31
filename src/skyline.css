@@ -21,13 +21,61 @@
   initial-value: #dce4f0;
 }
 
-.group-home {
+/* Each sky sets what everything under it uses, so Settings can show several at once. */
+:root,
+[data-sky="day"] {
   --sky-top: var(--industrial);
   --sky-middle: color-mix(in oklab, var(--industrial) 55%, white);
   --sky-low: var(--navy-100);
   --far: color-mix(in oklab, var(--navy-400) 70%, white);
   --near: var(--navy-600);
+  --sun: white;
+  --sun-at: translate(-10px, -152px);
+  --stars: 0;
+  --clouds: 0.85;
+  --lights: 0;
+}
 
+[data-sky="sunrise"] {
+  --sky-top: var(--navy-600);
+  --sky-middle: var(--navy-400);
+  --sky-low: var(--orange-200);
+  --far: var(--navy-400);
+  --near: var(--navy-700);
+  --sun: var(--orange-100);
+  --sun-at: translate(-300px, -10px);
+  --stars: 0;
+  --clouds: 0.35;
+  --lights: 0;
+}
+
+[data-sky="sunset"] {
+  --sky-top: var(--navy-700);
+  --sky-middle: var(--orange-700);
+  --sky-low: var(--orange-500);
+  --far: color-mix(in oklab, var(--navy-600) 60%, var(--orange-700));
+  --near: var(--navy-800);
+  --sun: var(--orange-200);
+  --sun-at: translate(14px, -56px);
+  --stars: 0;
+  --clouds: 0.35;
+  --lights: 1;
+}
+
+[data-sky="night"] {
+  --sky-top: var(--navy-900);
+  --sky-middle: var(--navy-800);
+  --sky-low: var(--navy-600);
+  --far: var(--navy-700);
+  --near: var(--navy-900);
+  --sun: var(--navy-100);
+  --sun-at: translate(-10px, -152px);
+  --stars: 1;
+  --clouds: 0.08;
+  --lights: 1;
+}
+
+.group-home {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -41,30 +89,6 @@
 
 .group-home[hidden] {
   display: none;
-}
-
-body[data-sky="sunrise"] .group-home {
-  --sky-top: var(--navy-600);
-  --sky-middle: var(--navy-400);
-  --sky-low: var(--orange-200);
-  --far: var(--navy-400);
-  --near: var(--navy-700);
-}
-
-body[data-sky="sunset"] .group-home {
-  --sky-top: var(--navy-700);
-  --sky-middle: var(--orange-700);
-  --sky-low: var(--orange-500);
-  --far: color-mix(in oklab, var(--navy-600) 60%, var(--orange-700));
-  --near: var(--navy-800);
-}
-
-body[data-sky="night"] .group-home {
-  --sky-top: var(--navy-900);
-  --sky-middle: var(--navy-800);
-  --sky-low: var(--navy-600);
-  --far: var(--navy-700);
-  --near: var(--navy-900);
 }
 
 /* ---------- The view behind the building ---------- */
@@ -87,55 +111,27 @@ body[data-sky="night"] .group-home {
 
 .skyline__stars {
   fill: white;
-  opacity: 0;
+  opacity: var(--stars);
   transition: opacity 1200ms ease;
 }
 
 .skyline__clouds {
   fill: white;
-  opacity: 0.85;
+  opacity: var(--clouds);
   transition: opacity 1200ms ease;
 }
 
 .skyline__lights {
   fill: var(--orange-200);
-  opacity: 0;
+  opacity: var(--lights);
   transition: opacity 1200ms ease;
 }
 
 /* The sun crosses from low on one side to low on the other, and comes back as the moon. */
 .skyline__sun {
-  fill: white;
-  transform: translate(-10px, -152px);
+  fill: var(--sun);
+  transform: var(--sun-at);
   transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1), fill 1200ms ease;
-}
-
-body[data-sky="sunrise"] .skyline__sun {
-  fill: var(--orange-100);
-  transform: translate(-300px, -10px);
-}
-
-body[data-sky="sunset"] .skyline__sun {
-  fill: var(--orange-200);
-  transform: translate(14px, -56px);
-}
-
-body[data-sky="night"] .skyline__sun {
-  fill: var(--navy-100);
-  transform: translate(-10px, -152px);
-}
-
-body[data-sky="night"] :is(.skyline__stars, .skyline__lights),
-body[data-sky="sunset"] .skyline__lights {
-  opacity: 1;
-}
-
-body[data-sky="night"] .skyline__clouds {
-  opacity: 0.08;
-}
-
-body:is([data-sky="sunrise"], [data-sky="sunset"]) .skyline__clouds {
-  opacity: 0.35;
 }
 
 /* ---------- The group's building ---------- */
@@ -307,121 +303,5 @@ body[data-screen="roommates"] #roommates-panel button[type="submit"] {
   body[data-screen="roommates"] #roommates-section {
     order: -1;
     overflow: hidden;
-  }
-}
-
-/* ---------- Settings ---------- */
-.settings {
-  width: min(480px, calc(100vw - 32px));
-  box-sizing: border-box;
-}
-
-.settings__group + .settings__group {
-  margin-top: 20px;
-}
-
-.settings__group h3 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-}
-
-.settings form.settings__row,
-.settings__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  min-height: 60px;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 8px 0;
-  background: none;
-  border: none;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-}
-
-.settings__row[hidden] {
-  display: none;
-}
-
-.settings__row > :first-child {
-  flex: 1 0 92px;
-  font-weight: 600;
-}
-
-.settings__row :is(select, input) {
-  flex: 1 1 130px;
-  min-width: 0;
-  max-width: 230px;
-  min-height: 44px;
-  box-sizing: border-box;
-  font: inherit;
-  font-size: 0.95rem;
-  color: var(--text);
-}
-
-/* The name and its button share a line on a phone too. */
-@media (max-width: 480px) {
-  .settings form.settings__row > label {
-    flex-basis: 100%;
-  }
-
-  .settings form.settings__row > input {
-    max-width: none;
-  }
-}
-
-.settings__row button {
-  min-height: 44px;
-  border-radius: var(--radius-pill);
-}
-
-.settings .blocked-people {
-  margin: 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-}
-
-.settings .form-status:empty {
-  min-height: 0;
-}
-
-/* The gear, at the end of the bar. */
-.app-nav .settings-button {
-  padding: 0 12px;
-}
-
-@media (min-width: 701px) and (max-width: 980px) {
-  .account-button__label {
-    max-width: 76px;
-  }
-}
-
-@media (min-width: 701px) and (max-width: 860px) {
-  .app-nav a,
-  .app-nav .account-button {
-    padding: 0 8px;
-  }
-
-  .account-button[data-signed-in] .account-button__label {
-    display: none;
-  }
-}
-
-/* On a phone there's room for the person icon or "Sign in" beside the gear, not a username too. */
-@media (max-width: 700px) {
-  .app-nav .settings-button {
-    right: 0;
-  }
-
-  .app-nav .account-button:not(.settings-button) {
-    right: 44px;
-    padding: 0 8px;
-  }
-
-  .account-button[data-signed-in] .account-button__label,
-  .account-button:not([data-signed-in]) > [data-icon="user"] {
-    display: none;
   }
 }

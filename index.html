@@ -42,78 +42,10 @@
         <span data-icon="user"></span>
         <span id="account-button-label" class="account-button__label app-nav__label">Sign in</span>
       </button>
-      <button type="button" id="settings-button" class="account-button settings-button" aria-haspopup="dialog" aria-label="Settings">
+      <button type="button" id="settings-button" class="account-button settings-button" aria-label="Settings">
         <span data-icon="settings"></span>
       </button>
     </nav>
-
-    <!-- Settings (src/settingsPanel.ts): the account's, then this device's. -->
-    <dialog id="settings-dialog" class="account-dialog settings" aria-labelledby="settings-title">
-      <div class="account-dialog__header">
-        <h2 id="settings-title">Settings</h2>
-        <button type="button" class="account-dialog__close" data-close aria-label="Close"><span data-icon="x"></span></button>
-      </div>
-
-      <section class="settings__group" aria-labelledby="settings-account-heading">
-        <h3 id="settings-account-heading">Account</h3>
-        <div id="settings-signed-out" class="settings__row">
-          <span>You're not signed in.</span>
-          <button type="button" id="settings-sign-in" class="secondary-button">Sign in</button>
-        </div>
-        <div id="settings-account" hidden>
-          <form id="settings-name-form" class="settings__row" novalidate>
-            <label for="settings-name">Name</label>
-            <input id="settings-name" name="name" autocomplete="name" />
-            <button type="submit">Save name</button>
-          </form>
-          <div class="settings__row">
-            <span>Password</span>
-            <button type="button" id="settings-password" class="secondary-button">Email me a reset link</button>
-            <span id="settings-google-note" class="hint" hidden>You sign in with Google</span>
-          </div>
-          <section id="blocked-people" class="blocked-people" aria-labelledby="blocked-people-heading" hidden>
-            <h3 id="blocked-people-heading">Blocked people</h3>
-            <ul></ul>
-            <p class="form-status" data-kind="error" role="status" aria-live="polite"></p>
-          </section>
-          <div class="settings__row">
-            <span>This account</span>
-            <button type="button" id="settings-sign-out" class="secondary-button">Sign out</button>
-          </div>
-          <p class="form-status" id="settings-account-status" role="status" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <section class="settings__group" aria-labelledby="settings-device-heading">
-        <h3 id="settings-device-heading">This device</h3>
-        <div class="settings__row">
-          <label for="settings-sky">Sky</label>
-          <select id="settings-sky">
-            <option value="auto">Champaign time</option>
-            <option value="sunrise">Sunrise</option>
-            <option value="day">Day</option>
-            <option value="sunset">Sunset</option>
-            <option value="night">Night</option>
-          </select>
-        </div>
-        <div class="settings__row">
-          <label for="settings-motion">Animations</label>
-          <select id="settings-motion">
-            <option value="auto">Match my device</option>
-            <option value="off">Off</option>
-          </select>
-        </div>
-        <div class="settings__row">
-          <label for="settings-start-map">Map opens in</label>
-          <select id="settings-start-map">
-            <option value="last">Last one I used</option>
-            <option value="flat">Flat map</option>
-            <option value="threeD">3D map</option>
-          </select>
-        </div>
-        <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
-      </section>
-    </dialog>
 
     <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title">
       <div class="account-dialog__header">
@@ -580,6 +512,183 @@
 
 
     </main>
+
+    <!-- Settings (src/settingsPanel.ts, src/settings.css): the list, and the chosen setting beside it. -->
+    <section id="settings-section" class="settings" aria-labelledby="settings-heading" data-screens="settings" data-open="false">
+      <div class="settings-list">
+        <div class="settings-list__top">
+          <button type="button" id="settings-back" class="settings-arrow" aria-label="Back"><span data-icon="arrow-left"></span></button>
+          <h2 id="settings-heading">Settings</h2>
+        </div>
+
+        <button type="button" class="settings-profile-row" data-setting="profile" data-needs-account hidden>
+          <span class="settings-initial" aria-hidden="true"></span>
+          <span class="settings-profile-row__words">
+            <span class="settings-profile-row__name"></span>
+            <span class="settings-profile-row__hint">Name and username</span>
+          </span>
+          <span class="settings-row__open" data-icon="chevron-right"></span>
+        </button>
+        <button type="button" id="settings-sign-in" class="settings-profile-row">
+          <span class="settings-initial"><span data-icon="user"></span></span>
+          <span class="settings-profile-row__words">
+            <span>Sign in</span>
+            <span class="settings-profile-row__hint">Save apartments and join a group</span>
+          </span>
+          <span class="settings-row__open" data-icon="chevron-right"></span>
+        </button>
+
+        <div class="settings-group" data-needs-account hidden>
+          <h3>Account</h3>
+          <button type="button" class="settings-row" data-setting="password">
+            <span data-icon="key"></span>
+            <span class="settings-row__label">Password and email</span>
+            <span class="settings-row__open" data-icon="chevron-right"></span>
+          </button>
+          <button type="button" class="settings-row" data-setting="blocked">
+            <span data-icon="ban"></span>
+            <span class="settings-row__label">Blocked people</span>
+            <span class="settings-row__value"></span>
+            <span class="settings-row__open" data-icon="chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <h3>This device</h3>
+          <button type="button" class="settings-row" data-setting="sky">
+            <span data-icon="cloud"></span>
+            <span class="settings-row__label">Sky</span>
+            <span class="settings-row__value"></span>
+            <span class="settings-row__open" data-icon="chevron-right"></span>
+          </button>
+          <button type="button" class="settings-row" data-setting="motion">
+            <span data-icon="sparkles"></span>
+            <span class="settings-row__label">Animations</span>
+            <span class="settings-row__value"></span>
+            <span class="settings-row__open" data-icon="chevron-right"></span>
+          </button>
+          <button type="button" class="settings-row" data-setting="map">
+            <span data-icon="map"></span>
+            <span class="settings-row__label">Map opens in</span>
+            <span class="settings-row__value"></span>
+            <span class="settings-row__open" data-icon="chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="settings-group" data-needs-account hidden>
+          <button type="button" id="settings-sign-out" class="settings-row">
+            <span data-icon="logout"></span>
+            <span class="settings-row__label">Sign out</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-details">
+        <button type="button" id="settings-to-list" class="settings-arrow" aria-label="Back to Settings"><span data-icon="arrow-left"></span></button>
+
+        <section id="settings-profile" class="settings-part" aria-labelledby="settings-profile-heading" hidden>
+          <h3 id="settings-profile-heading">Edit profile</h3>
+          <span class="settings-initial settings-initial--large" aria-hidden="true"></span>
+          <form id="settings-name-form" class="settings-form" novalidate>
+            <label for="settings-name">Name</label>
+            <input id="settings-name" name="name" autocomplete="name" />
+            <span class="settings-fact__name">Username</span>
+            <span id="settings-username" class="settings-fact"></span>
+            <span class="hint">Usernames can't be changed.</span>
+            <button type="submit">Save changes</button>
+          </form>
+          <p class="form-status" id="settings-profile-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="settings-password" class="settings-part" aria-labelledby="settings-password-heading" hidden>
+          <h3 id="settings-password-heading">Password and email</h3>
+          <div class="settings-form">
+            <span class="settings-fact__name">Email</span>
+            <span id="settings-email" class="settings-fact"></span>
+            <span class="settings-fact__name">Password</span>
+            <button type="button" id="settings-reset-password">Email me a reset link</button>
+            <span id="settings-google-note" class="hint" hidden>You sign in with Google.</span>
+          </div>
+          <p class="form-status" id="settings-password-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="settings-blocked" class="settings-part" aria-labelledby="settings-blocked-heading" hidden>
+          <h3 id="settings-blocked-heading">Blocked people</h3>
+          <p id="settings-nobody-blocked" class="hint">You haven't blocked anyone.</p>
+          <div id="blocked-people" class="blocked-people" hidden>
+            <ul aria-labelledby="settings-blocked-heading"></ul>
+            <p class="form-status" data-kind="error" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="settings-sky" class="settings-part" aria-labelledby="settings-sky-heading" hidden>
+          <h3 id="settings-sky-heading">Sky</h3>
+          <div class="settings-choices settings-choices--pictures" role="radiogroup" aria-labelledby="settings-sky-heading">
+              <label class="settings-choice">
+                <span class="settings-sky"></span>
+                <input type="radio" name="sky" value="auto" />
+                <span class="settings-choice__name">Champaign time</span>
+              </label>
+              <label class="settings-choice">
+                <span class="settings-sky" data-sky="sunrise"></span>
+                <input type="radio" name="sky" value="sunrise" />
+                <span class="settings-choice__name">Sunrise</span>
+              </label>
+              <label class="settings-choice">
+                <span class="settings-sky" data-sky="day"></span>
+                <input type="radio" name="sky" value="day" />
+                <span class="settings-choice__name">Day</span>
+              </label>
+              <label class="settings-choice">
+                <span class="settings-sky" data-sky="sunset"></span>
+                <input type="radio" name="sky" value="sunset" />
+                <span class="settings-choice__name">Sunset</span>
+              </label>
+              <label class="settings-choice">
+                <span class="settings-sky" data-sky="night"></span>
+                <input type="radio" name="sky" value="night" />
+                <span class="settings-choice__name">Night</span>
+              </label>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="settings-motion" class="settings-part" aria-labelledby="settings-motion-heading" hidden>
+          <h3 id="settings-motion-heading">Animations</h3>
+          <div class="settings-choices" role="radiogroup" aria-labelledby="settings-motion-heading">
+              <label class="settings-choice">
+                <input type="radio" name="motion" value="auto" />
+                <span class="settings-choice__name">Match my device</span>
+              </label>
+              <label class="settings-choice">
+                <input type="radio" name="motion" value="off" />
+                <span class="settings-choice__name">Off</span>
+              </label>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="settings-map" class="settings-part" aria-labelledby="settings-map-heading" hidden>
+          <h3 id="settings-map-heading">Map opens in</h3>
+          <div class="settings-choices" role="radiogroup" aria-labelledby="settings-map-heading">
+              <label class="settings-choice">
+                <input type="radio" name="start-map" value="last" />
+                <span class="settings-choice__name">Last one I used</span>
+              </label>
+              <label class="settings-choice">
+                <input type="radio" name="start-map" value="flat" />
+                <span class="settings-choice__name">Flat map</span>
+              </label>
+              <label class="settings-choice">
+                <input type="radio" name="start-map" value="threeD" />
+                <span class="settings-choice__name">3D map</span>
+              </label>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
 
     <!-- Chat has the window to itself: the map and sidebar are hidden there. -->
     <section id="chat-section" aria-labelledby="chat-heading" data-screens="chat">

@@ -229,26 +229,33 @@ export const JOURNEYS: Journey[] = [
     name: "Settings: Alex's name follows the account, and the sky and animations stay on this device",
     async run({ alex, sam, openFreshBrowser }) {
       const name = `Alex at ${alex.username}`;
-      await alex.page.locator("#settings-button").click();
+      const nameNow = (person: Person) => person.page.locator("#settings-name").inputValue();
+      await alex.goTo("roommates");
+      await alex.openSetting("profile");
       await alex.page.locator("#settings-name").fill(name);
-      await alex.page.locator('#settings-name-form button[type="submit"]').click();
-      await alex.sees(alex.page.locator("#settings-account-status"), "Name saved.");
-      await alex.page.locator("#settings-sky").selectOption("night");
-      await alex.page.locator("#settings-motion").selectOption("off");
+      await alex.page.locator('#settings-profile button[type="submit"]').click();
+      await alex.sees(alex.page.locator("#settings-profile-status"), "Name saved.");
+      await alex.openSetting("sky");
+      await alex.page.locator('#settings-sky input[value="night"]').check();
+      await alex.openSetting("motion");
+      await alex.page.locator('#settings-motion input[value="off"]').check();
       await alex.page.reload();
       await alex.page.waitForFunction(() => document.body.dataset.sky === "night" && document.documentElement.dataset.motion === "off");
-      await alex.page.locator("#settings-button").click();
-      await alex.page.waitForFunction((saved) => document.querySelector<HTMLInputElement>("#settings-name")!.value === saved, name);
-      await alex.page.locator("#settings-dialog [data-close]").click();
+      await alex.sees(alex.page.locator("#settings-motion"));
+      await alex.openSetting("profile");
+      check((await nameNow(alex)) === name, "Alex's new name was gone after a reload.");
+      await alex.leaveSettings();
+      await alex.sees(alex.page.locator("#roommates-section"));
 
       const fresh = await openFreshBrowser(alex);
       await fresh.signIn();
-      await fresh.page.locator("#settings-button").click();
-      check((await fresh.page.locator("#settings-name").inputValue()) === name, "Alex's new name didn't follow the account.");
-      check((await fresh.page.locator("#settings-sky").inputValue()) === "auto", "Alex's sky followed them to another device.");
-      await sam.page.locator("#settings-button").click();
-      check((await sam.page.locator("#settings-name").inputValue()) === sam.username, "Sam's name changed too.");
-      await sam.page.locator("#settings-dialog [data-close]").click();
+      await fresh.openSetting("profile");
+      check((await nameNow(fresh)) === name, "Alex's new name didn't follow the account.");
+      await fresh.openSetting("sky");
+      check(await fresh.page.locator('#settings-sky input[value="auto"]').isChecked(), "Alex's sky followed them to another device.");
+      await sam.openSetting("profile");
+      check((await nameNow(sam)) === sam.username, "Sam's name changed too.");
+      await sam.leaveSettings();
     },
   },
 ];

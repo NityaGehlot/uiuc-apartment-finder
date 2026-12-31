@@ -1,0 +1,435 @@
+/*
+ * The Settings screen (index.html, #settings-section; src/settingsPanel.ts): a list with a back arrow on
+ * the left, and the chosen setting beside it. On a phone each takes the whole screen in turn.
+ */
+.settings {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  min-height: calc(100vh - var(--top-height));
+  margin: 0;
+  background: var(--surface);
+}
+
+.settings-list {
+  box-sizing: border-box;
+  padding: 28px 20px 40px;
+  border-right: 1px solid var(--border);
+}
+
+.settings-list__top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.settings h2,
+.settings-part > h3 {
+  margin: 0;
+  font-family: var(--name-font);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.settings-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -8px;
+  padding: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.settings-arrow:hover {
+  background: var(--navy-50);
+}
+
+.settings-arrow > span,
+.settings-row > [data-icon],
+.settings-profile-row [data-icon] {
+  display: grid;
+}
+
+/* ---------- The list ---------- */
+.settings-row,
+.settings-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.settings-profile-row {
+  min-height: 80px;
+  padding: 12px 14px;
+  background: var(--navy-50);
+  border-radius: 16px;
+}
+
+:is(.settings-row, .settings-profile-row, .settings-group)[hidden] {
+  display: none;
+}
+
+.settings-row > [data-icon]:first-child {
+  font-size: 1.5rem;
+}
+
+.settings-row__label {
+  flex: 1;
+  font-weight: 500;
+}
+
+.settings-row__value {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.settings-row__open {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.settings-row:hover {
+  background: var(--navy-50);
+}
+
+.settings-profile-row:hover {
+  background: var(--navy-100);
+}
+
+.settings :is(button, input, label):focus-visible {
+  outline: 3px solid var(--orange-500);
+  outline-offset: 2px;
+}
+
+.settings-profile-row__words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.settings-profile-row__hint {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.settings-initial {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-family: var(--name-font);
+  font-size: 1.8rem;
+  line-height: 1;
+  color: white;
+  background: var(--navy-800);
+  border-radius: 50%;
+}
+
+.settings-initial--large {
+  width: 104px;
+  height: 104px;
+  font-size: 3.6rem;
+}
+
+.settings-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-group h3 {
+  margin: 0 12px 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- One setting ---------- */
+.settings-details {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 32px clamp(24px, 5vw, 72px) 48px;
+}
+
+.settings-part {
+  max-width: 640px;
+  margin: 0;
+}
+
+.settings-part[hidden] {
+  display: none;
+}
+
+.settings-part > h3 {
+  margin-bottom: 24px;
+}
+
+.settings form.settings-form,
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.settings .settings-initial--large + .settings-form {
+  margin-top: 24px;
+}
+
+.settings-form :is(label, .settings-fact__name) {
+  font-weight: 600;
+}
+
+.settings-form > .settings-fact__name:not(:first-child) {
+  margin-top: 14px;
+}
+
+.settings-form > :is(input, .settings-fact) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  font: inherit;
+  color: var(--text);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.settings-form > input {
+  border: 1px solid var(--color-border-input);
+}
+
+.settings-form > .settings-fact {
+  background: var(--navy-50);
+}
+
+.settings-form > button {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-on-orange);
+  background: var(--orange-500);
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.settings-form > button:disabled {
+  color: var(--muted);
+  background: var(--navy-50);
+  cursor: default;
+}
+
+.settings-form > button[hidden] {
+  display: none;
+}
+
+.settings-form > button[type="submit"] {
+  margin-top: 16px;
+}
+
+.settings-part > .form-status {
+  margin-top: 14px;
+}
+
+.settings-part .blocked-people li {
+  min-height: 56px;
+}
+
+.settings-part .blocked-people ul {
+  max-height: none;
+}
+
+/* Choices: a row each, or a picture each for the sky. */
+.settings-choices {
+  display: grid;
+  gap: 10px;
+}
+
+.settings-choice {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  font-weight: 500;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.settings-choice:hover {
+  border-color: var(--navy-200);
+}
+
+.settings-choice:has(input:checked) {
+  background: var(--orange-50);
+  border-color: var(--orange-500);
+}
+
+.settings-choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--orange-600);
+}
+
+.settings-choices--pictures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 500px;
+}
+
+.settings-choices--pictures .settings-choice {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 14px 12px;
+  overflow: hidden;
+}
+
+.settings-choices--pictures .settings-choice:first-child {
+  grid-column: 1 / -1;
+}
+
+.settings-sky {
+  position: relative;
+  flex: 0 0 calc(100% + 28px);
+  aspect-ratio: 1.55;
+  margin: 0 -14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-middle) 58%, var(--sky-low));
+}
+
+.settings-choice:first-child .settings-sky {
+  aspect-ratio: 2.8;
+}
+
+/* The gear, at the end of the bar. */
+.app-nav .settings-button {
+  padding: 0 12px;
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  .account-button__label {
+    max-width: 76px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 860px) {
+  .app-nav a,
+  .app-nav .account-button {
+    padding: 0 8px;
+  }
+
+  .account-button[data-signed-in] .account-button__label {
+    display: none;
+  }
+}
+
+/* On a phone there's room for the person icon or "Sign in" beside the gear, not a username too. */
+@media (max-width: 700px) {
+  .app-nav .settings-button {
+    right: 0;
+  }
+
+  .app-nav .account-button:not(.settings-button) {
+    right: 44px;
+    padding: 0 8px;
+  }
+
+  .account-button[data-signed-in] .account-button__label,
+  .account-button:not([data-signed-in]) > [data-icon="user"] {
+    display: none;
+  }
+}
+
+.app-nav .settings-button[aria-current="page"] {
+  color: white;
+}
+
+.app-nav .settings-button[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 10px 0;
+  height: 4px;
+  border-radius: 3px 3px 0 0;
+  background: var(--illini-orange);
+}
+
+/* Beside the list, the open setting is marked, and only the list needs a back arrow. */
+@media (min-width: 801px) {
+  .settings-row[aria-current="true"] {
+    background: var(--navy-50);
+  }
+
+  .settings-profile-row[aria-current="true"] {
+    background: var(--navy-100);
+  }
+
+  #settings-to-list {
+    display: none;
+  }
+
+  .settings-list {
+    position: sticky;
+    top: var(--top-height);
+    align-self: start;
+    min-height: calc(100vh - var(--top-height));
+  }
+}
+
+/* On a phone: the list, or the setting that was opened. */
+@media (max-width: 800px) {
+  .settings {
+    display: block;
+    min-height: calc(100dvh - var(--top-height) - var(--nav-height));
+  }
+
+  .settings-list {
+    padding: 16px 16px 32px;
+    border-right: none;
+  }
+
+  .settings-details {
+    padding: 16px 20px 32px;
+  }
+
+  .settings[data-open="true"] .settings-list,
+  .settings[data-open="false"] .settings-details {
+    display: none;
+  }
+
+  #settings-to-list {
+    margin-bottom: 8px;
+  }
+}

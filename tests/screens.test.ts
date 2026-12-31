@@ -27,6 +27,11 @@ describe("screenFromHash", () => {
     expect(screenFromHash("#roommates/join/AbCdEfGhIjKlMnOpQrSt")).toBe("roommates");
   });
 
+  it("opens Settings from #settings, and from the address of one of its parts", () => {
+    expect(screenFromHash("#settings")).toBe("settings");
+    expect(screenFromHash("#settings/sky")).toBe("settings");
+  });
+
   it("opens Chat from #chat", () => {
     expect(screenFromHash("#chat")).toBe("chat");
   });

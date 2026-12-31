@@ -1,11 +1,11 @@
 /**
  * The app's screens: Home (the page people land on), Apartments (search, map, needs, saved, Compare, Add), My classes (finding and
  * adding classes, beside the same map showing just your classes and saved apartments), Roommates
- * (a group's shared shortlist), and Chat (the group chat). Each part of the page says which screens it's on with
+ * (a group's shared shortlist), Chat (the group chat), and Settings (opened by the gear). Each part of the page says which screens it's on with
  * data-screens="apartments classes"; parts without it are on every screen. The address ends in
  * #apartments, #classes, and so on, so Back and shared links open the right screen.
  */
-export type Screen = "home" | "apartments" | "classes" | "roommates" | "chat";
+export type Screen = "home" | "apartments" | "classes" | "roommates" | "chat" | "settings";
 
 export function screenFromHash(hash: string): Screen {
   if (hash === "" || hash === "#home") {
@@ -16,6 +16,10 @@ export function screenFromHash(hash: string): Screen {
   }
   if (hash === "#chat") {
     return "chat";
+  }
+  // "#settings", or one of its parts: "#settings/sky" (src/settingsPanel.ts).
+  if (hash === "#settings" || hash.startsWith("#settings/")) {
+    return "settings";
   }
   // "#roommates", or an invite link: "#roommates/join/{group id}".
   return hash === "#roommates" || hash.startsWith("#roommates/") ? "roommates" : "apartments";

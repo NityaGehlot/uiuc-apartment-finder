@@ -130,10 +130,36 @@ export class Person {
 
   /** Unblocks the only person on the blocked list, in Settings. */
   async unblockInSettings(username: string): Promise<void> {
-    await this.page.locator("#settings-button").click();
+    await this.openSetting("blocked");
     await this.page.getByRole("button", { name: `Unblock ${username}` }).click();
     await this.doesNotSee(this.page.locator("#blocked-people"));
-    await this.page.locator("#settings-dialog [data-close]").click();
+    await this.leaveSettings();
+  }
+
+  /** Opens Settings, then one of its parts. */
+  async openSetting(part: "profile" | "password" | "blocked" | "sky" | "motion" | "map"): Promise<void> {
+    if (!(await this.page.locator("#settings-section").isVisible())) {
+      await this.page.locator("#settings-button").click();
+    }
+    await this.backToSettingsList();
+    await this.page.locator(`[data-setting="${part}"]`).click();
+    await this.sees(this.page.locator(`#settings-${part}`));
+  }
+
+  /** On a phone a part covers the list, so its arrow goes back to the list first. */
+  private async backToSettingsList(): Promise<void> {
+    const arrow = this.page.locator("#settings-to-list");
+    if (await arrow.isVisible()) {
+      await arrow.click();
+      await this.doesNotSee(arrow);
+    }
+  }
+
+  /** Goes back to the screen Settings was opened from. */
+  async leaveSettings(): Promise<void> {
+    await this.backToSettingsList();
+    await this.page.locator("#settings-back").click();
+    await this.doesNotSee(this.page.locator("#settings-section"));
   }
 
   private get email(): string {

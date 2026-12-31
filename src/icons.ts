@@ -10,6 +10,8 @@ import carFilled from "@tabler/icons/filled/car.svg?raw";
 import starFilled from "@tabler/icons/filled/star.svg?raw";
 import thumbDownFilled from "@tabler/icons/filled/thumb-down.svg?raw";
 import thumbUpFilled from "@tabler/icons/filled/thumb-up.svg?raw";
+import arrowLeft from "@tabler/icons/outline/arrow-left.svg?raw";
+import ban from "@tabler/icons/outline/ban.svg?raw";
 import barbell from "@tabler/icons/outline/barbell.svg?raw";
 import bike from "@tabler/icons/outline/bike.svg?raw";
 import book from "@tabler/icons/outline/book.svg?raw";
@@ -20,11 +22,15 @@ import car from "@tabler/icons/outline/car.svg?raw";
 import check from "@tabler/icons/outline/check.svg?raw";
 import chevronLeft from "@tabler/icons/outline/chevron-left.svg?raw";
 import chevronRight from "@tabler/icons/outline/chevron-right.svg?raw";
+import cloud from "@tabler/icons/outline/cloud.svg?raw";
 import coffee from "@tabler/icons/outline/coffee.svg?raw";
 import externalLink from "@tabler/icons/outline/external-link.svg?raw";
 import eyeOff from "@tabler/icons/outline/eye-off.svg?raw";
 import eye from "@tabler/icons/outline/eye.svg?raw";
 import home from "@tabler/icons/outline/home.svg?raw";
+import key from "@tabler/icons/outline/key.svg?raw";
+import logout from "@tabler/icons/outline/logout.svg?raw";
+import map from "@tabler/icons/outline/map.svg?raw";
 import message from "@tabler/icons/outline/message.svg?raw";
 import playerPause from "@tabler/icons/outline/player-pause.svg?raw";
 import playerPlay from "@tabler/icons/outline/player-play.svg?raw";
@@ -33,6 +39,7 @@ import plus from "@tabler/icons/outline/plus.svg?raw";
 import questionMark from "@tabler/icons/outline/question-mark.svg?raw";
 import settings from "@tabler/icons/outline/settings.svg?raw";
 import shoppingCart from "@tabler/icons/outline/shopping-cart.svg?raw";
+import sparkles from "@tabler/icons/outline/sparkles.svg?raw";
 import star from "@tabler/icons/outline/star.svg?raw";
 import thumbDown from "@tabler/icons/outline/thumb-down.svg?raw";
 import thumbUp from "@tabler/icons/outline/thumb-up.svg?raw";
@@ -45,6 +52,8 @@ import washMachine from "@tabler/icons/outline/wash-machine.svg?raw";
 import x from "@tabler/icons/outline/x.svg?raw";
 
 const OUTLINE = {
+  "arrow-left": arrowLeft,
+  ban,
   barbell,
   bike,
   book,
@@ -55,11 +64,15 @@ const OUTLINE = {
   check,
   "chevron-left": chevronLeft,
   "chevron-right": chevronRight,
+  cloud,
   coffee,
   "external-link": externalLink,
   eye,
   "eye-off": eyeOff,
   home,
+  key,
+  logout,
+  map,
   message,
   "player-pause": playerPause,
   "player-play": playerPlay,
@@ -68,6 +81,7 @@ const OUTLINE = {
   "question-mark": questionMark,
   settings,
   "shopping-cart": shoppingCart,
+  sparkles,
   star,
   "thumb-down": thumbDown,
   "thumb-up": thumbUp,

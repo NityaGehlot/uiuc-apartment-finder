@@ -5,6 +5,7 @@ import "./style.css";
 import "./livelyLook.css";
 import "./home.css";
 import "./skyline.css";
+import "./settings.css";
 import { setUpAccountPanel } from "./accountPanel.ts";
 import { createSettings } from "./appSettings.ts";
 import { followSky } from "./champaignSky.ts";
@@ -219,8 +220,17 @@ const comparisonTable = new ComparisonTable(document.querySelector<HTMLTableElem
 });
 
 const accountPanel = setUpAccountPanel();
+watchAccount((state) => {
+  // Signing in or out changes whether the open apartment's Reviews show a form or a sign-in button.
+  const uid = currentUserId();
+  reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
+  detailsPanel.refresh();
+});
+const blockList = createBlockList({ services: createBlockingService(database), watchAccount, currentUserId });
+setUpBlockedPeople(document.querySelector<HTMLElement>("#blocked-people")!, blockList);
 setUpSettingsPanel({
   settings,
+  blockedPeople: { count: () => blockList.people().length, onChange: (listener) => blockList.onChange(listener) },
   account: {
     watch: watchAccount,
     changeName: async (name) => {
@@ -233,14 +243,6 @@ setUpSettingsPanel({
     askToSignIn: () => accountPanel.open(),
   },
 });
-watchAccount((state) => {
-  // Signing in or out changes whether the open apartment's Reviews show a form or a sign-in button.
-  const uid = currentUserId();
-  reviewer = state.status === "signed-in" && uid ? { uid, username: state.profile.username } : null;
-  detailsPanel.refresh();
-});
-const blockList = createBlockList({ services: createBlockingService(database), watchAccount, currentUserId });
-setUpBlockedPeople(document.querySelector<HTMLElement>("#blocked-people")!, blockList);
 const roommatesService = createRoommatesService(database);
 shortlistAccess = setUpRoommatesPanel(document.querySelector<HTMLElement>("#roommates-panel")!, {
   services: roommatesService,
